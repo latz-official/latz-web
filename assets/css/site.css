@@ -20,7 +20,7 @@
   --wrap: 1120px;
   --sans: Barlow, "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
   /* 261204 팔레트: 와인 위주 + 버튼만 밝은 노랑 (눈에 띄게) */
-  --head-c: #2F0D1D; --accent: #6B2340; --soft: #9A6A7A; --deep: #26236B;
+  --head-c: #2F0D1D; --accent: #6B2340; --soft: #9A6A7A; --deep: #2F0D1D;
   --btn: #F6B21F; --btn-ink: #2F0D1D; /* 맥주 황금색 */
   --head: "Barlow Condensed", "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
 }
@@ -337,3 +337,23 @@ h1, h2, h3, .display, .h2, .serif { font-family: var(--head); }
 /* 헤더: 로고 + 라츠 / 구매하기 / FAQ 세 개 (복순도가처럼 단순하게) */
 .nav { gap: clamp(20px, 3vw, 44px); }
 @media (max-width: 760px) { .nav { display: flex; gap: 18px; font-size: 16px; } }
+
+/* 261205-2 */
+/* 헤더: 링크는 가운데, 구매하기 버튼은 오른쪽 위. 링크 글씨는 OUR STORY 기준 */
+.header-row { position: relative; }
+.site-header .nav { position: absolute; left: 50%; transform: translateX(-50%); font-family: var(--head); font-size: 18px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+/* 히어로: 사진 세로 4/3배, 여백 더 */
+.hero { padding: 96px 40px 96px 0; }
+.hero-photo img { aspect-ratio: 9 / 8; max-height: 640px; }
+/* ALL THE TASTE: 두 줄 고정, 사진은 작게 */
+.nowrap { white-space: nowrap; }
+@media (min-width: 750px) {
+  .photo-card { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+  .photo-card img { height: 480px; }
+}
+@media (max-width: 760px) {
+  .site-header .nav { position: static; transform: none; font-size: 15px; letter-spacing: .12em; gap: 14px; }
+  .hero { padding: 0 12px 12px; }
+  .hero-photo img { aspect-ratio: 3 / 2; }
+  .pc-title .nowrap { white-space: normal; }
+}
