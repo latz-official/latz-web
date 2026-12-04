@@ -136,7 +136,12 @@ p .ph, li .ph { font-size: .9em; }
 .shop-photo img { border-radius: 28px; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .shop-info .h2 { margin-bottom: 8px; }
 .shop-sub { margin: 0 0 24px; opacity: .7; }
-.shop-price { font-size: 28px; font-weight: 800; color: var(--indigo); margin: 0 0 32px; }
+.shop-price { font-size: clamp(30px, 3vw, 38px); font-weight: 800; color: var(--indigo); margin: 0 0 4px; letter-spacing: -0.02em; }
+.shop-price small { font-size: 16px; font-weight: 500; color: var(--plum); opacity: .7; margin-left: 6px; letter-spacing: 0; }
+.shop-ship { margin: 0 0 20px; font-size: 15px; font-weight: 600; color: var(--glow); }
+.shop-total { margin: 16px 0 0; font-size: 16px; }
+.shop-total b { font-size: 22px; font-weight: 800; color: var(--indigo); margin-left: 6px; }
+.shop-total small { opacity: .6; }
 .shop-label { font-weight: 700; font-size: 14px; margin: 0 0 10px; }
 .shop-label small { font-weight: 500; opacity: .6; }
 .seg { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }

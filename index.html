@@ -19,7 +19,7 @@
   "@graph": [
     {"@type": "Organization", "name": "주식회사 논알콜앤칠", "email": "contact@lagerchill.com", "foundingDate": "2026-06-17", "address": {"@type": "PostalAddress", "addressCountry": "KR", "addressRegion": "경상북도", "addressLocality": "포항시 남구", "streetAddress": "지곡로127번길 80, 101-11호"}, "brand": {"@type": "Brand", "name": "LATZ"}},
     {"@type": "WebSite", "name": "LATZ 라츠", "inLanguage": "ko"},
-    {"@type": "Product", "name": "라츠(LATZ) 논알콜 맥주 355ml", "brand": {"@type": "Brand", "name": "LATZ"}, "image": "assets/img/gen/hero-1248.webp"}
+    {"@type": "Product", "name": "라츠(LATZ) 논알콜 맥주 355ml", "brand": {"@type": "Brand", "name": "LATZ"}, "image": "assets/img/gen/hero-1248.webp", "offers": {"@type": "AggregateOffer", "priceCurrency": "KRW", "lowPrice": "33000", "highPrice": "96000", "offerCount": "3"}}
   ]
 }
 </script>
@@ -149,7 +149,7 @@
     </div>
   </section>
 
-  <!-- 6. 구매: 상품 상세 구매 박스 (구성과 가격 미확정) -->
+  <!-- 6. 구매: 상품 상세 구매 박스. 가격·배송비 261204 대표님 결정 (6캔만 배송비 3,000원) -->
   <section id="buy" class="sec shop" aria-labelledby="buy-title">
     <div class="wrap shop-grid">
       <div class="shop-photo">
@@ -159,12 +159,13 @@
         <p class="tagline">SHOP</p>
         <h2 id="buy-title" class="h2 serif">라츠 355ml</h2>
         <p class="shop-sub">논알콜 맥주 · 알코올 1% 미만</p>
-        <p class="shop-price">[가격 미정]</p>
-        <p class="shop-label">구성 <small>(미확정)</small></p>
+        <p class="shop-price"><span id="price">33,000원</span> <small id="unit">캔당 5,500원</small></p>
+        <p class="shop-ship" id="ship">배송비 3,000원</p>
+        <p class="shop-label">구성</p>
         <div class="seg" role="radiogroup" aria-label="구성 선택">
-          <button type="button" role="radio" aria-checked="true" data-n="6">6캔</button>
-          <button type="button" role="radio" aria-checked="false" data-n="12">12캔</button>
-          <button type="button" role="radio" aria-checked="false" data-n="24">24캔</button>
+          <button type="button" role="radio" aria-checked="true" data-n="6" data-price="33000" data-ship="3000">6캔</button>
+          <button type="button" role="radio" aria-checked="false" data-n="12" data-price="59800" data-ship="0">12캔</button>
+          <button type="button" role="radio" aria-checked="false" data-n="24" data-price="96000" data-ship="0">24캔</button>
         </div>
         <div class="shop-row">
           <div class="qty" aria-label="수량">
@@ -174,8 +175,9 @@
           </div>
           <a class="btn btn-buy shop-btn" href="#" aria-disabled="true">구매하기 <small>(결제 연결 전)</small></a>
         </div>
+        <p class="shop-total">총 결제금액 <b id="total">36,000원</b> <small>배송비 포함 · 12캔부터 무료배송</small></p>
         <ul class="shop-notes">
-          <li>배송·교환·환불: <span class="ph">정책 확정 후</span></li>
+          <li>교환·환불: <span class="ph">정책 확정 후</span></li>
           <li>문의: <a href="http://pf.kakao.com/_VCIxnX/chat" rel="noopener">카카오톡 채널</a></li>
         </ul>
       </div>
@@ -266,23 +268,33 @@
 </div>
 
 <script>
-// 구성 선택: 사진 바꾸기, 수량 조절
+// 구성 선택: 사진·가격·배송비 바꾸기, 수량에 따라 총액 계산
 (function(){
-  var img=document.getElementById('shop-img');
+  var img=document.getElementById('shop-img'), q=document.getElementById('qty');
+  var won=function(v){return v.toLocaleString('ko-KR')+'원'};
+  var cur=document.querySelector('.seg button[aria-checked="true"]');
+  function render(){
+    var n=+cur.dataset.n, price=+cur.dataset.price, ship=+cur.dataset.ship, k=+q.textContent;
+    document.getElementById('price').textContent=won(price);
+    document.getElementById('unit').textContent='캔당 '+won(Math.round(price/n));
+    document.getElementById('ship').textContent=ship?'배송비 '+won(ship):'무료배송';
+    document.getElementById('total').textContent=won(price*k+ship);
+  }
   document.querySelectorAll('.seg button').forEach(function(b){
     b.addEventListener('click',function(){
       document.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-checked','false')});
-      b.setAttribute('aria-checked','true');
+      b.setAttribute('aria-checked','true'); cur=b;
       var n=b.dataset.n;
       img.src='assets/img/gen/pack-'+n+'-1200.webp';
       img.srcset='assets/img/gen/pack-'+n+'-720.webp 720w, assets/img/gen/pack-'+n+'-1200.webp 1200w';
       img.alt='라츠 '+n+'캔';
+      render();
     });
   });
-  var q=document.getElementById('qty');
   document.querySelectorAll('.qty button').forEach(function(b){
-    b.addEventListener('click',function(){q.value=q.textContent=Math.max(1,Math.min(99,(+q.textContent)+(+b.dataset.d)));});
+    b.addEventListener('click',function(){q.value=q.textContent=Math.max(1,Math.min(99,(+q.textContent)+(+b.dataset.d)));render();});
   });
+  render();
 })();
 </script>
 </body>
