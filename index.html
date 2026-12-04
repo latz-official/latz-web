@@ -10,7 +10,7 @@
 <link rel="icon" href="assets/logo/latz-plum.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/css/site.css">
 <script type="application/ld+json">
@@ -105,7 +105,8 @@
   <!-- 4. 사진 카드: 둥근 큰 사진 + 옆 글 -->
   <section class="photo-card-sec" aria-labelledby="mood-title">
     <div class="wrap photo-card">
-      <img src="assets/img/mood-can-glass-1400.webp" srcset="assets/img/mood-can-glass-800.webp 720w, assets/img/mood-can-glass-1400.webp 1200w" sizes="(max-width: 760px) 100vw, 640px" alt="라츠 캔과 잔에 따른 라츠, 홉과 맥아" width="1200" height="1227" loading="lazy">
+      <!-- 임시 사진: 라거앤칠 1차 라벨. LATZ 라벨 사진으로 교체 예정 -->
+      <img src="assets/img/tmp/pour-1200.webp" srcset="assets/img/tmp/pour-720.webp 720w, assets/img/tmp/pour-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 640px" alt="캔에서 잔으로 따르는 장면" width="1200" height="1200" loading="lazy">
       <div class="photo-card-text">
         <h2 id="mood-title" class="h2 serif"><span class="ph">장면 두 줄 · 대표님 문장 대기</span></h2>
         <p><span class="ph ph-block">언제 마시는 한 캔인지 1~2문장</span></p>
@@ -114,12 +115,25 @@
     </div>
   </section>
 
-  <!-- 4. 맛 약속 -->
+  <!-- 4-1. 사진 4장 (임시 사진: 라거앤칠 1차 라벨) -->
+  <section class="gallery-sec" aria-label="라츠 사진">
+    <div class="wrap gallery">
+      <img src="assets/img/tmp/g-flatlay-800.webp" srcset="assets/img/tmp/g-flatlay-480.webp 480w, assets/img/tmp/g-flatlay-800.webp 800w" sizes="(max-width: 760px) 50vw, 25vw" alt="홉과 맥아 사이에 놓인 캔" width="800" height="800" loading="lazy">
+      <img src="assets/img/tmp/g-glass-800.webp" srcset="assets/img/tmp/g-glass-480.webp 480w, assets/img/tmp/g-glass-800.webp 800w" sizes="(max-width: 760px) 50vw, 25vw" alt="캔과 잔, 홉" width="800" height="800" loading="lazy">
+      <img src="assets/img/tmp/g-ice-800.webp" srcset="assets/img/tmp/g-ice-480.webp 480w, assets/img/tmp/g-ice-800.webp 800w" sizes="(max-width: 760px) 50vw, 25vw" alt="얼음 그릇에 담긴 캔" width="800" height="800" loading="lazy">
+      <img src="assets/img/tmp/g-hand-800.webp" srcset="assets/img/tmp/g-hand-480.webp 480w, assets/img/tmp/g-hand-800.webp 800w" sizes="(max-width: 760px) 50vw, 25vw" alt="손에 든 캔" width="800" height="800" loading="lazy">
+    </div>
+  </section>
+
+  <!-- 4-2. 맛 약속 -->
   <section id="taste" class="sec" aria-labelledby="taste-title">
-    <div class="wrap narrow center">
-      <p class="tagline">TASTE</p>
-      <h2 id="taste-title" class="h2 serif"><span class="ph">맛 약속 한 줄 · 대표님 문장 대기</span></h2>
-      <p class="body-lg"><span class="ph ph-block">알던 무알콜 맥주와 무엇이 다른지, 마셔 본 사람이 느낄 것만 2~3문장. 받은 뒤 실제로 느낄 수 있는 것만 약속.</span></p>
+    <div class="wrap taste-grid">
+      <div>
+        <p class="tagline">TASTE</p>
+        <h2 id="taste-title" class="h2 serif"><span class="ph">맛 약속 한 줄 · 대표님 문장 대기</span></h2>
+        <p class="body-lg"><span class="ph ph-block">알던 무알콜 맥주와 무엇이 다른지, 마셔 본 사람이 느낄 것만 2~3문장. 받은 뒤 실제로 느낄 수 있는 것만 약속.</span></p>
+      </div>
+      <img src="assets/img/tmp/splash-1200.webp" srcset="assets/img/tmp/splash-720.webp 720w, assets/img/tmp/splash-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 560px" alt="잔에 튀는 거품과 캔" width="1200" height="900" loading="lazy">
     </div>
   </section>
 
@@ -179,9 +193,9 @@
         <p class="muted">가격과 구성은 자사몰 오픈 때 확정돼요.</p>
       </div>
       <div class="options" role="group" aria-label="구성 선택 (예시)">
-        <div class="opt"><b>[구성 A]</b><span>[가격 미정]</span></div>
-        <div class="opt"><b>[구성 B]</b><span>[가격 미정]</span></div>
-        <div class="opt"><b>[구성 C]</b><span>[가격 미정]</span></div>
+        <div class="opt"><img src="assets/img/tmp/pack-6-320.webp" alt="" width="320" height="240"><b>[구성 A]</b><span>[가격 미정]</span></div>
+        <div class="opt"><img src="assets/img/tmp/pack-12-320.webp" alt="" width="320" height="240"><b>[구성 B]</b><span>[가격 미정]</span></div>
+        <div class="opt"><img src="assets/img/tmp/pack-24-320.webp" alt="" width="320" height="240"><b>[구성 C]</b><span>[가격 미정]</span></div>
         <a class="btn btn-buy btn-block" href="#" aria-disabled="true">구매하기 <small>(결제 연결 전)</small></a>
       </div>
     </div>
