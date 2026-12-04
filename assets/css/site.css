@@ -418,3 +418,6 @@ h1, h2, h3, .display, .h2, .serif { font-family: var(--head); }
   .hero { background: var(--peach); }
   .hero-photo img { aspect-ratio: 900 / 620; max-height: none; border-radius: 18px; }
 }
+/* 261205-9 한글 제목: 숫자·영문까지 한 글씨체로 (Barlow 섞임 방지). 글씨체 바꿀 땐 --head-ko만 바꾸면 됨 */
+:root { --head-ko: "Pretendard Variable", Pretendard, -apple-system, sans-serif; }
+.display, .big-title, .pc-title, .offer-title, .feat h3, .rv-big, .stats b, .shop-price { font-family: var(--head-ko); letter-spacing: -0.01em; }
