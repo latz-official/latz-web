@@ -421,3 +421,16 @@ h1, h2, h3, .display, .h2, .serif { font-family: var(--head); }
 /* 261205-9 한글 제목: 숫자·영문까지 한 글씨체로 (Barlow 섞임 방지). 글씨체 바꿀 땐 --head-ko만 바꾸면 됨 */
 :root { --head-ko: "Pretendard Variable", Pretendard, -apple-system, sans-serif; }
 .display, .big-title, .pc-title, .offer-title, .feat h3, .rv-big, .stats b, .shop-price { font-family: var(--head-ko); letter-spacing: -0.01em; }
+/* 261205-10 한글 제목 글씨체: 나눔스퀘어 네오 Heavy (네이버 무료 글꼴, OFL) */
+@font-face { font-family: "LATZ Head KO"; src: url("https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareNeo/NanumSquareNeoTTF-eHv.woff") format("woff"); font-weight: 900; font-display: swap; }
+:root { --head-ko: "LATZ Head KO", "Pretendard Variable", Pretendard, -apple-system, sans-serif; }
+.display, .big-title, .pc-title, .offer-title, .feat h3, .rv-big, .stats b, .shop-price { font-weight: 900; }
+.hero .display { font-size: clamp(36px, 3.5vw, 54px); }
+@media (max-width: 760px) { .hero .display { font-size: clamp(30px, 8.4vw, 40px); } }
+/* 261205-11 메뉴·버튼 등 한글 UI 글씨도 나눔스퀘어 네오로 (Bold 700 / Heavy 900) */
+@font-face { font-family: "LATZ Head KO"; src: url("https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareNeo/NanumSquareNeoTTF-cBd.woff") format("woff"); font-weight: 700; font-display: swap; }
+.nav, .btn, .link-more, .shop-ship, .shop-label, .seg button, .qty output, .shop-name { font-family: var(--head-ko); letter-spacing: 0; text-transform: none; }
+.nav, .btn, .link-more { font-weight: 800; }
+.nav a { letter-spacing: 0.02em; }
+.site-header .nav { font-family: var(--head-ko); font-weight: 800; letter-spacing: 0.02em; text-transform: none; }
+@media (max-width: 760px) { .site-header .nav { letter-spacing: 0; } }
