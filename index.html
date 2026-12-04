@@ -3,14 +3,185 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 골격 단계: 공개 전까지 검색 노출 차단 -->
 <meta name="robots" content="noindex, nofollow">
-<title>LATZ</title>
-<style>
-  html,body{height:100%;margin:0}
-  body{display:grid;place-items:center;background:#fff;color:#191F28;font-family:system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif}
-  h1{font-size:clamp(40px,10vw,96px);letter-spacing:-0.03em;margin:0}
-  p{color:#6B7684;margin:.5em 0 0;text-align:center}
-</style>
+<title>LATZ 라츠 | 논알콜 라거</title>
+<meta name="description" content="[메타 설명: 카피 확정 후 작성]">
+<link rel="icon" href="assets/logo/latz-plum.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type": "Organization", "name": "주식회사 논알콜앤칠", "brand": {"@type": "Brand", "name": "LATZ"}},
+    {"@type": "WebSite", "name": "LATZ 라츠", "inLanguage": "ko"},
+    {"@type": "Product", "name": "라츠(LATZ) 논알콜 라거 스타일 355ml", "brand": {"@type": "Brand", "name": "LATZ"}, "image": "assets/img/can-ko-900.webp"}
+  ]
+}
+</script>
 </head>
-<body><main><h1>LATZ</h1><p>준비 중입니다.</p></main></body>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="logo" href="./" aria-label="LATZ 홈"><img src="assets/logo/latz-cream.svg" alt="LATZ" width="72" height="46"></a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#taste">맛</a>
+      <a href="#maker">만든 사람들</a>
+      <a href="#product">제품 정보</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-buy btn-sm" href="#buy">구매하기</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- 1. 히어로: 캔을 크게 -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="kicker">논알콜 라거 스타일</p>
+        <h1 id="hero-title" class="display"><span class="ph">히어로 문장 · 대표님이 먼저 말하기</span></h1>
+        <p class="lead">세븐브로이가 양조하고, 포항공대 연구진과 함께 개발했어요.</p>
+        <div class="cta-row">
+          <a class="btn btn-buy" href="#buy">구매하기</a>
+          <a class="btn btn-ghost" href="#taste">더 알아보기</a>
+        </div>
+      </div>
+      <div class="hero-can">
+        <img src="assets/img/can-ko-900.webp" srcset="assets/img/can-ko-600.webp 600w, assets/img/can-ko-900.webp 900w" sizes="(max-width: 760px) 60vw, 420px" alt="라츠 논알콜 라거 스타일 355ml 캔 앞면" width="900" height="1655" fetchpriority="high">
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 증거 띠: 숫자 -->
+  <section class="proof" aria-label="펀딩 결과">
+    <div class="wrap proof-row">
+      <div class="stat"><b>약 6,000만 원</b><span>와디즈 누적 펀딩</span></div>
+      <div class="stat"><b>약 6000%</b><span>1차 펀딩 달성률</span></div>
+      <div class="stat"><b>완판</b><span>1차 펀딩</span></div>
+    </div>
+  </section>
+
+  <!-- 3. 맛 약속: 무알콜 진열대와의 차이 -->
+  <section id="taste" class="sec sec-cream" aria-labelledby="taste-title">
+    <div class="wrap narrow">
+      <p class="kicker">맛</p>
+      <h2 id="taste-title" class="h2"><span class="ph">맛 약속 한 줄 · 대표님 문장 대기</span></h2>
+      <p><span class="ph ph-block">알던 무알콜 맥주와 무엇이 다른지, 마셔 본 사람이 느낄 것만 2~3문장. 받은 뒤 실제로 느낄 수 있는 것만 약속.</span></p>
+    </div>
+  </section>
+
+  <!-- 4. 만든 사람들: 신뢰 -->
+  <section id="maker" class="sec sec-night" aria-labelledby="maker-title">
+    <div class="wrap">
+      <p class="kicker">만든 사람들</p>
+      <h2 id="maker-title" class="h2">누가 만드나요?</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>세븐브로이 양조</h3>
+          <p><span class="ph ph-block">양조장 소개 1~2문장 (사실 확인 후)</span></p>
+        </article>
+        <article class="card">
+          <h3>포항공대 연구진과 공동 개발</h3>
+          <p>함께 개발한 기술은 특허 출원 중이에요. <span class="ph">세부 문장 대기</span></p>
+        </article>
+        <article class="card">
+          <h3>주식회사 논알콜앤칠</h3>
+          <p><span class="ph ph-block">우리 팀 소개 1~2문장 (대학 졸업 후 바로 창업한 팀)</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 제품 정보: 라벨 기준 사실만 -->
+  <section id="product" class="sec sec-cream" aria-labelledby="product-title">
+    <div class="wrap product-grid">
+      <div class="product-can">
+        <img src="assets/img/can-en-600.webp" alt="라츠 캔 영문 면" width="600" height="1104" loading="lazy">
+      </div>
+      <div>
+        <p class="kicker">제품 정보</p>
+        <h2 id="product-title" class="h2">라츠(LATZ)</h2>
+        <dl class="spec">
+          <div><dt>유형</dt><dd>논알콜 라거 스타일</dd></div>
+          <div><dt>용량</dt><dd>355ml</dd></div>
+          <div><dt>알코올</dt><dd>1% 미만</dd></div>
+          <div><dt>열량</dt><dd><span class="ph">32kcal · 품목제조보고서 확인 후 표기</span></dd></div>
+          <div><dt>양조</dt><dd>세븐브로이</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 구매 -->
+  <section id="buy" class="sec sec-indigo" aria-labelledby="buy-title">
+    <div class="wrap buy-box">
+      <div>
+        <p class="kicker">구매</p>
+        <h2 id="buy-title" class="h2">라츠 주문하기</h2>
+        <p class="muted">가격과 구성은 자사몰 오픈 때 확정돼요.</p>
+      </div>
+      <div class="options" role="group" aria-label="구성 선택 (예시)">
+        <div class="opt"><b>[구성 A]</b><span>[가격 미정]</span></div>
+        <div class="opt"><b>[구성 B]</b><span>[가격 미정]</span></div>
+        <div class="opt"><b>[구성 C]</b><span>[가격 미정]</span></div>
+        <a class="btn btn-buy btn-block" href="#" aria-disabled="true">구매하기 <small>(결제 연결 전)</small></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FAQ -->
+  <section id="faq" class="sec sec-cream" aria-labelledby="faq-title">
+    <div class="wrap narrow">
+      <p class="kicker">FAQ</p>
+      <h2 id="faq-title" class="h2">자주 묻는 질문</h2>
+      <details>
+        <summary>마시고 운전해도 되나요?</summary>
+        <p>괜찮다고 말씀드릴 수 없어요. 라츠에는 알코올이 1% 미만 들어 있어요. 운전은 법과 본인의 판단에 따라 주세요.</p>
+      </details>
+      <details>
+        <summary>무알콜 맥주와 뭐가 다른가요?</summary>
+        <p><span class="ph ph-block">답변 대기 · 제품을 무알콜이라 부르지 않기</span></p>
+      </details>
+      <details>
+        <summary>배송은 얼마나 걸리나요?</summary>
+        <p><span class="ph ph-block">자사몰 배송 정책 확정 후</span></p>
+      </details>
+      <details>
+        <summary>임신 중이거나 미성년자도 마실 수 있나요?</summary>
+        <p><span class="ph ph-block">짧은 안내 문구 · 카피 리뷰와 대표 승인 대기</span></p>
+      </details>
+    </div>
+  </section>
+
+  <!-- 8. 마지막 CTA -->
+  <section class="final" aria-labelledby="final-title">
+    <div class="wrap narrow center">
+      <h2 id="final-title" class="h2"><span class="ph">마지막 한 줄 · 대표님 문장 대기</span></h2>
+      <a class="btn btn-buy" href="#buy">구매하기</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <img src="assets/logo/latz-cream.svg" alt="LATZ" width="64" height="40">
+    <p>주식회사 논알콜앤칠 · 대표 [이름] · 사업자등록번호 [번호] · 통신판매업 신고 [번호]<br>
+    주소 [주소] · 고객센터 [연락처]</p>
+    <p class="links"><a href="#">이용약관</a> · <a href="#">개인정보처리방침</a> · <a href="#">환불·배송 정책</a></p>
+  </div>
+</footer>
+
+<!-- 모바일 하단 고정 구매 바 -->
+<div class="sticky-buy">
+  <span>라츠 355ml</span>
+  <a class="btn btn-buy btn-sm" href="#buy">구매하기</a>
+</div>
+
+</body>
 </html>
