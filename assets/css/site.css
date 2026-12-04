@@ -505,3 +505,23 @@ h1, h2, h3, .display, .h2, .serif { font-family: var(--head); }
 @media (max-width: 760px) { .site-header .nav { font-size: 14px; } }
 .site-header .nav { font-weight: 700; }
 .site-header .nav a { color: #5a5155; }
+/* 261205-18 모션 (Athletic 참고: 0.6s, cubic-bezier(0,0,.3,1), 살짝 떠오르며 나타남)
+   - 처음 들어올 때: 헤더 → 히어로 글 차례로
+   - 스크롤: 섹션 요소가 화면에 들어오면 아래에서 살짝 떠오르며 나타남 (형제끼리 차례로)
+   - 움직임 줄이기 설정한 사용자는 모두 끔 */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes latz-up { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+  @keyframes latz-fade { from { opacity: 0; } to { opacity: 1; } }
+  .js .site-header { animation: latz-fade .8s cubic-bezier(0, 0, .3, 1) both; }
+  .js .hero-text > * { animation: latz-up .8s cubic-bezier(0, 0, .3, 1) both; }
+  .js .hero-text > :nth-child(1) { animation-delay: .15s; }
+  .js .hero-text > :nth-child(2) { animation-delay: .25s; }
+  .js .hero-text > :nth-child(3) { animation-delay: .35s; }
+  .js .hero-text > :nth-child(4) { animation-delay: .45s; }
+  .js .hero-text > :nth-child(5) { animation-delay: .55s; }
+  .js .hero-photo { animation: latz-up 1s cubic-bezier(0, 0, .3, 1) .3s both; }
+
+  .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s cubic-bezier(0, 0, .3, 1), transform .7s cubic-bezier(0, 0, .3, 1); transition-delay: calc(var(--d, 0) * 90ms); }
+  .js .reveal.reveal-img { transform: scale(1.04); transition-duration: 1s, 1.2s; }
+  .js .reveal.is-in { opacity: 1; transform: none; }
+}
