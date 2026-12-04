@@ -401,3 +401,8 @@ h1, h2, h3, .display, .h2, .serif { font-family: var(--head); }
   .photo-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
   .photo-card > img { order: -1; }
 }
+/* 261205-7 배경 정리: 특징 흰색, 100% BEER 연회색, 후기 옅은 와인빛 */
+.features { background: var(--white); }
+.reviews { background: #F8F0F2; }
+.rv blockquote { background: #fff; }
+.rv blockquote::after { border-top-color: #fff; }
