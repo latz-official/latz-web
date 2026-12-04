@@ -51,7 +51,8 @@ p .ph, li .ph { font-size: .9em; }
 .btn:hover { transform: translateY(-1px); }
 .btn-buy { background: var(--glow); color: var(--plum); }
 .btn-buy:hover { background: #F39B45; }
-.sec-night .btn-buy, .final .btn-buy { background: var(--glow); color: var(--plum); }
+.sec-night .btn-buy { background: var(--glow); color: var(--plum); }
+.final .btn-buy { background: #2F0D1D; color: #F8EDE4; }
 .btn-sm { min-height: 40px; padding: 0 20px; font-size: 14px; }
 .btn-block { width: 100%; }
 .btn small { font-weight: 500; opacity: .7; }
@@ -203,27 +204,28 @@ p .ph, li .ph { font-size: .9em; }
 .options { display: grid; gap: 12px; }
 .opt { display: flex; justify-content: space-between; padding: 18px 20px; border: 1px solid rgba(247, 239, 230, .35); border-radius: 12px; }
 
-/* FAQ: Athletic 홈 FAQ 치수 (261204 실측) · 폭 800, 위아래 60 · 제목 60/60 900 왼쪽 · 항목 줄 64, 위 25 · 질문 16/24 700 자간 1 · 답 16/1.2, 좌우 30 */
-.faq-sec { padding: 60px 0; }
-.faq-wrap { max-width: 800px; margin: 0 auto; padding: 0 20px; }
-.faq-title { font-family: var(--head); font-size: clamp(40px, 4.2vw, 60px); line-height: 1; font-weight: 900; text-transform: uppercase; color: var(--indigo); margin: 0; }
-.faq-list { margin-top: 25px; background: var(--white); border-radius: 12px; padding: 0 20px; }
-.faq-list details { border-bottom: 1px solid var(--line); }
-.faq-list details:last-child { border-bottom: 0; }
-.faq-list summary { display: flex; align-items: center; gap: 10px; padding: 20px 0; cursor: pointer; list-style: none; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: 1px; color: var(--indigo); }
-.faq-list summary::-webkit-details-marker { display: none; }
-.faq-list summary span { flex: 1; }
-.faq-ico { width: 20px; height: 20px; flex: none; fill: none; stroke: var(--glow); stroke-width: 1.6; stroke-linecap: round; }
-.faq-chev { width: 24px; height: 24px; flex: none; fill: none; stroke: var(--indigo); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s ease; }
-.faq-list details[open] .faq-chev { transform: rotate(180deg); }
-.faq-a { padding: 0 30px; margin-bottom: 15px; }
-.faq-a p { margin: 0; font-size: 16px; line-height: 1.5; color: #414042; }
+details { border-bottom: 1px solid var(--line); padding: 20px 0; }
+summary { font-weight: 600; font-size: 17px; cursor: pointer; }
+details p { margin: 12px 0 0; opacity: .85; }
 
-/* 마지막: 푸터와 같은 밤 인디고, 라츠 / DRUNK ON NATURE / NON-ALCOHOLIC BEER */
-.final { background: var(--night); color: var(--cream-light); padding: clamp(72px, 9vw, 120px) 0; border-bottom: 1px solid rgba(247, 239, 230, .12); }
-.final-ko { font-family: var(--head); font-size: clamp(22px, 2vw, 28px); font-weight: 800; letter-spacing: .1em; margin: 0 0 8px; color: var(--glow); }
-.final-title { font-family: var(--head); font-size: clamp(56px, 8vw, 120px); line-height: .95; font-weight: 900; text-transform: uppercase; letter-spacing: .01em; margin: 0; color: var(--cream-light); }
-.final-sub { font-family: var(--head); font-size: clamp(18px, 1.8vw, 24px); font-weight: 700; letter-spacing: .3em; text-transform: uppercase; margin: 16px 0 40px; opacity: .7; }
+/* 마지막: 인스타 브랜드 줄(261129 v1.7) 그대로. 노을 그라데이션 + 크림 바닥(76.7% 지점), 플럼 잉크 글씨, Avenir Next Bold/Regular */
+.final { --ink: #2F0D1D; background: linear-gradient(180deg, #AF708A 0%, #EEA788 76.7%, #F1DED1 76.7%, #F8EDE4 100%); color: var(--ink); }
+.final-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; max-width: 1440px; margin: 0 auto; height: min(600px, 80vh); }
+.final-photo { height: 100%; width: auto; display: block; }
+.final-left, .final-right { text-align: center; font-family: "Avenir Next", Figtree, var(--sans); transform: translateY(-6%); }
+.final-left img { width: clamp(140px, 13vw, 200px); height: auto; margin: 0 auto; }
+.final-left p { margin: 18px 0 0; font-size: clamp(13px, 1.1vw, 16px); letter-spacing: .22em; text-transform: uppercase; font-weight: 500; }
+.final-right h2 { font-family: "Avenir Next", Figtree, var(--sans); margin: 0; line-height: 1.05; font-size: clamp(32px, 3.4vw, 52px); text-transform: uppercase; letter-spacing: .01em; color: var(--ink); }
+.final-right b { display: block; font-weight: 700; }
+.final-right span { display: block; font-weight: 400; }
+.final-right .btn { margin-top: 28px; }
+@media (max-width: 760px) {
+  .final { background: #AF708A; }
+  .final-row { grid-template-columns: minmax(0, 1fr); height: auto; padding-top: 48px; }
+  .final-left, .final-right { transform: none; }
+  .final-photo { width: 100%; height: auto; order: 3; }
+  .final-right { padding: 24px 0 8px; }
+}
 
 .site-footer { background: var(--night); color: var(--cream-light); padding: 72px 0 120px; font-size: 14px; }
 .foot-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; padding-bottom: 48px; border-bottom: 1px solid rgba(247, 239, 230, .2); }
@@ -256,5 +258,54 @@ p .ph, li .ph { font-size: .9em; }
 }
 
 
-h1, h2, h3, .display, .h2, .serif, .btn { font-family: var(--head); }
-.btn { letter-spacing: 1px; text-transform: uppercase; }
+
+/* ===== 통일 (261204): 글라스·craft 섹션 톤에 맞춤 =====
+   제목 Barlow Condensed 900 대문자 인디고 · 작은 머리말 오렌지 · 본문 Barlow 18 회색 · 버튼 Barlow Condensed 700 대문자 자간 2 · 사진 둥글기 16 · 섹션 위아래 60 */
+h1, h2, h3, .display, .h2, .serif { font-family: var(--head); }
+.display, .h2, .serif { font-weight: 900; text-transform: uppercase; letter-spacing: .02em; line-height: 1; color: var(--indigo); }
+.display { font-size: clamp(48px, 6vw, 80px); margin: 0 0 20px; }
+.h2 { font-size: clamp(40px, 4.2vw, 60px); margin: 0 0 20px; }
+.tagline { font-family: var(--head); font-size: 18px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--glow); opacity: 1; margin: 0 0 12px; }
+.lead, .body-lg, .story-text p, .shop-sub { font-family: var(--sans); font-size: 18px; line-height: 1.4; color: #414042; opacity: 1; }
+.hero .tagline { color: var(--glow); opacity: 1; }
+.hero .display { color: var(--cream-light); }
+.hero .lead { color: var(--cream-light); opacity: .85; }
+.btn { font-family: var(--head); font-size: 20px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; min-height: 48px; padding: 14px 60px; line-height: 1; }
+.btn small { font-family: var(--sans); font-size: 13px; letter-spacing: 0; text-transform: none; }
+.btn-sm { font-size: 16px; letter-spacing: 1.5px; min-height: 40px; padding: 10px 24px; }
+.link-more { font-family: var(--head); font-size: 18px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+.nav { font-family: var(--head); font-size: 17px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+.nav a { opacity: 1; color: var(--indigo); }
+.nav a:hover { color: var(--glow); }
+
+/* 맛·이야기: craft 섹션처럼 글은 가운데 정렬, 사진 둥글기 16 */
+#taste.sec, #story.sec, #buy.sec { padding: 60px 0; }
+.taste-grid, .story-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }
+.taste-grid > div, .story-text { max-width: 560px; justify-self: center; text-align: center; padding: 16px; }
+.taste-grid img, .story-grid img, .shop-photo img { border-radius: 16px; }
+.story-text p { line-height: 1.5; margin: 0 0 14px; }
+.story-spec { font-size: 14px !important; color: #414042; }
+.draft { font-family: var(--sans); color: var(--plum); text-transform: none; letter-spacing: 0; }
+
+/* 구매 */
+.shop-info .h2 { margin-bottom: 8px; }
+.shop-price { font-family: var(--head); font-weight: 900; font-size: clamp(44px, 4.4vw, 60px); line-height: 1; letter-spacing: .02em; color: var(--glow); }
+.shop-price small { font-family: var(--sans); font-weight: 500; font-size: 16px; color: #414042; opacity: 1; }
+.shop-ship { font-family: var(--head); font-size: 18px; font-weight: 700; letter-spacing: 1px; color: var(--indigo); margin-top: 8px; }
+.shop-label { font-family: var(--head); font-size: 16px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--indigo); }
+.seg button { font-family: var(--head); font-size: 18px; font-weight: 700; letter-spacing: 1px; }
+.qty output { font-family: var(--head); font-size: 20px; }
+.shop-btn { padding: 14px 24px; }
+.shop-total { font-family: var(--sans); color: #414042; }
+.shop-total b { font-family: var(--head); font-weight: 900; font-size: 26px; letter-spacing: .02em; }
+.shop-notes { color: #414042; opacity: 1; }
+
+/* 푸터 */
+.foot-cols h4 { font-family: var(--head); font-size: 18px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--glow); }
+.foot-cols a { font-size: 15px; }
+
+@media (max-width: 760px) {
+  .taste-grid, .story-grid { grid-template-columns: minmax(0, 1fr); }
+  .btn { padding: 14px 32px; }
+  .site-header .btn-sm { padding: 10px 18px; }
+}
