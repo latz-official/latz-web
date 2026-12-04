@@ -66,11 +66,51 @@
     </div>
   </section>
 
-  <!-- 3. 무드 패널: 사진 한 장 + 두 줄 -->
-  <section class="mood" aria-labelledby="mood-title">
-    <img class="mood-bg" src="assets/img/mood-can-glass-1400.webp" srcset="assets/img/mood-can-glass-800.webp 720w, assets/img/mood-can-glass-1400.webp 1200w" sizes="100vw" alt="라츠 캔과 잔에 따른 라츠, 홉과 맥아" width="1200" height="1227" loading="lazy">
-    <div class="mood-text">
-      <h2 id="mood-title" class="serif"><span class="ph">무드 두 줄 · 대표님 문장 대기</span></h2>
+  <!-- 3. 특징 4가지: 가운데 캔, 양옆 아이콘 (Athletic 구성 참고) -->
+  <section class="features" aria-labelledby="feat-title">
+    <div class="wrap">
+      <h2 id="feat-title" class="big-title"><span class="ph">큰 제목 한 줄 · 대표님 문장 대기</span></h2>
+      <div class="feat-grid">
+        <div class="feat-col">
+          <div class="feat">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 10h20l-2 30a3 3 0 0 1-3 2H19a3 3 0 0 1-3-2z"/><path d="M14 16h20"/><path d="M18 10c0-3 2-4 6-4s6 1 6 4"/></svg>
+            <h3>맛</h3>
+            <p><span class="ph">한 줄 대기</span></p>
+          </div>
+          <div class="feat">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6c6 4 10 10 10 18s-4 14-10 18c-6-4-10-10-10-18S18 10 24 6z"/><path d="M24 12v28M18 20l6 4 6-4M17 28l7 5 7-5"/></svg>
+            <h3>세븐브로이 양조</h3>
+            <p><span class="ph">한 줄 대기</span></p>
+          </div>
+        </div>
+        <div class="feat-can">
+          <img src="assets/img/can-ko-600.webp" alt="라츠 캔 한글 면" width="600" height="1104" loading="lazy">
+        </div>
+        <div class="feat-col">
+          <div class="feat">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="15" y="8" width="18" height="32" rx="4"/><path d="M15 14h18M15 34h18"/></svg>
+            <h3>알코올 1% 미만</h3>
+            <p>논알콜 라거 스타일이에요.</p>
+          </div>
+          <div class="feat">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19 6h10M21 6v12L11 38a3 3 0 0 0 3 4h20a3 3 0 0 0 3-4L27 18V6"/><path d="M15 30h18"/></svg>
+            <h3>포항공대 연구진과 공동 개발</h3>
+            <p>특허 출원 중이에요.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 사진 카드: 둥근 큰 사진 + 옆 글 -->
+  <section class="photo-card-sec" aria-labelledby="mood-title">
+    <div class="wrap photo-card">
+      <img src="assets/img/mood-can-glass-1400.webp" srcset="assets/img/mood-can-glass-800.webp 720w, assets/img/mood-can-glass-1400.webp 1200w" sizes="(max-width: 760px) 100vw, 640px" alt="라츠 캔과 잔에 따른 라츠, 홉과 맥아" width="1200" height="1227" loading="lazy">
+      <div class="photo-card-text">
+        <h2 id="mood-title" class="h2 serif"><span class="ph">장면 두 줄 · 대표님 문장 대기</span></h2>
+        <p><span class="ph ph-block">언제 마시는 한 캔인지 1~2문장</span></p>
+        <a class="btn btn-buy" href="#buy">구매하기</a>
+      </div>
     </div>
   </section>
 
@@ -185,10 +225,40 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <img src="assets/logo/latz-cream.svg" alt="LATZ" width="64" height="40">
-    <p>주식회사 논알콜앤칠 · 대표 [이름] · 사업자등록번호 [번호] · 통신판매업 신고 [번호]<br>
-    주소 [주소] · 고객센터 [연락처]</p>
-    <p class="links"><a href="#">이용약관</a> · <a href="#">개인정보처리방침</a> · <a href="#">환불·배송 정책</a></p>
+    <div class="foot-cols">
+      <div>
+        <h4>쇼핑</h4>
+        <a href="#buy">구매하기</a>
+        <a href="/product">제품 정보</a>
+        <a href="#">선물·대량 주문</a>
+      </div>
+      <div>
+        <h4>알아보기</h4>
+        <a href="/alternative-alcohol">대체알코올이란</a>
+        <a href="/non-alcoholic-vs-alcohol-free">무알콜·논알콜 차이</a>
+        <a href="/instead-of-alcohol">술 대신 마실 음료</a>
+        <a href="/about">회사 소개</a>
+      </div>
+      <div>
+        <h4>소식</h4>
+        <a href="#">인스타그램</a>
+        <a href="http://pf.kakao.com/_VCIxnX" rel="noopener">카카오톡 채널</a>
+        <a href="https://www.wadiz.io/funding/424470" rel="noopener">와디즈</a>
+      </div>
+      <div>
+        <h4>도움말</h4>
+        <a href="/faq">자주 묻는 질문</a>
+        <a href="#">배송·교환·환불</a>
+        <a href="http://pf.kakao.com/_VCIxnX/chat" rel="noopener">1:1 문의</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <img src="assets/logo/latz-cream.svg" alt="LATZ" width="64" height="40">
+      <p class="links"><a href="#">이용약관</a><a href="#">개인정보처리방침</a><a href="#">환불·배송 정책</a></p>
+      <p>주식회사 논알콜앤칠 · 대표 [이름] · 사업자등록번호 [번호] · 통신판매업 신고 [번호]<br>
+      주소 [주소] · 고객센터 [연락처]<br>
+      라츠는 알코올 1% 미만이 들어 있는 논알콜 음료예요.</p>
+    </div>
   </div>
 </footer>
 

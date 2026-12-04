@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>LATZ 시안 비교</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700;900&family=Mulish:wght@400;700;900&family=Noto+Serif+KR:wght@600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root { --plum:#3A2F4F; --cream:#ECDDD0; --cl:#F7EFE6; --night:#26236B; --dusk:#8C2F7A; --glow:#EE8A2E; --indigo:#39356A; --violet:#7B5B89; --peach:#CE8C7E; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Pretendard Variable",Pretendard,sans-serif; background:#fff; color:var(--plum); word-break:keep-all; }
+  .wrap { max-width:1200px; margin:0 auto; padding:0 20px; }
+  h1 { font-size:28px; margin:48px 0 8px; }
+  h2 { font-size:22px; margin:64px 0 6px; }
+  .sub { opacity:.7; margin:0 0 24px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; }
+  .tag { display:inline-block; font-size:12px; font-weight:700; padding:3px 10px; border-radius:99px; background:var(--plum); color:var(--cl); margin-bottom:10px; }
+
+  /* palettes */
+  .pal { border-radius:18px; overflow:hidden; border:1px solid #0001; }
+  .pal .demo { padding:28px 24px; min-height:200px; }
+  .pal .demo b { display:block; font-size:24px; font-weight:900; letter-spacing:-.02em; margin-bottom:6px; }
+  .pal .btn { display:inline-block; margin-top:18px; padding:10px 20px; border-radius:99px; font-weight:700; font-size:14px; }
+  .sw { display:flex; }
+  .sw span { flex:1; height:44px; font-size:10px; display:flex; align-items:flex-end; padding:4px; }
+  .pal p { margin:0; font-size:14px; padding:14px 16px; background:#fff; }
+
+  /* fonts */
+  .font-card { border:1px solid #0002; border-radius:18px; padding:28px 24px; background:var(--cl); }
+  .font-card .en { font-size:40px; line-height:1.05; margin:0 0 4px; }
+  .font-card .en-r { font-size:20px; margin:0 0 18px; }
+  .font-card .ko { font-size:30px; font-weight:800; margin:0 0 4px; letter-spacing:-.02em; }
+  .font-card .ko-r { font-size:16px; margin:0; opacity:.8; }
+
+  /* hero variants */
+  .hero-v { border-radius:22px; overflow:hidden; display:grid; grid-template-columns:1fr 1fr; min-height:420px; border:1px solid #0001; margin-bottom:28px; }
+  .hero-v .t { padding:40px 32px; align-self:center; }
+  .hero-v .t small { letter-spacing:.25em; font-size:11px; font-weight:700; opacity:.7; }
+  .hero-v .t h3 { font-size:34px; line-height:1.2; margin:14px 0 14px; letter-spacing:-.02em; }
+  .hero-v .t p { margin:0 0 22px; opacity:.85; }
+  .hero-v .b { display:inline-block; padding:12px 24px; border-radius:99px; font-weight:700; }
+  .hero-v .p { display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .hv1 { background:var(--cl); } .hv1 .p { background:#DAD7D3; } .hv1 .p img { width:100%; height:100%; object-fit:cover; } .hv1 .b { background:var(--plum); color:var(--cl); }
+  .hv2 { background:linear-gradient(180deg,#B9718C 0%,#E7A88A 100%); color:var(--plum); } .hv2 .p img { width:100%; height:100%; object-fit:cover; } .hv2 .b { background:var(--plum); color:var(--cl); }
+  .hv3 { background:var(--night); color:var(--cl); } .hv3 .p { background:linear-gradient(180deg,#26236B,#8C2F7A 60%,#EE8A2E); } .hv3 .p img { width:52%; filter:drop-shadow(0 24px 30px #0006); } .hv3 .b { background:var(--glow); color:var(--plum); }
+  .ph { border:1.5px dashed currentColor; border-radius:6px; padding:0 .3em; opacity:.7; }
+  @media (max-width:760px){ .hero-v { grid-template-columns:1fr; } .hero-v .p { min-height:320px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>LATZ 홈페이지 시안 비교</h1>
+  <p class="sub">팔레트 4 · 글꼴 3 · 히어로 사진 3. 각각 하나씩 골라 주세요. (문장은 자리표시)</p>
+
+  <h2>① 팔레트</h2>
+  <p class="sub">모두 LATZ 컬러 시스템(261129) 안의 색이에요. 바탕 / 글씨 / 버튼 / 보조 순서.</p>
+  <div class="grid">
+    <div class="pal">
+      <div class="demo" style="background:#F7EFE6;color:#3A2F4F"><span class="tag">P1 추천</span><b>크림 데이</b>밝은 크림 바탕, 플럼 글씨. 캔 몸통 색이라 캔 사진이 잘 살아요.<br><span class="btn" style="background:#3A2F4F;color:#F7EFE6">구매하기</span></div>
+      <div class="sw"><span style="background:#F7EFE6">바탕</span><span style="background:#3A2F4F;color:#fff">글씨</span><span style="background:#EE8A2E">포인트</span><span style="background:#26236B;color:#fff">구매 구역</span></div>
+      <p>섞기(차분+분명)에 가장 맞음. 복순도가의 여백 + 구매 구역만 진하게.</p>
+    </div>
+    <div class="pal">
+      <div class="demo" style="background:linear-gradient(180deg,#B9718C,#E7A88A);color:#3A2F4F"><span class="tag">P2</span><b>노을</b>캔 하늘의 마젠타→피치. 따뜻하고 인스타 피드와 이어져요.<br><span class="btn" style="background:#3A2F4F;color:#F7EFE6">구매하기</span></div>
+      <div class="sw"><span style="background:#E7A88A">바탕</span><span style="background:#3A2F4F;color:#fff">글씨</span><span style="background:#8C2F7A;color:#fff">포인트</span><span style="background:#ECDDD0">쉬는 칸</span></div>
+      <p>화사함. 섹션마다 색이 바뀌어 리듬이 생기지만 산만해질 수 있음.</p>
+    </div>
+    <div class="pal">
+      <div class="demo" style="background:#26236B;color:#F7EFE6"><span class="tag">P3</span><b>나이트</b>밤 인디고 바탕, 크림 글씨. 퇴근 후 한 캔 무드가 강해요.<br><span class="btn" style="background:#EE8A2E;color:#3A2F4F">구매하기</span></div>
+      <div class="sw"><span style="background:#26236B;color:#fff">바탕</span><span style="background:#F7EFE6">글씨</span><span style="background:#EE8A2E">포인트</span><span style="background:#7B5B89;color:#fff">보조</span></div>
+      <p>고급스럽지만 전체가 어두우면 무거워 보일 수 있음.</p>
+    </div>
+    <div class="pal">
+      <div class="demo" style="background:#FFFDF9;color:#39356A"><span class="tag">P4</span><b>클린 화이트</b>거의 흰 바탕에 인디고 제목, 오렌지 버튼. Athletic처럼 시원해요.<br><span class="btn" style="background:#EE8A2E;color:#3A2F4F">구매하기</span></div>
+      <div class="sw"><span style="background:#FFFDF9">바탕</span><span style="background:#39356A;color:#fff">제목</span><span style="background:#EE8A2E">버튼</span><span style="background:#CE8C7E">보조</span></div>
+      <p>가장 시원시원. 대신 브랜드 색 존재감은 약해짐.</p>
+    </div>
+  </div>
+
+  <h2>② 글꼴</h2>
+  <p class="sub">인스타 브랜드 줄은 <b>Avenir Next</b>(Bold + Regular)예요. Avenir는 웹 사용료가 따로 들어서, 비슷한 무료 글꼴을 골랐어요. 한글은 셋 다 Pretendard.</p>
+  <div class="grid">
+    <div class="font-card" style="font-family:'Avenir Next',Figtree,sans-serif">
+      <span class="tag">F1 원본 (참고)</span>
+      <p class="en" style="font-weight:700">DRINK THE NIGHT</p>
+      <p class="en-r">Non-alcoholic lager style</p>
+      <p class="ko" style="font-family:'Pretendard Variable'">오늘 밤의 한 캔</p>
+      <p class="ko-r" style="font-family:'Pretendard Variable'">Mac에선 진짜 Avenir로, 다른 기기에선 F2로 보여요.</p>
+    </div>
+    <div class="font-card" style="font-family:Figtree,sans-serif">
+      <span class="tag">F2 추천 · Figtree</span>
+      <p class="en" style="font-weight:900">DRINK THE NIGHT</p>
+      <p class="en-r">Non-alcoholic lager style</p>
+      <p class="ko" style="font-family:'Pretendard Variable'">오늘 밤의 한 캔</p>
+      <p class="ko-r" style="font-family:'Pretendard Variable'">Avenir와 가장 닮은 무료 글꼴. 둥글고 깔끔.</p>
+    </div>
+    <div class="font-card">
+      <span class="tag">F3 · 명조 제목</span>
+      <p class="en" style="font-family:Figtree;font-weight:700">DRINK THE NIGHT</p>
+      <p class="en-r" style="font-family:Figtree">Non-alcoholic lager style</p>
+      <p class="ko" style="font-family:'Noto Serif KR';font-weight:600">오늘 밤의 한 캔</p>
+      <p class="ko-r">한글 제목만 명조로. 복순도가 쪽 느낌이 강해짐.</p>
+    </div>
+  </div>
+  <p class="sub" style="margin-top:12px">※ 예시 문장 "DRINK THE NIGHT / 오늘 밤의 한 캔"은 글꼴 비교용이에요. 실제 문구가 아니에요.</p>
+
+  <h2>③ 히어로 사진</h2>
+  <p class="sub">모두 드라이브에 있는 사진으로 만들었어요.</p>
+
+  <div class="hero-v hv1">
+    <div class="t"><small>H1 · 기준캔 정면 실사</small><h3><span class="ph">히어로 문장</span></h3><p>세븐브로이가 양조하고, 포항공대 연구진과 함께 개발했어요.</p><span class="b">구매하기</span></div>
+    <div class="p"><img src="assets/img/can-photo-1000.webp" alt="라츠 캔 정면 실사"></div>
+  </div>
+  <div class="hero-v hv2">
+    <div class="t"><small>H2 · 캔 + 잔 + 홉 연출컷</small><h3><span class="ph">히어로 문장</span></h3><p>세븐브로이가 양조하고, 포항공대 연구진과 함께 개발했어요.</p><span class="b">구매하기</span></div>
+    <div class="p"><img src="assets/img/mood-can-glass-1400.webp" alt="라츠 캔과 잔"></div>
+  </div>
+  <div class="hero-v hv3">
+    <div class="t"><small>H3 · 라벨 목업 + 노을 배경</small><h3><span class="ph">히어로 문장</span></h3><p>세븐브로이가 양조하고, 포항공대 연구진과 함께 개발했어요.</p><span class="b">구매하기</span></div>
+    <div class="p"><img src="assets/img/can-ko-900.webp" alt="라츠 캔 목업"></div>
+  </div>
+  <p style="height:60px"></p>
+</div>
+</body>
+</html>
