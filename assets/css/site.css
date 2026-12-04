@@ -406,3 +406,15 @@ h1, h2, h3, .display, .h2, .serif { font-family: var(--head); }
 .reviews { background: #F8F0F2; }
 .rv blockquote { background: #fff; }
 .rv blockquote::after { border-top-color: #fff; }
+/* 261205-8 히어로: 피치 배경 + 큰 사진을 배경으로, 왼쪽은 고른 피치(#FBEFE6)로 옅게 그라데이션 */
+:root { --peach: #FBEFE6; }
+@media (min-width: 761px) {
+  .hero { position: relative; display: flex; align-items: center; grid-template-columns: none; min-height: clamp(560px, 46vw, 760px); padding: 64px 0; background: var(--peach) url("../img/gen/hero-peach-1536.webp") 70% center / cover no-repeat; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--peach) 0%, rgba(251,239,230,.92) 28%, rgba(251,239,230,.55) 46%, rgba(251,239,230,0) 62%); pointer-events: none; }
+  .hero-text { position: relative; z-index: 1; max-width: 720px; }
+  .hero-photo { display: none; }
+}
+@media (max-width: 760px) {
+  .hero { background: var(--peach); }
+  .hero-photo img { aspect-ratio: 900 / 620; max-height: none; border-radius: 18px; }
+}
