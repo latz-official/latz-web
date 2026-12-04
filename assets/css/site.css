@@ -35,14 +35,15 @@ a { color: inherit; }
 .serif { font-family: var(--head); font-weight: 800; color: var(--indigo); letter-spacing: -0.02em; }
 
 /* placeholders: 대표님 문장 대기 자리 */
-.ph { display: inline; padding: .1em .4em; border: 1.5px dashed currentColor; border-radius: 6px; opacity: .6; font-family: var(--sans); font-weight: 500; font-size: .85em; }
+.ph { display: inline; padding: 0 .25em; border: 1.5px dashed currentColor; border-radius: 6px; opacity: .55; } /* 글꼴·굵기는 제목 그대로 */
+p .ph, li .ph { font-size: .9em; }
 .ph-block { display: inline-block; }
 
 /* type */
-.tagline { font-size: 12px; font-weight: 600; letter-spacing: .28em; margin: 0 0 18px; opacity: .6; }
-.display { font-size: clamp(34px, 5vw, 60px); line-height: 1.3; letter-spacing: -0.02em; margin: 0 0 24px; }
-.h2 { font-size: clamp(26px, 3.2vw, 38px); line-height: 1.4; letter-spacing: -0.01em; margin: 0 0 28px; }
-.lead { font-size: clamp(16px, 1.5vw, 19px); margin: 0 0 40px; opacity: .85; }
+.tagline { font-size: 13px; font-weight: 700; letter-spacing: .24em; margin: 0 0 16px; opacity: .6; }
+.display { font-family: var(--head); font-weight: 800; font-size: clamp(36px, 5vw, 64px); line-height: 1.15; letter-spacing: -0.03em; margin: 0 0 20px; }
+.h2 { font-weight: 800; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.25; letter-spacing: -0.01em; margin: 0 0 28px; }
+.lead { font-size: clamp(17px, 1.5vw, 20px); font-weight: 400; margin: 0 0 32px; opacity: .85; }
 .body-lg { font-size: 18px; }
 
 /* buttons */
@@ -65,11 +66,15 @@ a { color: inherit; }
 .nav a { text-decoration: none; opacity: .75; }
 .nav a:hover { opacity: 1; }
 
-/* hero: 반은 글, 반은 사진 (화면 끝까지) */
-.hero { display: grid; grid-template-columns: 1fr 1fr; min-height: min(calc(100vh - 64px), 860px); background: var(--white); }
-.hero-text { align-self: center; padding: 64px clamp(16px, 6vw, 96px); max-width: 640px; justify-self: end; }
-.hero-photo { background: var(--white); padding: 40px 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-.hero-photo img { width: auto; height: auto; max-height: min(78vh, 760px); max-width: 82%; object-fit: contain; border-radius: 28px; }
+/* hero: 진한 인디고 띠, 왼쪽 글 / 오른쪽 둥근 사진 (오른쪽 끝까지) */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: clamp(24px, 4vw, 64px); min-height: min(calc(100vh - 64px), 760px); background: var(--night); color: var(--cream-light); padding: 16px 16px 16px 0; }
+.hero-text { padding: 48px 0 48px clamp(20px, 8vw, 140px); max-width: 680px; }
+.hero .tagline { opacity: .75; }
+.hero .display { color: var(--cream-light); }
+.hero .lead { opacity: .9; }
+.hero .link-more { color: var(--cream-light); }
+.hero-photo { align-self: stretch; display: flex; }
+.hero-photo img { width: 100%; height: 100%; max-height: calc(100vh - 96px); object-fit: cover; border-radius: 24px; }
 
 /* proof */
 .proof { border-bottom: 1px solid var(--line); padding: 40px 0; }
@@ -97,7 +102,7 @@ a { color: inherit; }
 .stats { display: flex; justify-content: center; margin: 0 0 32px; }
 .stats > div { display: grid; gap: 6px; padding: 4px clamp(14px, 3vw, 36px); }
 .stats > div + div { border-left: 1px solid var(--line); }
-.stats b { font-size: clamp(34px, 5vw, 68px); line-height: 1; font-weight: 800; color: var(--glow); letter-spacing: -0.03em; }
+.stats b { font-size: clamp(30px, 3.6vw, 54px); white-space: nowrap; line-height: 1; font-weight: 800; color: var(--glow); letter-spacing: -0.03em; }
 .stats span { font-size: 15px; opacity: .8; }
 
 /* gallery: 사진 4장 한 줄 (임시 사진) */
@@ -192,11 +197,11 @@ details p { margin: 12px 0 0; opacity: .85; }
 
 @media (max-width: 760px) {
   .nav { display: none; }
-  .hero { grid-template-columns: 1fr; min-height: 0; }
-  .hero-text { justify-self: stretch; text-align: center; padding: 48px 16px 40px; }
+  .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 0 12px 12px; gap: 0; }
+  .hero-text { justify-self: stretch; text-align: center; padding: 48px 8px 32px; }
   .cta-row { justify-content: center; }
-  .hero-photo { order: 2; padding: 24px 0; }
-  .hero-photo img { max-height: 62vh; }
+  .hero-photo { order: 2; }
+  .hero-photo img { aspect-ratio: 3 / 2; height: auto; border-radius: 18px; }
   .feat-grid { grid-template-columns: 1fr 1fr; }
   .feat-can { grid-column: 1 / -1; grid-row: 1; width: 46vw; justify-self: center; }
   .feat-col { gap: 36px; }
