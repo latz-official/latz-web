@@ -357,12 +357,3 @@ h1, h2, h3, .display, .h2, .serif { font-family: var(--head); }
   .hero-photo img { aspect-ratio: 3 / 2; }
   .pc-title .nowrap { white-space: normal; }
 }
-/* 261205-3: ALL THE TASTE 사진 왼쪽, 글 오른쪽 */
-@media (min-width: 750px) {
-  .photo-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
-  .photo-card > img, .photo-card > picture { order: -1; }
-}
-/* Our story: 글 왼쪽, 사진 오른쪽 */
-@media (min-width: 750px) {
-  .story-grid > img { order: 2; }
-}
