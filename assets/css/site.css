@@ -1,6 +1,6 @@
 /* LATZ colour system (100. Mgmt/110. 경영전략/.../261129 라츠 컬러 시스템/brand/tokens.json v1.1)
    261204 결정: 팔레트 P4 클린 화이트 (흰 바탕, 인디고 제목, 오렌지 버튼, 피치 보조)
-               글꼴 F1 Avenir Next (없는 기기는 Figtree), 한글 Pretendard */
+               글꼴 261204 변경: Athletic과 같은 Barlow Condensed(제목) + Barlow(본문), 한글 Pretendard */
 :root {
   --night: #26236B;      /* 밤 인디고 */
   --dusk: #8C2F7A;       /* 노을 마젠타 */
@@ -18,8 +18,8 @@
   --line: rgba(58, 47, 79, .18);
   --radius: 14px;
   --wrap: 1120px;
-  --sans: "Avenir Next", Figtree, "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
-  --head: var(--sans);
+  --sans: Barlow, "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+  --head: "Barlow Condensed", "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -82,33 +82,57 @@ p .ph, li .ph { font-size: .9em; }
 .stat b { display: block; font-size: clamp(22px, 2.8vw, 32px); font-weight: 800; color: var(--indigo); }
 .stat span { font-size: 13px; opacity: .65; }
 
-/* features: 가운데 캔 + 양옆 4가지 (시원하게) */
-.features { padding: clamp(64px, 8vw, 112px) 0; text-align: center; }
-.big-title { font-size: clamp(30px, 5vw, 60px); font-weight: 800; color: var(--indigo); letter-spacing: -0.03em; line-height: 1.2; margin: 0 0 clamp(32px, 4vw, 56px); }
-.feat-grid { display: grid; grid-template-columns: 1fr minmax(160px, 220px) 1fr; gap: clamp(24px, 5vw, 72px); align-items: center; }
-.feat-col { display: grid; gap: clamp(32px, 4vw, 56px); }
-.feat svg { width: 52px; height: 52px; fill: none; stroke: var(--indigo); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; margin: 0 auto 12px; display: block; }
-.feat h3 { font-size: clamp(22px, 2.4vw, 28px); font-weight: 800; color: var(--glow); margin: 0 0 8px; letter-spacing: -0.01em; }
-.feat p { margin: 0; font-size: 17px; line-height: 1.55; opacity: .85; }
-.feat-can img { filter: drop-shadow(0 24px 30px rgba(58, 47, 79, .25)); }
+/* features: Athletic 홈 "glass" 섹션과 같은 치수·동작 (261204 실측)
+   위아래 60 · 제목 60/60 900 대문자, 아래 32 · 3칸 1fr / 280~400 / 1fr · 칸 안 간격 35
+   항목 최대 280, 간격 8 · 아이콘 48 · 소제목 30/30 900 · 본문 18/1.2 · 750px 아래는 1단, 간격 24 */
+.features { padding: 45px 0; text-align: center; }
+.feat-wrap { padding: 0 20px; max-width: 1440px; margin: 0 auto; }
+.features .big-title { font-family: var(--head); font-size: clamp(36px, 4.2vw, 60px); line-height: 1; font-weight: 900; letter-spacing: .02em; text-transform: uppercase; color: var(--indigo); margin: 0 0 24px; }
+.feat-grid { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center; }
+.feat-col { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.feat { max-width: 280px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.feat svg { width: 48px; height: 48px; fill: none; stroke: var(--indigo); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; display: block; }
+.feat h3 { font-family: var(--head); font-size: 30px; line-height: 1; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; color: var(--glow); margin: 0; }
+.feat p { margin: 0; font-size: 18px; line-height: 1.2; font-weight: 400; color: #414042; }
+.feat-can { width: 100%; max-width: 400px; margin-inline: auto; aspect-ratio: 480 / 474; display: flex; align-items: center; justify-content: center; }
+.feat-can img { height: 100%; width: auto; object-fit: contain; mix-blend-mode: multiply; -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); }
+@media (min-width: 750px) {
+  .features { padding: 60px 0; }
+  .features .big-title { margin-bottom: 32px; }
+  .feat-grid { grid-template-columns: minmax(0, 1fr) minmax(280px, 400px) minmax(0, 1fr); gap: 0; }
+  .feat-col { gap: 35px; }
+}
+/* 들어올 때: 양옆에서 밀려 들어오며 차례로 나타남 */
+.js .feat { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .feat { transform: translateY(16px); transition: opacity .6s cubic-bezier(.2, .7, .2, 1), transform .6s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i, 0) * 75ms); }
+  @media (min-width: 750px) {
+    .js .feat-col:first-child .feat { transform: translateX(-36px); }
+    .js .feat-col:last-child .feat { transform: translateX(36px); }
+  }
+}
+.js .feat.is-visible { opacity: 1; transform: none; }
 
-/* photo card: 둥근 큰 사진 */
-.photo-card-sec { padding: clamp(64px, 8vw, 112px) 0; }
-.photo-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
-.photo-card img { border-radius: 28px; width: 100%; max-width: 560px; justify-self: center; aspect-ratio: 1 / 1.08; object-fit: cover; max-height: 640px; }
-.photo-card-text { text-align: center; max-width: 520px; justify-self: center; }
-.photo-card-text .big-title { margin-bottom: 20px; }
-.photo-card-text p { margin: 0 0 24px; }
-.stats { display: flex; justify-content: center; margin: 0 0 32px; }
-.stats > div { display: grid; gap: 6px; padding: 4px clamp(14px, 3vw, 36px); }
-.stats > div + div { border-left: 1px solid var(--line); }
-.stats b { font-size: clamp(30px, 3.6vw, 54px); white-space: nowrap; line-height: 1; font-weight: 800; color: var(--glow); letter-spacing: -0.03em; }
-.stats span { font-size: 15px; opacity: .8; }
+/* photo card: Athletic 홈 "craft" 섹션과 같은 치수 (261204 실측, 1440 기준)
+   위아래 60 · 2칸 1fr 1fr, 간격 32 · 글 칸 최대 560, 안쪽 16, 가운데 정렬 · 제목 60/60 900 · 본문 18/1.2
+   숫자 96/1.1 900, 아래 이름 16 · 버튼 위 32, 20/700, 자간 2, 안쪽 14×60 · 사진 둥글기 16 */
+.photo-card-sec { padding: 45px 0; }
+.photo-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: center; }
+.photo-card-text { max-width: 560px; padding: 16px; text-align: center; justify-self: center; display: flex; flex-direction: column; align-items: center; }
+.pc-title { font-family: var(--head); font-size: clamp(40px, 4.2vw, 60px); line-height: 1; font-weight: 900; text-transform: uppercase; color: var(--indigo); margin: 15px 0 0; }
+.pc-text { font-size: 18px; line-height: 1.2; color: #414042; margin: 20px 0 0; }
+.photo-card img { width: 100%; height: 100%; min-height: 360px; object-fit: cover; border-radius: 16px; }
+.stats { display: flex; justify-content: center; margin: 0; }
+.stats > div { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0 28px; }
+.stats b { font-family: var(--head); font-size: clamp(64px, 6.7vw, 96px); line-height: 1.1; font-weight: 900; white-space: nowrap; color: var(--glow); letter-spacing: .6px; }
+.stats span { font-size: 16px; color: #414042; }
+.pc-btn { font-family: var(--head); margin-top: 32px; padding: 14px 60px; min-height: 48px; font-size: 20px; line-height: 1; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+@media (min-width: 750px) {
+  .photo-card-sec { padding: 60px 0; }
+  .photo-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .photo-card img { height: 547px; }
+}
 
-/* gallery: 사진 4장 한 줄 (임시 사진) */
-.gallery-sec { padding: 0 0 clamp(64px, 8vw, 112px); }
-.gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-.gallery img { border-radius: 20px; aspect-ratio: 1 / 1; object-fit: cover; width: 100%; }
 
 /* taste: 글 + 사진 */
 .taste-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
@@ -179,9 +203,21 @@ p .ph, li .ph { font-size: .9em; }
 .options { display: grid; gap: 12px; }
 .opt { display: flex; justify-content: space-between; padding: 18px 20px; border: 1px solid rgba(247, 239, 230, .35); border-radius: 12px; }
 
-details { border-bottom: 1px solid var(--line); padding: 20px 0; }
-summary { font-weight: 600; font-size: 17px; cursor: pointer; }
-details p { margin: 12px 0 0; opacity: .85; }
+/* FAQ: Athletic 홈 FAQ 치수 (261204 실측) · 폭 800, 위아래 60 · 제목 60/60 900 왼쪽 · 항목 줄 64, 위 25 · 질문 16/24 700 자간 1 · 답 16/1.2, 좌우 30 */
+.faq-sec { padding: 60px 0; }
+.faq-wrap { max-width: 800px; margin: 0 auto; padding: 0 20px; }
+.faq-title { font-family: var(--head); font-size: clamp(40px, 4.2vw, 60px); line-height: 1; font-weight: 900; text-transform: uppercase; color: var(--indigo); margin: 0; }
+.faq-list { margin-top: 25px; background: var(--white); border-radius: 12px; padding: 0 20px; }
+.faq-list details { border-bottom: 1px solid var(--line); }
+.faq-list details:last-child { border-bottom: 0; }
+.faq-list summary { display: flex; align-items: center; gap: 10px; padding: 20px 0; cursor: pointer; list-style: none; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: 1px; color: var(--indigo); }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary span { flex: 1; }
+.faq-ico { width: 20px; height: 20px; flex: none; fill: none; stroke: var(--glow); stroke-width: 1.6; stroke-linecap: round; }
+.faq-chev { width: 24px; height: 24px; flex: none; fill: none; stroke: var(--indigo); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s ease; }
+.faq-list details[open] .faq-chev { transform: rotate(180deg); }
+.faq-a { padding: 0 30px; margin-bottom: 15px; }
+.faq-a p { margin: 0; font-size: 16px; line-height: 1.5; color: #414042; }
 
 .final { background: var(--sky); color: var(--cream-light); padding: clamp(96px, 12vw, 160px) 0; }
 .final .h2 { margin-bottom: 36px; }
@@ -207,18 +243,16 @@ details p { margin: 12px 0 0; opacity: .85; }
   .cta-row { justify-content: center; }
   .hero-photo { order: 2; }
   .hero-photo img { aspect-ratio: 3 / 2; height: auto; border-radius: 18px; }
-  .feat-grid { grid-template-columns: 1fr 1fr; }
-  .feat-can { grid-column: 1 / -1; grid-row: 1; width: 46vw; justify-self: center; }
-  .feat-col { gap: 36px; }
-  .photo-card { grid-template-columns: minmax(0, 1fr); }
-  .photo-card-text { text-align: center; }
   .foot-cols { grid-template-columns: 1fr 1fr; }
   .product-grid, .buy-box { grid-template-columns: 1fr; gap: 32px; }
   .cards { grid-template-columns: 1fr; }
   .card { border-right: 0; border-bottom: 1px solid var(--line); padding: 28px 4px; }
   .proof-row { gap: 8px; }
-  .gallery { grid-template-columns: 1fr 1fr; }
   .shop-grid, .story-grid { grid-template-columns: 1fr; }
   .taste-grid { grid-template-columns: 1fr; text-align: center; }
   .sticky-buy { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--white); border-top: 1px solid var(--line); font-weight: 700; }
 }
+
+
+h1, h2, h3, .display, .h2, .serif, .btn { font-family: var(--head); }
+.btn { letter-spacing: 1px; text-transform: uppercase; }
