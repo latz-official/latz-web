@@ -503,3 +503,5 @@ h1, h2, h3, .display, .h2, .serif { font-family: var(--head); }
 .site-header .nav a { color: #6b6466; transition: color .15s ease; }
 .site-header .nav a:hover { color: var(--accent); }
 @media (max-width: 760px) { .site-header .nav { font-size: 14px; } }
+.site-header .nav { font-weight: 700; }
+.site-header .nav a { color: #5a5155; }
