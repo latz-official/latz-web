@@ -17,7 +17,7 @@
 {
   "@context": "https://schema.org",
   "@graph": [
-    {"@type": "Organization", "name": "주식회사 논알콜앤칠", "brand": {"@type": "Brand", "name": "LATZ"}},
+    {"@type": "Organization", "name": "주식회사 논알콜앤칠", "email": "contact@lagerchill.com", "foundingDate": "2026-06-17", "address": {"@type": "PostalAddress", "addressCountry": "KR", "addressRegion": "경상북도", "addressLocality": "포항시 남구", "streetAddress": "지곡로127번길 80, 101-11호"}, "brand": {"@type": "Brand", "name": "LATZ"}},
     {"@type": "WebSite", "name": "LATZ 라츠", "inLanguage": "ko"},
     {"@type": "Product", "name": "라츠(LATZ) 논알콜 라거 스타일 355ml", "brand": {"@type": "Brand", "name": "LATZ"}, "image": "assets/img/can-photo-1000.webp"}
   ]
@@ -31,8 +31,8 @@
     <a class="logo" href="./" aria-label="LATZ 홈"><img src="assets/logo/latz-plum.svg" alt="LATZ" width="72" height="46"></a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#taste">맛</a>
-      <a href="#maker">만든 사람들</a>
-      <a href="#product">제품 정보</a>
+      <a href="#story">이야기</a>
+      <a href="#buy">구매</a>
       <a href="#faq">문의</a>
     </nav>
     <a class="btn btn-buy btn-sm" href="#buy">구매하기</a>
@@ -54,15 +54,6 @@
     </div>
     <div class="hero-photo">
       <img src="assets/img/can-photo-1000.webp" srcset="assets/img/can-photo-640.webp 640w, assets/img/can-photo-1000.webp 1000w" sizes="(max-width: 760px) 100vw, 50vw" alt="라츠 355ml 캔 정면 사진" width="1000" height="1491" fetchpriority="high">
-    </div>
-  </section>
-
-  <!-- 2. 증거: 숫자는 작고 차분하게 -->
-  <section class="proof" aria-label="펀딩 결과">
-    <div class="wrap proof-row">
-      <div class="stat"><b>약 6,000만 원</b><span>와디즈 누적 펀딩</span></div>
-      <div class="stat"><b>약 6000%</b><span>1차 펀딩 달성률</span></div>
-      <div class="stat"><b>완판</b><span>1차 펀딩</span></div>
     </div>
   </section>
 
@@ -137,66 +128,55 @@
     </div>
   </section>
 
-  <!-- 5. 만든 사람들 -->
-  <section id="maker" class="sec sec-light" aria-labelledby="maker-title">
-    <div class="wrap">
-      <div class="center">
-        <p class="tagline">MAKERS</p>
-        <h2 id="maker-title" class="h2 serif">누가 만드나요?</h2>
-      </div>
-      <div class="cards">
-        <article class="card">
-          <span class="num">01</span>
-          <h3>세븐브로이 양조</h3>
-          <p><span class="ph ph-block">양조장 소개 1~2문장 (사실 확인 후)</span></p>
-        </article>
-        <article class="card">
-          <span class="num">02</span>
-          <h3>포항공대 연구진과 공동 개발</h3>
-          <p>함께 개발한 기술은 특허 출원 중이에요. <span class="ph">세부 문장 대기</span></p>
-        </article>
-        <article class="card">
-          <span class="num">03</span>
-          <h3>주식회사 논알콜앤칠</h3>
-          <p><span class="ph ph-block">우리 팀 소개 1~2문장 (대학 졸업 후 바로 창업한 팀)</span></p>
-        </article>
-      </div>
+  <!-- 5. 이야기: 스펙 표 대신 줄글. 초안, 대표님 확인 전 -->
+  <section id="story" class="sec story" aria-labelledby="story-title">
+    <div class="wrap story-col">
+      <p class="tagline">OUR STORY <span class="draft">초안 · 대표님 확인 전</span></p>
+      <h2 id="story-title" class="h2 serif">술자리는 좋은데,<br>매번 술일 필요는 없었어요.</h2>
+      <p>라츠는 대학을 졸업하고 바로 창업한 작은 팀이 만들었어요. 2026년 6월, 주식회사 논알콜앤칠이라는 이름으로 시작했어요.</p>
+      <p>친구들과 한 캔 따는 그 순간이 좋았어요. 그런데 그 순간을 매번 술로 채우고 싶지는 않았어요. 술 대신 고를 수 있는 한 캔이 있으면 좋겠다고 생각했어요.</p>
+    </div>
+    <figure class="wrap story-wide">
+      <img src="assets/img/gen/three-1344.webp" srcset="assets/img/gen/three-800.webp 800w, assets/img/gen/three-1344.webp 1344w" sizes="(max-width: 760px) 100vw, 1040px" alt="받침대 위에 놓인 라츠 캔 세 개와 잔" width="1344" height="756" loading="lazy">
+    </figure>
+    <div class="wrap story-col">
+      <p>그래서 직접 만들기로 했어요. 포항공대 연구진과 함께 개발했고, 함께 만든 기술은 특허 출원 중이에요. 양조는 세븐브로이가 맡았어요.</p>
+      <p>와디즈에서 먼저 선보였어요. 1차 펀딩은 약 6000%를 달성하고 완판됐고, 지금까지 약 6,000만 원어치를 응원받았어요.</p>
+      <p>라츠는 알코올이 1% 미만 들어 있는 논알콜 라거 스타일이에요. 오늘 밤, 가볍게 한 캔.</p>
+      <p class="story-sign">라츠를 만드는 사람들</p>
+      <p class="story-spec">논알콜 라거 스타일 · 355ml · 알코올 1% 미만 · 세븐브로이 양조</p>
     </div>
   </section>
 
-  <!-- 6. 제품 정보 -->
-  <section id="product" class="sec" aria-labelledby="product-title">
-    <div class="wrap product-grid">
-      <div class="product-can">
-        <img src="assets/img/can-ko-600.webp" alt="라츠 캔 한글 면" width="600" height="1104" loading="lazy">
+  <!-- 6. 구매: 상품 상세 구매 박스 (구성과 가격 미확정) -->
+  <section id="buy" class="sec shop" aria-labelledby="buy-title">
+    <div class="wrap shop-grid">
+      <div class="shop-photo">
+        <img id="shop-img" src="assets/img/gen/pack-6-1200.webp" srcset="assets/img/gen/pack-6-720.webp 720w, assets/img/gen/pack-6-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 600px" alt="라츠 6캔" width="1200" height="900" loading="lazy">
       </div>
-      <div>
-        <p class="tagline">PRODUCT</p>
-        <h2 id="product-title" class="h2 serif">라츠 (LATZ)</h2>
-        <dl class="spec">
-          <div><dt>유형</dt><dd>논알콜 라거 스타일</dd></div>
-          <div><dt>용량</dt><dd>355ml</dd></div>
-          <div><dt>알코올</dt><dd>1% 미만</dd></div>
-          <div><dt>열량</dt><dd><span class="ph">32kcal · 품목제조보고서 확인 후 표기</span></dd></div>
-          <div><dt>양조</dt><dd>세븐브로이</dd></div>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. 구매 -->
-  <section id="buy" class="sec sec-night" aria-labelledby="buy-title">
-    <div class="wrap buy-box">
-      <div>
+      <div class="shop-info">
         <p class="tagline">SHOP</p>
-        <h2 id="buy-title" class="h2 serif">라츠 주문하기</h2>
-        <p class="muted">가격과 구성은 자사몰 오픈 때 확정돼요.</p>
-      </div>
-      <div class="options" role="group" aria-label="구성 선택 (예시)">
-        <div class="opt"><img src="assets/img/gen/pack-6-320.webp" alt="" width="320" height="240"><b>[구성 A]</b><span>[가격 미정]</span></div>
-        <div class="opt"><img src="assets/img/gen/pack-12-320.webp" alt="" width="320" height="240"><b>[구성 B]</b><span>[가격 미정]</span></div>
-        <div class="opt"><img src="assets/img/gen/pack-24-320.webp" alt="" width="320" height="240"><b>[구성 C]</b><span>[가격 미정]</span></div>
-        <a class="btn btn-buy btn-block" href="#" aria-disabled="true">구매하기 <small>(결제 연결 전)</small></a>
+        <h2 id="buy-title" class="h2 serif">라츠 355ml</h2>
+        <p class="shop-sub">논알콜 라거 스타일 · 알코올 1% 미만</p>
+        <p class="shop-price">[가격 미정]</p>
+        <p class="shop-label">구성 <small>(미확정)</small></p>
+        <div class="seg" role="radiogroup" aria-label="구성 선택">
+          <button type="button" role="radio" aria-checked="true" data-n="6">6캔</button>
+          <button type="button" role="radio" aria-checked="false" data-n="12">12캔</button>
+          <button type="button" role="radio" aria-checked="false" data-n="24">24캔</button>
+        </div>
+        <div class="shop-row">
+          <div class="qty" aria-label="수량">
+            <button type="button" data-d="-1" aria-label="수량 빼기">−</button>
+            <output id="qty">1</output>
+            <button type="button" data-d="1" aria-label="수량 더하기">+</button>
+          </div>
+          <a class="btn btn-buy shop-btn" href="#" aria-disabled="true">구매하기 <small>(결제 연결 전)</small></a>
+        </div>
+        <ul class="shop-notes">
+          <li>배송·교환·환불 안내는 자사몰 오픈 때 함께 올려요.</li>
+          <li>궁금한 점은 <a href="http://pf.kakao.com/_VCIxnX/chat" rel="noopener">카카오톡 1:1 문의</a>로 물어봐 주세요.</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -269,8 +249,10 @@
     <div class="foot-bottom">
       <img src="assets/logo/latz-cream.svg" alt="LATZ" width="64" height="40">
       <p class="links"><a href="#">이용약관</a><a href="#">개인정보처리방침</a><a href="#">환불·배송 정책</a></p>
-      <p>주식회사 논알콜앤칠 · 대표 [이름] · 사업자등록번호 [번호] · 통신판매업 신고 [번호]<br>
-      주소 [주소] · 고객센터 [연락처]<br>
+      <!-- 출처: Workspace 100. Mgmt/INFO.md (등기사항전부증명서, 사업자등록증, 261027 확인). 통신판매업 신고 기록 없음: 판매 전 신고 필요 -->
+      <p>주식회사 논알콜앤칠 · 공동대표 안영준, 윤정현 · 사업자등록번호 351-87-03624 · 통신판매업 신고 <span class="ph">신고 후 기재</span><br>
+      주소 경상북도 포항시 남구 지곡로127번길 80, 101-11호(지곡동, 포항공과대학교 씨5)<br>
+      이메일 <a href="mailto:contact@lagerchill.com">contact@lagerchill.com</a> · 문의 <a href="http://pf.kakao.com/_VCIxnX/chat" rel="noopener">카카오톡 채널</a><br>
       라츠는 알코올 1% 미만이 들어 있는 논알콜 음료예요.</p>
     </div>
   </div>
@@ -282,5 +264,25 @@
   <a class="btn btn-buy btn-sm" href="#buy">구매하기</a>
 </div>
 
+<script>
+// 구성 선택: 사진 바꾸기, 수량 조절
+(function(){
+  var img=document.getElementById('shop-img');
+  document.querySelectorAll('.seg button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-checked','false')});
+      b.setAttribute('aria-checked','true');
+      var n=b.dataset.n;
+      img.src='assets/img/gen/pack-'+n+'-1200.webp';
+      img.srcset='assets/img/gen/pack-'+n+'-720.webp 720w, assets/img/gen/pack-'+n+'-1200.webp 1200w';
+      img.alt='라츠 '+n+'캔';
+    });
+  });
+  var q=document.getElementById('qty');
+  document.querySelectorAll('.qty button').forEach(function(b){
+    b.addEventListener('click',function(){q.value=q.textContent=Math.max(1,Math.min(99,(+q.textContent)+(+b.dataset.d)));});
+  });
+})();
+</script>
 </body>
 </html>
