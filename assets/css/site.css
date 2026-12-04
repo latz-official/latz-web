@@ -19,6 +19,8 @@
   --radius: 14px;
   --wrap: 1120px;
   --sans: Barlow, "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+  /* 팔레트 시안 (261204): 노랑·주황 빼고 와인 또는 남색 하나로. html[data-p] 로 전환 */
+  --head-c: #2F0D1D; --accent: #6B2340; --btn: #2F0D1D; --soft: #9A6A7A; --deep: #2F0D1D;
   --head: "Barlow Condensed", "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
 }
 
@@ -32,7 +34,7 @@ a { color: inherit; }
 .narrow { max-width: 720px; }
 .center { text-align: center; }
 .muted { opacity: .75; }
-.serif { font-family: var(--head); font-weight: 800; color: var(--indigo); letter-spacing: -0.02em; }
+.serif { font-family: var(--head); font-weight: 800; color: var(--head-c); letter-spacing: -0.02em; }
 
 /* placeholders: 대표님 문장 대기 자리 */
 .ph { display: inline; padding: 0 .25em; border: 1.5px dashed currentColor; border-radius: 6px; opacity: .55; } /* 글꼴·굵기는 제목 그대로 */
@@ -49,9 +51,8 @@ p .ph, li .ph { font-size: .9em; }
 /* buttons */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 52px; padding: 0 32px; border-radius: 999px; font-weight: 700; text-decoration: none; font-size: 16px; transition: transform .15s ease, background .15s ease; }
 .btn:hover { transform: translateY(-1px); }
-.btn-buy { background: var(--glow); color: var(--plum); }
-.btn-buy:hover { background: #F39B45; }
-.sec-night .btn-buy { background: var(--glow); color: var(--plum); }
+.btn-buy { background: var(--btn); color: #FFFDF9; }
+.btn-buy:hover { filter: brightness(1.25); }
 .final .btn-buy { background: #2F0D1D; color: #F8EDE4; }
 .btn-sm { min-height: 40px; padding: 0 20px; font-size: 14px; }
 .btn-block { width: 100%; }
@@ -68,19 +69,16 @@ p .ph, li .ph { font-size: .9em; }
 .nav a:hover { opacity: 1; }
 
 /* hero: 진한 인디고 띠, 왼쪽 글 / 오른쪽 둥근 사진 (오른쪽 끝까지) */
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: clamp(24px, 4vw, 64px); min-height: min(calc(100vh - 64px), 760px); background: var(--night); color: var(--cream-light); padding: 16px 16px 16px 0; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: clamp(24px, 4vw, 64px); min-height: min(calc(100vh - 64px), 760px); background: var(--white); color: var(--plum); padding: 16px 16px 16px 0; }
 .hero-text { padding: 48px 0 48px clamp(20px, 8vw, 140px); max-width: 680px; }
-.hero .tagline { opacity: .75; }
-.hero .display { color: var(--cream-light); }
-.hero .lead { opacity: .9; }
-.hero .link-more { color: var(--cream-light); }
+.hero .link-more { color: var(--head-c); }
 .hero-photo { align-self: stretch; display: flex; }
 .hero-photo img { width: 100%; height: 100%; max-height: calc(100vh - 96px); object-fit: cover; border-radius: 24px; }
 
 /* proof */
 .proof { border-bottom: 1px solid var(--line); padding: 40px 0; }
 .proof-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; text-align: center; }
-.stat b { display: block; font-size: clamp(22px, 2.8vw, 32px); font-weight: 800; color: var(--indigo); }
+.stat b { display: block; font-size: clamp(22px, 2.8vw, 32px); font-weight: 800; color: var(--head-c); }
 .stat span { font-size: 13px; opacity: .65; }
 
 /* features: Athletic 홈 "glass" 섹션과 같은 치수·동작 (261204 실측)
@@ -88,12 +86,12 @@ p .ph, li .ph { font-size: .9em; }
    항목 최대 280, 간격 8 · 아이콘 48 · 소제목 30/30 900 · 본문 18/1.2 · 750px 아래는 1단, 간격 24 */
 .features { padding: 45px 0; text-align: center; }
 .feat-wrap { padding: 0 20px; max-width: 1440px; margin: 0 auto; }
-.features .big-title { font-family: var(--head); font-size: clamp(36px, 4.2vw, 60px); line-height: 1; font-weight: 900; letter-spacing: .02em; text-transform: uppercase; color: var(--indigo); margin: 0 0 24px; }
+.features .big-title { font-family: var(--head); font-size: clamp(36px, 4.2vw, 60px); line-height: 1; font-weight: 900; letter-spacing: .02em; text-transform: uppercase; color: var(--head-c); margin: 0 0 24px; }
 .feat-grid { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center; }
 .feat-col { display: flex; flex-direction: column; align-items: center; gap: 24px; }
 .feat { max-width: 280px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.feat svg { width: 48px; height: 48px; fill: none; stroke: var(--indigo); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; display: block; }
-.feat h3 { font-family: var(--head); font-size: 30px; line-height: 1; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; color: var(--glow); margin: 0; }
+.feat svg { width: 48px; height: 48px; fill: none; stroke: var(--head-c); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; display: block; }
+.feat h3 { font-family: var(--head); font-size: 30px; line-height: 1; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin: 0; }
 .feat p { margin: 0; font-size: 18px; line-height: 1.2; font-weight: 400; color: #414042; }
 .feat-can { width: 100%; max-width: 400px; margin-inline: auto; aspect-ratio: 480 / 474; display: flex; align-items: center; justify-content: center; }
 .feat-can img { height: 100%; width: auto; object-fit: contain; mix-blend-mode: multiply; -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); }
@@ -120,12 +118,12 @@ p .ph, li .ph { font-size: .9em; }
 .photo-card-sec { padding: 45px 0; }
 .photo-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: center; }
 .photo-card-text { max-width: 560px; padding: 16px; text-align: center; justify-self: center; display: flex; flex-direction: column; align-items: center; }
-.pc-title { font-family: var(--head); font-size: clamp(40px, 4.2vw, 60px); line-height: 1; font-weight: 900; text-transform: uppercase; color: var(--indigo); margin: 15px 0 0; }
+.pc-title { font-family: var(--head); font-size: clamp(40px, 4.2vw, 60px); line-height: 1; font-weight: 900; text-transform: uppercase; color: var(--head-c); margin: 15px 0 0; }
 .pc-text { font-size: 18px; line-height: 1.2; color: #414042; margin: 20px 0 0; }
 .photo-card img { width: 100%; height: 100%; min-height: 360px; object-fit: cover; border-radius: 16px; }
 .stats { display: flex; justify-content: center; margin: 0; }
 .stats > div { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0 28px; }
-.stats b { font-family: var(--head); font-size: clamp(64px, 6.7vw, 96px); line-height: 1.1; font-weight: 900; white-space: nowrap; color: var(--glow); letter-spacing: .6px; }
+.stats b { font-family: var(--head); font-size: clamp(64px, 6.7vw, 96px); line-height: 1.1; font-weight: 900; white-space: nowrap; color: var(--accent); letter-spacing: .6px; }
 .stats span { font-size: 16px; color: #414042; }
 .pc-btn { font-family: var(--head); margin-top: 32px; padding: 14px 60px; min-height: 48px; font-size: 20px; line-height: 1; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
 @media (min-width: 750px) {
@@ -152,7 +150,7 @@ p .ph, li .ph { font-size: .9em; }
 .story .h2 { margin-bottom: 36px; }
 .story-wide { margin: clamp(40px, 6vw, 72px) auto; max-width: 1040px; }
 .story-wide img { border-radius: 28px; width: 100%; }
-.story-sign { font-weight: 700; color: var(--indigo); margin-top: 36px !important; }
+.story-sign { font-weight: 700; color: var(--head-c); margin-top: 36px !important; }
 .story-spec { font-size: 14px !important; opacity: .6; border-top: 1px solid var(--line); padding-top: 18px; margin-top: 40px !important; }
 .draft { display: inline-block; margin-left: 10px; letter-spacing: 0; font-size: 11px; padding: 2px 8px; border: 1px dashed currentColor; border-radius: 99px; }
 
@@ -161,17 +159,17 @@ p .ph, li .ph { font-size: .9em; }
 .shop-photo img { border-radius: 28px; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .shop-info .h2 { margin-bottom: 8px; }
 .shop-sub { margin: 0 0 24px; opacity: .7; }
-.shop-price { font-size: clamp(30px, 3vw, 38px); font-weight: 800; color: var(--indigo); margin: 0 0 4px; letter-spacing: -0.02em; }
+.shop-price { font-size: clamp(30px, 3vw, 38px); font-weight: 800; color: var(--head-c); margin: 0 0 4px; letter-spacing: -0.02em; }
 .shop-price small { font-size: 16px; font-weight: 500; color: var(--plum); opacity: .7; margin-left: 6px; letter-spacing: 0; }
-.shop-ship { margin: 0 0 20px; font-size: 15px; font-weight: 600; color: var(--glow); }
+.shop-ship { margin: 0 0 20px; font-size: 15px; font-weight: 600; color: var(--accent); }
 .shop-total { margin: 16px 0 0; font-size: 16px; }
-.shop-total b { font-size: 22px; font-weight: 800; color: var(--indigo); margin-left: 6px; }
+.shop-total b { font-size: 22px; font-weight: 800; color: var(--head-c); margin-left: 6px; }
 .shop-total small { opacity: .6; }
 .shop-label { font-weight: 700; font-size: 14px; margin: 0 0 10px; }
 .shop-label small { font-weight: 500; opacity: .6; }
 .seg { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
 .seg button { font: inherit; font-weight: 700; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1.5px solid var(--line); background: transparent; color: var(--plum); cursor: pointer; }
-.seg button[aria-checked="true"] { border-color: var(--indigo); background: var(--indigo); color: var(--white); }
+.seg button[aria-checked="true"] { border-color: var(--head-c); background: var(--head-c); color: var(--white); }
 .shop-row { display: flex; gap: 12px; align-items: stretch; }
 .qty { display: flex; align-items: center; border: 1.5px solid var(--line); border-radius: 999px; }
 .qty button { font: inherit; font-size: 20px; width: 44px; height: 100%; border: 0; background: none; cursor: pointer; color: var(--plum); }
@@ -183,14 +181,14 @@ p .ph, li .ph { font-size: .9em; }
 /* sections */
 .sec { padding: clamp(64px, 8vw, 112px) 0; }
 .sec-light { background: var(--tint); }
-.sec-night { background: var(--indigo); color: var(--cream-light); }
+.sec-night { background: var(--head-c); color: var(--cream-light); }
 .sec-night .serif { color: var(--cream-light); }
 
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--line); margin-top: 24px; }
 .card { padding: 36px 28px 8px; border-right: 1px solid var(--line); }
 .card:last-child { border-right: 0; }
-.card .num { font-size: 14px; font-weight: 800; color: var(--glow); }
-.card h3 { margin: 10px 0 10px; font-weight: 800; font-size: 20px; color: var(--indigo); }
+.card .num { font-size: 14px; font-weight: 800; color: var(--accent); }
+.card h3 { margin: 10px 0 10px; font-weight: 800; font-size: 20px; color: var(--head-c); }
 .card p { margin: 0; opacity: .85; }
 
 .product-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 64px; align-items: center; }
@@ -227,7 +225,7 @@ details p { margin: 12px 0 0; opacity: .85; }
   .final-right { padding: 24px 0 8px; }
 }
 
-.site-footer { background: var(--night); color: var(--cream-light); padding: 72px 0 120px; font-size: 14px; }
+.site-footer { background: var(--deep); color: var(--cream-light); padding: 72px 0 120px; font-size: 14px; }
 .foot-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; padding-bottom: 48px; border-bottom: 1px solid rgba(247, 239, 230, .2); }
 .foot-cols h4 { font-size: 13px; letter-spacing: .2em; margin: 0 0 20px; font-weight: 700; }
 .foot-cols a { display: block; text-decoration: none; opacity: .8; margin-bottom: 12px; }
@@ -262,21 +260,18 @@ details p { margin: 12px 0 0; opacity: .85; }
 /* ===== 통일 (261204): 글라스·craft 섹션 톤에 맞춤 =====
    제목 Barlow Condensed 900 대문자 인디고 · 작은 머리말 오렌지 · 본문 Barlow 18 회색 · 버튼 Barlow Condensed 700 대문자 자간 2 · 사진 둥글기 16 · 섹션 위아래 60 */
 h1, h2, h3, .display, .h2, .serif { font-family: var(--head); }
-.display, .h2, .serif { font-weight: 900; text-transform: uppercase; letter-spacing: .02em; line-height: 1; color: var(--indigo); }
+.display, .h2, .serif { font-weight: 900; text-transform: uppercase; letter-spacing: .02em; line-height: 1; color: var(--head-c); }
 .display { font-size: clamp(48px, 6vw, 80px); margin: 0 0 20px; }
 .h2 { font-size: clamp(40px, 4.2vw, 60px); margin: 0 0 20px; }
-.tagline { font-family: var(--head); font-size: 18px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--glow); opacity: 1; margin: 0 0 12px; }
+.tagline { font-family: var(--head); font-size: 18px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--soft); opacity: 1; margin: 0 0 12px; }
 .lead, .body-lg, .story-text p, .shop-sub { font-family: var(--sans); font-size: 18px; line-height: 1.4; color: #414042; opacity: 1; }
-.hero .tagline { color: var(--glow); opacity: 1; }
-.hero .display { color: var(--cream-light); }
-.hero .lead { color: var(--cream-light); opacity: .85; }
 .btn { font-family: var(--head); font-size: 20px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; min-height: 48px; padding: 14px 60px; line-height: 1; }
 .btn small { font-family: var(--sans); font-size: 13px; letter-spacing: 0; text-transform: none; }
 .btn-sm { font-size: 16px; letter-spacing: 1.5px; min-height: 40px; padding: 10px 24px; }
 .link-more { font-family: var(--head); font-size: 18px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
 .nav { font-family: var(--head); font-size: 17px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
-.nav a { opacity: 1; color: var(--indigo); }
-.nav a:hover { color: var(--glow); }
+.nav a { opacity: 1; color: var(--head-c); }
+.nav a:hover { color: var(--accent); }
 
 /* 맛·이야기: craft 섹션처럼 글은 가운데 정렬, 사진 둥글기 16 */
 #taste.sec, #story.sec, #buy.sec { padding: 60px 0; }
@@ -289,10 +284,10 @@ h1, h2, h3, .display, .h2, .serif { font-family: var(--head); }
 
 /* 구매 */
 .shop-info .h2 { margin-bottom: 8px; }
-.shop-price { font-family: var(--head); font-weight: 900; font-size: clamp(44px, 4.4vw, 60px); line-height: 1; letter-spacing: .02em; color: var(--glow); }
+.shop-price { font-family: var(--head); font-weight: 900; font-size: clamp(44px, 4.4vw, 60px); line-height: 1; letter-spacing: .02em; color: var(--accent); }
 .shop-price small { font-family: var(--sans); font-weight: 500; font-size: 16px; color: #414042; opacity: 1; }
-.shop-ship { font-family: var(--head); font-size: 18px; font-weight: 700; letter-spacing: 1px; color: var(--indigo); margin-top: 8px; }
-.shop-label { font-family: var(--head); font-size: 16px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--indigo); }
+.shop-ship { font-family: var(--head); font-size: 18px; font-weight: 700; letter-spacing: 1px; color: var(--head-c); margin-top: 8px; }
+.shop-label { font-family: var(--head); font-size: 16px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--head-c); }
 .seg button { font-family: var(--head); font-size: 18px; font-weight: 700; letter-spacing: 1px; }
 .qty output { font-family: var(--head); font-size: 20px; }
 .shop-btn { padding: 14px 24px; }
@@ -301,7 +296,7 @@ h1, h2, h3, .display, .h2, .serif { font-family: var(--head); }
 .shop-notes { color: #414042; opacity: 1; }
 
 /* 푸터 */
-.foot-cols h4 { font-family: var(--head); font-size: 18px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--glow); }
+.foot-cols h4 { font-family: var(--head); font-size: 18px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--cream-light); opacity: .6; }
 .foot-cols a { font-size: 15px; }
 
 @media (max-width: 760px) {
@@ -309,3 +304,11 @@ h1, h2, h3, .display, .h2, .serif { font-family: var(--head); }
   .btn { padding: 14px 32px; }
   .site-header .btn-sm { padding: 10px 18px; }
 }
+
+/* 팔레트 시안 */
+html[data-p="wine"] { --head-c: #2F0D1D; --accent: #6B2340; --btn: #2F0D1D; --soft: #9A6A7A; --deep: #2F0D1D; }
+html[data-p="navy"] { --head-c: #26236B; --accent: #3F3B9A; --btn: #26236B; --soft: #7B78A8; --deep: #26236B; }
+.p-switch { position: fixed; left: 16px; bottom: 16px; z-index: 50; display: flex; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 4px; box-shadow: 0 6px 20px rgba(0,0,0,.12); font-family: var(--sans); }
+.p-switch button { border: 0; background: none; padding: 8px 16px; border-radius: 999px; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; color: #414042; }
+.p-switch button[aria-pressed="true"] { background: var(--btn); color: #fff; }
+@media (max-width: 760px) { .p-switch { bottom: 80px; } }

@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<script>document.documentElement.className+=" js"</script>
+<script>document.documentElement.className+=" js";(function(){var q=new URLSearchParams(location.search).get('p');var p=q||localStorage.getItem('latz-p')||'wine';document.documentElement.dataset.p=p;})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- 골격 단계: 공개 전까지 검색 노출 차단 -->
 <meta name="robots" content="noindex, nofollow">
@@ -60,7 +60,7 @@
   </section>
 
   <!-- 3. 특징 4가지: Athletic 원문 그대로 (구도 확인용 참고 문구). 공개 전 교체 필수: "<0.5% ABV", "no more hangovers", "darks and sours to IPAs"는 라츠 사실과 다름 (라츠는 알코올 1% 미만, 단일 제품) -->
-  <section class="features" lang="en" aria-labelledby="feat-title">
+  <section class="features sec-light" lang="en" aria-labelledby="feat-title">
     <div class="feat-wrap">
       <h2 id="feat-title" class="big-title">Great-tasting, non-alcoholic beer</h2>
       <div class="feat-grid">
@@ -96,7 +96,7 @@
   </section>
 
   <!-- 4. Athletic 홈 "craft" 섹션 구도·문구 그대로 (구도 확인용 참고 문구, 공개 전 교체: "Zero hangovers" 등). 숫자만 라츠 (와디즈 누적 펀딩) -->
-  <section class="photo-card-sec sec-light" lang="en" aria-labelledby="mood-title">
+  <section class="photo-card-sec" lang="en" aria-labelledby="mood-title">
     <div class="feat-wrap">
       <div class="photo-card">
         <div class="photo-card-text">
@@ -114,7 +114,7 @@
   </section>
 
   <!-- 4-2. 맛 약속 -->
-  <section id="taste" class="sec" aria-labelledby="taste-title">
+  <section id="taste" class="sec sec-light" aria-labelledby="taste-title">
     <div class="wrap taste-grid">
       <div>
         <p class="tagline">TASTE</p>
@@ -126,7 +126,7 @@
   </section>
 
   <!-- 5. 이야기: 스펙 표 대신 줄글. 초안, 대표님 확인 전 -->
-  <section id="story" class="sec story sec-light" aria-labelledby="story-title">
+  <section id="story" class="sec story" aria-labelledby="story-title">
     <div class="wrap story-grid">
       <img src="assets/img/gen/three-1344.webp" srcset="assets/img/gen/three-800.webp 800w, assets/img/gen/three-1344.webp 1344w" sizes="(max-width: 760px) 100vw, 600px" alt="받침대 위에 놓인 라츠 캔 세 개와 잔" width="1344" height="756" loading="lazy">
       <div class="story-text">
@@ -141,7 +141,7 @@
   </section>
 
   <!-- 6. 구매: 상품 상세 구매 박스. 가격·배송비 261204 대표님 결정 (6캔만 배송비 3,000원, 수량과 관계없이 주문당 한 번) -->
-  <section id="buy" class="sec shop" aria-labelledby="buy-title">
+  <section id="buy" class="sec shop sec-light" aria-labelledby="buy-title">
     <div class="wrap shop-grid">
       <div class="shop-photo">
         <img id="shop-img" src="assets/img/gen/pack-6-1200.webp" srcset="assets/img/gen/pack-6-720.webp 720w, assets/img/gen/pack-6-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 600px" alt="라츠 6캔" width="1200" height="900" loading="lazy">
@@ -177,7 +177,7 @@
 
   <!-- 8. FAQ -->
 <!-- FAQ: 내용은 Athletic FAQ 참고해 라츠 사실에 맞게 옮김 (초안 · 대표님 확인 전). 운전 답변은 기존 문구 그대로 -->
-  <section id="faq" class="sec sec-light" aria-labelledby="faq-title">
+  <section id="faq" class="sec" aria-labelledby="faq-title">
     <div class="wrap narrow">
       <div class="center">
         <p class="tagline">FAQ</p>
@@ -326,6 +326,17 @@
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target);}})},{threshold:.2});
   items.forEach(function(el){io.observe(el)});
 })();
+</script>
+<!-- 시안 비교용 팔레트 전환 (공개 전 삭제) -->
+<div class="p-switch" role="group" aria-label="팔레트 시안">
+  <button type="button" data-set="wine">와인</button><button type="button" data-set="navy">남색</button>
+</div>
+<script>
+document.querySelectorAll('.p-switch button').forEach(function(b){
+  var sync=function(){document.querySelectorAll('.p-switch button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.set===document.documentElement.dataset.p)})};
+  b.addEventListener('click',function(){document.documentElement.dataset.p=b.dataset.set;localStorage.setItem('latz-p',b.dataset.set);sync();});
+  sync();
+});
 </script>
 </body>
 </html>
