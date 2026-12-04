@@ -8,7 +8,9 @@
 <title>LATZ 라츠 | 논알콜 라거</title>
 <meta name="description" content="[메타 설명: 카피 확정 후 작성]">
 <link rel="icon" href="assets/logo/latz-plum.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/css/site.css">
 <script type="application/ld+json">
@@ -17,7 +19,7 @@
   "@graph": [
     {"@type": "Organization", "name": "주식회사 논알콜앤칠", "brand": {"@type": "Brand", "name": "LATZ"}},
     {"@type": "WebSite", "name": "LATZ 라츠", "inLanguage": "ko"},
-    {"@type": "Product", "name": "라츠(LATZ) 논알콜 라거 스타일 355ml", "brand": {"@type": "Brand", "name": "LATZ"}, "image": "assets/img/can-ko-900.webp"}
+    {"@type": "Product", "name": "라츠(LATZ) 논알콜 라거 스타일 355ml", "brand": {"@type": "Brand", "name": "LATZ"}, "image": "assets/img/can-photo-1000.webp"}
   ]
 }
 </script>
@@ -26,12 +28,12 @@
 
 <header class="site-header">
   <div class="wrap header-row">
-    <a class="logo" href="./" aria-label="LATZ 홈"><img src="assets/logo/latz-cream.svg" alt="LATZ" width="72" height="46"></a>
+    <a class="logo" href="./" aria-label="LATZ 홈"><img src="assets/logo/latz-plum.svg" alt="LATZ" width="72" height="46"></a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#taste">맛</a>
       <a href="#maker">만든 사람들</a>
       <a href="#product">제품 정보</a>
-      <a href="#faq">FAQ</a>
+      <a href="#faq">문의</a>
     </nav>
     <a class="btn btn-buy btn-sm" href="#buy">구매하기</a>
   </div>
@@ -39,25 +41,23 @@
 
 <main>
 
-  <!-- 1. 히어로: 캔을 크게 -->
+  <!-- 1. 히어로: 조용한 크림 바탕 + 캔 사진을 크게 -->
   <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="kicker">논알콜 라거 스타일</p>
-        <h1 id="hero-title" class="display"><span class="ph">히어로 문장 · 대표님이 먼저 말하기</span></h1>
-        <p class="lead">세븐브로이가 양조하고, 포항공대 연구진과 함께 개발했어요.</p>
-        <div class="cta-row">
-          <a class="btn btn-buy" href="#buy">구매하기</a>
-          <a class="btn btn-ghost" href="#taste">더 알아보기</a>
-        </div>
+    <div class="hero-text">
+      <p class="tagline">NON-ALCOHOLIC LAGER STYLE</p>
+      <h1 id="hero-title" class="display serif"><span class="ph">히어로 문장 · 대표님이 먼저 말하기</span></h1>
+      <p class="lead">세븐브로이가 양조하고,<br>포항공대 연구진과 함께 개발했어요.</p>
+      <div class="cta-row">
+        <a class="btn btn-buy" href="#buy">구매하기</a>
+        <a class="link-more" href="#taste">더 알아보기 →</a>
       </div>
-      <div class="hero-can">
-        <img src="assets/img/can-ko-900.webp" srcset="assets/img/can-ko-600.webp 600w, assets/img/can-ko-900.webp 900w" sizes="(max-width: 760px) 60vw, 420px" alt="라츠 논알콜 라거 스타일 355ml 캔 앞면" width="900" height="1655" fetchpriority="high">
-      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="assets/img/can-photo-1000.webp" srcset="assets/img/can-photo-640.webp 640w, assets/img/can-photo-1000.webp 1000w" sizes="(max-width: 760px) 100vw, 50vw" alt="라츠 355ml 캔 정면 사진" width="1000" height="1491" fetchpriority="high">
     </div>
   </section>
 
-  <!-- 2. 증거 띠: 숫자 -->
+  <!-- 2. 증거: 숫자는 작고 차분하게 -->
   <section class="proof" aria-label="펀딩 결과">
     <div class="wrap proof-row">
       <div class="stat"><b>약 6,000만 원</b><span>와디즈 누적 펀딩</span></div>
@@ -66,30 +66,43 @@
     </div>
   </section>
 
-  <!-- 3. 맛 약속: 무알콜 진열대와의 차이 -->
-  <section id="taste" class="sec sec-cream" aria-labelledby="taste-title">
-    <div class="wrap narrow">
-      <p class="kicker">맛</p>
-      <h2 id="taste-title" class="h2"><span class="ph">맛 약속 한 줄 · 대표님 문장 대기</span></h2>
-      <p><span class="ph ph-block">알던 무알콜 맥주와 무엇이 다른지, 마셔 본 사람이 느낄 것만 2~3문장. 받은 뒤 실제로 느낄 수 있는 것만 약속.</span></p>
+  <!-- 3. 무드 패널: 사진 한 장 + 두 줄 -->
+  <section class="mood" aria-labelledby="mood-title">
+    <img class="mood-bg" src="assets/img/mood-can-glass-1400.webp" srcset="assets/img/mood-can-glass-800.webp 720w, assets/img/mood-can-glass-1400.webp 1200w" sizes="100vw" alt="라츠 캔과 잔에 따른 라츠, 홉과 맥아" width="1200" height="1227" loading="lazy">
+    <div class="mood-text">
+      <h2 id="mood-title" class="serif"><span class="ph">무드 두 줄 · 대표님 문장 대기</span></h2>
     </div>
   </section>
 
-  <!-- 4. 만든 사람들: 신뢰 -->
-  <section id="maker" class="sec sec-night" aria-labelledby="maker-title">
+  <!-- 4. 맛 약속 -->
+  <section id="taste" class="sec" aria-labelledby="taste-title">
+    <div class="wrap narrow center">
+      <p class="tagline">TASTE</p>
+      <h2 id="taste-title" class="h2 serif"><span class="ph">맛 약속 한 줄 · 대표님 문장 대기</span></h2>
+      <p class="body-lg"><span class="ph ph-block">알던 무알콜 맥주와 무엇이 다른지, 마셔 본 사람이 느낄 것만 2~3문장. 받은 뒤 실제로 느낄 수 있는 것만 약속.</span></p>
+    </div>
+  </section>
+
+  <!-- 5. 만든 사람들 -->
+  <section id="maker" class="sec sec-light" aria-labelledby="maker-title">
     <div class="wrap">
-      <p class="kicker">만든 사람들</p>
-      <h2 id="maker-title" class="h2">누가 만드나요?</h2>
+      <div class="center">
+        <p class="tagline">MAKERS</p>
+        <h2 id="maker-title" class="h2 serif">누가 만드나요?</h2>
+      </div>
       <div class="cards">
         <article class="card">
+          <span class="num">01</span>
           <h3>세븐브로이 양조</h3>
           <p><span class="ph ph-block">양조장 소개 1~2문장 (사실 확인 후)</span></p>
         </article>
         <article class="card">
+          <span class="num">02</span>
           <h3>포항공대 연구진과 공동 개발</h3>
           <p>함께 개발한 기술은 특허 출원 중이에요. <span class="ph">세부 문장 대기</span></p>
         </article>
         <article class="card">
+          <span class="num">03</span>
           <h3>주식회사 논알콜앤칠</h3>
           <p><span class="ph ph-block">우리 팀 소개 1~2문장 (대학 졸업 후 바로 창업한 팀)</span></p>
         </article>
@@ -97,15 +110,15 @@
     </div>
   </section>
 
-  <!-- 5. 제품 정보: 라벨 기준 사실만 -->
-  <section id="product" class="sec sec-cream" aria-labelledby="product-title">
+  <!-- 6. 제품 정보 -->
+  <section id="product" class="sec" aria-labelledby="product-title">
     <div class="wrap product-grid">
       <div class="product-can">
-        <img src="assets/img/can-en-600.webp" alt="라츠 캔 영문 면" width="600" height="1104" loading="lazy">
+        <img src="assets/img/can-ko-600.webp" alt="라츠 캔 한글 면" width="600" height="1104" loading="lazy">
       </div>
       <div>
-        <p class="kicker">제품 정보</p>
-        <h2 id="product-title" class="h2">라츠(LATZ)</h2>
+        <p class="tagline">PRODUCT</p>
+        <h2 id="product-title" class="h2 serif">라츠 (LATZ)</h2>
         <dl class="spec">
           <div><dt>유형</dt><dd>논알콜 라거 스타일</dd></div>
           <div><dt>용량</dt><dd>355ml</dd></div>
@@ -117,12 +130,12 @@
     </div>
   </section>
 
-  <!-- 6. 구매 -->
-  <section id="buy" class="sec sec-indigo" aria-labelledby="buy-title">
+  <!-- 7. 구매 -->
+  <section id="buy" class="sec sec-night" aria-labelledby="buy-title">
     <div class="wrap buy-box">
       <div>
-        <p class="kicker">구매</p>
-        <h2 id="buy-title" class="h2">라츠 주문하기</h2>
+        <p class="tagline">SHOP</p>
+        <h2 id="buy-title" class="h2 serif">라츠 주문하기</h2>
         <p class="muted">가격과 구성은 자사몰 오픈 때 확정돼요.</p>
       </div>
       <div class="options" role="group" aria-label="구성 선택 (예시)">
@@ -134,11 +147,13 @@
     </div>
   </section>
 
-  <!-- 7. FAQ -->
-  <section id="faq" class="sec sec-cream" aria-labelledby="faq-title">
+  <!-- 8. FAQ -->
+  <section id="faq" class="sec" aria-labelledby="faq-title">
     <div class="wrap narrow">
-      <p class="kicker">FAQ</p>
-      <h2 id="faq-title" class="h2">자주 묻는 질문</h2>
+      <div class="center">
+        <p class="tagline">FAQ</p>
+        <h2 id="faq-title" class="h2 serif">자주 묻는 질문</h2>
+      </div>
       <details>
         <summary>마시고 운전해도 되나요?</summary>
         <p>괜찮다고 말씀드릴 수 없어요. 라츠에는 알코올이 1% 미만 들어 있어요. 운전은 법과 본인의 판단에 따라 주세요.</p>
@@ -158,10 +173,10 @@
     </div>
   </section>
 
-  <!-- 8. 마지막 CTA -->
+  <!-- 9. 마지막 CTA -->
   <section class="final" aria-labelledby="final-title">
     <div class="wrap narrow center">
-      <h2 id="final-title" class="h2"><span class="ph">마지막 한 줄 · 대표님 문장 대기</span></h2>
+      <h2 id="final-title" class="h2 serif"><span class="ph">마지막 한 줄 · 대표님 문장 대기</span></h2>
       <a class="btn btn-buy" href="#buy">구매하기</a>
     </div>
   </section>
