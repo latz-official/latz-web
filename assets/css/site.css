@@ -525,3 +525,65 @@ h1, h2, h3, .display, .h2, .serif { font-family: var(--head); }
   .js .reveal.reveal-img { transform: scale(1.04); transition-duration: 1s, 1.2s; }
   .js .reveal.is-in { opacity: 1; transform: none; }
 }
+/* 261205-19 모션 더 빠르고 덜 과하게: 0.45초, 12px, 사진 줌 없음, 텍스트는 덩어리째, FAQ·푸터 모션 없음 */
+@media (prefers-reduced-motion: no-preference) {
+  .js .site-header { animation-duration: .4s; }
+  .js .hero-text > * { animation-duration: .5s; animation-name: latz-up-sm; }
+  .js .hero-text > :nth-child(1) { animation-delay: .05s; }
+  .js .hero-text > :nth-child(2) { animation-delay: .1s; }
+  .js .hero-text > :nth-child(3) { animation-delay: .15s; }
+  .js .hero-text > :nth-child(4) { animation-delay: .2s; }
+  .js .hero-text > :nth-child(5) { animation-delay: .25s; }
+  .js .hero-photo { animation: latz-up-sm .5s cubic-bezier(0, 0, .3, 1) .15s both; }
+  @keyframes latz-up-sm { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  .js .reveal { transform: translateY(12px); transition: opacity .45s cubic-bezier(0, 0, .3, 1), transform .45s cubic-bezier(0, 0, .3, 1); transition-delay: calc(var(--d, 0) * 50ms); }
+  .js .feat { transform: translateY(10px); transition-duration: .45s; transition-delay: calc(var(--i, 0) * 50ms); }
+  @media (min-width: 750px) {
+    .js .feat-col:first-child .feat { transform: translateX(-14px); }
+    .js .feat-col:last-child .feat { transform: translateX(14px); }
+  }
+  .js .feat.is-visible { transform: none; }
+}
+/* 261205-20 단정하게: 이동 8px, 옆에서 밀려오는 효과 없음, 사진은 페이드만 */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes latz-up-sm { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .js .reveal { transform: translateY(8px); }
+  .js .photo-card > img.reveal, .js .offer-grid > img.reveal, .js .shop-photo.reveal, .js .feat-can.reveal { transform: none; }
+  .js .feat, .js .feat-col:first-child .feat, .js .feat-col:last-child .feat { transform: translateY(8px); }
+  .js .feat.is-visible { transform: none; }
+}
+/* 261205-21 첫 화면 등장은 처음 버전처럼 천천히 (0.8초, 0.1초 간격, 22px) */
+@media (prefers-reduced-motion: no-preference) {
+  .js .site-header { animation: latz-fade .8s cubic-bezier(0, 0, .3, 1) both; }
+  .js .hero-text > * { animation: latz-up .8s cubic-bezier(0, 0, .3, 1) both; }
+  .js .hero-text > :nth-child(1) { animation-delay: .15s; }
+  .js .hero-text > :nth-child(2) { animation-delay: .25s; }
+  .js .hero-text > :nth-child(3) { animation-delay: .35s; }
+  .js .hero-text > :nth-child(4) { animation-delay: .45s; }
+  .js .hero-text > :nth-child(5) { animation-delay: .55s; }
+  .js .hero-photo { animation: latz-up 1s cubic-bezier(0, 0, .3, 1) .3s both; }
+}
+/* 261205-22 히어로 글은 한 번에 같이 나타남 (차례 없음) */
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero-text > *, .js .hero-text > :nth-child(n) { animation-delay: .15s; }
+}
+/* 261205-23 히어로 등장 3단계: ① 태그라인+제목 ② 본문 ③ 버튼 */
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero-text > .tagline, .js .hero-text > .display { animation-delay: .15s; }
+  .js .hero-text > .lead { animation-delay: .4s; }
+  .js .hero-text > .cta-row { animation-delay: .65s; }
+}
+/* 261205-24 히어로 등장 리듬 "툭, 투툭": ① 제목 조금 느리게 ② 본문·③ 버튼은 짧고 빠르게. 이동 10px */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes latz-hero-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .js .hero-text > * { animation-name: latz-hero-in; animation-timing-function: cubic-bezier(0, 0, .3, 1); }
+  .js .hero-text > .tagline, .js .hero-text > .display { animation-duration: .6s; animation-delay: .1s; }
+  .js .hero-text > .lead { animation-duration: .35s; animation-delay: .45s; }
+  .js .hero-text > .cta-row { animation-duration: .35s; animation-delay: .6s; }
+}
+/* 261205-25 히어로 등장 2단계: ① 태그라인+제목 ② 본문+버튼. 둘 다 0.6초, 이동 10px */
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero-text > * { animation-duration: .6s; }
+  .js .hero-text > .tagline, .js .hero-text > .display { animation-duration: .6s; animation-delay: .1s; }
+  .js .hero-text > .lead, .js .hero-text > .cta-row { animation-duration: .6s; animation-delay: .45s; }
+}

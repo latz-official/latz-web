@@ -317,16 +317,15 @@
 // 스크롤 모션: 화면에 들어오면 아래에서 살짝 떠오르며 나타남 (같은 묶음은 차례로)
 (function(){
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var sel=['.features .big-title','.feat-can','.photo-card > img','.photo-card-text > *','.offer-text > *','.offer-grid > img','.rv-head > *','.rv','.shop-photo','.shop-info > *','#faq .center','#faq details','.foot-cols > div'];
+  var sel=['.features .big-title','.feat-can']; // 모션은 히어로·특징까지만. 아래 섹션은 모션 없음
   var els=document.querySelectorAll(sel.join(','));
   if(!('IntersectionObserver' in window))return;
   els.forEach(function(el){
     var sibs=[].filter.call(el.parentNode.children,function(c){return c.matches(sel.join(','))});
-    el.style.setProperty('--d',Math.min(sibs.indexOf(el),6));
+    el.style.setProperty('--d',Math.min(sibs.indexOf(el),4));
     el.classList.add('reveal');
-    if(el.tagName==='IMG'||el.classList.contains('shop-photo')||el.classList.contains('feat-can'))el.classList.add('reveal-img');
   });
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}})},{threshold:.1,rootMargin:'0px 0px -4% 0px'});
   els.forEach(function(el){io.observe(el)});
 })();
 </script>
