@@ -177,6 +177,11 @@
   document.querySelectorAll('.pd-row .qty button').forEach(function (b) {
     b.addEventListener('click', function () { qty = Math.max(1, Math.min(20, qty + +b.dataset.d)); render(); });
   });
+  // 자사 결제(config.js CHECKOUT_MODE 'own')일 때만 장바구니로. 지금(smartstore)은 위 /go/buy/ 그대로
+  $('pd-buy').addEventListener('click', function () {
+    var C = window.LATZ_CONFIG;
+    if (C && C.CHECKOUT_MODE === 'own') this.href = C.checkoutHref({ sku: 'latz-' + cur.n, qty: qty, from: 'shop-detail-' + cur.n });
+  });
   document.querySelectorAll('.pd-thumbs button').forEach(function (b) {
     b.addEventListener('click', function () { $('pd-img').src = '/assets/img/gen/' + b.dataset.src + '.webp'; });
   });
