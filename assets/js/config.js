@@ -9,6 +9,9 @@
    - 'own'       : 자사 결제 오픈 후 (PG 심사·대표 결정 뒤). 구매하기 → 장바구니·주문서. 헤더 CART → /cart/
    ACCOUNTS_ENABLED: 로그인 화면(ⓐ)이 배포된 뒤 true. false 면 헤더 LOGIN 은 지금처럼 아무 데도 안 감 */
 (function () {
+  // 끝 점(latz.co.kr.)·대문자 주소도 같은 주소로 본다
+  var HOST = location.hostname.replace(/\.$/, '').toLowerCase();
+  var IS_PROD = /^(www\.)?latz\.co\.kr$/.test(HOST);
   var C = {
     SITE_URL: 'https://latz.co.kr',
     API_BASE: '/api',
@@ -16,7 +19,7 @@
     CHECKOUT_MODE: 'smartstore',      // 'smartstore' | 'own'
     // 로그인·가입 화면 공개 여부. 운영 주소(latz.co.kr)에서는 원격 DB 적용·환경변수 입력·대표 결정 뒤 true 로.
     // 미리보기(*.vercel.app)·로컬에서는 시험할 수 있게 켜 둔다
-    ACCOUNTS_ENABLED: !/^(www\.)?latz\.co\.kr$/.test(location.hostname),
+    ACCOUNTS_ENABLED: !IS_PROD,
     // 로그인 방법별 켜기 (설계 5-1, D28). 'auto' = Supabase 대시보드에서 그 공급자를 켜면 버튼이 저절로 보임
     // 네이버는 커스텀 OIDC 공급자 식별자 NAVER_PROVIDER_ID 와 같은 이름으로 대시보드에 만든다
     AUTH_PROVIDERS: { email: true, kakao: 'auto', naver: true, google: 'auto' }, // 네이버는 커스텀 공급자라 /auth/v1/settings 에 안 나와서 true 로 고정
@@ -52,7 +55,8 @@
     if (localStorage.getItem('latz_accounts_preview') === '1') C.ACCOUNTS_ENABLED = true;
   } catch (e) { /* 무시 */ }
 
-  if (!/^(www\.)?latz\.co\.kr$/.test(location.hostname) && C.SUPABASE_DEV.url && C.SUPABASE_DEV.key) {
+  // 개발 DB 는 시험 사이트·미리보기 주소에서만 (운영 주소의 변형으로는 절대 안 바뀜)
+  if (!IS_PROD && /^(dev\.latz\.co\.kr|latz-[a-z0-9-]+-workspace-8581\.vercel\.app)$/.test(HOST) && C.SUPABASE_DEV.url && C.SUPABASE_DEV.key) {
     C.SUPABASE_URL = C.SUPABASE_DEV.url; C.SUPABASE_PUBLISHABLE_KEY = C.SUPABASE_DEV.key;
   }
 

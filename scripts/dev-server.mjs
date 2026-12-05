@@ -39,7 +39,8 @@ async function serveApi(req, res, pathname) {
 const HIDDEN = /(^|\/)\.|^\/(supabase|tests|tools|scripts|node_modules)(\/|$)/;
 
 async function serveStatic(res, pathname) {
-  if (HIDDEN.test(decodeURIComponent(pathname))) { res.writeHead(404, { 'content-type': 'text/plain' }).end('404'); return; }
+  let dec; try { dec = decodeURIComponent(pathname); } catch { res.writeHead(400).end(); return; }
+  if (HIDDEN.test(normalize(dec).replace(/\\/g, '/').toLowerCase())) { res.writeHead(404, { 'content-type': 'text/plain' }).end('404'); return; }
   let p = join(ROOT, normalize(decodeURIComponent(pathname)));
   if (!p.startsWith(ROOT)) { res.writeHead(403).end(); return; }
   try {
