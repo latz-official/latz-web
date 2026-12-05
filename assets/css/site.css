@@ -626,3 +626,20 @@ h1, h2, h3, .display, .h2, .serif { font-family: var(--head); }
 
 /* 261205-27 /ir 전자공고 게시판: 공고일은 제목 오른쪽 옅게 */
 .prose summary .dt { display: block; font-size: 13.5px; font-weight: 400; color: #8a7f84; margin-top: 4px; }
+
+/* 261205-28 서브 페이지 머리: 진한 와인 바탕 + 흰 글씨 */
+.page-hero { background: var(--accent); color: #fff; }
+.page-hero .kicker, .page-hero .page-title { color: #fff; }
+.page-hero .page-lead { color: rgba(255,255,255,.86); }
+.page-hero .crumbs, .page-hero .crumbs a { color: rgba(255,255,255,.62); }
+.page-hero .crumbs a:hover { color: #fff; }
+
+/* 261205-29 태블릿 폭(761~1100px)에서 히어로 글이 캔과 겹치던 문제: 사진을 배경에서 빼고 글 왼쪽, 사진 오른쪽으로 나눔 */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 28px; background-image: none; padding: 48px 28px 48px 0; min-height: 0; }
+  .hero::before { display: none; }
+  .hero-text { max-width: none; padding: 0 0 0 clamp(24px, 5vw, 56px); }
+  .hero-photo { display: flex; align-self: center; }
+  .hero-photo img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 30% center; border-radius: 20px; max-height: 560px; }
+  .hero .lead { font-size: 16px; }
+}
