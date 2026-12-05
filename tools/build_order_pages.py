@@ -182,7 +182,7 @@ CHECKOUT_BODY = """
               </details>
               <details class="ck-detail">
                 <summary>청약철회(주문 취소·반품) 안내</summary>
-                <p class="note">상품을 받은 날부터 7일 안에 청약철회(반품)를 할 수 있습니다. 상품이 표시·광고 내용과 다르거나 계약과 다르게 이행된 경우에는 받은 날부터 3개월, 그 사실을 안 날부터 30일 안에 할 수 있습니다. 배송 준비 전에는 주문 조회 화면에서 바로 취소할 수 있습니다. 반품이 도착한 날부터 3영업일 안에 환불합니다. 단순 변심 반품의 배송비는 구매자가 부담합니다. 자세한 내용은 <a href="/shipping" target="_blank" rel="noopener">배송·교환·환불 안내</a>와 <a href="/terms" target="_blank" rel="noopener">이용약관</a>을 확인해 주세요.</p>
+                <p class="note">상품을 받은 날부터 7일 안에 청약철회(반품)를 할 수 있습니다. 상품이 표시·광고 내용과 다르거나 계약과 다르게 이행된 경우에는 받은 날부터 3개월, 그 사실을 안 날부터 30일 안에 할 수 있습니다. 배송 준비 전에는 주문 조회 화면에서 취소할 수 있습니다(비회원은 주문한 브라우저에서 이어서 조회하거나 카카오톡 채널로). 반품이 도착한 날부터 3영업일 안에 환불합니다. 단순 변심 반품의 배송비는 구매자가 부담합니다. 자세한 내용은 <a href="/shipping" target="_blank" rel="noopener">배송·교환·환불 안내</a>와 <a href="/terms" target="_blank" rel="noopener">이용약관</a>을 확인해 주세요.</p>
               </details>
 
               <div class="opt-box" data-marketing>
@@ -240,7 +240,7 @@ COMPLETE_BODY = """
           <dl class="sum" data-sum-final></dl>
         </div>
         <div class="card" data-guest-keep hidden>
-          <p class="note"><b>비회원 주문</b>은 주문번호와 휴대전화번호로 조회·취소할 수 있습니다. 주문번호를 꼭 적어 두세요.</p>
+          <p class="note"><b>비회원 주문</b>은 주문번호와 휴대전화번호로 조회할 수 있습니다. 결제한 주문의 취소는 이 브라우저를 닫기 전에 주문 조회에서 하거나, 그 뒤에는 카카오톡 채널로 요청해 주세요. 주문번호를 꼭 적어 두세요.</p>
         </div>
         <p class="acct-links"><a href="/order/lookup/" data-lookup-link>주문 조회</a> <span aria-hidden="true">·</span> <a href="/shop/">쇼핑 계속하기</a> <span data-retry hidden><span aria-hidden="true">·</span> <a href="/checkout/">주문서로 돌아가기</a></span></p>
       </div>"""
