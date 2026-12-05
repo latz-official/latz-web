@@ -782,3 +782,6 @@ h1, h2, h3, .display, .h2, .serif { font-family: var(--head); }
   .hd-row { height: 56px; }
   .hd-left, .hd-right { font-size: 15px; letter-spacing: 1.5px; gap: 14px; }
 }
+
+/* 261205-35 헤더 메뉴가 너무 진함(대표 피드백) → 굵기 900에서 700으로 */
+.hd-left, .hd-right, .hd-right .btn-sm { font-weight: 700; }
