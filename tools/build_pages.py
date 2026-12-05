@@ -17,7 +17,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE = "https://latz-web.vercel.app"
+BASE = "https://latz.co.kr"  # 261206 공식 도메인 연결 (그 전 latz-web.vercel.app)
 
 index = (ROOT / "index.html").read_text()
 footer = re.search(r"<footer class=\"site-footer\">.*?</footer>", index, re.S).group(0)
@@ -386,6 +386,27 @@ PAGES = [
 <li><a href="https://www.koreareport.co.kr/news/articleView.html?idxno=51934" target="_blank" rel="noopener"><span class="press-meta">2026. 08. 05 · 코리아리포트</span><span class="press-title">생활기업, 신제품 마케팅…풀무원샘물 ‘선점’·논알콜앤칠 ‘선도’</span></a></li>
 </ul>
 <p class="note">기사 제목과 내용은 각 매체의 표현이며, 기사가 나온 시점의 정보입니다.</p>
+""",
+    },
+    {
+        # 261206 대표: '라거앤칠'로 찾는 사람이 이 사이트로 오게. 라거앤칠은 와디즈·기사에 쓰인 이전 제품명
+        "slug": "lagerchill", "crumb": "라거앤칠", "kicker": "Lager & Chill",
+        "h1": "라거앤칠을 찾으셨나요?",
+        "title": "라거앤칠 | 대체알코올 맥주 라츠 LATZ",
+        "desc": "와디즈와 기사에서 만난 대체알코올 맥주 라거앤칠, 지금은 라츠(LATZ)라는 이름으로 만나실 수 있습니다.",
+        "lead": "와디즈 펀딩과 기사에서 만난 대체알코올 맥주 라거앤칠, 지금은 라츠(LATZ)라는 이름으로 만나실 수 있습니다.",
+        "body": """
+<h2>라거앤칠과 라츠</h2>
+<p>라거앤칠은 주식회사 논알콜앤칠이 와디즈 펀딩에서 처음 선보인 대체알코올 맥주의 이름입니다. 같은 회사가 만드는 같은 맥주를 이제 <b>라츠(LATZ)</b>라는 이름으로 판매합니다. 포항공대 연구진과 함께 개발하고 세븐브로이가 양조하며, 알코올은 1% 미만입니다.</p>
+<h2>지금까지</h2>
+<table><tbody>
+<tr><th>와디즈 1차 펀딩</th><td>약 6,000% 달성, 완판</td></tr>
+<tr><th>와디즈 누적 펀딩</th><td>약 6,000만 원 (1차와 2차 합계)</td></tr>
+<tr><th>와디즈 서포터</th><td>1,770명</td></tr>
+</tbody></table>
+<p>라거앤칠을 다룬 기사는 <a href="/press">언론 보도</a>에서 모아 볼 수 있습니다.</p>
+<h2>어디서 사나요</h2>
+<p>라츠는 이 사이트의 <a href="/shop/?from=lagerchill">샵</a>에서 구성(6·12·24·48캔)을 고른 뒤 구매할 수 있습니다. 제품 자세한 정보는 <a href="/product">제품 정보</a>에 있습니다.</p>
 """,
     },
     {
