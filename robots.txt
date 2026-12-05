@@ -1,2 +1,6 @@
+# 261206 대표: 검색 노출 허용 (그 전 Disallow: /)
 User-agent: *
-Disallow: /
+Allow: /
+Disallow: /go/
+
+Sitemap: https://latz.co.kr/sitemap.xml

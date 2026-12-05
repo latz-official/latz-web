@@ -31,7 +31,6 @@ HEAD = """<!doctype html>
 <script>document.documentElement.className+=" js"</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- 골격 단계: 공개 전까지 검색 노출 차단 -->
-<meta name="robots" content="noindex, nofollow">
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
