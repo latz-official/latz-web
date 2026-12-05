@@ -11,8 +11,8 @@ insert into auth.users (id, email, aud, role) values
 update public.profiles set signup_completed_at = now() where user_id = 'e1111111-1111-1111-1111-111111111111';
 insert into public.adult_verifications (user_id, verified_at, valid_until, method, portone_verification_id)
 values ('e1111111-1111-1111-1111-111111111111', now(), now() + interval '1 year', 'portone', 'iv-m1');
--- 캔 100개 입고 (6캔 16세트 가능)
-update public.inventory_items set on_hand = 100 where code = 'latz-can';
+-- 캔 100개 입고 (6캔 16세트 가능). 다른 시험이 남긴 예약이 있어도 0에서 시작 (끝나면 rollback)
+update public.inventory_items set on_hand = 100, reserved = 0 where code = 'latz-can';
 -- 비회원 본인인증 (30분 안, 만 19세 이상)
 insert into public.identity_requests (id, guest_key_hash, verified_at, adult_ok) values
   ('iv-guest-0001', 'gk-hash-1', now(), true),
@@ -21,6 +21,8 @@ insert into public.identity_requests (id, guest_key_hash, verified_at, adult_ok)
 
 create temp table t (k text primary key, v jsonb);
 grant all on t to service_role, anon, authenticated;
+-- 이 시험 전에 있던 재고 이동 기록의 마지막 번호 (이 시험이 만든 기록만 세려고)
+insert into t values ('mv0', to_jsonb(coalesce((select max(id) from public.inventory_movements), 0)));
 
 -- 주문 입력 만들기 (시험용)
 create function pg_temp.inp(p_key text, p_items jsonb, p_extra jsonb default '{}') returns jsonb language sql as $$
@@ -89,7 +91,8 @@ select is((select v#>>'{amounts,total}' from t where k = 'o1'), '129000', '금�
 select is((select v->>'orderName' from t where k = 'o1'), '라츠 24캔 외 1건', '주문 이름: 금액 큰 상품 + 외 N건');
 select is((select (on_hand, reserved)::text from public.inventory_items where code = 'latz-can'), '(100,30)', '주문 생성: 30캔 예약, 창고 수량 그대로');
 select is((select stock_state from public.orders where id = (select (v->>'orderId')::uuid from t where k = 'o1')), 'reserved', '주문 재고 상태 reserved');
-select is((select count(*)::int from public.inventory_movements where kind = 'reserve'), 1, '재고 이동 기록: 예약 1줄');
+select is((select count(*)::int from public.inventory_movements where kind = 'reserve'
+   and order_id = (select (v->>'orderId')::uuid from t where k = 'o1')), 1, '재고 이동 기록: 예약 1줄');
 select is((select count(*)::int from public.consents where user_id = 'e1111111-1111-1111-1111-111111111111' and source = 'checkout' and item in ('marketing_use','ad_email')), 2,
   '주문서 선택 동의 기록 (미동의도 기록)');
 select is((select agreed from public.consents where user_id = 'e1111111-1111-1111-1111-111111111111' and source = 'checkout' and item = 'marketing_use'), false,
@@ -166,7 +169,8 @@ select is(public.confirm_paid_order('pay-k-m1-0000000003', 96000, 'card', 'tossp
 select is((select status::text from public.orders where id = (select (v->>'orderId')::uuid from t where k = 'o2')), 'cancelled', 'out_of_stock: 주문 상태 그대로');
 select is((select (on_hand, reserved)::text from public.inventory_items where code = 'latz-can'), '(20,12)', 'out_of_stock: 재고 그대로 (음수 없음)');
 select is((public.admin_adjust_stock('latz-can', 'receive', 80, '입고', 'e1111111-1111-1111-1111-111111111111'))->>'onHand', '100', '관리자: 입고 +80');
-select is((select count(*)::int from public.inventory_movements where kind in ('receive','adjust') and actor like 'admin:%'), 2, '관리자 조정은 재고 이동에 기록');
+select is((select count(*)::int from public.inventory_movements where kind in ('receive','adjust') and actor like 'admin:%'
+   and id > (select (v)::bigint from t where k = 'mv0')), 2, '관리자 조정은 재고 이동에 기록');
 
 -- ---------------------------------------------------------------- 쿠폰 (주문당 1장, 예약·사용·복원)
 update public.coupons set is_active = true where code = 'SIGNUP';
@@ -248,10 +252,10 @@ select is((select reserved from public.inventory_items where code = 'latz-can'),
 
 -- 만료 대상 목록
 update public.orders set expires_at = now() - interval '1 minute' where id = (select (v->>'orderId')::uuid from t where k = 'g2');
-select is((select count(*)::int from public.list_due_unpaid_orders(10)), 1, '만료 대상 1건');
+select is((select count(*)::int from public.list_due_unpaid_orders(1000) where order_id = (select (v->>'orderId')::uuid from t where k = 'g2')), 1, '만료 대상에 g2 포함');
 select is((public.close_unpaid_order((select (v->>'orderId')::uuid from t where k = 'g2'), 'expired', 'system'))->>'status', 'expired', '만료 처리');
 select is((select (on_hand, reserved)::text from public.inventory_items where code = 'latz-can'), '(130,0)', '최종: 예약 0, 음수 없음');
-select is((select sum(on_hand_delta)::int from public.inventory_movements), 130 - 100, '재고 이동 합계 = 창고 수량 변화 (100 → 130)');
+select is((select sum(on_hand_delta)::int from public.inventory_movements where id > (select (v)::bigint from t where k = 'mv0')), 130 - 100, '재고 이동 합계 = 창고 수량 변화 (100 → 130)');
 
 -- ---------------------------------------------------------------- 첫 주문 10% 할인 (본인인증 CI 해시로 1인 1회)
 insert into public.identity_requests (id, guest_key_hash, verified_at, adult_ok, ci_hash) values

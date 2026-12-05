@@ -14,6 +14,14 @@ process.env.PORTONE_WEBHOOK_SECRET = 'whsec_' + Buffer.from('latz-test-webhook-s
 delete process.env.VERCEL; delete process.env.VERCEL_ENV;
 
 export const sb = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SECRET_KEY, { auth: { persistSession: false } });
+
+// `supabase db reset` 직후 몇 초는 API 가 다시 뜨는 중이라 빈 오류가 온다. 준비될 때까지 기다린다 (최대 60초)
+for (let i = 0; ; i++) {
+  const { error } = await sb.from('inventory_items').select('code').limit(1);
+  if (!error) break;
+  if (i >= 120) throw new Error('로컬 Supabase API 가 준비되지 않았습니다: ' + JSON.stringify(error));
+  await new Promise((r) => setTimeout(r, 500));
+}
 export const { portone } = await import('../../api/_orders/deps.js');
 
 // ---------------------------------------------------------------- 가짜 포트원

@@ -1,6 +1,7 @@
 -- RLS·권한 시험 (설계 3-4). 로컬에서: supabase start → supabase test db
 -- 익명 / 회원 A / 회원 B / 서버(service_role) 로 역할을 바꿔 가며, 남의 주문·프로필·비회원 주문이 안 보이는지,
 -- 금액·상태·성인 인증·쿠폰·가격·관리자 역할을 브라우저가 못 바꾸는지 확인한다. 끝나면 rollback.
+-- 다른 시험(node 등)이 남긴 데이터가 있어도 통과하도록, 표 전체가 아니라 이 시험이 만든 행만 센다.
 begin;
 create extension if not exists pgtap with schema extensions;
 select * from no_plan();
@@ -177,7 +178,8 @@ select is(public.confirm_paid_order('pay-a-00000001', 1000, 'card', 'toss', 'tx'
 select is(public.confirm_paid_order('pay-a-00000001', 96000, 'card', 'toss', 'tx', null, now()), 'confirmed', '서버: 회원 주문 결제 확정');
 select is(public.confirm_paid_order('pay-a-00000001', 96000, 'card', 'toss', 'tx', null, now()), 'already_paid', '서버: 결제 확정 멱등');
 select is(public.confirm_paid_order('pay-g-00000001', 59800, 'card', 'toss', 'tx', null, now()), 'confirmed', '서버: 비회원 주문 결제 확정');
-select is((select count(*)::int from public.notifications where kind = 'order_confirmed'), 4, '서버: 주문 확인 알림 대기열 2건씩');
+select is((select count(*)::int from public.notifications where kind = 'order_confirmed'
+   and order_id in ('a0000000-0000-0000-0000-000000000001', '90000000-0000-0000-0000-000000000001')), 4, '서버: 주문 확인 알림 대기열 2건씩');
 select is((select count(*)::int from public.cart_items where user_id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'), 1, '서버: 결제한 상품만 장바구니에서 빠짐');
 select is((select allowed from public.hit_rate_limit('t:x', 60, 2)), true, '호출 제한 1회째 통과');
 select is((select allowed from public.hit_rate_limit('t:x', 60, 2)), true, '호출 제한 2회째 통과');
@@ -199,9 +201,9 @@ delete from auth.users where id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa';
 select is((select count(*)::int from public.orders where id = 'a0000000-0000-0000-0000-000000000001' and user_id is null and retained_reason = 'ecommerce_law'), 1, '탈퇴: 주문은 회원 연결만 끊고 보존');
 select is((select count(*)::int from public.profiles where user_id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'), 0, '탈퇴: 프로필 삭제');
 select is((select count(*)::int from public.consents where user_id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'), 0, '탈퇴: 동의 이력 삭제');
-select is((select count(*)::int from public.adult_verifications), 0, '탈퇴: 성인 인증 삭제');
+select is((select count(*)::int from public.adult_verifications where user_id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'), 0, '탈퇴: 성인 인증 삭제');
 select is((select count(*)::int from public.cart_items where user_id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'), 0, '탈퇴: 장바구니 삭제');
-select is((select count(*)::int from public.addresses), 0, '탈퇴: 배송지 삭제');
+select is((select count(*)::int from public.addresses where user_id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'), 0, '탈퇴: 배송지 삭제');
 select is((select count(*)::int from public.coupon_redemptions where user_id is null), 0, '탈퇴: (쿠폰 사용 기록 없음 확인)');
 
 set local role authenticated;
