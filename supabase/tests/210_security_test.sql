@@ -69,6 +69,18 @@ select throws_ok($$select reason from public.payment_cancellations$$, '42501', n
 select throws_ok($$select actor from public.payment_cancellations$$, '42501', null, '고객: 취소 처리자 못 읽음');
 select lives_ok($$select id, amount, status from public.payment_cancellations$$, '고객: 취소 금액·상태는 읽음');
 
+-- ---------------------------------------------------------------- 6·7. 선택 동의·profiles.email
+select lives_ok($$insert into public.consents (item, version, agreed, source) values ('ad_email', 'marketing-draft-261206', true, 'account')$$,
+  '가입 마친 회원: 광고 수신 동의 바꿈');
+select throws_ok($$insert into public.consents (item, version, agreed, source) values ('ad_email', 'anything', true, 'account')$$,
+  '42501', null, '동의 버전은 마케팅 문구 버전만');
+select throws_ok($$update public.profiles set email = 'other@test.local' where user_id = 'f1111111-1111-1111-1111-111111111111'$$,
+  '42501', null, 'profiles.email 은 회원이 못 바꿈');
+select lives_ok($$update public.profiles set display_name = '이름' where user_id = 'f1111111-1111-1111-1111-111111111111'$$, '이름은 바꿈');
+set local request.jwt.claims = '{"sub":"f2222222-2222-2222-2222-222222222222","role":"authenticated"}';
+select throws_ok($$insert into public.consents (item, version, agreed, source) values ('ad_email', 'marketing-draft-261206', true, 'account')$$,
+  '42501', null, '가입 동의 전 계정: 선택 동의 못 넣음');
+
 -- ---------------------------------------------------------------- 5. 공개 재고 함수는 20 까지만
 set local role anon;
 select ok((select max(available) from public.product_availability()) <= 20, '공개 재고: 최대 20 (창고 규모 숨김)');

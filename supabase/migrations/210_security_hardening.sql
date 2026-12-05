@@ -6,6 +6,8 @@
 --   3. 보관기간 파기: 결제 없이 취소된 주문(30일), 첫 주문 할인 기록(5년)
 --   4. 고객이 자기 주문 이력·취소 내역에서 관리자 ID·관리자 메모를 읽지 못하게 (칸 단위 권한)
 --   5. 공개 재고 함수: 판매 가능 수량을 20(한 번에 담을 수 있는 최대)으로 잘라 창고 규모·판매 속도를 숨김
+--   6. 가입 동의를 마친 회원만 선택 동의(광고 수신 등)를 바꿀 수 있게, 버전은 마케팅 문구 버전만
+--   7. 회원이 profiles.email 을 확인 없이 남의 주소로 바꾸지 못하게 (로그인 이메일은 Auth 가 확인 메일로 바꿈)
 -- ============================================================================
 
 -- 1. ---------------------------------------------------------------------------
@@ -56,8 +58,9 @@ begin
   get diagnostics n = row_count; r := r || jsonb_build_object('orders_expired', n);
   -- 결제 없이 닫힌 주문(결제 실패·결제 전 고객 취소·다른 주문으로 대체): 계약이 성립하지 않아 5년 보관 대상이 아님.
   -- 늦게 도착한 결제를 자동 취소·대조할 여유를 두고 30일 뒤 파기
+  -- (탈퇴 때 5년 보관 표시가 붙은 결제 전 주문도 포함: 돈이 오가지 않은 주문서는 전자상거래법 보존 대상이 아님)
   delete from public.orders
-   where status = 'cancelled' and paid_at is null and retain_until is null
+   where status in ('cancelled','expired') and paid_at is null
      and coalesce(cancelled_at, created_at) < now() - interval '30 days';
   get diagnostics n = row_count; r := r || jsonb_build_object('orders_unpaid_cancelled', n);
   -- 첫 주문 할인 1인 1회 기록(CI 의 HMAC 해시): 마지막 변경 5년 뒤 파기 (처리방침에 고지)
@@ -93,3 +96,18 @@ language sql stable security definer set search_path = '' as $$
 $$;
 revoke execute on function public.product_availability() from public;
 grant execute on function public.product_availability() to anon, authenticated, service_role;
+
+-- 6. ---------------------------------------------------------------------------
+drop policy consents_insert_optional on public.consents;
+create policy consents_insert_optional on public.consents for insert to authenticated
+  with check (user_id = (select auth.uid())
+              and order_id is null
+              and item in ('optional_info','marketing_use','ad_email','ad_kakao','save_address')
+              and source = 'account'
+              and version ~ '^marketing-[a-z0-9-]{1,40}$'
+              and exists (select 1 from public.profiles p
+                           where p.user_id = (select auth.uid()) and p.signup_completed_at is not null));
+
+-- 7. ---------------------------------------------------------------------------
+revoke update on public.profiles from authenticated;
+grant update (display_name, phone) on public.profiles to authenticated;

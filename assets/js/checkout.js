@@ -124,7 +124,7 @@
       form.querySelector('[data-save-address]').hidden = false;
       return A.api('/orders/checkout-info').then(function (d) {
         info = d;
-        if (!d.signupCompleted) { location.href = '/signup/?next=' + encodeURIComponent('/checkout/'); return; }
+        if (!d.signupCompleted) { location.href = '/account/welcome/?next=' + encodeURIComponent('/checkout/'); return; }
         if (!f.orderer_name.value) f.orderer_name.value = d.orderer.name;
         if (!f.orderer_phone.value) f.orderer_phone.value = d.orderer.phone;
         if (!f.orderer_email.value) f.orderer_email.value = d.orderer.email;

@@ -13,6 +13,8 @@ insert into auth.users (id, email, raw_user_meta_data, aud, role) values
 
 select is((select count(*)::int from public.profiles where user_id in ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa','bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb')), 2, '가입 트리거: 프로필 자동 생성');
 select is((select display_name from public.profiles where user_id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'), '회원A', '가입 트리거: 이름 채움');
+-- 210: 선택 동의는 가입 동의를 마친 회원만 (A 는 마친 상태로 시작)
+update public.profiles set signup_completed_at = now() where user_id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa';
 
 insert into public.orders (id, buyer_type, user_id, subtotal, shipping_fee, total, orderer_name, orderer_phone,
   recipient_name, recipient_phone, postcode, address1, adult_verified_at, adult_verification_id,
@@ -133,8 +135,8 @@ select throws_ok($$select public.run_retention()$$, '42501', null, 'A: 파기 �
 
 -- 허용된 쓰기
 select lives_ok($$update public.profiles set display_name = '새이름', phone = '01099998888'$$, 'A: 이름·전화 수정 가능');
-select lives_ok($$insert into public.consents (item, version, agreed, source) values ('ad_email', 'v1', true, 'account')$$, 'A: 선택 동의(이메일 광고) 추가 가능');
-select lives_ok($$insert into public.consents (item, version, agreed, source) values ('ad_kakao', 'v1', false, 'account')$$, 'A: 카카오톡 광고 철회 줄 추가 가능');
+select lives_ok($$insert into public.consents (item, version, agreed, source) values ('ad_email', 'marketing-v1', true, 'account')$$, 'A: 선택 동의(이메일 광고) 추가 가능');
+select lives_ok($$insert into public.consents (item, version, agreed, source) values ('ad_kakao', 'marketing-v1', false, 'account')$$, 'A: 카카오톡 광고 철회 줄 추가 가능');
 select throws_ok($$insert into public.consents (item, version, agreed, source) values ('terms', 'v1', true, 'account')$$, '42501', null, 'A: 필수 동의는 직접 못 넣음');
 select throws_ok($$insert into public.consents (item, version, agreed, source) values ('ad_email', 'v1', true, 'checkout')$$, '42501', null, 'A: source=checkout 동의는 서버만');
 select throws_ok($$insert into public.consents (order_id, item, version, agreed, source) values ('90000000-0000-0000-0000-000000000001', 'ad_email', 'v1', false, 'account')$$, '42501', null, 'A: 비회원 주문 동의 못 건드림');
