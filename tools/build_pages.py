@@ -43,7 +43,7 @@ HEAD = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;700&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
 <link rel="stylesheet" href="/assets/css/site.css">
 <script src="/assets/js/ga.js" defer></script>
 <script src="/assets/js/band.js" defer></script>
@@ -82,7 +82,7 @@ TAIL = """
 <!-- 261206 오른쪽 아래 SNS 아이콘 (푸터 링크는 그대로 둠). 인스타 주소는 https://www.instagram.com/latz_official/ 자리 -->
 <div class="fab" aria-label="SNS">
   <a class="fab-ig" href="https://www.instagram.com/latz_official/" target="_blank" rel="noopener" aria-label="라츠 인스타그램"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg></a>
-  <a class="fab-kt" href="http://pf.kakao.com/_VCIxnX/chat" target="_blank" rel="noopener" aria-label="카카오톡 채널 1:1 문의"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 6l-1 3.6c-.1.3.3.6.6.4l4.3-2.8c.3 0 .6.1.9.1 5 0 9-3.1 9-7s-4-7.3-9-7.3z"/></svg></a>
+  <a class="fab-kt" href="https://pf.kakao.com/_VCIxnX/chat" target="_blank" rel="noopener" aria-label="카카오톡 채널 1:1 문의"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 6l-1 3.6c-.1.3.3.6.6.4l4.3-2.8c.3 0 .6.1.9.1 5 0 9-3.1 9-7s-4-7.3-9-7.3z"/></svg></a>
 </div>
 </body>
 </html>
@@ -133,7 +133,7 @@ FAQ_ORDER = [
     ("어디서 살 수 있나요?", "네이버 스마트스토어에서 구매할 수 있습니다. 이 사이트의 구매하기 버튼을 누르면 상품 페이지로 이동합니다. 판매처가 늘어나면 이곳에 알려 드립니다."),
     ("배송비는 얼마인가요?", "6캔은 배송비 3,000원, 12캔과 24캔은 무료배송입니다. 자세한 내용은 <a href=\"/shipping\">배송·교환·환불</a>에 있습니다."),
     ("선물이나 대량 주문도 되나요?", "됩니다. <a href=\"/bulk\">선물·대량 주문</a>에서 문의 방법을 확인해 주세요."),
-    ("문의는 어디로 하나요?", "<a href=\"http://pf.kakao.com/_VCIxnX/chat\" rel=\"noopener\">카카오톡 채널 1:1 채팅</a>이나 이메일 <a href=\"mailto:contact@lagerchill.com\">contact@lagerchill.com</a>으로 보내 주세요."),
+    ("문의는 어디로 하나요?", "<a href=\"https://pf.kakao.com/_VCIxnX/chat\" rel=\"noopener\">카카오톡 채널 1:1 채팅</a>이나 이메일 <a href=\"mailto:contact@lagerchill.com\">contact@lagerchill.com</a>으로 보내 주세요."),
 ]
 
 
@@ -200,7 +200,7 @@ PAGES = [
     ["연락처", "답변 받을 이름과 연락처"],
 ])}
 <h2>문의하는 곳</h2>
-<p><a href="http://pf.kakao.com/_VCIxnX/chat" rel="noopener">카카오톡 채널 1:1 채팅</a>이 가장 빠릅니다. 이메일은 <a href="mailto:contact@lagerchill.com">contact@lagerchill.com</a>으로 보내 주세요.</p>
+<p><a href="https://pf.kakao.com/_VCIxnX/chat" rel="noopener">카카오톡 채널 1:1 채팅</a>이 가장 빠릅니다. 이메일은 <a href="mailto:contact@lagerchill.com">contact@lagerchill.com</a>으로 보내 주세요.</p>
 <p class="note">라츠는 알코올이 1% 미만 들어 있는 성인용 음료입니다. 미성년자가 함께하는 자리라면 이 점을 꼭 알려 주세요.</p>
 <h2>일반 구성과 가격</h2>
 {PRICES}
@@ -364,7 +364,7 @@ PAGES = [
 </tbody></table></div>
 <p>마시거나 포장을 뜯어 다시 팔 수 없게 된 상품, 받은 뒤 보관 중 상태가 나빠진 상품은 단순 변심으로 반품할 수 없습니다. 식품이라 개봉 후에는 교환이 어렵다는 점 양해 부탁드립니다.</p>
 <p class="note">스마트스토어 상품 페이지의 반품·교환 안내와 다른 부분이 있으면 상품 페이지 안내를 따릅니다.</p>
-<p>캔이 찌그러지거나 새는 등 받은 상품에 문제가 있다면, 받은 날 사진과 함께 <a href="http://pf.kakao.com/_VCIxnX/chat" rel="noopener">카카오톡 채널 1:1 채팅</a>으로 알려 주세요.</p>
+<p>캔이 찌그러지거나 새는 등 받은 상품에 문제가 있다면, 받은 날 사진과 함께 <a href="https://pf.kakao.com/_VCIxnX/chat" rel="noopener">카카오톡 채널 1:1 채팅</a>으로 알려 주세요.</p>
 <h2>문의</h2>
 <p>카카오톡 채널 1:1 채팅이나 이메일 <a href="mailto:contact@lagerchill.com">contact@lagerchill.com</a>으로 보내 주세요.</p>
 """,

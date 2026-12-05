@@ -35,7 +35,11 @@ async function serveApi(req, res, pathname) {
   res.end(Buffer.from(await out.arrayBuffer()));
 }
 
+// 점 파일(.env.local 등)·사이트로 서비스하지 않는 폴더는 로컬에서도 내주지 않는다 (.vercelignore 와 같은 기준)
+const HIDDEN = /(^|\/)\.|^\/(supabase|tests|tools|scripts|node_modules)(\/|$)/;
+
 async function serveStatic(res, pathname) {
+  if (HIDDEN.test(decodeURIComponent(pathname))) { res.writeHead(404, { 'content-type': 'text/plain' }).end('404'); return; }
   let p = join(ROOT, normalize(decodeURIComponent(pathname)));
   if (!p.startsWith(ROOT)) { res.writeHead(403).end(); return; }
   try {
@@ -63,4 +67,4 @@ http.createServer(async (req, res) => {
     if (!res.headersSent) res.writeHead(500);
     res.end();
   }
-}).listen(PORT, () => console.log(`dev server http://localhost:${PORT}`));
+}).listen(PORT, '127.0.0.1', () => console.log(`dev server http://localhost:${PORT}`));
