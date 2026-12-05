@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<!-- 네이버 쪽에 우리 사이트 주소(리퍼러)를 넘기지 않는다: 외부 유입 차단 화면을 피하려는 목적 -->
+<meta name="referrer" content="no-referrer">
+<title>네이버 스마트스토어로 이동합니다 | 라츠 LATZ</title>
+<link rel="icon" href="/assets/logo/latz-plum.svg" type="image/svg+xml">
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#FBEFE6;color:#2F0D1D;font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;text-align:center;word-break:keep-all}
+  main{padding:24px}
+  img{width:72px;margin-bottom:28px}
+  p{margin:0 0 22px;font-size:16px;line-height:1.7}
+  a.btn{display:inline-block;padding:14px 32px;border-radius:999px;background:#F6B21F;color:#2F0D1D;font-weight:700;text-decoration:none}
+  .sub{margin-top:18px;font-size:13px;color:#8a7f84}
+</style>
+</head>
+<body>
+<main>
+  <img src="/assets/logo/latz-plum.svg" alt="LATZ">
+  <p>네이버 스마트스토어로 이동하고 있습니다.</p>
+  <a class="btn" id="go" rel="noreferrer" href="https://smartstore.naver.com/lagerchill/products/13917712134?nt_source=latz_web&amp;nt_medium=homepage">바로 이동하기</a>
+  <p class="sub">자동으로 넘어가지 않으면 버튼을 눌러 주세요.</p>
+</main>
+<script>
+(function(){
+  // ── 설정 ── 상품이 바뀌면 이 두 줄만 고친다
+  var PRODUCT = 'lagerchill/products/13917712134';
+  var APP_TRY_MS = 1600; // iOS: 네이버 앱이 안 열리면 이만큼 기다렸다가 웹으로
+
+  var q = new URLSearchParams(location.search);
+  var from = (q.get('from') || 'etc').replace(/[^a-z0-9_-]/gi, '').slice(0, 40);
+  var ua = navigator.userAgent;
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var inNaverApp = /NAVER\(inapp/i.test(ua);
+  var mobile = isAndroid || isIOS;
+
+  // 스마트스토어 통계 > 마케팅 분석 > 사용자정의채널 에 잡히는 꼬리표
+  var nt = 'nt_source=latz_web&nt_medium=homepage&nt_detail=' + from;
+  // 모바일은 m. 주소로 바로 보내 리다이렉트 한 번을 줄인다
+  var web = 'https://' + (mobile ? 'm.' : '') + 'smartstore.naver.com/' + PRODUCT + '?' + nt;
+  document.getElementById('go').href = web;
+
+  // 방문 분석 도구가 붙어 있으면 클릭 이벤트를 남긴다 (GA4: gtag)
+  try { if (window.gtag) gtag('event', 'click_buy', { from: from }); } catch (e) {}
+
+  function toWeb(){ location.replace(web); }
+
+  if (!mobile || inNaverApp) { setTimeout(toWeb, 150); return; }
+
+  var enc = encodeURIComponent(web);
+  if (isAndroid) {
+    // 네이버 앱이 있으면 앱으로, 없으면 크롬이 fallback 주소(웹)로 보낸다
+    location.href = 'intent://inappbrowser?url=' + enc + '&target=new&version=6' +
+      '#Intent;scheme=naversearchapp;package=com.nhn.android.search;S.browser_fallback_url=' + enc + ';end';
+    return;
+  }
+  // iOS: 앱을 먼저 열어 보고, 화면이 그대로면(앱 없음) 웹으로
+  var left = false;
+  document.addEventListener('visibilitychange', function(){ if (document.hidden) left = true; });
+  window.addEventListener('pagehide', function(){ left = true; });
+  location.href = 'naversearchapp://inappbrowser?url=' + enc + '&target=new&version=6';
+  setTimeout(function(){ if (!left) toWeb(); }, APP_TRY_MS);
+})();
+</script>
+</body>
+</html>
