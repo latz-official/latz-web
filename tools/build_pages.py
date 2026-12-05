@@ -28,6 +28,7 @@ HEAD = """<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta name="naver-site-verification" content="930e67c0c3239ff1716b6a2fcbe53521c4e4f461" />
 <script>document.documentElement.className+=" js"</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- 골격 단계: 공개 전까지 검색 노출 차단 -->
@@ -78,6 +79,11 @@ TAIL = """
   </section>
 </main>
 {footer}
+<!-- 261206 오른쪽 아래 SNS 아이콘 (푸터 링크는 그대로 둠). 인스타 주소는 https://www.instagram.com/latz_official/ 자리 -->
+<div class="fab" aria-label="SNS">
+  <a class="fab-ig" href="https://www.instagram.com/latz_official/" target="_blank" rel="noopener" aria-label="라츠 인스타그램"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg></a>
+  <a class="fab-kt" href="http://pf.kakao.com/_VCIxnX/chat" target="_blank" rel="noopener" aria-label="카카오톡 채널 1:1 문의"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 6l-1 3.6c-.1.3.3.6.6.4l4.3-2.8c.3 0 .6.1.9.1 5 0 9-3.1 9-7s-4-7.3-9-7.3z"/></svg></a>
+</div>
 </body>
 </html>
 """
@@ -512,7 +518,7 @@ PAGES = [
 <p>① 회사와 이용자 사이에 분쟁이 생기면 성실히 협의해 해결합니다.</p>
 <p>② 협의로 해결되지 않은 소송은 「민사소송법」에 따른 관할 법원에 제기합니다.</p>
 <h2>부칙</h2>
-<p>이 약관은 <span class="ph">시행일 확정 후 기재</span>부터 시행합니다. (문구 버전 terms-draft-261206)</p>
+<p>이 약관은 2026년 12월 6일부터 시행합니다. (문구 버전 terms-draft-261206)</p>
 """,
     },
     {
@@ -594,7 +600,7 @@ PAGES = [
     ["경찰청", "182 (ecrm.police.go.kr)"],
 ])}
 <h2>12. 방침의 변경</h2>
-<p>이 개인정보처리방침은 <span class="ph">시행일 확정 후 기재</span>부터 적용됩니다. 내용이 바뀌면 시행 7일 전부터 사이트에 알립니다. (문구 버전 privacy-draft-261206)</p>
+<p>이 개인정보처리방침은 2026년 12월 6일부터 적용됩니다. 내용이 바뀌면 시행 7일 전부터 사이트에 알립니다. (문구 버전 privacy-draft-261206)</p>
 """,
     },
 ]
