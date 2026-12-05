@@ -51,14 +51,15 @@
   function lineHtml(l, editable) {
     var out = l.soldOut || (l.available != null && l.qty > l.available);
     return '<li class="line' + (out ? ' is-out' : '') + '" data-sku="' + esc(l.sku) + '">' +
-      '<img src="/assets/img/gen/' + (IMG[l.sku] || 'pack-6') + '-720.webp" alt="" width="64" height="64" loading="lazy">' +
+      '<span class="thumb"><img src="/assets/img/gen/' + (IMG[l.sku] || 'pack-6') + '-720.webp" alt="" width="76" height="76" loading="lazy">' +
+      (editable ? '' : '<span class="qty-badge" aria-label="수량 ' + l.qty + '개">' + l.qty + '</span>') + '</span>' +
       '<div><p class="line-name">' + esc(l.name) + '</p><p class="line-sub">' +
-      (l.listPrice > l.unitPrice ? '<s>' + won(l.listPrice) + '</s>' : '') + won(l.unitPrice) + (editable ? '' : ' × ' + l.qty + '개') +
+      (l.listPrice > l.unitPrice ? '<s>' + won(l.listPrice) + '</s>' : '') + won(l.unitPrice) +
       (l.gift ? ' · 사은품 ' + esc(l.gift) : '') + '</p></div>' +
       '<p class="line-price">' + won(l.lineTotal) + '</p>' +
       (editable ? '<div class="line-ctl"><span class="stepper"><button type="button" data-d="-1" aria-label="수량 빼기"' + (l.qty <= 1 ? ' disabled' : '') + '>−</button>' +
         '<output aria-live="polite">' + l.qty + '</output><button type="button" data-d="1" aria-label="수량 더하기"' + (l.qty >= Math.min(20, l.available || 20) ? ' disabled' : '') + '>+</button></span>' +
-        '<button type="button" class="rm" data-rm>삭제</button></div>' : '') +
+        '<button type="button" class="rm" data-rm aria-label="' + esc(l.name) + ' 삭제"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button></div>' : '') +
       (out ? '<p class="line-warn">' + (l.soldOut ? '품절된 상품입니다. 삭제해 주세요.' : '남은 재고가 ' + l.available + '개입니다. 수량을 줄여 주세요.') + '</p>' : '') +
       '</li>';
   }
@@ -70,6 +71,15 @@
     set('shipping', q.shippingFee ? won(q.shippingFee) : '무료');
     set('discount', '−' + won(q.discount || 0));
     set('total', won(q.total));
+    var pt = document.querySelector('[data-paybar-total]'); if (pt) pt.textContent = won(q.total);
+    // 무료배송까지 남은 캔 (장바구니)
+    var sb = document.querySelector('[data-ship-bar]');
+    if (sb && q.freeMinCans) {
+      var left = Math.max(0, q.freeMinCans - q.cans);
+      sb.hidden = false;
+      sb.querySelector('[data-ship-bar-text]').innerHTML = left ? '<b>' + left + '캔</b> 더 담으면 무료배송이에요' : '무료배송 조건을 채웠어요';
+      sb.querySelector('[data-ship-bar-fill]').style.width = Math.min(100, Math.round(q.cans / q.freeMinCans * 100)) + '%';
+    }
     Array.prototype.forEach.call(root.querySelectorAll('[data-row="discount"]'), function (e) { e.hidden = !q.discount; });
     var dl = root.querySelector('dt[data-row="discount"]');
     if (dl) dl.textContent = q.discountKind === 'first_order' ? '첫 주문 할인 (10%)' : '쿠폰 할인';
@@ -86,6 +96,27 @@
     if (hint) hint.textContent = q.shippingFee ? '총 ' + q.freeMinCans + '캔부터 무료배송 (지금 ' + q.cans + '캔)' : '무료배송';
   }
   window.LatzOrderUi = { won: won, esc: esc, msg: msg, lineHtml: lineHtml, fillSummary: fillSummary };
+
+  // ------------------------------------------------------------ 모바일 아래 고정 결제 막대
+  // 화면의 원래 버튼(주문하기·결제하기)이 보이지 않을 때만 띄우고, 누르면 원래 버튼을 대신 누른다
+  function paybar() {
+    var bar = document.querySelector('[data-paybar]');
+    var main = document.querySelector('[data-go-checkout], [data-pay]');
+    if (!bar || !main) return;
+    bar.querySelector('[data-paybar-go]').addEventListener('click', function () { main.click(); });
+    var visible = true;
+    function sync() {
+      var off = main.disabled || main.getAttribute('aria-disabled') === 'true';
+      bar.hidden = visible || !main.offsetParent;   // 버튼이 숨은 화면(빈 장바구니 등)에서는 안 띄움
+      bar.querySelector('[data-paybar-go]').classList.toggle('is-disabled', off);
+      document.body.style.paddingBottom = visible ? '' : bar.offsetHeight + 'px';
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; sync(); }).observe(main);
+    }
+    new MutationObserver(sync).observe(main, { attributes: true, attributeFilter: ['disabled', 'aria-disabled'] });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paybar); else paybar();
 
   // ------------------------------------------------------------ /cart/ 화면
   function cartPage() {
@@ -105,6 +136,7 @@
       var items = read();
       emptyEl.hidden = items.length > 0;
       root.querySelector('[data-summary]').hidden = !items.length;
+      root.classList.toggle('is-empty', !items.length);   // 빈 장바구니: 오른쪽 결제 상자 숨기고 가운데로
       if (!items.length) { linesEl.innerHTML = ''; return; }
       var my = ++seq;
       window.LatzAuth.api('/orders/quote', { body: { items: items } }).then(function (q) {

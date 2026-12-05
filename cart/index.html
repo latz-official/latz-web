@@ -43,12 +43,17 @@
     <div class="wrap acct-box">
       <p class="kicker" lang="en">Cart</p>
       <h1 class="acct-title">장바구니</h1>
+      <ol class="steps" aria-label="주문 단계"><li class="is-cur" aria-current="step">장바구니</li><li class="">주문서</li><li class="">주문 완료</li></ol>
       
       <p class="acct-msg" role="status" aria-live="polite" hidden></p>
 
       <div class="ord-cols" data-cart>
         <div>
           <div class="card">
+            <div class="ship-bar" data-ship-bar hidden>
+              <p data-ship-bar-text></p>
+              <div class="bar" aria-hidden="true"><i data-ship-bar-fill></i></div>
+            </div>
             <h2>담은 상품</h2>
             <ul class="lines" data-lines></ul>
             <div class="empty" data-empty hidden>
@@ -76,6 +81,11 @@
     </div>
   </section>
 </main>
+<div class="paybar" data-paybar hidden>
+  <div class="paybar-sum"><small>결제 예정 금액</small><b data-paybar-total>-</b></div>
+  <button type="button" class="btn btn-buy" data-paybar-go>주문하기</button>
+</div>
+
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-cols">

@@ -62,12 +62,13 @@ HEAD = """<!doctype html>
     <div class="wrap acct-box">
       <p class="kicker" lang="en">{kicker}</p>
       <h1 class="acct-title">{h1}</h1>
-      {lead}
+      {steps}{lead}
       <p class="acct-msg" role="status" aria-live="polite" hidden></p>
 {body}
     </div>
   </section>
 </main>
+{paybar}
 {footer}
 </body>
 </html>
@@ -91,6 +92,10 @@ CART_BODY = """
       <div class="ord-cols" data-cart>
         <div>
           <div class="card">
+            <div class="ship-bar" data-ship-bar hidden>
+              <p data-ship-bar-text></p>
+              <div class="bar" aria-hidden="true"><i data-ship-bar-fill></i></div>
+            </div>
             <h2>담은 상품</h2>
             <ul class="lines" data-lines></ul>
             <div class="empty" data-empty hidden>
@@ -267,17 +272,46 @@ LOOKUP_BODY = """
       <p class="acct-links"><a href="/shop/">쇼핑 계속하기</a></p>"""
 
 PAGES = [
-    {"path": "cart", "page": "cart", "title": "장바구니", "kicker": "Cart", "h1": "장바구니", "lead": "", "body": CART_BODY, "wide": True},
-    {"path": "checkout", "page": "checkout", "title": "주문서", "kicker": "Checkout", "h1": "주문서", "lead": "", "body": CHECKOUT_BODY, "wide": True},
-    {"path": "order/complete", "page": "complete", "title": "주문 완료", "kicker": "Order", "h1": "주문 확인", "lead": "", "body": COMPLETE_BODY},
+    {"path": "cart", "page": "cart", "title": "장바구니", "kicker": "Cart", "h1": "장바구니", "lead": "", "body": CART_BODY, "wide": True,
+     "step": 1, "paybar": "주문하기"},
+    {"path": "checkout", "page": "checkout", "title": "주문서", "kicker": "Checkout", "h1": "주문서", "lead": "", "body": CHECKOUT_BODY, "wide": True,
+     "step": 2, "paybar": "결제하기"},
+    {"path": "order/complete", "page": "complete", "title": "주문 완료", "kicker": "Order", "h1": "주문 확인", "lead": "", "body": COMPLETE_BODY,
+     "step": 3},
     {"path": "order/lookup", "page": "lookup", "title": "주문 조회", "kicker": "Order", "h1": "주문 조회",
      "lead": '<p class="acct-lead">비회원 주문은 주문번호와 주문할 때 적은 휴대전화번호로 조회합니다.</p>', "body": LOOKUP_BODY},
 ]
 
 
+STEP_NAMES = ["장바구니", "주문서", "주문 완료"]
+
+
+def steps_html(n):
+    """장바구니 › 주문서 › 주문 완료 (지금 단계 굵게)"""
+    if not n:
+        return ""
+    items = []
+    for i, name in enumerate(STEP_NAMES, 1):
+        cur = ' aria-current="step"' if i == n else ""
+        cls = "is-cur" if i == n else ("is-done" if i < n else "")
+        items.append(f'<li class="{cls}"{cur}>{name}</li>')
+    return '<ol class="steps" aria-label="주문 단계">' + "".join(items) + "</ol>\n      "
+
+
+def paybar_html(label):
+    """모바일 아래 고정 막대: 합계 + 버튼 (화면의 원래 버튼이 보이면 숨김, cart.js)"""
+    if not label:
+        return ""
+    return ('<div class="paybar" data-paybar hidden>\n'
+            '  <div class="paybar-sum"><small>결제 예정 금액</small><b data-paybar-total>-</b></div>\n'
+            f'  <button type="button" class="btn btn-buy" data-paybar-go>{label}</button>\n'
+            '</div>\n')
+
+
 def build(p):
     page = HEAD.format(title=p["title"], page=p["page"], kicker=p["kicker"], h1=p["h1"], lead=p["lead"], body=p["body"],
-                       footer=footer, extra_class=" ord-wide" if p.get("wide") else "")
+                       footer=footer, extra_class=" ord-wide" if p.get("wide") else "",
+                       steps=steps_html(p.get("step")), paybar=paybar_html(p.get("paybar")))
     out = ROOT / p["path"] / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page)
