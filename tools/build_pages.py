@@ -28,6 +28,7 @@ HEAD = """<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta name="naver-site-verification" content="930e67c0c3239ff1716b6a2fcbe53521c4e4f461" />
 <script>document.documentElement.className+=" js"</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- 골격 단계: 공개 전까지 검색 노출 차단 -->
