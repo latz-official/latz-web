@@ -815,3 +815,8 @@ h1, h2, h3, .display, .h2, .serif { font-family: var(--head); }
   .pb-msg, .pb-item { font-size: 14px; }
   .pb-item::after { margin: 0 36px; }
 }
+
+/* 261205-38 혜택 띠가 두껍다고 해서 52→44px(모바일 40px), 글씨 15px. 속도는 band.js에서 초당 40px */
+.promo-band { height: 44px; }
+.pb-msg, .pb-item { font-size: 15px; }
+@media (max-width: 760px) { .promo-band { height: 40px; } .pb-msg, .pb-item { font-size: 14px; } }

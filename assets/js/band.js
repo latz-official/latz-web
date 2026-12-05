@@ -34,6 +34,6 @@
     });
   }
   track.appendChild(first.cloneNode(true));
-  // 속도: 초당 약 70px
-  track.style.animationDuration = Math.round(first.offsetWidth / 70) + 's';
+  // 속도: 초당 약 40px (70px은 빠르다고 함)
+  track.style.animationDuration = Math.round(first.offsetWidth / 40) + 's';
 })();
