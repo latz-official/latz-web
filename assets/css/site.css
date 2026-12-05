@@ -770,3 +770,15 @@ h1, h2, h3, .display, .h2, .serif { font-family: var(--head); }
 .press-meta { display: block; font-size: 13.5px; color: #8a7f84; margin-bottom: 4px; }
 .press-title { display: block; font-weight: 700; color: var(--head-c); font-size: 17px; line-height: 1.5; }
 .press-list a:hover .press-title { color: var(--accent); }
+
+/* 261205-34 헤더: Athletic처럼 화면 양쪽 끝까지, 메뉴 글씨도 Athletic과 같게 (Barlow Condensed 900, 18px, 자간 2px, 대문자)
+   글씨체는 4개로 제한: 영문 제목·메뉴·버튼 Barlow Condensed / 영문 본문 Barlow / 한글 제목 나눔스퀘어 네오 / 한글 본문 Pretendard.
+   Figtree(쓰지 않는 마지막 배너용)는 뺌 */
+.hd-row { max-width: none; padding: 0 clamp(16px, 3.2vw, 48px); height: 68px; }
+.hd-left, .hd-right { font-family: "Barlow Condensed", sans-serif; font-size: 18px; font-weight: 900; letter-spacing: 2px; gap: clamp(20px, 2.6vw, 40px); }
+.hd-right .btn-sm { font-weight: 900; letter-spacing: 2px; }
+.final-left, .final-right, .final-right h2 { font-family: var(--sans); }
+@media (max-width: 760px) {
+  .hd-row { height: 56px; }
+  .hd-left, .hd-right { font-size: 15px; letter-spacing: 1.5px; gap: 14px; }
+}

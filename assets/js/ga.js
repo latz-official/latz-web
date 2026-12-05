@@ -14,7 +14,7 @@
   gtag('js', new Date());
   gtag('config', ID);
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="/go/buy"], a[href*="/shop/?from="]');
+    var a = e.target.closest && e.target.closest('a[href*="/go/buy"], a[href*="/shop/"][href*="from="]');
     if (!a) return;
     var href = a.getAttribute('href') || '';
     var m = /[?&]from=([\w-]+)/.exec(href);
