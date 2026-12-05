@@ -100,22 +100,49 @@
     });
   }
 
-  function wireSocial() {
-    var any = false;
-    $$('[data-provider]').forEach(function (b) {
-      var p = b.getAttribute('data-provider');
-      if (!C.AUTH_PROVIDERS || !C.AUTH_PROVIDERS[p]) return;
-      b.hidden = false; any = true;
-      b.addEventListener('click', function () {
-        msg('');
-        // 네이버는 Supabase 커스텀 OIDC 공급자 (이름은 대시보드 설정과 같게: 설계 부록 B-3 에서 확인)
-        var provider = p === 'naver' ? (C.NAVER_PROVIDER_ID || 'custom:naver') : p;
-        A.getClient().then(function (client) {
-          return client.auth.signInWithOAuth({ provider: provider, options: { redirectTo: callbackUrl() } });
-        }).then(function (r) { if (r && r.error) msg(authErrorText(r.error), 'error'); }, function (e) { msg(authErrorText(e), 'error'); });
+  // 공급자 이름 → Supabase 에서 부르는 이름. 네이버는 커스텀 OIDC 공급자(대시보드에서 만든 식별자와 같아야 함)
+  function providerId(p) { return p === 'naver' ? (C.NAVER_PROVIDER_ID || 'custom:naver') : p; }
+  var PROVIDER_LABEL = { kakao: '카카오', naver: '네이버', google: 'Google', email: '이메일' };
+
+  /** 버튼 보이기: AUTH_PROVIDERS 값이 true 면 항상, 'auto' 면 Supabase 에서 켜져 있을 때만 (/auth/v1/settings) */
+  function enabledProviders() {
+    var want = C.AUTH_PROVIDERS || {};
+    var auto = Object.keys(want).filter(function (k) { return want[k] === 'auto'; });
+    if (!auto.length) return Promise.resolve(want);
+    return fetch(C.SUPABASE_URL + '/auth/v1/settings', { headers: { apikey: C.SUPABASE_PUBLISHABLE_KEY } })
+      .then(function (r) { return r.ok ? r.json() : {}; }, function () { return {}; })
+      .then(function (st) {
+        var ext = (st && st.external) || {}, out = {};
+        Object.keys(want).forEach(function (k) {
+          out[k] = want[k] === true || (want[k] === 'auto' && !!(ext[k] || ext[providerId(k)]));
+        });
+        return out;
       });
+  }
+
+  function wireSocial() {
+    return enabledProviders().then(function (on) {
+      var any = false;
+      $$('[data-provider]').forEach(function (b) {
+        var p = b.getAttribute('data-provider');
+        if (!on[p]) return;
+        b.hidden = false; any = true;
+        b.addEventListener('click', function () {
+          msg('');
+          A.getClient().then(function (client) {
+            return client.auth.signInWithOAuth({ provider: providerId(p), options: { redirectTo: callbackUrl() } });
+          }).then(function (r) { if (r && r.error) msg(authErrorText(r.error), 'error'); }, function (e) { msg(authErrorText(e), 'error'); });
+        });
+      });
+      var or = $('[data-or]'); if (or) or.hidden = !any;
     });
-    var or = $('[data-or]'); if (or) or.hidden = !any;
+  }
+
+  /** 소셜 회원은 이메일이 없을 수 있음 → "카카오로 로그인한 회원" 처럼 보여 줌 */
+  function loginLabel(user) {
+    var p = (user.app_metadata && user.app_metadata.provider) || 'email';
+    p = String(p).replace(/^custom:/, '');
+    return user.email || ((PROVIDER_LABEL[p] || p) + '로 로그인한 회원');
   }
 
   $$('[data-keep-next]').forEach(function (a) { if (new URLSearchParams(location.search).get('next')) a.href = withNext(a.getAttribute('href')); });
@@ -252,7 +279,7 @@
 
   H.account = function () {
     requireMember().then(function (m) {
-      var name = (m.profile && m.profile.display_name) || m.session.user.email || '회원';
+      var name = (m.profile && m.profile.display_name) || loginLabel(m.session.user);
       $('[data-hello]').textContent = name + '님, 반갑습니다.';
     });
   };
@@ -262,7 +289,7 @@
     var current = {};
     requireMember().then(function (m) {
       var client = m.client, uid = m.session.user.id;
-      pf.login_email.value = m.session.user.email || '';
+      pf.login_email.value = loginLabel(m.session.user);
       pf.display_name.value = (m.profile && m.profile.display_name) || '';
       pf.phone.value = (m.profile && m.profile.phone) || '';
 

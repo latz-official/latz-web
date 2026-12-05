@@ -17,8 +17,10 @@
     // 로그인·가입 화면 공개 여부. 운영 주소(latz.co.kr)에서는 원격 DB 적용·환경변수 입력·대표 결정 뒤 true 로.
     // 미리보기(*.vercel.app)·로컬에서는 시험할 수 있게 켜 둔다
     ACCOUNTS_ENABLED: !/^(www\.)?latz\.co\.kr$/.test(location.hostname),
-    // 로그인 방법별 켜기. 카카오·구글·네이버는 Supabase 대시보드에 각 앱 키를 넣은 뒤 true (설계 5-1, D28)
-    AUTH_PROVIDERS: { email: true, kakao: false, naver: false, google: false },
+    // 로그인 방법별 켜기 (설계 5-1, D28). 'auto' = Supabase 대시보드에서 그 공급자를 켜면 버튼이 저절로 보임
+    // 네이버는 커스텀 OIDC 공급자 식별자 NAVER_PROVIDER_ID 와 같은 이름으로 대시보드에 만든다
+    AUTH_PROVIDERS: { email: true, kakao: 'auto', naver: 'auto', google: 'auto' },
+    NAVER_PROVIDER_ID: 'custom:naver',
 
     SUPABASE_URL: 'https://grffukkiktmidxyqcbwn.supabase.co',          // 서울 ap-northeast-2
     SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_4pBYY1HUSw8v9f9VrYFkVg_OL6xVVLI',
@@ -36,6 +38,15 @@
     // api/_lib/policy.js 와 반드시 같아야 함. 시행일이 정해지면 'terms-2027-01-01' 처럼
     POLICY_VERSIONS: { terms: 'terms-draft-261206', privacy: 'privacy-draft-261206', marketing: 'marketing-draft-261206' }
   };
+
+  // 운영 주소 시험용: https://latz.co.kr/login/?accounts_preview=1 로 한 번 열면 이 브라우저에서만 회원 화면이 켜진다
+  // (?accounts_preview=0 으로 끔). 화면 표시만 바꾸는 스위치이고, 권한은 서버·DB(RLS)가 따로 막는다
+  try {
+    var ap = new URLSearchParams(location.search).get('accounts_preview');
+    if (ap === '1') localStorage.setItem('latz_accounts_preview', '1');
+    if (ap === '0') localStorage.removeItem('latz_accounts_preview');
+    if (localStorage.getItem('latz_accounts_preview') === '1') C.ACCOUNTS_ENABLED = true;
+  } catch (e) { /* 무시 */ }
 
   // 로컬 개발: http://localhost:3000/?dev_supabase=local 로 열면 로컬 Supabase(supabase start)를 쓴다.
   // localhost 에서만 동작. 값은 개발 서버(scripts/dev-server.mjs)가 알려 주는 로컬 공개 값
