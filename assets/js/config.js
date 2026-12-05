@@ -19,7 +19,7 @@
     ACCOUNTS_ENABLED: !/^(www\.)?latz\.co\.kr$/.test(location.hostname),
     // 로그인 방법별 켜기 (설계 5-1, D28). 'auto' = Supabase 대시보드에서 그 공급자를 켜면 버튼이 저절로 보임
     // 네이버는 커스텀 OIDC 공급자 식별자 NAVER_PROVIDER_ID 와 같은 이름으로 대시보드에 만든다
-    AUTH_PROVIDERS: { email: true, kakao: 'auto', naver: 'auto', google: 'auto' },
+    AUTH_PROVIDERS: { email: true, kakao: 'auto', naver: true, google: 'auto' }, // 네이버는 커스텀 공급자라 /auth/v1/settings 에 안 나와서 true 로 고정
     NAVER_PROVIDER_ID: 'custom:naver',
 
     SUPABASE_URL: 'https://grffukkiktmidxyqcbwn.supabase.co',          // 서울 ap-northeast-2
