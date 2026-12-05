@@ -1,0 +1,53 @@
+# gitleaks 설정: 기본 규칙 전부 + LATZ 전용 규칙. 공개해도 되는 값만 허용 목록에 둔다.
+title = "latz-web gitleaks"
+
+[extend]
+useDefault = true
+
+# --- LATZ 전용: 서버 전용 비밀 값 ---
+[[rules]]
+id = "supabase-secret-key"
+description = "Supabase secret key (sb_secret_…) — 서버 전용, RLS 우회"
+regex = '''sb_secret_[A-Za-z0-9_-]{16,}'''
+keywords = ["sb_secret_"]
+
+[[rules]]
+id = "supabase-service-role-jwt"
+description = "Supabase legacy service_role JWT"
+regex = '''eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]*cm9sZSI6InNlcnZpY2Vfcm9sZS[A-Za-z0-9_-]*\.[A-Za-z0-9_-]{10,}'''
+keywords = ["eyJ"]
+
+[[rules]]
+id = "portone-secret-assignment"
+description = "포트원 API/웹훅 Secret 이 코드에 값으로 들어감"
+regex = '''(?i)PORTONE_(?:API|WEBHOOK)_SECRET[ \t]*[:=][ \t]*['"]?[A-Za-z0-9+/=_-]{20,}'''
+keywords = ["portone_api_secret", "portone_webhook_secret"]
+
+[[rules]]
+id = "standard-webhook-secret"
+description = "웹훅 서명 비밀 (whsec_…)"
+regex = '''whsec_[A-Za-z0-9+/=]{20,}'''
+keywords = ["whsec_"]
+
+[[rules]]
+id = "postgres-url-with-password"
+description = "비밀번호가 들어간 Postgres 접속 주소"
+regex = '''postgres(?:ql)?://[^:\s/]+:[^@\s]{6,}@[^\s'"]+'''
+keywords = ["postgres://", "postgresql://"]
+  [rules.allowlist]
+  # supabase CLI 로컬 기본값(로컬 Docker 전용, 외부 접속 불가)
+  regexes = ['''postgres(?:ql)?://postgres:postgres@(127\.0\.0\.1|localhost)''']
+
+# --- 공개 값: 공개 저장소에 들어가도 되는 것 (설계 1-2) ---
+[allowlist]
+description = "공개 값과 잠금 파일"
+regexes = [
+  '''sb_publishable_[A-Za-z0-9_-]+''',
+  '''store-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}''',
+  '''channel-key-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}''',
+  '''sha384-[A-Za-z0-9+/=]{64}''',
+]
+paths = [
+  '''package-lock\.json''',
+  '''node_modules/''',
+]

@@ -5,7 +5,7 @@
 
 # 비밀값: 절대 커밋하지 않음 (키는 호스팅 서비스 환경변수에만)
 .env
-.env.*
+.env*
 !.env.example
 *.pem
 *.key
@@ -20,3 +20,8 @@
 node_modules/
 dist/
 *.log
+
+# Supabase CLI 로컬 상태 (supabase start)
+supabase/.temp/
+supabase/.branches/
+supabase/.env

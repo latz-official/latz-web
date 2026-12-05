@@ -1,0 +1,6 @@
+# 배포 파일에서 뺄 것 (저장소에는 있음). DB 구조·점검 스크립트·CI 설정은 사이트로 서비스하지 않는다
+supabase/
+.github/
+.gitleaks.toml
+.env.example
+tests/
