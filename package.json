@@ -6,7 +6,7 @@
     "node": "22.x"
   },
   "scripts": {
-    "check": "node --check api/_lib/*.js api/*.js",
+    "check": "for f in api/_lib/*.js api/*.js api/account/*.js scripts/*.mjs assets/js/*.js; do node --check $f || exit 1; done",
     "test:rls": "supabase test db"
   },
   "dependencies": {

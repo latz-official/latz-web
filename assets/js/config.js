@@ -14,7 +14,11 @@
     API_BASE: '/api',
 
     CHECKOUT_MODE: 'smartstore',      // 'smartstore' | 'own'
-    ACCOUNTS_ENABLED: false,          // 로그인·가입 화면 공개 여부
+    // 로그인·가입 화면 공개 여부. 운영 주소(latz.co.kr)에서는 원격 DB 적용·환경변수 입력·대표 결정 뒤 true 로.
+    // 미리보기(*.vercel.app)·로컬에서는 시험할 수 있게 켜 둔다
+    ACCOUNTS_ENABLED: !/^(www\.)?latz\.co\.kr$/.test(location.hostname),
+    // 로그인 방법별 켜기. 카카오·구글·네이버는 Supabase 대시보드에 각 앱 키를 넣은 뒤 true (설계 5-1, D28)
+    AUTH_PROVIDERS: { email: true, kakao: false, naver: false, google: false },
 
     SUPABASE_URL: 'https://grffukkiktmidxyqcbwn.supabase.co',          // 서울 ap-northeast-2
     SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_4pBYY1HUSw8v9f9VrYFkVg_OL6xVVLI',
@@ -29,8 +33,24 @@
     },
 
     // 화면 문구·버전 (동의 기록에 같이 저장)
-    POLICY_VERSIONS: { terms: '', privacy: '', purchase: '' }     // ⓓ 시행일 확정 뒤 채움 (예: 'terms-2027-01-01')
+    // api/_lib/policy.js 와 반드시 같아야 함. 시행일이 정해지면 'terms-2027-01-01' 처럼
+    POLICY_VERSIONS: { terms: 'terms-draft-261206', privacy: 'privacy-draft-261206', marketing: 'marketing-draft-261206' }
   };
+
+  // 로컬 개발: http://localhost:3000/?dev_supabase=local 로 열면 로컬 Supabase(supabase start)를 쓴다.
+  // localhost 에서만 동작. 값은 개발 서버(scripts/dev-server.mjs)가 알려 주는 로컬 공개 값
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+    try {
+      var q = new URLSearchParams(location.search).get('dev_supabase');
+      if (q === 'off') sessionStorage.removeItem('latz_dev_supabase');
+      if (q === 'local') {
+        var x = new XMLHttpRequest(); x.open('GET', '/__dev/supabase', false); x.send();
+        var d = JSON.parse(x.responseText); if (d.url && d.key) sessionStorage.setItem('latz_dev_supabase', JSON.stringify(d));
+      }
+      var dev = JSON.parse(sessionStorage.getItem('latz_dev_supabase') || 'null');
+      if (dev && /^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(dev.url)) { C.SUPABASE_URL = dev.url; C.SUPABASE_PUBLISHABLE_KEY = dev.key; C.DEV_SUPABASE = true; }
+    } catch (e) { /* 무시 */ }
+  }
 
   /** 구매하기 버튼이 갈 곳. from = GA·NT 꼬리표용 위치 이름, sku·qty 는 자사 결제일 때만 씀 */
   C.checkoutHref = function (o) {

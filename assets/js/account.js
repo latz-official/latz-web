@@ -1,0 +1,334 @@
+/* 261206 회원 화면 동작 (묶음 ⓐ). <body data-page="…"> 로 화면을 고른다.
+   로그인·가입은 Supabase Auth(supabase-js), 필수 동의 기록·탈퇴는 서버 함수(/api/account/*)가 한다.
+   회원정보 수정·선택 동의 켜고 끄기는 RLS 가 허락한 범위(본인 줄, 정해진 칸)에서 브라우저가 직접 한다. */
+(function () {
+  var C = window.LATZ_CONFIG, A = window.LatzAuth;
+  var page = document.body.getAttribute('data-page');
+  if (!C || !A || !page) return;
+  var PENDING_KEY = 'latz_pending_consents';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  // ------------------------------------------------------------ 공통
+  function msg(text, kind) {
+    var el = $('.acct-msg'); if (!el) return;
+    el.textContent = text || ''; el.hidden = !text;
+    el.className = 'acct-msg' + (kind ? ' is-' + kind : '');
+    if (text) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function busy(form, on) { $$('button[type=submit]', form).forEach(function (b) { b.disabled = !!on; }); }
+
+  /** ?next= 는 우리 사이트 안 경로만 (열린 리디렉트 방지) */
+  function nextPath(fallback) {
+    var n = new URLSearchParams(location.search).get('next') || '';
+    if (/^\/(?!\/)[^\s\\]*$/.test(n) && !/^\/(login|signup|auth\/callback)\//.test(n)) return n;
+    return fallback || '/account/';
+  }
+  function withNext(path) { return path + (path.indexOf('?') >= 0 ? '&' : '?') + 'next=' + encodeURIComponent(nextPath()); }
+  function go(path) { location.replace(path); }
+  function callbackUrl() { return location.origin + withNext('/auth/callback/'); }
+
+  function pwOk(p) { return typeof p === 'string' && p.length >= 8 && p.length <= 72 && /[A-Za-z]/.test(p) && /[0-9]/.test(p); }
+  function emailOk(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) && e.length <= 254; }
+
+  function authErrorText(e) {
+    var m = (e && (e.code || e.message)) || '';
+    if (/invalid_credentials|Invalid login credentials/i.test(m)) return '이메일 또는 비밀번호가 맞지 않습니다.';
+    if (/email_not_confirmed|Email not confirmed/i.test(m)) return '이메일 확인이 아직 안 됐습니다. 받은 메일의 링크를 눌러 주세요.';
+    if (/weak_password|Password should/i.test(m)) return '비밀번호가 너무 약합니다. 8자 이상, 영문과 숫자를 섞어 주세요.';
+    if (/over_email_send_rate_limit|rate limit|too many/i.test(m)) return '요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.';
+    if (/same_password|should be different/i.test(m)) return '이전과 다른 비밀번호를 입력해 주세요.';
+    if (/user_already_exists|already registered/i.test(m)) return '이미 가입된 이메일입니다. 로그인해 주세요.';
+    return (e && e.status === 0) || /fetch|network/i.test(m) ? '연결이 원활하지 않습니다. 잠시 후 다시 시도해 주세요.' : '처리하지 못했습니다. 잠시 후 다시 시도해 주세요.';
+  }
+
+  function readConsents(form) {
+    var box = $('[data-consents]', form) || form;
+    var v = function (n) { var i = $('input[name="' + n + '"]', box); return !!(i && i.checked); };
+    return { age_19: v('age_19'), terms: v('terms'), privacy_notice: v('privacy_notice'),
+             marketing_use: v('marketing_use'), ad_email: v('ad_email'), ad_kakao: v('ad_kakao') };
+  }
+  function wireConsents(form) {
+    var box = $('[data-consents]', form); if (!box) return;
+    var all = $('[data-all]', box);
+    var items = $$('input[type=checkbox]:not([data-all])', box);
+    all.addEventListener('change', function () { items.forEach(function (i) { i.checked = all.checked; }); });
+    items.forEach(function (i) { i.addEventListener('change', function () { all.checked = items.every(function (x) { return x.checked; }); }); });
+  }
+  function requiredOk(c) { return c.age_19 && c.terms && c.privacy_notice; }
+
+  function completeSignup(consents) {
+    return A.api('/account/complete-signup', {
+      auth: 'required',
+      body: { consents: consents, versions: { terms: C.POLICY_VERSIONS.terms, privacy: C.POLICY_VERSIONS.privacy, marketing: C.POLICY_VERSIONS.marketing } }
+    });
+  }
+
+  function getProfile(client, userId) {
+    return client.from('profiles').select('display_name,email,phone,signup_completed_at').eq('user_id', userId).maybeSingle()
+      .then(function (r) { if (r.error) throw r.error; return r.data; });
+  }
+
+  /** 로그인 직후: 가입 미완료면 (저장해 둔 동의가 있으면 바로 기록, 없으면 동의 화면) */
+  function afterLogin(session) {
+    return A.getClient().then(function (client) {
+      return getProfile(client, session.user.id).then(function (p) {
+        if (p && p.signup_completed_at) { go(nextPath()); return; }
+        var pending = null;
+        try { pending = JSON.parse(localStorage.getItem(PENDING_KEY) || 'null'); } catch (e) { pending = null; }
+        var fresh = pending && pending.email && session.user.email && pending.email.toLowerCase() === session.user.email.toLowerCase()
+          && Date.now() - pending.at < 7 * 864e5 && requiredOk(pending.consents || {});
+        if (!fresh) { go(withNext('/account/welcome/')); return; }
+        return completeSignup(pending.consents).then(function () {
+          try { localStorage.removeItem(PENDING_KEY); } catch (e) {}
+          go(nextPath());
+        }, function () { go(withNext('/account/welcome/')); });
+      });
+    });
+  }
+
+  /** 로그인 + 가입 완료가 필요한 화면 */
+  function requireMember() {
+    return A.getSession().then(function (s) {
+      if (!s) { go(C.loginHref(location.pathname + location.search)); return new Promise(function () {}); }
+      return A.getClient().then(function (client) {
+        return getProfile(client, s.user.id).then(function (p) {
+          if (!p || !p.signup_completed_at) { go('/account/welcome/?next=' + encodeURIComponent(location.pathname)); return new Promise(function () {}); }
+          return { session: s, client: client, profile: p };
+        });
+      });
+    });
+  }
+
+  function wireSocial() {
+    var any = false;
+    $$('[data-provider]').forEach(function (b) {
+      var p = b.getAttribute('data-provider');
+      if (!C.AUTH_PROVIDERS || !C.AUTH_PROVIDERS[p]) return;
+      b.hidden = false; any = true;
+      b.addEventListener('click', function () {
+        msg('');
+        // 네이버는 Supabase 커스텀 OIDC 공급자 (이름은 대시보드 설정과 같게: 설계 부록 B-3 에서 확인)
+        var provider = p === 'naver' ? (C.NAVER_PROVIDER_ID || 'custom:naver') : p;
+        A.getClient().then(function (client) {
+          return client.auth.signInWithOAuth({ provider: provider, options: { redirectTo: callbackUrl() } });
+        }).then(function (r) { if (r && r.error) msg(authErrorText(r.error), 'error'); }, function (e) { msg(authErrorText(e), 'error'); });
+      });
+    });
+    var or = $('[data-or]'); if (or) or.hidden = !any;
+  }
+
+  $$('[data-keep-next]').forEach(function (a) { if (new URLSearchParams(location.search).get('next')) a.href = withNext(a.getAttribute('href')); });
+  $$('[data-signout]').forEach(function (b) { b.addEventListener('click', function () { A.signOut().then(function () { go('/'); }); }); });
+
+  if (!C.ACCOUNTS_ENABLED && page !== 'callback') {
+    msg('회원 서비스는 준비 중입니다. 지금은 회원가입 없이 구매하실 수 있습니다.');
+    $$('form, [data-social]').forEach(function (f) { f.hidden = true; });
+    return;
+  }
+
+  // ------------------------------------------------------------ 화면별
+  var H = {};
+
+  H.login = function () {
+    wireSocial();
+    A.getSession().then(function (s) { if (s) afterLogin(s); });
+    var f = $('[data-form=login]');
+    f.addEventListener('submit', function (e) {
+      e.preventDefault(); msg('');
+      var email = f.email.value.trim(), pw = f.password.value;
+      if (!emailOk(email) || !pw) { msg('이메일과 비밀번호를 입력해 주세요.', 'error'); return; }
+      busy(f, true);
+      A.getClient().then(function (client) { return client.auth.signInWithPassword({ email: email, password: pw }); })
+        .then(function (r) {
+          if (r.error) throw r.error;
+          return afterLogin(r.data.session);
+        })
+        .catch(function (err) { msg(authErrorText(err), 'error'); busy(f, false); });
+    });
+  };
+
+  H.signup = function () {
+    wireSocial();
+    var f = $('[data-form=signup]');
+    wireConsents(f);
+    f.addEventListener('submit', function (e) {
+      e.preventDefault(); msg('');
+      var email = f.email.value.trim(), pw = f.password.value, pw2 = f.password2.value;
+      var c = readConsents(f);
+      if (!emailOk(email)) { msg('이메일 주소를 확인해 주세요.', 'error'); f.email.focus(); return; }
+      if (!pwOk(pw)) { msg('비밀번호는 8자 이상, 영문과 숫자를 섞어 주세요.', 'error'); f.password.focus(); return; }
+      if (pw !== pw2) { msg('비밀번호 확인이 맞지 않습니다.', 'error'); f.password2.focus(); return; }
+      if (!requiredOk(c)) { msg('필수 항목에 모두 동의해 주세요.', 'error'); return; }
+      busy(f, true);
+      // 메일 확인 뒤 콜백에서 바로 기록할 수 있게 동의 내용을 이 브라우저에 잠시 둔다 (서버가 다시 검증)
+      try { localStorage.setItem(PENDING_KEY, JSON.stringify({ email: email, consents: c, at: Date.now() })); } catch (e2) {}
+      A.getClient().then(function (client) {
+        return client.auth.signUp({ email: email, password: pw, options: { emailRedirectTo: callbackUrl() } });
+      }).then(function (r) {
+        if (r.error) throw r.error;
+        if (r.data && r.data.session) return afterLogin(r.data.session);   // 메일 확인을 끈 환경
+        f.hidden = true; $$('[data-social],[data-or]').forEach(function (x) { x.hidden = true; });
+        var d = $('[data-done]'); $('[data-email]', d).textContent = email; d.hidden = false;
+      }).catch(function (err) { msg(authErrorText(err), 'error'); busy(f, false); });
+    });
+  };
+
+  H.callback = function () {
+    var q = new URLSearchParams(location.search + '&' + location.hash.replace(/^#/, ''));
+    if (q.get('error_description') || q.get('error')) {
+      msg('로그인하지 못했습니다. 링크가 만료됐을 수 있습니다. 다시 시도해 주세요.', 'error');
+      return;
+    }
+    A.getClient().then(function (client) { return client.auth.getSession(); }).then(function (r) {
+      var s = r && r.data && r.data.session;
+      if (!s) { msg('로그인 정보를 확인하지 못했습니다. 다시 로그인해 주세요.', 'error'); setTimeout(function () { go(withNext('/login/')); }, 1800); return; }
+      return afterLogin(s);
+    }).catch(function () { msg('로그인 정보를 확인하지 못했습니다. 다시 로그인해 주세요.', 'error'); });
+  };
+
+  H.welcome = function () {
+    var f = $('[data-form=welcome]');
+    wireConsents(f);
+    A.getSession().then(function (s) {
+      if (!s) { go(withNext('/login/')); return; }
+      A.getClient().then(function (client) { return getProfile(client, s.user.id); })
+        .then(function (p) { if (p && p.signup_completed_at) go(nextPath()); });
+    });
+    f.addEventListener('submit', function (e) {
+      e.preventDefault(); msg('');
+      var c = readConsents(f);
+      if (!requiredOk(c)) { msg('필수 항목에 모두 동의해 주세요.', 'error'); return; }
+      busy(f, true);
+      completeSignup(c).then(function (r) {
+        try { localStorage.removeItem(PENDING_KEY); } catch (e2) {}
+        if (r && r.coupon) msg('가입이 끝났습니다. ' + r.coupon.name + '이 쿠폰함에 들어갔습니다.', 'ok');
+        setTimeout(function () { go(nextPath()); }, r && r.coupon ? 1500 : 0);
+      }, function (err) { msg(err.message || '처리하지 못했습니다.', 'error'); busy(f, false); });
+    });
+  };
+
+  H.reset = function () {
+    var req = $('[data-form=reset-request]'), set = $('[data-form=reset-set]');
+    var recovering = new URLSearchParams(location.search).get('mode') === 'set';
+    function showSet() { req.hidden = true; set.hidden = false; }
+    if (recovering) {
+      A.getClient().then(function (client) {
+        client.auth.onAuthStateChange(function (ev) { if (ev === 'PASSWORD_RECOVERY') showSet(); });
+        return client.auth.getSession();
+      }).then(function (r) {
+        if (r && r.data && r.data.session) showSet();
+        else msg('링크가 만료됐습니다. 재설정 메일을 다시 받아 주세요.', 'error');
+      });
+    }
+    req.addEventListener('submit', function (e) {
+      e.preventDefault(); msg('');
+      var email = req.email.value.trim();
+      if (!emailOk(email)) { msg('이메일 주소를 확인해 주세요.', 'error'); return; }
+      busy(req, true);
+      A.getClient().then(function (client) {
+        return client.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/account/reset-password/?mode=set' });
+      }).then(function (r) {
+        if (r.error) throw r.error;
+        // 가입 여부를 알려 주지 않기 위해 항상 같은 문구
+        msg('입력하신 주소로 가입된 계정이 있으면 재설정 메일을 보냈습니다. 메일의 링크를 눌러 주세요.', 'ok');
+      }).catch(function (err) { msg(authErrorText(err), 'error'); }).then(function () { busy(req, false); });
+    });
+    set.addEventListener('submit', function (e) {
+      e.preventDefault(); msg('');
+      var pw = set.password.value;
+      if (!pwOk(pw)) { msg('비밀번호는 8자 이상, 영문과 숫자를 섞어 주세요.', 'error'); return; }
+      if (pw !== set.password2.value) { msg('비밀번호 확인이 맞지 않습니다.', 'error'); return; }
+      busy(set, true);
+      A.getClient().then(function (client) { return client.auth.updateUser({ password: pw }); })
+        .then(function (r) {
+          if (r.error) throw r.error;
+          set.hidden = true;
+          msg('비밀번호를 바꿨습니다.', 'ok');
+          setTimeout(function () { go('/account/'); }, 1200);
+        }).catch(function (err) { msg(authErrorText(err), 'error'); busy(set, false); });
+    });
+  };
+
+  H.account = function () {
+    requireMember().then(function (m) {
+      var name = (m.profile && m.profile.display_name) || m.session.user.email || '회원';
+      $('[data-hello]').textContent = name + '님, 반갑습니다.';
+    });
+  };
+
+  H.profile = function () {
+    var pf = $('[data-form=profile]'), mf = $('[data-form=marketing]');
+    var current = {};
+    requireMember().then(function (m) {
+      var client = m.client, uid = m.session.user.id;
+      pf.login_email.value = m.session.user.email || '';
+      pf.display_name.value = (m.profile && m.profile.display_name) || '';
+      pf.phone.value = (m.profile && m.profile.phone) || '';
+
+      client.from('current_consents').select('item,agreed,agreed_at').eq('user_id', uid).then(function (r) {
+        (r.data || []).forEach(function (row) { current[row.item] = row; var i = mf[row.item]; if (i) i.checked = !!row.agreed; });
+        var dates = ['ad_email', 'ad_kakao'].filter(function (k) { return current[k] && current[k].agreed; })
+          .map(function (k) { return (k === 'ad_email' ? '이메일' : '카카오톡') + ' ' + current[k].agreed_at.slice(0, 10) + ' 동의'; });
+        $('[data-consent-dates]').textContent = dates.length ? dates.join(' · ') + ' (2년마다 다시 확인합니다)' : '언제든지 켜고 끌 수 있습니다.';
+      });
+
+      client.from('adult_verifications').select('verified_at,valid_until').maybeSingle().then(function (r) {
+        var a = r.data, el = $('[data-adult]');
+        if (a && new Date(a.valid_until) > new Date()) el.textContent = '인증 완료 · ' + a.valid_until.slice(0, 10) + '까지 유효합니다.';
+        else el.textContent = '아직 없습니다. 첫 결제 직전에 휴대폰 본인인증으로 한 번 확인합니다(1년 유효).';
+      });
+
+      pf.addEventListener('submit', function (e) {
+        e.preventDefault(); msg('');
+        var name = pf.display_name.value.trim(), phone = pf.phone.value.replace(/\D/g, '');
+        if (phone && !/^01[0-9]{8,9}$/.test(phone)) { msg('휴대전화번호를 숫자만 입력해 주세요. 예: 01012345678', 'error'); return; }
+        busy(pf, true);
+        client.from('profiles').update({ display_name: name || null, phone: phone || null }).eq('user_id', uid)
+          .then(function (r) { if (r.error) throw r.error; msg('저장했습니다.', 'ok'); })
+          .catch(function () { msg('저장하지 못했습니다. 잠시 후 다시 시도해 주세요.', 'error'); })
+          .then(function () { busy(pf, false); });
+      });
+
+      mf.addEventListener('submit', function (e) {
+        e.preventDefault(); msg('');
+        var rows = ['marketing_use', 'ad_email', 'ad_kakao'].filter(function (k) {
+          return mf[k].checked !== !!(current[k] && current[k].agreed);
+        }).map(function (k) { return { item: k, version: C.POLICY_VERSIONS.marketing, agreed: mf[k].checked, source: 'account' }; });
+        if (!rows.length) { msg('바뀐 내용이 없습니다.'); return; }
+        busy(mf, true);
+        client.from('consents').insert(rows).then(function (r) {
+          if (r.error) throw r.error;
+          rows.forEach(function (x) { current[x.item] = { agreed: x.agreed, agreed_at: new Date().toISOString() }; });
+          msg('수신 동의를 저장했습니다. (' + new Date().toLocaleDateString('ko-KR') + ' 기준)', 'ok');
+        }).catch(function () { msg('저장하지 못했습니다. 잠시 후 다시 시도해 주세요.', 'error'); })
+          .then(function () { busy(mf, false); });
+      });
+    });
+  };
+
+  H['delete'] = function () {
+    var f = $('[data-form=delete]');
+    requireMember();
+    f.addEventListener('submit', function (e) {
+      e.preventDefault(); msg('');
+      if (!f.confirm.checked) { msg('안내를 확인하고 체크해 주세요.', 'error'); return; }
+      busy(f, true);
+      A.api('/account/delete', { auth: 'required', body: { confirm: true } }).then(function () {
+        return A.signOut().then(function () {
+          f.hidden = true; $('.acct-prose').hidden = true;
+          var back = $('.acct-links a'); if (back) { back.href = '/'; back.textContent = '홈으로'; }
+          msg('탈퇴가 끝났습니다. 그동안 라츠를 이용해 주셔서 감사합니다.', 'ok');
+        });
+      }, function (err) {
+        busy(f, false);
+        if (err.code === 'reauth_required') {
+          msg('보안을 위해 다시 로그인한 뒤 탈퇴해 주세요. 잠시 후 로그인 화면으로 이동합니다.', 'error');
+          setTimeout(function () { A.signOut().then(function () { go('/login/?next=' + encodeURIComponent('/account/delete/')); }); }, 2000);
+        } else msg(err.message || '처리하지 못했습니다.', 'error');
+      });
+    });
+  };
+
+  if (H[page]) H[page]();
+})();

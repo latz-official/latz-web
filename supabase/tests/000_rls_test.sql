@@ -10,7 +10,7 @@ insert into auth.users (id, email, raw_user_meta_data, aud, role) values
   ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'a@test.local', '{"name":"회원A"}', 'authenticated', 'authenticated'),
   ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 'b@test.local', '{}', 'authenticated', 'authenticated');
 
-select is((select count(*)::int from public.profiles), 2, '가입 트리거: 프로필 자동 생성');
+select is((select count(*)::int from public.profiles where user_id in ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa','bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb')), 2, '가입 트리거: 프로필 자동 생성');
 select is((select display_name from public.profiles where user_id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'), '회원A', '가입 트리거: 이름 채움');
 
 insert into public.orders (id, buyer_type, user_id, subtotal, shipping_fee, total, orderer_name, orderer_phone,

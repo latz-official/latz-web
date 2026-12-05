@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className+=" js"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>회원가입 | 라츠 LATZ</title>
+<link rel="icon" href="/assets/logo/latz-plum.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/account.css">
+<script src="/assets/js/ga.js" defer></script>
+<script src="/assets/js/config.js" defer></script>
+<script src="/assets/js/latz-auth.js" defer></script>
+<script src="/assets/js/header-account.js" defer></script>
+<script src="/assets/js/account.js" defer></script>
+</head>
+<body class="subpage acct" data-page="signup">
+
+<header class="site-header hd2">
+  <div class="wrap hd-row">
+    <nav class="hd-left" aria-label="주요 메뉴">
+      <a href="/shop/">Shop</a>
+      <a href="/press">Press</a>
+    </nav>
+    <a class="logo hd-logo" href="/" aria-label="LATZ 홈"><img src="/assets/logo/latz-plum.svg" alt="LATZ" width="72" height="46"></a>
+    <div class="hd-right">
+      <a href="#">Login</a>
+      <a href="/shop/">Cart</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="acct-wrap">
+    <div class="wrap acct-box">
+      <p class="kicker" lang="en">Join</p>
+      <h1 class="acct-title">회원가입</h1>
+      <p class="acct-lead">이메일과 비밀번호로 가입합니다. 가입 후 보내 드리는 확인 메일의 링크를 눌러 주세요.</p>
+      <p class="acct-msg" role="status" aria-live="polite" hidden></p>
+
+      <div class="social" data-social>
+        <button type="button" class="sbtn sbtn-kakao" data-provider="kakao" hidden>카카오로 계속하기</button>
+        <button type="button" class="sbtn sbtn-naver" data-provider="naver" hidden>네이버로 계속하기</button>
+        <button type="button" class="sbtn sbtn-google" data-provider="google" hidden>Google로 계속하기</button>
+      </div>
+      <p class="or" data-or hidden><span>또는 이메일로</span></p>
+      <form class="form" data-form="signup" novalidate>
+        <label class="fld"><span>이메일</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+        <label class="fld"><span>비밀번호 <small>8자 이상, 영문·숫자 포함</small></span><input type="password" name="password" autocomplete="new-password" required minlength="8" maxlength="72"></label>
+        <label class="fld"><span>비밀번호 확인</span><input type="password" name="password2" autocomplete="new-password" required minlength="8" maxlength="72"></label>
+
+      <fieldset class="consents" data-consents>
+        <legend class="sr-only">약관 동의</legend>
+        <label class="ck ck-all"><input type="checkbox" data-all> <span><b>전체 동의</b> <small>선택 항목 포함</small></span></label>
+        <label class="ck"><input type="checkbox" name="age_19" required> <span><em class="ck-req">[필수]</em> 만 19세 이상입니다.</span></label>
+        <div class="ck-row">
+          <label class="ck"><input type="checkbox" name="terms" required> <span><em class="ck-req">[필수]</em> 이용약관에 동의합니다.</span></label>
+          <a class="ck-view" href="/terms" target="_blank" rel="noopener">보기</a>
+        </div>
+        <label class="ck"><input type="checkbox" name="privacy_notice" required> <span><em class="ck-req">[필수]</em> 회원 관리를 위한 개인정보 처리 안내를 확인했습니다.</span></label>
+        <details class="ck-detail">
+          <summary>내용 보기</summary>
+          <table>
+            <tr><th>목적</th><td>회원 식별과 로그인, 주문·배송·고객 문의 응대, 부정 이용 방지, 만 19세 이상 확인</td></tr>
+            <tr><th>항목</th><td>이메일, 이름(또는 닉네임), 로그인 방법별 식별자(카카오·네이버·구글), 휴대전화번호(입력한 경우), 가입·로그인 일시, 접속 기록. 이메일 가입은 비밀번호(일방향 암호화)</td></tr>
+            <tr><th>보유기간</th><td>탈퇴 시 지체 없이 파기. 단, 주문·결제 기록은 「전자상거래법」에 따라 5년, 불만·분쟁 기록은 3년 보관</td></tr>
+          </table>
+          <p class="note">회원 서비스 제공(계약 이행)에 필요한 최소한의 정보로, 「개인정보 보호법」 제15조 제1항 제4호에 따라 처리합니다. 회원정보는 대한민국(서울) 데이터센터에 보관하며, 위탁·국외 이전은 <a href="/privacy" target="_blank" rel="noopener">개인정보처리방침</a>에 공개합니다.</p>
+        </details>
+        <label class="ck"><input type="checkbox" name="marketing_use"> <span><em class="ck-opt">[선택]</em> 마케팅 목적의 개인정보 수집·이용에 동의합니다.</span></label>
+        <details class="ck-detail">
+          <summary>내용 보기</summary>
+          <table>
+            <tr><th>목적</th><td>신상품·이벤트·할인 혜택 안내, 맞춤 혜택 제공</td></tr>
+            <tr><th>항목</th><td>이메일, 휴대전화번호, 구매·이용 이력</td></tr>
+            <tr><th>보유기간</th><td>탈퇴 또는 동의 철회 시까지</td></tr>
+          </table>
+          <p class="note">동의하지 않아도 회원가입과 구매를 그대로 이용할 수 있습니다. 마이페이지에서 언제든지 철회할 수 있습니다.</p>
+        </details>
+        <div class="ck ck-group">
+          <span><em class="ck-opt">[선택]</em> 광고성 정보 수신에 동의합니다.</span>
+          <span class="ck-sub">
+            <label><input type="checkbox" name="ad_email"> 이메일</label>
+            <label><input type="checkbox" name="ad_kakao"> 카카오톡</label>
+          </span>
+        </div>
+        <p class="note">광고성 정보는 동의한 방법으로만 보내고, 2년마다 수신 동의 여부를 다시 확인합니다. 거부해도 주문·배송 안내는 받으실 수 있습니다.</p>
+      </fieldset>
+        <button class="btn btn-buy btn-block" type="submit">가입하기</button>
+      </form>
+      <div class="done" data-done hidden>
+        <p><b data-email></b> 으로 확인 메일을 보냈습니다. 메일의 링크를 누르면 가입이 끝납니다.</p>
+        <p class="note">메일이 오지 않으면 스팸함을 확인해 주세요.</p>
+      </div>
+      <p class="acct-links">이미 회원이신가요? <a href="/login/" data-keep-next>로그인</a></p>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div>
+        <h4>쇼핑</h4>
+        <a href="/#buy">구매하기</a>
+        <a href="/product">제품 정보</a>
+        <a href="/bulk">선물·대량 주문</a>
+      </div>
+      <div>
+        <h4>알아보기</h4>
+        <a href="/alternative-alcohol">대체알코올이란</a>
+        <a href="/non-alcoholic-vs-alcohol-free">무알콜·논알콜 차이</a>
+        <a href="/instead-of-alcohol">술 대신 마실 음료</a>
+        <a href="/about">회사 소개</a>
+        <a href="/press">언론 보도</a>
+        <a href="/lagerchill">라거앤칠</a>
+      </div>
+      <div>
+        <h4>소식</h4>
+        <a href="#">인스타그램</a>
+        <a href="http://pf.kakao.com/_VCIxnX" rel="noopener">카카오톡 채널</a>
+        <a href="https://www.wadiz.io/funding/424470" rel="noopener">와디즈</a>
+      </div>
+      <div>
+        <h4>도움말</h4>
+        <a href="/faq">자주 묻는 질문</a>
+        <a href="/shipping">배송·교환·환불</a>
+        <a href="http://pf.kakao.com/_VCIxnX/chat" rel="noopener">1:1 문의</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <img src="/assets/logo/latz-cream.svg" alt="LATZ" width="64" height="40">
+      <p class="links"><a href="/terms">이용약관</a><a href="/privacy">개인정보처리방침</a><a href="/shipping">환불·배송 정책</a><a href="/ir">전자공시</a></p>
+      <!-- 출처: Workspace 100. Mgmt/INFO.md (등기사항전부증명서, 사업자등록증, 261027 확인). 통신판매업신고증: 100. Mgmt/190. 법인/192. 중요 계약/정부24 - 통신판매업신고 (2026-11-30 포항시) -->
+      <p>주식회사 논알콜앤칠 · 공동대표 안영준, 윤정현 · 사업자등록번호 351-87-03624 · 통신판매업신고 제2026-경북포항-1008호<br>
+      주소 경상북도 포항시 남구 지곡로127번길 80, 101-11호(지곡동, 포항공과대학교 씨5)<br>
+      이메일 <a href="mailto:contact@lagerchill.com">contact@lagerchill.com</a> · 문의 <a href="http://pf.kakao.com/_VCIxnX/chat" rel="noopener">카카오톡 채널</a><br>
+      라츠는 알코올 1% 미만이 함유된 비알코올 음료입니다.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
