@@ -14,9 +14,11 @@
   gtag('js', new Date());
   gtag('config', ID);
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="/go/buy"]');
+    var a = e.target.closest && e.target.closest('a[href*="/go/buy"], a[href*="/shop/?from="]');
     if (!a) return;
-    var m = /[?&]from=([\w-]+)/.exec(a.getAttribute('href') || '');
-    gtag('event', 'click_buy', { from: m ? m[1] : 'etc', page: location.pathname, transport_type: 'beacon' });
+    var href = a.getAttribute('href') || '';
+    var m = /[?&]from=([\w-]+)/.exec(href);
+    // 261205: 서브 페이지 구매하기는 샵으로 감 → 'click_shop', 스마트스토어로 가는 건 'click_buy'
+    gtag('event', href.indexOf('/go/buy') >= 0 ? 'click_buy' : 'click_shop', { from: m ? m[1] : 'etc', page: location.pathname, transport_type: 'beacon' });
   });
 })();

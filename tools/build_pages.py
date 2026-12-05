@@ -21,6 +21,7 @@ BASE = "https://latz-web.vercel.app"
 
 index = (ROOT / "index.html").read_text()
 footer = re.search(r"<footer class=\"site-footer\">.*?</footer>", index, re.S).group(0)
+band = re.search(r"<a class=\"promo-band\".*?</a>", index, re.S).group(0)
 footer = footer.replace('src="assets/', 'src="/assets/').replace('href="#buy"', 'href="/#buy"')
 
 HEAD = """<!doctype html>
@@ -45,23 +46,25 @@ HEAD = """<!doctype html>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/assets/css/site.css">
 <script src="/assets/js/ga.js" defer></script>
+<script src="/assets/js/band.js" defer></script>
 <script type="application/ld+json">
 {jsonld}
 </script>
 </head>
 <body class="subpage">
 
-<header class="site-header">
-  <div class="wrap header-row">
-    <a class="logo" href="/" aria-label="LATZ 홈"><img src="/assets/logo/latz-plum.svg" alt="LATZ" width="72" height="46"></a>
-    <nav class="nav" aria-label="주요 메뉴">
-      <a href="/#story">라츠</a>
-      <a href="/#buy">구매하기</a>
-      <a href="/faq">FAQ</a>
+<header class="site-header hd2">
+  <div class="wrap hd-row">
+    <nav class="hd-left" aria-label="주요 메뉴">
+      <a href="/shop/">Shop</a>
+      <a href="#">Press</a>
     </nav>
-    <a class="btn btn-buy btn-sm" href="/go/buy/?from=sub_header">구매하기</a>
+    <a class="logo hd-logo" href="/" aria-label="LATZ 홈"><img src="/assets/logo/latz-plum.svg" alt="LATZ" width="72" height="46"></a>
+    <!-- 261205 서브 페이지: 오른쪽 위는 Login·Cart 대신 구매하기 버튼 하나. 스마트스토어가 아니라 샵으로 보냄 -->
+    <div class="hd-right"><a class="btn btn-buy btn-sm" href="/shop/?from=sub_header">구매하기</a></div>
   </div>
 </header>
+{band}
 
 <main>
 """
@@ -71,7 +74,7 @@ TAIL = """
     <div class="wrap narrow center">
       <h2 class="page-cta-title">맥주 맛, 맥주 느낌<br>대체알코올로 즐기세요</h2>
       <p>355ml 한 캔 32kcal, 알코올 1% 미만. 12캔부터 무료배송입니다.</p>
-      <a class="btn btn-buy" href="/go/buy/?from=sub_cta">구매하기</a>
+      <a class="btn btn-buy" href="/shop/?from=sub_cta">구매하기</a>
     </div>
   </section>
 </main>
@@ -528,7 +531,7 @@ def build(p):
     if p.get("ld"):
         graph.append(p["ld"](url))
     jsonld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1)
-    page = HEAD.format(title=html.escape(p["title"]), desc=html.escape(p["desc"]), url=url, jsonld=jsonld)
+    page = HEAD.format(title=html.escape(p["title"]), desc=html.escape(p["desc"]), url=url, jsonld=jsonld, band=band)
     page += f"""
   <section class="page-hero">
     <div class="wrap narrow">

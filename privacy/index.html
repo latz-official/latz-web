@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/assets/css/site.css">
 <script src="/assets/js/ga.js" defer></script>
+<script src="/assets/js/band.js" defer></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -47,17 +48,23 @@
 </head>
 <body class="subpage">
 
-<header class="site-header">
-  <div class="wrap header-row">
-    <a class="logo" href="/" aria-label="LATZ 홈"><img src="/assets/logo/latz-plum.svg" alt="LATZ" width="72" height="46"></a>
-    <nav class="nav" aria-label="주요 메뉴">
-      <a href="/#story">라츠</a>
-      <a href="/#buy">구매하기</a>
-      <a href="/faq">FAQ</a>
+<header class="site-header hd2">
+  <div class="wrap hd-row">
+    <nav class="hd-left" aria-label="주요 메뉴">
+      <a href="/shop/">Shop</a>
+      <a href="#">Press</a>
     </nav>
-    <a class="btn btn-buy btn-sm" href="/go/buy/?from=sub_header">구매하기</a>
+    <a class="logo hd-logo" href="/" aria-label="LATZ 홈"><img src="/assets/logo/latz-plum.svg" alt="LATZ" width="72" height="46"></a>
+    <!-- 261205 서브 페이지: 오른쪽 위는 Login·Cart 대신 구매하기 버튼 하나. 스마트스토어가 아니라 샵으로 보냄 -->
+    <div class="hd-right"><a class="btn btn-buy btn-sm" href="/shop/?from=sub_header">구매하기</a></div>
   </div>
 </header>
+<a class="promo-band" href="/shop/" aria-label="혜택 안내">
+  <span class="pb-msg on">회원가입 즉시 5,000원 할인 쿠폰 증정</span>
+  <span class="pb-msg">첫 주문 10% 할인</span>
+  <span class="pb-msg">12캔부터 무료배송</span>
+  <span class="pb-msg">48캔 구매 시 라츠 아이스박스 증정</span>
+</a>
 
 <main>
 
