@@ -145,6 +145,14 @@
     return user.email || ((PROVIDER_LABEL[p] || p) + '로 로그인한 회원');
   }
 
+  $$('[data-pw-toggle]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var inp = b.parentNode.querySelector('input'); var show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      b.setAttribute('aria-pressed', show ? 'true' : 'false');
+      b.setAttribute('aria-label', show ? '비밀번호 숨기기' : '비밀번호 보기');
+    });
+  });
   $$('[data-keep-next]').forEach(function (a) { if (new URLSearchParams(location.search).get('next')) a.href = withNext(a.getAttribute('href')); });
   $$('[data-signout]').forEach(function (b) { b.addEventListener('click', function () { A.signOut().then(function () { go('/'); }); }); });
 
@@ -197,6 +205,8 @@
         if (r.data && r.data.session) return afterLogin(r.data.session);   // 메일 확인을 끈 환경
         f.hidden = true; $$('[data-social],[data-or]').forEach(function (x) { x.hidden = true; });
         var d = $('[data-done]'); $('[data-email]', d).textContent = email; d.hidden = false;
+        var t = $('.acct-title'); if (t) t.textContent = '메일을 확인해 주세요';
+        var l = $('.acct-lead'); if (l) l.hidden = true;
       }).catch(function (err) { msg(authErrorText(err), 'error'); busy(f, false); });
     });
   };

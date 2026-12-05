@@ -38,8 +38,7 @@
 
 <main>
   <section class="acct-wrap">
-    <div class="wrap acct-box">
-      <p class="kicker" lang="en">Profile</p>
+    <div class="acct-card">
       <h1 class="acct-title">회원정보</h1>
       
       <p class="acct-msg" role="status" aria-live="polite" hidden></p>
@@ -48,7 +47,7 @@
         <label class="fld"><span>이메일 <small>로그인에 쓰는 주소는 바꿀 수 없습니다</small></span><input type="email" name="login_email" disabled></label>
         <label class="fld"><span>이름</span><input type="text" name="display_name" autocomplete="name" maxlength="40"></label>
         <label class="fld"><span>휴대전화번호 <small>선택, 주문서 자동 입력용 (숫자만)</small></span><input type="tel" name="phone" autocomplete="tel" inputmode="numeric" pattern="01[0-9]{8,9}" maxlength="11"></label>
-        <button class="btn btn-buy btn-block" type="submit">저장</button>
+        <button class="btn-main" type="submit">저장</button>
       </form>
       <h2 class="acct-h2">수신 동의</h2>
       <form class="form" data-form="marketing" novalidate>
@@ -56,10 +55,10 @@
         <label class="ck"><input type="checkbox" name="ad_email"> <span><em class="ck-opt">[선택]</em> 광고성 정보 수신 — 이메일</span></label>
         <label class="ck"><input type="checkbox" name="ad_kakao"> <span><em class="ck-opt">[선택]</em> 광고성 정보 수신 — 카카오톡</span></label>
         <p class="note" data-consent-dates></p>
-        <button class="btn btn-buy btn-block" type="submit">수신 동의 저장</button>
+        <button class="btn-main" type="submit">수신 동의 저장</button>
       </form>
       <h2 class="acct-h2">성인 인증</h2>
-      <p data-adult>확인 중…</p>
+      <p class="kv" data-adult>확인 중…</p>
       <p class="acct-links"><a href="/account/">마이페이지로</a></p>
     </div>
   </section>

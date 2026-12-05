@@ -615,6 +615,8 @@ def build(p):
         graph.append(p["ld"](url))
     jsonld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1)
     page = HEAD.format(title=html.escape(p["title"]), desc=html.escape(p["desc"]), url=url, jsonld=jsonld, band=band)
+    if p["slug"] in LEGAL:
+        return build_legal(p, page)
     page += f"""
   <section class="page-hero">
     <div class="wrap narrow">
@@ -632,6 +634,54 @@ def build(p):
 """
     tail = TAIL if p.get("cta", True) else TAIL[TAIL.index("</main>"):]
     page += tail.format(footer=footer)
+    out = ROOT / p["slug"] / "index.html"
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(page)
+    return out
+
+
+# 261206 약관·처리방침: 밝은 머리, 시행일 표시, 목차(데스크톱은 왼쪽 고정, 모바일은 접기). 모양은 assets/css/legal.css
+LEGAL = {"terms": "2026년 12월 6일", "privacy": "2026년 12월 6일"}
+
+
+def build_legal(p, page):
+    body = p["body"].strip()
+    heads = []
+
+    def anchor(m):
+        heads.append(m.group(1))
+        return f'<h2 id="s{len(heads)}">{m.group(1)}</h2>'
+    body = re.sub(r"<h2>(.*?)</h2>", anchor, body)
+    items = "\n".join(f'          <li><a href="#s{i}">{h}</a></li>' for i, h in enumerate(heads, 1))
+    other = ("privacy", "개인정보처리방침") if p["slug"] == "terms" else ("terms", "이용약관")
+    page = page.replace('<link rel="stylesheet" href="/assets/css/site.css">',
+                        '<link rel="stylesheet" href="/assets/css/site.css">\n<link rel="stylesheet" href="/assets/css/legal.css">', 1)
+    page = page.replace('<body class="subpage">', '<body class="subpage legal-page">', 1)
+    page += f"""
+  <section class="legal-hero">
+    <div class="wrap legal-wrap">
+      <nav class="crumbs" aria-label="현재 위치"><a href="/">홈</a> <span aria-hidden="true">/</span> <span>{p['crumb']}</span></nav>
+      <h1 class="legal-title">{p['h1']}</h1>
+      <p class="legal-meta"><span>시행일 {LEGAL[p['slug']]}</span><a href="/{other[0]}">{other[1]} 보기</a></p>
+      <p class="legal-lead">{p['lead']}</p>
+    </div>
+  </section>
+  <section class="legal-body">
+    <div class="wrap legal-wrap legal-grid">
+      <details class="legal-toc" open>
+        <summary>목차</summary>
+        <ol>
+{items}
+        </ol>
+      </details>
+      <script>if (matchMedia('(max-width: 900px)').matches) document.querySelector('.legal-toc').open = false;</script>
+      <article class="prose legal-prose">
+{body}
+      </article>
+    </div>
+  </section>
+"""
+    page += TAIL[TAIL.index("</main>"):].format(footer=footer)
     out = ROOT / p["slug"] / "index.html"
     out.parent.mkdir(exist_ok=True)
     out.write_text(page)
