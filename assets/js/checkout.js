@@ -414,7 +414,13 @@
       finalSum(res.querySelector('[data-sum-final]'), o.amounts);
       var cc = res.querySelector('[data-cancel-card]');
       cc.hidden = !o.cancellable;
-      res.querySelector('[data-cancel-help]').hidden = o.cancellable || ['preparing', 'shipping', 'delivered'].indexOf(o.status) < 0;
+      var help = res.querySelector('[data-cancel-help]');
+      // 전화번호로만 조회한 비회원 결제 주문: 받는 분 정보는 가려지고 버튼 취소는 안 됨 → 조회 링크·카카오톡 안내
+      var guestPaid = o.masked && o.status === 'paid' && !(o.amounts && o.amounts.refunded);
+      help.textContent = guestPaid
+        ? '전화번호로 조회한 주문은 받는 분 정보를 일부 가리고, 결제한 주문의 취소는 주문 완료 화면의 조회 링크나 카카오톡 채널로 요청해 주세요.'
+        : '배송 준비가 시작된 주문은 카카오톡 채널로 취소·반품을 요청해 주세요.';
+      help.hidden = !guestPaid && (o.cancellable || ['preparing', 'shipping', 'delivered'].indexOf(o.status) < 0);
       res.querySelector('[data-cancel-note]').textContent = o.status === 'pending_payment'
         ? '아직 결제 전인 주문입니다. 취소하면 주문이 닫힙니다.'
         : '배송 준비 전이라 바로 취소할 수 있습니다. 결제한 ' + U.won(o.amounts.total) + '은 결제 수단으로 환불됩니다 (카드는 영업일 3~5일).';
@@ -430,7 +436,7 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var no = f.order_no.value.trim().toUpperCase(), ph = digits(f.phone.value);
-      if (!/^L\d{6}-\d{5,}$/.test(no)) { U.msg('주문번호를 확인해 주세요. 예: L261206-00012', 'error'); f.order_no.focus(); return; }
+      if (!/^L\d{6}-\d{5,}$/.test(no)) { U.msg('주문번호를 확인해 주세요. 예: L261206-48203917', 'error'); f.order_no.focus(); return; }
       var body = { orderNo: no };
       if (ph) body.phone = ph;
       else if (last && last.orderNo === no) body.guestToken = last.guestToken;

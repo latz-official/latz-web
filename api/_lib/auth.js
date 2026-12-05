@@ -116,9 +116,18 @@ const ROLE_RANK = { staff: 1, owner: 2 };
  * @param {'staff'|'owner'} minRole
  * @returns {Promise<AuthUser & { role: 'staff'|'owner' }>}
  */
+const ADMIN_SESSION_MAX_SEC = 8 * 3600; // 설계 7-3·점검표 B17: 관리자 세션 8시간
+
 export async function requireAdmin(request, minRole = 'staff') {
   const u = await requireUser(request);
   if (u.aal !== 'aal2') throw new ApiError(403, 'mfa_required');
+  // 마지막 실제 로그인 후 8시간이 지나면 다시 로그인 (토큰 갱신만으로 계속 쓰지 못하게)
+  if (!u.authTime || Math.floor(Date.now() / 1000) - u.authTime > ADMIN_SESSION_MAX_SEC) {
+    throw new ApiError(401, 'reauth_required', '보안을 위해 다시 로그인해 주세요.');
+  }
+  // 서명만 보는 로컬 검증은 강제 로그아웃·계정 삭제를 토큰 만료(최대 1시간)까지 모르므로, 관리자는 Auth 서버에 세션을 한 번 더 확인
+  const { data: g, error: ge } = await getServiceClient().auth.getUser(bearerToken(request));
+  if (ge || !g || !g.user || g.user.id !== u.userId) throw unauthorized();
   const { data, error } = await getServiceClient()
     .from('admin_roles').select('role').eq('user_id', u.userId).maybeSingle();
   if (error) throw new ApiError(500, 'internal_error');

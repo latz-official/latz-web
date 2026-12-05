@@ -3,7 +3,7 @@
 import { z } from 'zod';
 import { createHandler } from '../_lib/http.js';
 import { ApiError } from '../_lib/errors.js';
-import { OrderNo, Phone010, Secret, Uuid, assertOwner, loadOrder, orderSummary } from '../_orders/common.js';
+import { OrderNo, Phone010, Secret, Uuid, assertOwner, guestPhoneLimit, loadOrder, orderSummary } from '../_orders/common.js';
 
 const Body = z.object({
   orderNo: OrderNo.optional(),
@@ -16,13 +16,15 @@ export const POST = createHandler({
   auth: 'optional',
   body: Body,
   rateLimit: [
-    { name: 'orders.lookup.ip', by: 'ip', limit: 20, windowSec: 600 },
+    // 조회·취소가 같은 통을 써서 IP 하나로 두 배 시도하지 못하게. 제한 장치 고장 땐 막음
+    { name: 'orders.guest.ip', by: 'ip', limit: 20, windowSec: 600, failClosed: true },
     { name: 'orders.lookup', by: 'user', limit: 60, windowSec: 600 },
   ],
   async handler({ user, body }) {
     if (!user && !body.guestToken && !body.phone) throw new ApiError(400, 'invalid_input', '주문번호와 휴대전화번호를 입력해 주세요.');
+    if (body.phone && !body.guestToken) await guestPhoneLimit(body.phone);
     const order = await loadOrder({ orderId: body.orderId, orderNo: body.orderNo });
-    assertOwner(order, { user, guestToken: body.guestToken, phone: body.phone });
-    return { order: orderSummary(order) };
+    const who = assertOwner(order, { user, guestToken: body.guestToken, phone: body.phone });
+    return { order: orderSummary(order, { masked: who === 'guest_phone' }) };
   },
 });

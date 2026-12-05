@@ -31,6 +31,8 @@ create function pg_temp.inp(p_key text, p_items jsonb, p_extra jsonb default '{}
     'orderer', jsonb_build_object('name', '주문자', 'phone', '01012345678', 'email', 'o@test.local'),
     'recipient', jsonb_build_object('name', '받는분', 'phone', '01012345678', 'postcode', '04524', 'address1', '서울 중구 세종대로 1'),
     'termsVersion', 'terms-test', 'marketingVersion', 'mkt-test') || p_extra $$;
+-- 210 이 새 함수의 PUBLIC 실행 기본값을 회수하므로 시험 도우미는 직접 열어 줌
+grant execute on function pg_temp.inp(text, jsonb, jsonb) to public;
 
 -- ---------------------------------------------------------------- 권한 (브라우저)
 set local role anon;
@@ -265,6 +267,7 @@ insert into public.identity_requests (id, guest_key_hash, verified_at, adult_ok,
   ('iv-fo-000004', 'gk-fo-4', now(), true, 'ci-A');
 create function pg_temp.g(p_iv text, p_kh text, p_at text) returns jsonb language sql as $$
   select jsonb_build_object('guest', jsonb_build_object('accessTokenHash', p_at, 'keyHash', p_kh, 'identityRequestId', p_iv)) $$;
+grant execute on function pg_temp.g(text, text, text) to public;
 
 select is((public.quote_order(null, '[{"sku":"latz-6","qty":2}]'))->'firstOrder', '{"rate":10,"eligible":null,"discount":0}'::jsonb,
   '본인인증 전: 첫 주문 여부 모름, 할인 없음');

@@ -15,7 +15,7 @@ const Body = z.object({
 export const POST = createHandler({
   auth: 'optional',
   body: Body,
-  rateLimit: [{ name: 'identity.start', by: 'user', limit: 10, windowSec: 3600 }],
+  rateLimit: [{ name: 'identity.start', by: 'user', limit: 5, windowSec: 3600 }],
   async handler({ request, user, body }) {
     const sb = getServiceClient();
     const row = {};

@@ -1,7 +1,9 @@
 // 주문·결제 서버 함수 공통 (묶음 ⓑ): 입력 형식, 비밀 토큰 해시, DB 오류 → 고객 문구, 주문 불러오기·본인 확인, 요약
-import { createHash, timingSafeEqual } from 'node:crypto';
+import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import { z } from 'zod';
 import { ApiError } from '../_lib/errors.js';
+import { requireEnv } from '../_lib/env.js';
+import { rateLimit } from '../_lib/ratelimit.js';
 import { getServiceClient } from '../_lib/supabase.js';
 
 // ---------------------------------------------------------------- 입력 형식
@@ -21,9 +23,16 @@ export function hashSecret(kind, token) {
   return createHash('sha256').update(`latz:${kind}:${token}`).digest('base64url');
 }
 
-/** 본인인증 CI → 첫 주문 할인 1인 1회 판정용 일방향 해시. CI 원문은 저장·기록하지 않는다 (CI 는 88자 난수라 되돌릴 수 없음) */
+/**
+ * 본인인증 CI → 첫 주문 할인 1인 1회 판정용 일방향 해시. CI 원문은 저장·기록하지 않는다.
+ * 비밀 키(CI_HASH_KEY)로 HMAC 을 써서, 같은 사람의 CI 를 가진 다른 곳이 우리 DB 행과 맞춰 볼 수 없게 한다 (설계 D5, 261206 보안 점검).
+ * Vercel 위에서는 키 필수(Production·Preview 다른 값). 로컬 시험만 고정 키.
+ * 키를 바꾸면 이전 기록과 비교가 안 되므로(같은 사람이 첫 주문 할인을 다시 받을 수 있음) 유출 때만 바꾼다.
+ */
 export function hashCi(ci) {
-  return ci ? hashSecret('ci', String(ci)) : null;
+  if (!ci) return null;
+  const key = process.env.VERCEL ? requireEnv('CI_HASH_KEY') : (process.env.CI_HASH_KEY || 'latz-local-ci-key');
+  return createHmac('sha256', key).update(`latz:ci:${String(ci)}`).digest('base64url');
 }
 function sameText(a, b) {
   const x = Buffer.from(String(a || '')), y = Buffer.from(String(b || ''));
@@ -40,6 +49,7 @@ const MESSAGES = {
   out_of_stock: [409, '재고가 부족한 상품이 있습니다. 수량을 줄이거나 다른 구성을 골라 주세요.'],
   needs_adult_verification: [409, '만 19세 이상 본인인증이 필요합니다.'],
   signup_incomplete: [403, '회원가입 동의를 먼저 마쳐 주세요.'],
+  too_many_pending: [409, '결제하지 않은 주문이 3건 있습니다. 주문 조회에서 이전 주문을 취소하거나 30분 뒤 다시 시도해 주세요.'],
   coupon_members_only: [400, '쿠폰은 회원만 쓸 수 있습니다.'],
   coupon_not_found: [409, '쓸 수 없는 쿠폰입니다.'],
   coupon_unavailable: [409, '이미 사용했거나 쓸 수 없는 쿠폰입니다.'],
@@ -111,7 +121,8 @@ export async function loadOrder({ orderId, orderNo, paymentId }) {
 /**
  * 이 요청이 이 주문의 주인인지 확인. 아니면 404 (주문이 있는지조차 알리지 않음)
  * - 회원 주문: 로그인 토큰의 회원 = 주문 회원
- * - 비회원 주문: 조회 토큰(guestToken) 해시 일치, 또는 주문번호 + 주문자 휴대전화 일치
+ * - 비회원 주문: 조회 토큰(guestToken) 해시 일치 → 'guest', 또는 주문번호 + 주문자 휴대전화 일치 → 'guest_phone'
+ *   'guest_phone' 은 전화번호를 아는 다른 사람일 수 있어서 받는 분 주소를 가리고, 결제한 주문은 취소하지 못한다 (261206 보안 점검)
  */
 export function assertOwner(order, { user, guestToken, phone }) {
   if (!order) throw new ApiError(404, 'not_found', MESSAGES.not_found[1]);
@@ -119,7 +130,7 @@ export function assertOwner(order, { user, guestToken, phone }) {
     if (user && order.user_id && order.user_id === user.userId) return 'customer';
   } else {
     if (guestToken && sameText(order.guest_access_token_hash, hashSecret('order', guestToken))) return 'guest';
-    if (phone && sameText(order.orderer_phone, phone)) return 'guest';
+    if (phone && sameText(order.orderer_phone, phone)) return 'guest_phone';
   }
   throw new ApiError(404, 'not_found', MESSAGES.not_found[1]);
 }
@@ -134,8 +145,17 @@ function maskPhone(p) {
   return p.length >= 10 ? `${p.slice(0, 3)}-****-${p.slice(-4)}` : p.replace(/.(?=.{2})/g, '*');
 }
 
-/** 고객 화면용 주문 요약. 조회 토큰 해시·회원 ID·내부 값은 빼고, 전화번호는 가린다 */
-export function orderSummary(o) {
+function maskName(n) {
+  if (!n) return null;
+  const a = [...String(n)];
+  return a.length <= 1 ? '*' : a[0] + '*'.repeat(Math.min(a.length - 1, 4));
+}
+
+/**
+ * 고객 화면용 주문 요약. 조회 토큰 해시·회원 ID·내부 값은 빼고, 전화번호는 가린다.
+ * masked: 주문번호 + 전화번호로만 확인된 비회원 조회 → 받는 분 이름·주소·메모를 가리고 결제한 주문은 버튼 취소 불가
+ */
+export function orderSummary(o, { masked = false } = {}) {
   const pay = (o.payments || []).find((p) => ['paid', 'partial_cancelled', 'cancelled'].includes(p.status)) || null;
   return {
     orderId: o.id,
@@ -145,11 +165,15 @@ export function orderSummary(o) {
     statusLabel: STATUS_LABEL[o.status] || o.status,
     items: (o.order_items || []).map((i) => ({ sku: i.sku, name: i.name, qty: i.qty, unitPrice: i.unit_price, lineTotal: i.line_total, gift: i.gift })),
     amounts: { subtotal: o.subtotal, discount: o.discount, discountKind: o.discount_kind || null, shippingFee: o.shipping_fee, total: o.total, refunded: o.refunded_amount },
-    recipient: {
+    recipient: masked ? {
+      name: maskName(o.recipient_name), phone: maskPhone(o.recipient_phone), postcode: null,
+      address1: o.address1 ? String(o.address1).split(/\s+/).slice(0, 2).join(' ') + ' ***' : null, address2: null, memo: null,
+    } : {
       name: o.recipient_name, phone: maskPhone(o.recipient_phone), postcode: o.postcode,
       address1: o.address1, address2: o.address2, memo: o.delivery_memo,
     },
-    orderer: { name: o.orderer_name, phone: maskPhone(o.orderer_phone) },
+    orderer: { name: masked ? maskName(o.orderer_name) : o.orderer_name, phone: maskPhone(o.orderer_phone) },
+    masked,
     shipping: o.tracking_no ? { courier: o.courier, trackingNo: o.tracking_no } : null,
     payment: pay ? { method: pay.method, receiptUrl: pay.receipt_url, paidAt: pay.paid_at } : null,
     createdAt: o.created_at,
@@ -157,7 +181,7 @@ export function orderSummary(o) {
     cancelledAt: o.cancelled_at,
     expiresAt: o.status === 'pending_payment' ? o.expires_at : null,
     // 고객이 버튼으로 바로 취소할 수 있는지 (D11: 결제 전, 또는 결제 완료 후 배송 준비 전)
-    cancellable: o.status === 'pending_payment' || (o.status === 'paid' && (o.refunded_amount || 0) === 0),
+    cancellable: o.status === 'pending_payment' || (!masked && o.status === 'paid' && (o.refunded_amount || 0) === 0),
   };
 }
 
@@ -186,3 +210,8 @@ export function identityTestBypassAllowed(request) {
   return host === 'localhost' || host === '127.0.0.1';
 }
 export const TEST_IDENTITY_PREFIX = 'test-iv-';
+
+/** 비회원 "주문번호 + 휴대전화" 조회·취소: 같은 전화번호로 10분에 5번까지 (IP 를 바꿔 가며 훑는 것 막기) */
+export async function guestPhoneLimit(phone) {
+  await rateLimit({ name: 'orders.guest.phone', subject: `phone:${phone}`, limit: 5, windowSec: 600, failClosed: true });
+}

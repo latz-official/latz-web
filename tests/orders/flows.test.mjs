@@ -36,9 +36,23 @@ test('비회원: 인증 → 주문 → 결제 확인 → 조회 → 고객 취�
   assert.equal(look.status, 200);
   assert.equal(look.body.order.items.length, 2);
   assert.equal(look.body.order.guest_access_token_hash, undefined, '토큰 해시는 응답에 없음');
+  assert.match(o.orderNo, /^L\d{6}-\d{8}$/, '주문번호는 날짜 + 8자리 난수 (순번 아님)');
+  // 전화번호로만 조회 → 받는 분 이름·주소는 가림, 결제한 주문은 버튼 취소 불가 (261206 보안 점검)
+  assert.equal(look.body.order.masked, true);
+  assert.equal(look.body.order.recipient.address2, null, '상세 주소 가림');
+  assert.equal(look.body.order.recipient.postcode, null, '우편번호 가림');
+  assert.match(look.body.order.recipient.address1, /\*\*\*$/, '주소는 앞부분만');
+  assert.equal(look.body.order.cancellable, false);
+  const byToken = await call('orders/lookup', { body: { orderNo: o.orderNo, guestToken: g.accessToken } });
+  assert.equal(byToken.body.order.masked, false, '조회 토큰이면 원문');
+  assert.equal(byToken.body.order.cancellable, true);
+  const cxPhone = await call('orders/cancel', { body: { orderNo: o.orderNo, phone: '01012345678' } });
+  assert.equal(cxPhone.status, 403, '전화번호만으로 결제 주문 취소 불가');
+  assert.equal(cxPhone.body.error.code, 'cancel_needs_token');
+  assert.equal(fake.cancelCalls.length, 0);
 
-  // 비회원 고객 취소 (주문번호 + 전화)
-  const cx = await call('orders/cancel', { body: { orderNo: o.orderNo, phone: '01012345678', reason: '단순 변심' } });
+  // 비회원 고객 취소 (조회 토큰)
+  const cx = await call('orders/cancel', { body: { orderNo: o.orderNo, guestToken: g.accessToken, reason: '단순 변심' } });
   assert.equal(cx.status, 200, JSON.stringify(cx.body));
   assert.equal(cx.body.result, 'succeeded');
   assert.equal(cx.body.order.status, 'cancelled');
@@ -51,7 +65,7 @@ test('비회원: 인증 → 주문 → 결제 확인 → 조회 → 고객 취�
   assert.deepEqual(n.map((x) => x.kind).sort(), ['order_cancelled', 'order_cancelled', 'order_confirmed', 'order_confirmed']);
 
   // 두 번째 취소 → 409
-  assert.equal((await call('orders/cancel', { body: { orderNo: o.orderNo, phone: '01012345678' } })).status, 409);
+  assert.equal((await call('orders/cancel', { body: { orderNo: o.orderNo, guestToken: g.accessToken } })).status, 409);
 });
 
 test('회원: 성인 인증 없으면 409 → 인증(포트원 조회) → 주문 → 웹훅으로 확정(중복 웹훅 1번만)', async () => {
@@ -172,12 +186,13 @@ test('시험용 본인인증 우회: 로컬+환경변수일 때만, Vercel 에�
   // 같은 우회 ID 라도 Vercel 환경이면 거부
   const s2 = await call('identity/start', { body: { guestKey } });
   process.env.VERCEL = '1';
+  process.env.RATE_LIMIT_SALT = 'test-salt'; // Vercel 위에서는 필수 (261206)
   try {
     const no = await call('identity/confirm', { body: { identityVerificationId: s2.body.identityVerificationId, guestKey, testBirthDate: '1990-01-01' } });
     assert.equal(no.status, 403, 'Vercel 위에서는 우회 거부');
     const s3 = await call('identity/start', { body: { guestKey } });
     assert.equal(s3.body.testBypass, false, 'Vercel 위에서는 우회 ID 를 만들지 않음');
-  } finally { delete process.env.VERCEL; }
+  } finally { delete process.env.VERCEL; delete process.env.RATE_LIMIT_SALT; }
 
   // localhost 가 아닌 출처면 거부
   // localhost 가 아닌 출처: 출처 검사에서 먼저 막히고(403), 우회 판정 함수도 false

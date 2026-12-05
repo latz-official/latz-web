@@ -3,7 +3,8 @@
 // 회원: 로그인 + 주문 ID/번호 / 비회원: 조회 토큰 또는 주문번호 + 주문자 휴대전화
 import { z } from 'zod';
 import { createHandler } from '../_lib/http.js';
-import { OrderNo, Phone010, Secret, Uuid, assertOwner, loadOrder, orderSummary } from '../_orders/common.js';
+import { ApiError } from '../_lib/errors.js';
+import { OrderNo, Phone010, Secret, Uuid, assertOwner, guestPhoneLimit, loadOrder, orderSummary } from '../_orders/common.js';
 import { cancelUnpaidOrder, refundOrder } from '../_orders/refund.js';
 
 const Body = z.object({
@@ -18,17 +19,24 @@ export const POST = createHandler({
   auth: 'optional',
   body: Body,
   rateLimit: [
-    { name: 'orders.cancel.ip', by: 'ip', limit: 20, windowSec: 600 },
+    { name: 'orders.guest.ip', by: 'ip', limit: 20, windowSec: 600, failClosed: true },
     { name: 'orders.cancel', by: 'user', limit: 10, windowSec: 600 },
   ],
   async handler({ user, body }) {
+    if (body.phone && !body.guestToken) await guestPhoneLimit(body.phone);
     const order = await loadOrder({ orderId: body.orderId, orderNo: body.orderNo });
-    const who = assertOwner(order, { user, guestToken: body.guestToken, phone: body.phone });
+    let who = assertOwner(order, { user, guestToken: body.guestToken, phone: body.phone });
+    // 전화번호만으로는 결제한 주문을 취소할 수 없음 (전화번호를 아는 다른 사람일 수 있음). 결제 전 주문 닫기만 허용
+    if (who === 'guest_phone' && order.status !== 'pending_payment') {
+      throw new ApiError(403, 'cancel_needs_token', '결제한 비회원 주문은 주문 완료 화면의 조회 링크나 카카오톡 채널로 취소를 요청해 주세요.');
+    }
+    const masked = who === 'guest_phone';
+    if (masked) who = 'guest';
     const reason = `고객 취소${body.reason ? ': ' + body.reason : ''}`;
     const result = order.status === 'pending_payment'
       ? await cancelUnpaidOrder({ orderId: order.id, requestedBy: who })
       : await refundOrder({ orderId: order.id, reason, requestedBy: who, restock: 'all' });
     const fresh = await loadOrder({ orderId: order.id });
-    return { result: result.status, order: orderSummary(fresh) };
+    return { result: result.status, order: orderSummary(fresh, { masked }) };
   },
 });

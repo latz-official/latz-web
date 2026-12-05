@@ -22,6 +22,8 @@ export function env(name, fallback) {
   const v = process.env[name];
   if (v != null && v !== '') return v;
   if (fallback !== undefined) return fallback;
+  // 미리보기(Preview)에서 SUPABASE_URL 을 빠뜨리면 운영 DB 로 조용히 붙지 않게 막는다 (설계 7-1, 점검표 B5·B11)
+  if (name === 'SUPABASE_URL' && process.env.VERCEL_ENV === 'preview') return requireEnv(name);
   return PUBLIC_DEFAULTS[name];
 }
 

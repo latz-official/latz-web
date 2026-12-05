@@ -247,7 +247,7 @@ COMPLETE_BODY = """
 
 LOOKUP_BODY = """
       <form class="form" data-form="lookup" novalidate>
-        <label class="fld"><span>주문번호 <small>예: L261206-00012</small></span><input type="text" name="order_no" required maxlength="20" autocomplete="off" spellcheck="false"></label>
+        <label class="fld"><span>주문번호 <small>예: L261206-48203917</small></span><input type="text" name="order_no" required maxlength="20" autocomplete="off" spellcheck="false"></label>
         <label class="fld"><span>주문한 분 휴대전화번호 <small data-phone-opt hidden>로그인한 회원은 비워도 됩니다</small></span><input type="tel" name="phone" inputmode="numeric" maxlength="13" autocomplete="tel"></label>
         <button class="btn btn-buy btn-block" type="submit">주문 조회</button>
       </form>

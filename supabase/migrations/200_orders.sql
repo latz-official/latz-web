@@ -328,7 +328,7 @@ begin
       'sku', r.sku, 'name', r.name, 'cans', r.cans, 'unitPrice', r.price, 'listPrice', r.list_price,
       'qty', r.qty, 'lineTotal', r.price * r.qty, 'gift', r.gift,
       'inventoryCode', r.inventory_code, 'inventoryUnits', r.inventory_units,
-      'available', least(v_avail, 99), 'soldOut', v_avail = 0);
+      'available', least(v_avail, 20), 'soldOut', v_avail = 0);
     v_subtotal := v_subtotal + r.price * r.qty;
     v_cans := v_cans + r.cans * r.qty;
   end loop;
@@ -575,6 +575,10 @@ begin
     if not found then return jsonb_build_object('ok', false, 'error', 'needs_adult_verification'); end if;
     v_adult_at := v_adult.verified_at; v_adult_id := v_adult.portone_verification_id;
     select ci_hash into v_ci from public.member_identity where user_id = p_user_id;
+    -- 회원 1명이 결제 없이 재고를 계속 잡아 두지 못하게: 결제 대기 주문은 회원당 동시에 3건까지 (261206 보안 점검)
+    -- (결제 대기는 30분 뒤 만료되므로 정상 고객은 걸리지 않음. 막히면 주문 조회에서 이전 주문을 닫거나 30분 기다림)
+    select count(*) into v_count from public.orders where user_id = p_user_id and status = 'pending_payment';
+    if v_count >= 3 then return jsonb_build_object('ok', false, 'error', 'too_many_pending'); end if;
   else
     if v_issue_id is not null then return jsonb_build_object('ok', false, 'error', 'coupon_members_only'); end if;
     select * into v_ireq from public.identity_requests
