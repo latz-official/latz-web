@@ -26,8 +26,8 @@ const DEFAULT_ORIGINS = [
   'https://www.latz.co.kr',
   'http://localhost:3000',
 ];
-// Vercel 미리보기 주소 (latz-web-…vercel.app)
-const PREVIEW_ORIGIN = /^https:\/\/latz-web(?:-[a-z0-9-]+)?\.vercel\.app$/;
+// Vercel 미리보기 주소 (latz-web-….vercel.app, 배포별 주소 latz-…-workspace-8581.vercel.app)
+const PREVIEW_ORIGIN = /^https:\/\/(?:latz-web(?:-[a-z0-9-]+)?|latz-[a-z0-9]+-workspace-8581|latz-web-git-[a-z0-9-]+-workspace-8581)\.vercel\.app$/;
 
 export function isAllowedOrigin(origin) {
   if (!origin) return false;
