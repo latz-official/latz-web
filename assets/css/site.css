@@ -623,3 +623,6 @@ h1, h2, h3, .display, .h2, .serif { font-family: var(--head); }
   .page-lead { font-size: 16.5px; }
   .prose tbody th { width: auto; white-space: normal; }
 }
+
+/* 261205-27 /ir 전자공고 게시판: 공고일은 제목 오른쪽 옅게 */
+.prose summary .dt { display: block; font-size: 13.5px; font-weight: 400; color: #8a7f84; margin-top: 4px; }
