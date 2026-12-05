@@ -1,0 +1,53 @@
+/* 261206 LATZ 사이트 공개 설정 (묶음 ⓞ).
+   여기에는 "공개 저장소에 들어가도 되는 값"만 둔다 (설계 1-2).
+   - Supabase URL·publishable key: RLS 가 허락한 것만 할 수 있는 공개 키
+   - 포트원 Store ID·채널 키: 결제창·본인인증창을 여는 식별자
+   비밀 값(sb_secret_…, 포트원 API/웹훅 Secret, DB 비밀번호)은 절대 여기 넣지 않는다 → Vercel 환경변수에만.
+
+   결제 모드 스위치 CHECKOUT_MODE (설계 D12)
+   - 'smartstore': 지금. 구매하기 → /go/buy/ → 네이버 스마트스토어. 헤더 CART → /shop/
+   - 'own'       : 자사 결제 오픈 후 (PG 심사·대표 결정 뒤). 구매하기 → 장바구니·주문서. 헤더 CART → /cart/
+   ACCOUNTS_ENABLED: 로그인 화면(ⓐ)이 배포된 뒤 true. false 면 헤더 LOGIN 은 지금처럼 아무 데도 안 감 */
+(function () {
+  var C = {
+    SITE_URL: 'https://latz.co.kr',
+    API_BASE: '/api',
+
+    CHECKOUT_MODE: 'smartstore',      // 'smartstore' | 'own'
+    ACCOUNTS_ENABLED: false,          // 로그인·가입 화면 공개 여부
+
+    SUPABASE_URL: 'https://grffukkiktmidxyqcbwn.supabase.co',          // 서울 ap-northeast-2
+    SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_4pBYY1HUSw8v9f9VrYFkVg_OL6xVVLI',
+    // supabase-js 는 CDN 에서 정확한 버전 + 무결성 해시(SRI)로만 불러온다. 버전 바꿀 때 두 줄을 같이 바꿀 것
+    SUPABASE_JS_URL: 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js',
+    SUPABASE_JS_SRI: 'sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV',
+
+    PORTONE_STORE_ID: 'store-cc0a6d08-8061-4532-8ed5-2397bb0f5092',
+    PORTONE_CHANNEL_KEYS: {
+      payment: 'channel-key-6dfc0717-778a-4a23-bf1e-eea94c823775',   // 토스페이먼츠 테스트 채널 '토스-테스트' (실운영 채널로 바꿀 때 교체)
+      identity: ''                                                    // 본인인증 채널 (아직 없음, 포트원 콘솔에서 만든 뒤 넣음)
+    },
+
+    // 화면 문구·버전 (동의 기록에 같이 저장)
+    POLICY_VERSIONS: { terms: '', privacy: '', purchase: '' }     // ⓓ 시행일 확정 뒤 채움 (예: 'terms-2027-01-01')
+  };
+
+  /** 구매하기 버튼이 갈 곳. from = GA·NT 꼬리표용 위치 이름, sku·qty 는 자사 결제일 때만 씀 */
+  C.checkoutHref = function (o) {
+    o = o || {};
+    var from = encodeURIComponent(o.from || 'etc');
+    if (C.CHECKOUT_MODE === 'own') {
+      var q = '?from=' + from;
+      if (o.sku) q += '&add=' + encodeURIComponent(o.sku) + '&qty=' + (Math.max(1, Math.min(20, +o.qty || 1)));
+      return '/cart/' + q;
+    }
+    return '/go/buy/?from=' + from;
+  };
+  C.cartHref = function () { return C.CHECKOUT_MODE === 'own' ? '/cart/' : '/shop/'; };
+  C.loginHref = function (next) {
+    var n = next || (location.pathname + location.search);
+    return '/login/?next=' + encodeURIComponent(n);
+  };
+
+  window.LATZ_CONFIG = Object.freeze(C);
+})();

@@ -1,0 +1,159 @@
+/* 261206 로그인 상태 공통 (묶음 ⓞ). config.js 다음에 불러온다.
+   window.LatzAuth
+     .ready                 Promise<session|null>  첫 로그인 상태 확인이 끝나면 풀림
+     .getClient()           Promise<SupabaseClient> supabase-js 를 (필요할 때만) 불러와 만든다. 로그인·가입 화면(ⓐ)은 이걸로 시작
+     .getSession()          Promise<session|null>
+     .getUser()             Promise<user|null>
+     .isSignedIn()          boolean (마지막으로 알려진 상태)
+     .onChange(fn)          fn({ signedIn, user, event }) — 'latz:auth' 이벤트로도 document 에 알림
+     .signOut()
+     .api(path, opts)       서버 함수 호출. 로그인돼 있으면 Authorization: Bearer 를 붙임.
+                            opts = { method, body, idempotencyKey, auth: 'auto'|'required'|'none' }
+                            성공: JSON, 실패: Error(code, status, fields) throw
+     .cartCount() / .setCartCount(n)  헤더 장바구니 수량 훅 ('latz:cart' 이벤트)
+   - 로그인한 적이 없는 방문자에게는 supabase-js 를 내려받지 않는다(페이지 속도). 저장된 세션이 있을 때만 자동으로 불러옴
+   - 회원 ID·금액을 서버에 보내지 않는다. 서버는 토큰에서 회원을 확인한다 */
+(function () {
+  var C = window.LATZ_CONFIG;
+  if (!C || window.LatzAuth) return;
+
+  var projectRef = (C.SUPABASE_URL.match(/^https:\/\/([^.]+)\./) || [])[1] || '';
+  var STORAGE_KEY = 'sb-' + projectRef + '-auth-token';
+  var GUEST_CART_KEY = 'latz_cart_v1';
+
+  var clientPromise = null;
+  var state = { signedIn: false, user: null };
+  var listeners = [];
+  var memberCartCount = null;
+
+  function safeGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+
+  function hasStoredSession() {
+    var raw = safeGet(STORAGE_KEY);
+    return !!raw && raw.indexOf('access_token') >= 0;
+  }
+  function urlHasAuthResult() {
+    return /[?&]code=|access_token=|error_description=/.test(location.search + location.hash);
+  }
+
+  function loadSdk() {
+    if (window.supabase && window.supabase.createClient) return Promise.resolve(window.supabase);
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = C.SUPABASE_JS_URL;
+      s.integrity = C.SUPABASE_JS_SRI;
+      s.crossOrigin = 'anonymous';
+      s.referrerPolicy = 'no-referrer';
+      s.onload = function () { window.supabase ? resolve(window.supabase) : reject(new Error('sdk_unavailable')); };
+      s.onerror = function () { reject(new Error('sdk_load_failed')); };
+      document.head.appendChild(s);
+    });
+  }
+
+  function getClient() {
+    if (!clientPromise) {
+      clientPromise = loadSdk().then(function (sb) {
+        var client = sb.createClient(C.SUPABASE_URL, C.SUPABASE_PUBLISHABLE_KEY, {
+          auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce', storageKey: STORAGE_KEY }
+        });
+        client.auth.onAuthStateChange(function (event, session) { setState(session, event); });
+        return client;
+      });
+      clientPromise.catch(function () { clientPromise = null; });
+    }
+    return clientPromise;
+  }
+
+  function setState(session, event) {
+    var user = session && session.user ? session.user : null;
+    var changed = (!!user) !== state.signedIn || (user && state.user && user.id !== state.user.id);
+    state = { signedIn: !!user, user: user };
+    document.documentElement.setAttribute('data-latz-auth', user ? 'signed-in' : 'signed-out');
+    if (changed || event === 'INITIAL_SESSION' || event === 'SIGNED_OUT') emit(event || 'CHANGE');
+  }
+
+  function emit(event) {
+    var detail = { signedIn: state.signedIn, user: state.user, event: event };
+    listeners.slice().forEach(function (fn) { try { fn(detail); } catch (e) { /* 다른 화면 오류가 번지지 않게 */ } });
+    try { document.dispatchEvent(new CustomEvent('latz:auth', { detail: detail })); } catch (e) { /* 옛 브라우저 */ }
+  }
+
+  function getSession() {
+    if (!clientPromise && !hasStoredSession() && !urlHasAuthResult()) return Promise.resolve(null);
+    return getClient().then(function (c) { return c.auth.getSession(); })
+      .then(function (r) { return r && r.data ? r.data.session : null; })
+      .catch(function () { return null; });
+  }
+
+  var ready = getSession().then(function (session) { setState(session, 'INITIAL_SESSION'); return session; });
+
+  function api(path, opts) {
+    opts = opts || {};
+    var mode = opts.auth || 'auto';
+    var headers = { 'accept': 'application/json' };
+    if (opts.body !== undefined) headers['content-type'] = 'application/json';
+    if (opts.idempotencyKey) headers['idempotency-key'] = opts.idempotencyKey;
+    var tokenP = mode === 'none' ? Promise.resolve(null) : getSession().then(function (s) { return s ? s.access_token : null; });
+    return tokenP.then(function (token) {
+      if (mode === 'required' && !token) { var e0 = new Error('unauthorized'); e0.code = 'unauthorized'; e0.status = 401; throw e0; }
+      if (token) headers['authorization'] = 'Bearer ' + token;
+      return fetch(C.API_BASE + path, {
+        method: opts.method || (opts.body !== undefined ? 'POST' : 'GET'),
+        headers: headers,
+        body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined,
+        credentials: 'same-origin',
+        cache: 'no-store'
+      });
+    }).then(function (res) {
+      return res.text().then(function (t) {
+        var data = null;
+        try { data = t ? JSON.parse(t) : null; } catch (e) { data = null; }
+        if (!res.ok) {
+          var err = (data && data.error) || {};
+          var e = new Error(err.message || '요청을 처리하지 못했습니다.');
+          e.code = err.code || 'http_' + res.status; e.status = res.status; e.fields = err.fields; e.requestId = data && data.requestId;
+          throw e;
+        }
+        return data;
+      });
+    });
+  }
+
+  /** 멱등 키 (주문 생성 등 두 번 눌러도 한 번만 처리) */
+  function newIdempotencyKey() {
+    var a = new Uint8Array(16); (window.crypto || window.msCrypto).getRandomValues(a);
+    return Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+  }
+
+  function cartCount() {
+    if (memberCartCount != null) return memberCartCount;
+    try {
+      var items = JSON.parse(safeGet(GUEST_CART_KEY) || '[]');
+      return Array.isArray(items) ? items.reduce(function (n, i) { return n + (+i.qty || 0); }, 0) : 0;
+    } catch (e) { return 0; }
+  }
+  function setCartCount(n) {
+    memberCartCount = n == null ? null : Math.max(0, n | 0);
+    try { document.dispatchEvent(new CustomEvent('latz:cart', { detail: { count: cartCount() } })); } catch (e) { /* 무시 */ }
+  }
+  window.addEventListener('storage', function (e) { if (e.key === GUEST_CART_KEY) setCartCount(memberCartCount); });
+
+  window.LatzAuth = {
+    ready: ready,
+    getClient: getClient,
+    getSession: getSession,
+    getUser: function () { return getSession().then(function (s) { return s ? s.user : null; }); },
+    isSignedIn: function () { return state.signedIn; },
+    onChange: function (fn) { listeners.push(fn); return function () { listeners = listeners.filter(function (f) { return f !== fn; }); }; },
+    signOut: function () {
+      return getClient().then(function (c) { return c.auth.signOut(); })
+        .catch(function () { /* 네트워크 실패여도 로컬 세션은 지움 */ try { localStorage.removeItem(STORAGE_KEY); } catch (e) {} })
+        .then(function () { setState(null, 'SIGNED_OUT'); });
+    },
+    api: api,
+    newIdempotencyKey: newIdempotencyKey,
+    cartCount: cartCount,
+    setCartCount: setCartCount,
+    GUEST_CART_KEY: GUEST_CART_KEY
+  };
+})();
