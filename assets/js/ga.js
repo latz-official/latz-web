@@ -3,7 +3,7 @@
    - 구매하기 버튼 클릭: 'click_buy' 이벤트, from = 버튼 위치(hero, shop, sticky ...)
    - 스마트스토어 쪽 유입·구매는 NT 꼬리표로 스마트스토어 통계에서 본다 (go/buy/index.html) */
 (function () {
-  var ID = ''; // 예: 'G-XXXXXXXXXX'
+  var ID = 'G-H1Y88S010K'; // GA4 속성 '라츠 LATZ 웹사이트' (casey@lagerchill.com, 261205)
   if (!ID) return;
   var s = document.createElement('script');
   s.async = true;
