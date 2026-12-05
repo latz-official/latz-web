@@ -839,3 +839,11 @@ h1, h2, h3, .display, .h2, .serif { font-family: var(--head); }
 /* 아이콘 줄을 칼럼 바로 밑에 두고, 구분선은 아이콘 줄 아래로 옮김 */
 .foot-cols { border-bottom: 0; padding-bottom: 0; }
 .foot-social { margin: 40px 0 0; padding-bottom: 44px; border-bottom: 1px solid rgba(247, 239, 230, .2); }
+
+/* 261206-41 대표: SNS 아이콘을 푸터 오른쪽 아래로, 메일 아이콘 추가 */
+.foot-cols { padding-bottom: 48px; border-bottom: 1px solid rgba(247, 239, 230, .2); }
+.foot-bottom { position: relative; }
+.foot-bottom .foot-social { position: absolute; right: 0; bottom: 0; margin: 0; padding: 0; border: 0; gap: 24px; }
+@media (max-width: 720px) {
+  .foot-bottom .foot-social { position: static; margin-top: 24px; }
+}
