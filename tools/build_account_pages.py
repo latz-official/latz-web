@@ -100,7 +100,7 @@ CONSENTS = """
           <p class="note">동의하지 않아도 회원가입과 구매를 그대로 이용할 수 있습니다. 마이페이지에서 언제든지 철회할 수 있습니다.</p>
         </details>
         <div class="ck ck-group">
-          <span><em class="ck-opt">[선택]</em> 광고성 정보 수신에 동의합니다.</span>
+          <span><em class="ck-opt">[선택]</em> 광고성 정보 수신 동의</span>
           <span class="ck-sub">
             <label><input type="checkbox" name="ad_email"> 이메일</label>
             <label><input type="checkbox" name="ad_kakao"> 카카오톡</label>

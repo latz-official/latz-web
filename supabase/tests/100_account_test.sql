@@ -26,11 +26,11 @@ select isnt((select signup_completed_at from public.profiles where user_id = 'cc
 select is((select count(*)::int from public.coupon_issues where user_id = 'cccccccc-cccc-cccc-cccc-cccccccccccc'), 0, '가입 쿠폰 꺼져 있으면 발급 안 함');
 reset role;
 
--- 가입 쿠폰을 켜면 발급 (D 회원)
+-- 가입 쿠폰은 켜도 가입 때 발급하지 않음 (101, 대표 결정: 첫 주문 할인은 주문 묶음에서) (D 회원)
 update public.coupons set is_active = true where code = 'SIGNUP';
 set local role service_role;
-select isnt((public.complete_signup('dddddddd-dddd-dddd-dddd-dddddddddddd', '{"age_19":true,"terms":true,"privacy_notice":true}', 't1', 'p1', 'm1'))->'coupon', 'null'::jsonb, '쿠폰 켜면 가입 시 발급');
-select is((select count(*)::int from public.coupon_issues where user_id = 'dddddddd-dddd-dddd-dddd-dddddddddddd'), 1, '1인 1장');
+select is((public.complete_signup('dddddddd-dddd-dddd-dddd-dddddddddddd', '{"age_19":true,"terms":true,"privacy_notice":true}', 't1', 'p1', 'm1'))->'coupon', 'null'::jsonb, '쿠폰 켜도 가입 때 발급 안 함');
+select is((select count(*)::int from public.coupon_issues where user_id = 'dddddddd-dddd-dddd-dddd-dddddddddddd'), 0, '가입 쿠폰 발급 줄 없음');
 reset role;
 
 -- 탈퇴: 진행 중 주문이 있으면 거절

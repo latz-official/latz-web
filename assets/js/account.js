@@ -229,8 +229,7 @@
       busy(f, true);
       completeSignup(c).then(function (r) {
         try { localStorage.removeItem(PENDING_KEY); } catch (e2) {}
-        if (r && r.coupon) msg('가입이 끝났습니다. ' + r.coupon.name + '이 쿠폰함에 들어갔습니다.', 'ok');
-        setTimeout(function () { go(nextPath()); }, r && r.coupon ? 1500 : 0);
+        go(nextPath());
       }, function (err) { msg(err.message || '처리하지 못했습니다.', 'error'); busy(f, false); });
     });
   };
