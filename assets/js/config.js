@@ -43,7 +43,7 @@
 
     // 화면 문구·버전 (동의 기록에 같이 저장)
     // api/_lib/policy.js 와 반드시 같아야 함. 시행일이 정해지면 'terms-2027-01-01' 처럼
-    POLICY_VERSIONS: { terms: 'terms-draft-261206', privacy: 'privacy-draft-261206', marketing: 'marketing-draft-261206' }
+    POLICY_VERSIONS: { terms: 'terms-draft-261206b', privacy: 'privacy-draft-261206b', marketing: 'marketing-draft-261206b' }
   };
 
   // 운영 주소 시험용: https://latz.co.kr/login/?accounts_preview=1 로 한 번 열면 이 브라우저에서만 회원 화면이 켜진다

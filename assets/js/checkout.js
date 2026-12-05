@@ -438,8 +438,9 @@
       var no = f.order_no.value.trim().toUpperCase(), ph = digits(f.phone.value);
       if (!/^L\d{6}-\d{5,}$/.test(no)) { U.msg('주문번호를 확인해 주세요. 예: L261206-48203917', 'error'); f.order_no.focus(); return; }
       var body = { orderNo: no };
-      if (ph) body.phone = ph;
-      else if (last && last.orderNo === no) body.guestToken = last.guestToken;
+      // 이 탭에서 방금 한 주문이면 조회 토큰을 우선 (전화번호로 조회하면 가려 보이고 결제한 주문은 취소 못 함)
+      if (last && last.orderNo === no) body.guestToken = last.guestToken;
+      else if (ph) body.phone = ph;
       else if (!A.isSignedIn()) { U.msg('주문할 때 적은 휴대전화번호를 입력해 주세요.', 'error'); f.phone.focus(); return; }
       lookup(body);
     });
