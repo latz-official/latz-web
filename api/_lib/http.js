@@ -28,6 +28,8 @@ const DEFAULT_ORIGINS = [
 ];
 // Vercel 미리보기 주소 (latz-web-….vercel.app, 배포별 주소 latz-…-workspace-8581.vercel.app)
 const PREVIEW_ORIGIN = /^https:\/\/(?:latz-web(?:-[a-z0-9-]+)?|latz-[a-z0-9]+-workspace-8581|latz-web-git-[a-z0-9-]+-workspace-8581)\.vercel\.app$/;
+// Preview 환경에 붙은 고정 도메인 (운영에서는 받지 않음)
+const PREVIEW_HOSTS = ['https://dev.latz.co.kr'];
 
 export function isAllowedOrigin(origin) {
   if (!origin) return false;
@@ -35,7 +37,7 @@ export function isAllowedOrigin(origin) {
   const list = custom ? custom.split(',').map((s) => s.trim()).filter(Boolean) : DEFAULT_ORIGINS;
   if (list.includes(origin)) return true;
   // 운영(production)에서는 미리보기 주소를 받지 않는다
-  if (process.env.VERCEL_ENV !== 'production' && PREVIEW_ORIGIN.test(origin)) return true;
+  if (process.env.VERCEL_ENV !== 'production' && (PREVIEW_HOSTS.includes(origin) || PREVIEW_ORIGIN.test(origin))) return true;
   return false;
 }
 
