@@ -57,7 +57,7 @@ HEAD = """<!doctype html>
   <div class="wrap hd-row">
     <nav class="hd-left" aria-label="주요 메뉴">
       <a href="/shop/">Shop</a>
-      <a href="#">Press</a>
+      <a href="/press">Press</a>
     </nav>
     <a class="logo hd-logo" href="/" aria-label="LATZ 홈"><img src="/assets/logo/latz-plum.svg" alt="LATZ" width="72" height="46"></a>
     <!-- 261205 서브 페이지: 오른쪽 위는 Login·Cart 대신 구매하기 버튼 하나. 스마트스토어가 아니라 샵으로 보냄 -->
@@ -362,6 +362,30 @@ PAGES = [
 <p>캔이 찌그러지거나 새는 등 받은 상품에 문제가 있다면, 받은 날 사진과 함께 <a href="http://pf.kakao.com/_VCIxnX/chat" rel="noopener">카카오톡 채널 1:1 채팅</a>으로 알려 주세요.</p>
 <h2>문의</h2>
 <p>카카오톡 채널 1:1 채팅이나 이메일 <a href="mailto:contact@lagerchill.com">contact@lagerchill.com</a>으로 보내 주세요.</p>
+""",
+    },
+    {
+        "slug": "press", "crumb": "언론 보도", "kicker": "Press",
+        "h1": "언론 보도",
+        "title": "언론 보도 | 주식회사 논알콜앤칠, 라츠 LATZ",
+        "desc": "주식회사 논알콜앤칠과 대체알코올 맥주를 다룬 기사 모음입니다.",
+        "lead": "주식회사 논알콜앤칠과 대체알코올 맥주를 다룬 기사를 최신순으로 모았습니다. 제목을 누르면 각 매체의 기사 원문이 새 창에서 열립니다.",
+        "body": """
+<!-- 261205 기사 목록: 와디즈 새소식 언론보도(1차 603136, 2차 625147 초안 v8)에 단 링크. 제목·날짜는 기사 원문에서 확인 -->
+<ul class="press-list">
+<li><a href="https://www.joongang.co.kr/article/25480378" target="_blank" rel="noopener"><span class="press-meta">2026. 11. 20 · 중앙일보</span><span class="press-title">“커피·술, 참지도 끊지도 마라”…직장인들 구원한 ‘이 음료’ [비크닉]</span></a></li>
+<li><a href="https://www.newstap.co.kr/news/articleView.html?idxno=337280" target="_blank" rel="noopener"><span class="press-meta">2026. 11. 06 · 뉴스탭</span><span class="press-title">알코올 없이 맥주 맛과 기분까지…라거앤칠, 세븐브로이 손잡고 새롭게 출시</span></a></li>
+<li><a href="https://www.belocal.kr/news/articleView.html?idxno=2244613" target="_blank" rel="noopener"><span class="press-meta">2026. 11. 06 · 비로컬</span><span class="press-title">주식회사 논알콜앤칠, 세븐브로이와 손잡고 대체알코올 맥주 라거앤칠 11월 9일 와디즈 공개</span></a></li>
+<li><a href="https://www.eroun.net/news/articleView.html?idxno=94564" target="_blank" rel="noopener"><span class="press-meta">2026. 11. 05 · 이로운넷</span><span class="press-title">술 대신 이완을 마신다… 포스텍 출신 청년 창업가들, 대체알코올 맥주 ‘라거앤칠’ 2차 펀딩 돌입</span></a></li>
+<li><a href="https://www.foodtoday.or.kr/news/article.html?no=209343" target="_blank" rel="noopener"><span class="press-meta">2026. 11. 02 · 푸드투데이</span><span class="press-title">라거앤칠, 세븐브로이와 손잡고 업그레이드…대체알코올 맥주 9일 와디즈 공개</span></a></li>
+<li><a href="https://www.foodtoday.or.kr/news/article.html?no=208345" target="_blank" rel="noopener"><span class="press-meta">2026. 09. 28 · 푸드투데이</span><span class="press-title">[기획①] “술은 안 마시는데, 맥주는 마신다”…무알콜·논알콜 시장 1000억원 시대</span></a></li>
+<li><a href="https://www.foodtoday.or.kr/news/article.html?no=207746" target="_blank" rel="noopener"><span class="press-meta">2026. 09. 04 · 푸드투데이</span><span class="press-title">[푸드언박싱113] 논알콜앤칠 ‘라거앤칠’ VS 스트롱 레몬 제로</span></a></li>
+<li><a href="https://www.foodtoday.or.kr/news/article.html?no=207214" target="_blank" rel="noopener"><span class="press-meta">2026. 08. 14 · 푸드투데이</span><span class="press-title">[인터뷰] 맥주? “우리도 좋아해요...그치만요” 포스텍 출신 20대 청년이 논알콜에 빠진 이유는?</span></a></li>
+<li><a href="https://www.socialvalue.kr/news/view/1065579265105149" target="_blank" rel="noopener"><span class="press-meta">2026. 08. 14 · 소셜밸류</span><span class="press-title">“술은 싫지만 취하고 싶어”…논알콜앤칠, 국내 대체알코올 시장 첫발</span></a></li>
+<li><a href="https://www.newstap.co.kr/news/articleView.html?idxno=331600" target="_blank" rel="noopener"><span class="press-meta">2026. 08. 05 · 뉴스탭</span><span class="press-title">‘국내 첫 대체알코올 맥주’ 라거앤칠, 13일 와디즈서 2,500캔 한정 공개</span></a></li>
+<li><a href="https://www.koreareport.co.kr/news/articleView.html?idxno=51934" target="_blank" rel="noopener"><span class="press-meta">2026. 08. 05 · 코리아리포트</span><span class="press-title">생활기업, 신제품 마케팅…풀무원샘물 ‘선점’·논알콜앤칠 ‘선도’</span></a></li>
+</ul>
+<p class="note">기사 제목과 내용은 각 매체의 표현이며, 기사가 나온 시점의 정보입니다.</p>
 """,
     },
     {

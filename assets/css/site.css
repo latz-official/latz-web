@@ -762,3 +762,11 @@ h1, h2, h3, .display, .h2, .serif { font-family: var(--head); }
 
 /* 261205-32 서브 페이지: 머리 영역도 와인색이라 띠가 묻힘 → 띠만 진한 색으로 */
 .subpage .promo-band { background: var(--deep); }
+
+/* 261205-33 /press 기사 목록: 날짜·매체 위 옅게, 제목 아래 굵게. 줄로만 나눔 */
+.press-list { list-style: none; margin: 0 0 28px; padding: 0; border-top: 1px solid var(--line); }
+.press-list li { border-bottom: 1px solid var(--line); }
+.press-list a { display: block; padding: 20px 0; text-decoration: none; }
+.press-meta { display: block; font-size: 13.5px; color: #8a7f84; margin-bottom: 4px; }
+.press-title { display: block; font-weight: 700; color: var(--head-c); font-size: 17px; line-height: 1.5; }
+.press-list a:hover .press-title { color: var(--accent); }
