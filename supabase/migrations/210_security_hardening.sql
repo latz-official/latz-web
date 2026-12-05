@@ -64,6 +64,7 @@ begin
      and coalesce(cancelled_at, created_at) < now() - interval '30 days';
   get diagnostics n = row_count; r := r || jsonb_build_object('orders_unpaid_cancelled', n);
   -- 첫 주문 할인 1인 1회 기록(CI 의 HMAC 해시): 마지막 변경 5년 뒤 파기 (처리방침에 고지)
+  delete from public.first_order_claims where state = 'released' and updated_at < now() - interval '30 days';  -- 풀린 예약
   delete from public.first_order_claims where updated_at < now() - interval '5 years';
   get diagnostics n = row_count; r := r || jsonb_build_object('first_order_claims', n);
   perform set_config('latz.retention', 'on', true);

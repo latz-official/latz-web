@@ -24,6 +24,10 @@
 
     SUPABASE_URL: 'https://grffukkiktmidxyqcbwn.supabase.co',          // 서울 ap-northeast-2
     SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_4pBYY1HUSw8v9f9VrYFkVg_OL6xVVLI',
+    // 시험 DB 분리 (설계 7-1, 점검표 B5): 개발용 Supabase 프로젝트를 만들면 공개 값 두 개를 넣는다.
+    // 넣으면 운영 주소(latz.co.kr)가 아닌 곳(dev.latz.co.kr·미리보기)은 개발 DB 로 가입·로그인한다.
+    // 그때 Vercel Preview 환경변수 SUPABASE_URL·SUPABASE_SECRET_KEY 도 개발 프로젝트 값으로, vercel.json CSP connect-src 에도 추가
+    SUPABASE_DEV: { url: '', key: '' },
     // supabase-js 는 CDN 에서 정확한 버전 + 무결성 해시(SRI)로만 불러온다. 버전 바꿀 때 두 줄을 같이 바꿀 것
     SUPABASE_JS_URL: 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js',
     SUPABASE_JS_SRI: 'sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV',
@@ -47,6 +51,10 @@
     if (ap === '0') localStorage.removeItem('latz_accounts_preview');
     if (localStorage.getItem('latz_accounts_preview') === '1') C.ACCOUNTS_ENABLED = true;
   } catch (e) { /* 무시 */ }
+
+  if (!/^(www\.)?latz\.co\.kr$/.test(location.hostname) && C.SUPABASE_DEV.url && C.SUPABASE_DEV.key) {
+    C.SUPABASE_URL = C.SUPABASE_DEV.url; C.SUPABASE_PUBLISHABLE_KEY = C.SUPABASE_DEV.key;
+  }
 
   // 로컬 개발: http://localhost:3000/?dev_supabase=local 로 열면 로컬 Supabase(supabase start)를 쓴다.
   // localhost 에서만 동작. 값은 개발 서버(scripts/dev-server.mjs)가 알려 주는 로컬 공개 값
