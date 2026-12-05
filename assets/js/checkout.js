@@ -30,7 +30,7 @@
   function loadPortone() { return window.PortOne ? Promise.resolve() : loadScript(SDK); }
   function finalSum(dl, a) {
     var rows = [['상품 금액', U.won(a.subtotal)]];
-    if (a.discount) rows.push(['쿠폰 할인', '−' + U.won(a.discount)]);
+    if (a.discount) rows.push([a.discountKind === 'first_order' ? '첫 주문 할인' : '쿠폰 할인', '−' + U.won(a.discount)]);
     rows.push(['배송비', a.shippingFee ? U.won(a.shippingFee) : '무료']);
     rows.push(['합계', U.won(a.total)]);
     if (a.refunded) rows.push(['환불된 금액', U.won(a.refunded)]);
@@ -81,10 +81,14 @@
     var guestKey = null, ivId = null;   // 비회원 성인 인증 (이 탭에서만)
     var testIv = form.querySelector('[data-test-iv]');
     var ivNeedsTest = !C.PORTONE_CHANNEL_KEYS.identity;
+    // 포트원 스크립트를 미리 받아 둔다: 결제하기를 누른 뒤 기다림이 길면 본인인증·결제 팝업이 브라우저에 막힐 수 있음
+    loadPortone().catch(function () { /* 누를 때 다시 시도 */ });
 
     function refreshQuote() {
       var coupon = f.coupon && f.coupon.value ? f.coupon.value : null;
-      return A.api('/orders/quote', { body: { items: items, couponIssueId: coupon } }).then(function (q) {
+      var qb = { items: items, couponIssueId: coupon };
+      if (!member && ivId) qb.guest = { guestKey: guestKey, identityVerificationId: ivId };   // 인증 뒤: 첫 주문 할인까지 계산
+      return A.api('/orders/quote', { body: qb }).then(function (q) {
         quote = q;
         linesEl.innerHTML = q.lines.map(function (l) { return U.lineHtml(l, false); }).join('');
         U.fillSummary(q);
@@ -98,6 +102,7 @@
           form.querySelector('[data-coupon-card]').hidden = false;
         }
         if (q.coupon && !q.coupon.ok) { f.coupon.value = ''; U.msg('이 쿠폰은 지금 주문에 쓸 수 없습니다.', 'error'); return refreshQuote(); }
+        if (q.coupon && q.coupon.ok && !q.coupon.applied) U.msg('첫 주문 할인(10%)이 쿠폰보다 커서 첫 주문 할인을 적용합니다. 쿠폰은 그대로 남아 있어요.', 'ok');
         var blocked = q.lines.some(function (l) { return l.soldOut || l.qty > l.available; });
         payBtn.disabled = blocked;
         if (blocked) U.msg('재고가 부족한 상품이 있습니다. 장바구니에서 수량을 바꿔 주세요.', 'error');
@@ -283,12 +288,31 @@
       // 같은 주문서에서 다시 누르면 같은 멱등 키 → 서버가 처음 만든 주문을 돌려줌 (주문 두 번 생기지 않음)
       var idem = (pending && pending.draft && pending.idem) || A.newIdempotencyKey();
       var guestToken = (pending && pending.draft && pending.guestToken) || (member ? null : secret());
+      var shown = quote ? quote.total : null;
       verifyAdult().then(function (iv) {
+        // 본인인증 뒤 금액 다시 계산 (첫 주문 10% 할인). 보여 준 금액과 다르면 멈추고 새 금액을 확인받음
+        return refreshQuote().then(function (q) {
+          if (!q) throw Object.assign(new Error('주문 금액을 다시 확인하지 못했습니다. 다시 결제하기를 눌러 주세요.'), { code: 'requote_failed' });
+          if (q.total !== shown) {
+            throw Object.assign(new Error(q.discountKind === 'first_order'
+              ? '첫 주문 10% 할인이 적용되었습니다. 최종 금액 ' + U.won(q.total) + '을 확인하고 결제하기를 다시 눌러 주세요.'
+              : '결제 금액이 ' + U.won(q.total) + '으로 바뀌었습니다. 확인하고 결제하기를 다시 눌러 주세요.'), { code: 'amount_changed', soft: true });
+          }
+          return iv;
+        });
+      }).then(function (iv) {
         if (!member) body.guest = { accessToken: guestToken, guestKey: guestKey, identityVerificationId: iv };
         ss(PENDING_KEY, { draft: true, idem: idem, guestToken: guestToken });
         payBtn.textContent = '주문 만드는 중…';
         return A.api('/orders/create', { body: body, idempotencyKey: idem });
       }).then(function (o) {
+        if (quote && o.amounts.total !== quote.total) {
+          // 드물게 그 사이 값이 바뀐 경우(쿠폰 만료 등). 다시 누르면 새 주문을 만듦(이전 결제 대기 주문은 서버가 정리·만료)
+          ss(PENDING_KEY, null);
+          return refreshQuote().then(function () {
+            throw Object.assign(new Error('결제 금액이 ' + U.won(o.amounts.total) + '으로 바뀌었습니다. 확인하고 결제하기를 다시 눌러 주세요.'), { code: 'amount_changed', soft: true });
+          });
+        }
         ss(PENDING_KEY, { orderId: o.orderId, orderNo: o.orderNo, paymentId: o.paymentId, guestToken: guestToken, skus: items.map(function (i) { return i.sku; }) });
         payBtn.textContent = '결제창 여는 중…';
         return loadPortone().then(function () {
@@ -312,7 +336,8 @@
         if (err.code === 'identity_used' || err.code === 'identity_expired') ivId = null;
         if (err.code === 'out_of_stock' || err.code === 'product_unavailable') { refreshQuote(); }
         if (err.code === 'order_closed') ss(PENDING_KEY, null);
-        U.msg(err.message || '주문하지 못했습니다. 다시 시도해 주세요.', 'error');
+        U.msg(err.message || '주문하지 못했습니다. 다시 시도해 주세요.', err.soft ? 'ok' : 'error');
+        if (err.soft) form.querySelector('[data-summary]').scrollIntoView({ block: 'center', behavior: 'smooth' });
       });
     });
   }

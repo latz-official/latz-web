@@ -55,9 +55,10 @@ export function fakePaid(paymentId, total, extra = {}) {
     paidAt: new Date().toISOString(), cancellations: [], ...extra,
   });
 }
-export function fakeIdentity(id, birthDate, status = 'VERIFIED') {
+// ci: 같은 사람을 흉내 낼 때 같은 값. 생략하면 CI 없음(첫 주문 할인 판정 안 함 → 기존 시험 금액 그대로)
+export function fakeIdentity(id, birthDate, status = 'VERIFIED', ci = null) {
   fake.identities.set(id, { status, id, storeId: 'store-test', verifiedAt: new Date().toISOString(),
-    verifiedCustomer: { name: '홍길동', birthDate, phoneNumber: '01000000000', ci: 'CI', di: 'DI' } });
+    verifiedCustomer: { name: '홍길동', birthDate, phoneNumber: '01000000000', ...(ci ? { ci } : {}), di: 'DI' } });
 }
 
 // ---------------------------------------------------------------- 요청 보내기 (Vercel 핸들러를 그대로 부름)
@@ -124,11 +125,11 @@ export function orderBody(items, extra = {}) {
 }
 
 /** 비회원: 본인인증(가짜 포트원) → 주문 생성까지. 반환 { guestKey, accessToken, order } */
-export async function guestOrder(items, { birth = '1990-01-01', extra = {} } = {}) {
+export async function guestOrder(items, { birth = '1990-01-01', extra = {}, ci = null } = {}) {
   const guestKey = secret(), accessToken = secret(), ip = newIp();
   const s = await call('identity/start', { body: { guestKey }, ip });
   if (s.status !== 200) throw new Error('identity/start ' + JSON.stringify(s.body));
-  fakeIdentity(s.body.identityVerificationId, birth);
+  fakeIdentity(s.body.identityVerificationId, birth, 'VERIFIED', ci);
   const c = await call('identity/confirm', { body: { identityVerificationId: s.body.identityVerificationId, guestKey }, ip });
   if (c.status !== 200) throw new Error('identity/confirm ' + JSON.stringify(c.body));
   const o = await call('orders/create', { body: orderBody(items, { guest: { accessToken, guestKey, identityVerificationId: s.body.identityVerificationId }, ...extra }),

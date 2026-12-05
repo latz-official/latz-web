@@ -37,6 +37,8 @@ select throws_ok($$select 1 from public.inventory_items$$, '42501', null, '익�
 select throws_ok($$select 1 from public.inventory_movements$$, '42501', null, '익명: 재고 이동 못 읽음');
 select throws_ok($$update public.inventory_items set on_hand = 9999$$, '42501', null, '익명: 재고 못 바꿈');
 select throws_ok($$select public.place_order(null, '{}')$$, '42501', null, '익명: 주문 생성 RPC 실행 불가');
+select throws_ok($$select * from public.first_order_claims$$, '42501', null, '익명: 첫 주문 할인 기록 못 봄');
+select throws_ok($$select * from public.member_identity$$, '42501', null, '익명: 회원 CI 해시 못 봄');
 select throws_ok($$select public.quote_order(null, '[]')$$, '42501', null, '익명: 미리보기 RPC 직접 실행 불가(서버 API 로만)');
 select throws_ok($$select public.admin_adjust_stock('latz-can','set',1,'x','e1111111-1111-1111-1111-111111111111')$$, '42501', null, '익명: 재고 조정 실행 불가');
 select throws_ok($$select public._stock_apply('00000000-0000-0000-0000-000000000000','release')$$, '42501', null, '익명: 내부 재고 함수 실행 불가');
@@ -250,6 +252,94 @@ select is((select count(*)::int from public.list_due_unpaid_orders(10)), 1, '만
 select is((public.close_unpaid_order((select (v->>'orderId')::uuid from t where k = 'g2'), 'expired', 'system'))->>'status', 'expired', '만료 처리');
 select is((select (on_hand, reserved)::text from public.inventory_items where code = 'latz-can'), '(130,0)', '최종: 예약 0, 음수 없음');
 select is((select sum(on_hand_delta)::int from public.inventory_movements), 130 - 100, '재고 이동 합계 = 창고 수량 변화 (100 → 130)');
+
+-- ---------------------------------------------------------------- 첫 주문 10% 할인 (본인인증 CI 해시로 1인 1회)
+insert into public.identity_requests (id, guest_key_hash, verified_at, adult_ok, ci_hash) values
+  ('iv-fo-000001', 'gk-fo-1', now(), true, 'ci-A'),
+  ('iv-fo-000002', 'gk-fo-2', now(), true, 'ci-A'),
+  ('iv-fo-000003', 'gk-fo-3', now(), true, 'ci-B'),
+  ('iv-fo-000004', 'gk-fo-4', now(), true, 'ci-A');
+create function pg_temp.g(p_iv text, p_kh text, p_at text) returns jsonb language sql as $$
+  select jsonb_build_object('guest', jsonb_build_object('accessTokenHash', p_at, 'keyHash', p_kh, 'identityRequestId', p_iv)) $$;
+
+select is((public.quote_order(null, '[{"sku":"latz-6","qty":2}]'))->'firstOrder', '{"rate":10,"eligible":null,"discount":0}'::jsonb,
+  '본인인증 전: 첫 주문 여부 모름, 할인 없음');
+select is((public.quote_order(null, '[{"sku":"latz-6","qty":2}]', null, '{"identityRequestId":"iv-fo-000001","keyHash":"gk-fo-1"}'))->>'total',
+  '59400', '인증 후 미리보기: 66,000 − 10% 6,600 = 59,400');
+select is((public.quote_order(null, '[{"sku":"latz-6","qty":2}]', null, '{"identityRequestId":"iv-fo-000001","keyHash":"gk-x"}'))#>>'{firstOrder,eligible}',
+  null, '다른 브라우저 키로는 남의 인증 결과를 못 씀');
+
+insert into t select 'fo1', public.place_order(null, pg_temp.inp('k-fo-0000000001', '[{"sku":"latz-6","qty":2}]', pg_temp.g('iv-fo-000001', 'gk-fo-1', 'at-fo1')));
+select is((select v->'amounts' from t where k = 'fo1'),
+  '{"subtotal":66000,"discount":6600,"discountKind":"first_order","shippingFee":0,"total":59400}'::jsonb, '비회원 첫 주문: 서버가 10% 할인');
+select is((select state from public.first_order_claims where order_id = (select (v->>'orderId')::uuid from t where k = 'fo1')), 'reserved', '할인 자리 잡힘');
+
+-- 같은 사람이 결제창을 닫고 다시 주문(새 인증) → 이전 결제 대기 주문을 정리하고 새 주문에 할인
+insert into t select 'fo2', public.place_order(null, pg_temp.inp('k-fo-0000000002', '[{"sku":"latz-6","qty":2}]', pg_temp.g('iv-fo-000002', 'gk-fo-2', 'at-fo2')));
+select is((select v#>>'{amounts,discount}' from t where k = 'fo2'), '6600', '다시 주문해도 할인 (아직 결제 전)');
+select is((select (status, cancel_reason)::text from public.orders where id = (select (v->>'orderId')::uuid from t where k = 'fo1')),
+  '(cancelled,superseded)', '이전 결제 대기 주문은 정리됨');
+select is((select count(*)::int from public.first_order_claims where ci_hash = 'ci-A' and state in ('reserved','used')), 1, '사람당 잡힌 할인은 1개');
+
+select is(public.confirm_paid_order('pay-k-fo-0000000002', 59400, 'card', 't', 'tx', null, now()), 'confirmed', '할인된 금액으로 결제 확정');
+select is((select state from public.first_order_claims where order_id = (select (v->>'orderId')::uuid from t where k = 'fo2')), 'used', '할인 사용 처리');
+select is(public.confirm_paid_order('pay-k-fo-0000000001', 59400, 'card', 't', 'tx', null, now()), 'first_order_used',
+  '정리된 이전 주문이 늦게 결제돼도 할인 두 번 안 됨 → 서버가 결제 취소');
+select is((select status::text from public.orders where id = (select (v->>'orderId')::uuid from t where k = 'fo1')), 'cancelled', '늦은 결제 주문은 그대로 닫힘');
+
+-- 같은 사람(ci-A)의 다음 주문: 비회원 새 인증이어도 할인 없음
+select is((public.quote_order(null, '[{"sku":"latz-6","qty":2}]', null, '{"identityRequestId":"iv-fo-000004","keyHash":"gk-fo-4"}'))#>>'{firstOrder,eligible}',
+  'false', '이미 받은 사람: 할인 대상 아님');
+insert into t select 'fo3', public.place_order(null, pg_temp.inp('k-fo-0000000003', '[{"sku":"latz-6","qty":2}]', pg_temp.g('iv-fo-000004', 'gk-fo-4', 'at-fo3')));
+select is((select v->'amounts'->>'total' from t where k = 'fo3'), '66000', '두 번째 주문은 정가');
+select is((public.close_unpaid_order((select (v->>'orderId')::uuid from t where k = 'fo3'), 'customer_cancel', 'guest'))->>'ok', 'true', '정리');
+
+-- 탈퇴 후 재가입한 회원(같은 CI)도 못 받음
+insert into public.member_identity (user_id, ci_hash) values ('e1111111-1111-1111-1111-111111111111', 'ci-A');
+select is((public.quote_order('e1111111-1111-1111-1111-111111111111', '[{"sku":"latz-6","qty":2}]'))#>>'{firstOrder,eligible}', 'false',
+  '회원도 같은 CI 면 할인 대상 아님');
+update public.member_identity set ci_hash = 'ci-C' where user_id = 'e1111111-1111-1111-1111-111111111111';
+-- 쿠폰과 함께 못 씀 → 더 큰 쪽
+update public.coupon_issues set status = 'available', reserved_order_id = null, reserved_until = null, expires_at = now() + interval '30 days'
+ where id = '0c000000-0000-0000-0000-000000000001';   -- 앞 시험에서 쓴 가입 쿠폰을 다시 쓸 수 있게
+select is((select (q->>'discountKind', q->>'discount', q#>>'{coupon,applied}')::text
+             from (select public.quote_order('e1111111-1111-1111-1111-111111111111', '[{"sku":"latz-6","qty":1}]', '0c000000-0000-0000-0000-000000000001') q) x),
+  '(coupon,5000,true)', '6캔: 쿠폰 5,000 > 첫 주문 3,300 → 쿠폰');
+select is((select (q->>'discountKind', q->>'discount', q#>>'{coupon,applied}')::text
+             from (select public.quote_order('e1111111-1111-1111-1111-111111111111', '[{"sku":"latz-6","qty":2}]', '0c000000-0000-0000-0000-000000000001') q) x),
+  '(first_order,6600,false)', '12캔: 첫 주문 6,600 > 쿠폰 5,000 → 첫 주문 할인');
+insert into t select 'fo4', public.place_order('e1111111-1111-1111-1111-111111111111',
+  pg_temp.inp('k-fo-0000000004', '[{"sku":"latz-6","qty":2}]', '{"couponIssueId":"0c000000-0000-0000-0000-000000000001"}'));
+select is((select (o.discount_kind, o.discount, o.coupon_issue_id is null)::text from public.orders o where o.id = (select (v->>'orderId')::uuid from t where k = 'fo4')),
+  '(first_order,6600,t)', '회원 주문: 첫 주문 할인, 쿠폰은 안 씀');
+select is((select status from public.coupon_issues where id = '0c000000-0000-0000-0000-000000000001'), 'available', '쿠폰은 남아 있음');
+select is(public.confirm_paid_order('pay-k-fo-0000000004', 59400, 'card', 't', 'tx', null, now()), 'confirmed', '회원 첫 주문 결제');
+
+-- 부분 환불: 할인을 상품 금액 비율로 나눠 뺌 (6캔 2개 66,000, 할인 6,600 → 6캔 1개 환불 = 33,000 − 3,300)
+select is((public.refund_quote((select (v->>'orderId')::uuid from t where k = 'fo2'), '[{"sku":"latz-6","qty":1}]'))->>'amount', '29700', '부분 환불 금액에 할인 안분');
+select is((public.refund_quote((select (v->>'orderId')::uuid from t where k = 'fo2'), '[{"sku":"latz-6","qty":3}]'))->>'error', 'invalid_items', '산 것보다 많이 환불 못 함');
+insert into t select 'fx1', public.begin_cancellation((select (v->>'orderId')::uuid from t where k = 'fo2'), null, '1개 파손', 'admin',
+  'admin:e1111111-1111-1111-1111-111111111111', '"none"', '[{"sku":"latz-6","qty":1}]');
+select is((select v->>'amount' from t where k = 'fx1'), '29700', '상품별 환불 요청 금액');
+select is((public.begin_cancellation((select (v->>'orderId')::uuid from t where k = 'fo4'), null, 'x', 'customer', 'customer', '"all"', '[{"sku":"latz-6","qty":1}]'))->>'error',
+  'full_cancel_only', '고객은 상품별 부분 취소 불가');
+select is((public.finish_cancellation((select (v->>'cancellationId')::bigint from t where k = 'fx1'), true, 'pc-fo-1', now()))->>'orderStatus', 'paid', '부분 환불 반영');
+select is((select refunded_qty from public.order_items where order_id = (select (v->>'orderId')::uuid from t where k = 'fo2')), 1, '환불 수량 기록');
+select is((select state from public.first_order_claims where order_id = (select (v->>'orderId')::uuid from t where k = 'fo2')), 'used', '부분 환불은 할인 사용 그대로');
+select is((public.refund_quote((select (v->>'orderId')::uuid from t where k = 'fo2'), '[{"sku":"latz-6","qty":1}]'))::jsonb - 'lines' - 'discount' - 'discountKind',
+  '{"ok":true,"amount":29700,"allItems":true}'::jsonb, '남은 상품 전부 = 남은 결제 금액 전부');
+
+-- 배송 전 전액 취소면 첫 주문 할인을 다시 쓸 수 있음
+insert into t select 'fx2', public.begin_cancellation((select (v->>'orderId')::uuid from t where k = 'fo4'), null, '고객 취소', 'customer', 'customer');
+select is((public.finish_cancellation((select (v->>'cancellationId')::bigint from t where k = 'fx2'), true, 'pc-fo-2', now()))->>'orderStatus', 'cancelled', '배송 전 전액 취소');
+select is((select state from public.first_order_claims where order_id = (select (v->>'orderId')::uuid from t where k = 'fo4')), 'released', '할인 자리 돌려줌');
+select is((public.quote_order('e1111111-1111-1111-1111-111111111111', '[{"sku":"latz-6","qty":2}]'))#>>'{firstOrder,eligible}', 'true', '다시 할인 대상');
+select is((select refunded_qty from public.order_items where order_id = (select (v->>'orderId')::uuid from t where k = 'fo4')), 2, '전액이면 환불 수량 전부');
+
+-- 성인 인증이 지워지면(탈퇴) 회원의 CI 해시도 지워짐. 할인 기록은 남음
+delete from public.adult_verifications where user_id = 'e1111111-1111-1111-1111-111111111111';
+select is((select count(*)::int from public.member_identity where user_id = 'e1111111-1111-1111-1111-111111111111'), 0, '탈퇴: 회원 CI 해시 삭제');
+select is((select count(*)::int from public.first_order_claims where ci_hash = 'ci-A' and state = 'used'), 1, '탈퇴해도 할인 사용 기록은 남음');
 reset role;
 
 select * from finish();

@@ -13,6 +13,10 @@
 --      결제 대기 → 결제 완료   : 잡아 둔 재고를 실제 차감
 --      (풀린 뒤) → 결제 완료   : 늦게 결제된 경우 다시 잡아서 차감. 재고가 없으면 out_of_stock → 서버가 결제 취소
 --    취소·환불 때 재고 되돌리기(restock)는 환불 함수가 명시적으로 (부분 환불은 어떤 상품이 돌아왔는지 알아야 하므로)
+--  · 첫 주문 10% 할인 (대표 결정 261206): 회원·비회원 모두, 마케팅 동의와 무관, 1인 1회.
+--    사람 구분 = 본인인증 CI 의 일방향 해시(원문 CI 는 저장 안 함). first_order_claims 에 사람당 "잡힘·사용" 한 줄만 허용
+--    → 비회원으로 여러 번, 탈퇴 후 재가입해도 같은 CI 라 다시 못 받음. 쿠폰과는 함께 못 쓰고 더 큰 쪽 하나만 적용
+--    (coupons 표를 안 쓴 이유: 쿠폰은 회원 계정에 발급되는 구조라 비회원·탈퇴 후 재가입을 막을 수 없음)
 -- ============================================================================
 
 -- ----------------------------------------------------------------------------
@@ -79,6 +83,47 @@ alter table public.payment_cancellations
 create unique index payment_cancellations_one_open on public.payment_cancellations (payment_id) where status = 'requested';
 create unique index payment_cancellations_portone_id on public.payment_cancellations (portone_cancellation_id)
   where portone_cancellation_id is not null;
+
+-- 할인 종류, 상품별 환불 수량(부분 환불 때 할인 안분), 환불 요청의 상품 목록
+alter table public.orders add column discount_kind text check (discount_kind in ('coupon','first_order'));
+alter table public.order_items add column refunded_qty int not null default 0;
+alter table public.order_items add check (refunded_qty between 0 and qty);
+alter table public.payment_cancellations add column items jsonb;
+
+-- 첫 주문 할인: 본인인증 CI 의 해시 (서버가 hashCi 로 만든 값. 원문 CI·DI 는 저장하지 않음)
+--   비회원: 인증 요청 줄에 (24시간 뒤 run_retention 이 지움) / 회원: member_identity (성인 인증이 지워지면 같이 지움)
+alter table public.identity_requests add column ci_hash text check (char_length(ci_hash) <= 100);
+create table public.member_identity (
+  user_id      uuid primary key references auth.users(id) on delete cascade,
+  ci_hash      text not null check (char_length(ci_hash) <= 100),
+  verified_at  timestamptz not null default now()
+);
+-- 사람(CI 해시)당 첫 주문 할인 기록. 'reserved'(결제 대기 주문이 잡음)·'used'(결제됨)는 사람당 한 줄만
+-- 주문이 파기돼도(보관기간 5년 뒤) 기록은 남아 다시 받지 못함 → 개인정보처리방침에 항목·보유기간 적어야 함
+create table public.first_order_claims (
+  id          bigint generated always as identity primary key,
+  ci_hash     text not null check (char_length(ci_hash) <= 100),
+  order_id    uuid references public.orders(id) on delete set null,
+  state       text not null check (state in ('reserved','used','released')),
+  discount    int not null check (discount >= 0),
+  created_at  timestamptz not null default now(),
+  updated_at  timestamptz not null default now()
+);
+create unique index first_order_claims_one_per_person on public.first_order_claims (ci_hash) where state in ('reserved','used');
+create index first_order_claims_order on public.first_order_claims (order_id);
+alter table public.member_identity enable row level security;
+alter table public.first_order_claims enable row level security;
+revoke all on public.member_identity, public.first_order_claims from anon, authenticated;   -- 규칙 없음: 서버만
+
+-- 성인 인증이 지워지면(탈퇴 ⓐ delete_account_data 등) 회원의 CI 해시도 지움. 할인 기록(first_order_claims)은 남김
+create or replace function public._member_identity_cleanup() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  delete from public.member_identity where user_id = old.user_id;
+  return old;
+end $$;
+create trigger adult_verifications_identity_cleanup after delete on public.adult_verifications
+  for each row execute function public._member_identity_cleanup();
 
 -- ----------------------------------------------------------------------------
 -- 2. 재고 이동 (내부 함수, 아무에게도 실행 권한 없음)
@@ -215,6 +260,19 @@ begin
        set status = case when expires_at > now() then 'available' else 'expired' end,
            reserved_order_id = null, reserved_until = null
      where reserved_order_id = new.id and status = 'reserved';
+    update public.first_order_claims set state = 'released', updated_at = now()
+     where order_id = new.id and state = 'reserved';
+  end if;
+
+  -- 결제되면 첫 주문 할인 사용 처리. 늦은 결제(풀린 뒤 결제)는 다시 잡되, 그 사이 같은 사람이 다른 주문에 썼으면
+  -- 예외 'first_order_used' → confirm_paid_order 가 돌려주고 서버가 결제를 취소
+  if new.status = 'paid' and old.status in ('pending_payment','expired','cancelled') then
+    begin
+      update public.first_order_claims set state = 'used', updated_at = now()
+       where order_id = new.id and state in ('reserved','released');
+    exception when unique_violation then
+      raise exception 'first_order_used' using errcode = 'P0001';
+    end;
   end if;
   return new;
 end $$;
@@ -342,11 +400,53 @@ begin
   return jsonb_build_object('ok', true, 'discount', v_disc, 'couponId', v_coupon.id, 'name', v_coupon.name);
 end $$;
 
+-- 구매자의 CI 해시. 회원 = 유효한 성인 인증 + member_identity, 비회원 = 이 브라우저가 30분 안에 받은 성인 인증
+--   p_guest: { identityRequestId, keyHash }  (keyHash 는 서버가 hashSecret('guest', guestKey) 로 만든 값)
+create or replace function public._buyer_ci_hash(p_user_id uuid, p_guest jsonb) returns text
+language sql stable security definer set search_path = '' as $$
+  select case when p_user_id is not null then
+    (select m.ci_hash from public.member_identity m join public.adult_verifications a on a.user_id = m.user_id
+      where m.user_id = p_user_id and a.valid_until > now())
+  else
+    (select r.ci_hash from public.identity_requests r
+      where p_guest is not null and r.id = p_guest->>'identityRequestId' and r.guest_key_hash = p_guest->>'keyHash'
+        and r.adult_ok and r.verified_at > now() - interval '30 minutes')
+  end;
+$$;
+
+-- 첫 주문 할인 계산 (규칙은 여기 한 곳: 상품 금액의 10%, 원 단위 버림, 결제 금액이 100원 아래로 내려가지 않게)
+-- 반환: { rate, eligible: true|false|null(본인인증 전이라 모름), discount, supersedeOrderId? }
+--   같은 사람의 결제 대기 주문이 할인을 잡고 있으면 eligible=true + supersedeOrderId (새 주문이 그 주문을 정리하고 씀)
+create or replace function public._first_order_discount(p_ci_hash text, p_subtotal int) returns jsonb
+language plpgsql stable security definer set search_path = '' as $$
+declare
+  v_rate   constant int := 10;
+  v_claim  public.first_order_claims%rowtype;
+  v_super  uuid;
+begin
+  if p_ci_hash is null then return jsonb_build_object('rate', v_rate, 'eligible', null, 'discount', 0); end if;
+  select * into v_claim from public.first_order_claims where ci_hash = p_ci_hash and state in ('reserved','used');
+  if found then
+    if v_claim.state = 'reserved' and exists (
+         select 1 from public.orders o where o.id = v_claim.order_id and o.status = 'pending_payment') then
+      v_super := v_claim.order_id;
+    else
+      return jsonb_build_object('rate', v_rate, 'eligible', false, 'discount', 0);
+    end if;
+  end if;
+  return jsonb_build_object('rate', v_rate, 'eligible', true,
+    'discount', greatest(0, least(floor(p_subtotal * v_rate / 100.0)::int, p_subtotal - 100)),
+    'supersedeOrderId', v_super);
+end $$;
+
 -- ----------------------------------------------------------------------------
 -- 5. 장바구니·주문서 미리보기 (읽기만). 서버 API /api/orders/quote 가 부른다
---    반환: _price_items 결과 + discount, total, coupon(적용 결과), coupons(쓸 수 있는 쿠폰 목록, 회원만)
+--    p_guest: 비회원이 본인인증을 마쳤으면 { identityRequestId, keyHash } → 첫 주문 할인 여부까지 계산
+--    반환: _price_items 결과 + discount, discountKind('coupon'|'first_order'|null), total,
+--          coupon(적용 결과 + applied), coupons(쓸 수 있는 쿠폰 목록, 회원만), firstOrder({rate, eligible, discount})
+--    첫 주문 할인과 쿠폰은 함께 못 씀 → 더 큰 쪽 (같으면 쿠폰을 쓰고 첫 주문 할인은 남겨 둠)
 -- ----------------------------------------------------------------------------
-create or replace function public.quote_order(p_user_id uuid, p_items jsonb, p_coupon_issue_id uuid default null)
+create or replace function public.quote_order(p_user_id uuid, p_items jsonb, p_coupon_issue_id uuid default null, p_guest jsonb default null)
 returns jsonb
 language plpgsql stable security definer set search_path = '' as $$
 declare
@@ -354,6 +454,9 @@ declare
   v_cpn   jsonb;
   v_list  jsonb := '[]'::jsonb;
   v_disc  int := 0;
+  v_cdisc int := 0;
+  v_kind  text;
+  v_fo    jsonb;
   r       record;
   v_try   jsonb;
 begin
@@ -373,13 +476,22 @@ begin
   end if;
 
   v_cpn := public._coupon_discount(p_user_id, p_coupon_issue_id, v_price->'lines', (v_price->>'subtotal')::int);
-  if (v_cpn->>'ok')::boolean then v_disc := (v_cpn->>'discount')::int; end if;
+  if p_coupon_issue_id is not null and (v_cpn->>'ok')::boolean then v_cdisc := (v_cpn->>'discount')::int; end if;
+  v_fo := public._first_order_discount(public._buyer_ci_hash(p_user_id, p_guest), (v_price->>'subtotal')::int);
+  if coalesce((v_fo->>'eligible')::boolean, false) and (v_fo->>'discount')::int > v_cdisc then
+    v_disc := (v_fo->>'discount')::int; v_kind := 'first_order';
+  elsif p_coupon_issue_id is not null and (v_cpn->>'ok')::boolean then
+    v_disc := v_cdisc; v_kind := 'coupon';
+  end if;
 
   return v_price || jsonb_build_object(
     'discount', v_disc,
+    'discountKind', v_kind,
     'total', (v_price->>'subtotal')::int - v_disc + (v_price->>'shippingFee')::int,
-    'coupon', case when p_coupon_issue_id is null then null else v_cpn end,
-    'coupons', v_list);
+    'coupon', case when p_coupon_issue_id is null then null
+                   else v_cpn || jsonb_build_object('applied', v_kind = 'coupon') end,
+    'coupons', v_list,
+    'firstOrder', v_fo - 'supersedeOrderId');
 end $$;
 
 -- 결제창에 보일 주문 이름: 금액이 가장 큰 상품 + "외 N건" (예: "라츠 24캔 외 1건")
@@ -400,7 +512,8 @@ $$;
 --       guest: { accessTokenHash, keyHash, identityRequestId }        -- 비회원만
 --       consents: { marketing_use?, ad_email?, ad_kakao? }, marketingVersion }  -- 선택 동의(기본 미동의)
 --   성인 확인은 DB 안에서 다시 본다: 회원 = adult_verifications 유효, 비회원 = 이 브라우저가 받은 30분 안의 인증
---   반환 성공: { ok:true, orderId, orderNo, paymentId, orderName, amounts:{subtotal,discount,shippingFee,total}, expiresAt, idempotent? }
+--   첫 주문 할인: 구매자의 CI 해시(회원 member_identity / 비회원 인증 요청)로 DB 안에서 판정. 쿠폰보다 크면 쿠폰 대신 적용
+--   반환 성공: { ok:true, orderId, orderNo, paymentId, orderName, amounts:{subtotal,discount,discountKind,shippingFee,total}, expiresAt, idempotent? }
 --   반환 실패: { ok:false, error:'needs_adult_verification'|'signup_incomplete'|'out_of_stock'|'coupon_*'|... , skus? }
 -- ----------------------------------------------------------------------------
 create or replace function public.place_order(p_user_id uuid, p_input jsonb)
@@ -415,6 +528,10 @@ declare
   v_price     jsonb;
   v_cpn       jsonb;
   v_disc      int := 0;
+  v_cdisc     int := 0;
+  v_kind      text;
+  v_ci        text;
+  v_fo        jsonb;
   v_ship      int;
   v_subtotal  int;
   v_total     int;
@@ -444,6 +561,7 @@ begin
       'orderName', public._order_name(v_existing.id),
       'status', v_existing.status, 'expiresAt', v_existing.expires_at,
       'amounts', jsonb_build_object('subtotal', v_existing.subtotal, 'discount', v_existing.discount,
+                                    'discountKind', v_existing.discount_kind,
                                     'shippingFee', v_existing.shipping_fee, 'total', v_existing.total));
   end if;
 
@@ -456,6 +574,7 @@ begin
     select * into v_adult from public.adult_verifications where user_id = p_user_id and valid_until > now();
     if not found then return jsonb_build_object('ok', false, 'error', 'needs_adult_verification'); end if;
     v_adult_at := v_adult.verified_at; v_adult_id := v_adult.portone_verification_id;
+    select ci_hash into v_ci from public.member_identity where user_id = p_user_id;
   else
     if v_issue_id is not null then return jsonb_build_object('ok', false, 'error', 'coupon_members_only'); end if;
     select * into v_ireq from public.identity_requests
@@ -472,6 +591,7 @@ begin
       return jsonb_build_object('ok', false, 'error', 'needs_adult_verification');
     end if;
     v_adult_at := v_ireq.verified_at; v_adult_id := v_ireq.id;
+    v_ci := v_ireq.ci_hash;
   end if;
 
   -- 가격·재고·쿠폰·배송비 (모두 서버 표 기준)
@@ -484,7 +604,22 @@ begin
     perform 1 from public.coupon_issues where id = v_issue_id and user_id = p_user_id for update;
     v_cpn := public._coupon_discount(p_user_id, v_issue_id, v_price->'lines', v_subtotal);
     if not (v_cpn->>'ok')::boolean then return v_cpn; end if;
-    v_disc := (v_cpn->>'discount')::int;
+    v_cdisc := (v_cpn->>'discount')::int;
+  end if;
+  if v_ci is not null then
+    perform 1 from public.first_order_claims where ci_hash = v_ci and state in ('reserved','used') for update;
+    v_fo := public._first_order_discount(v_ci, v_subtotal);
+  end if;
+
+  if coalesce((v_fo->>'eligible')::boolean, false) and (v_fo->>'discount')::int > v_cdisc then
+    -- 첫 주문 할인 (쿠폰은 쓰지 않고 남겨 둠). 같은 사람의 이전 결제 대기 주문이 잡고 있으면 그 주문을 정리
+    v_kind := 'first_order'; v_disc := (v_fo->>'discount')::int; v_issue_id := null;
+    if v_fo->>'supersedeOrderId' is not null then
+      perform public.close_unpaid_order((v_fo->>'supersedeOrderId')::uuid, 'superseded',
+                                        case when v_buyer = 'guest' then 'guest' else 'customer' end);
+    end if;
+  elsif v_issue_id is not null then
+    v_kind := 'coupon'; v_disc := v_cdisc;
     -- 같은 회원의 이전 결제 대기 주문이 이 쿠폰을 잡고 있으면 그 주문을 정리(재고·쿠폰 풀림)
     select reserved_order_id into v_old from public.coupon_issues
      where id = v_issue_id and user_id = p_user_id and status = 'reserved';
@@ -506,13 +641,13 @@ begin
 
   v_expires := now() + make_interval(mins => least(greatest(coalesce((p_input->>'ttlMinutes')::int, 30), 5), 60));
   insert into public.orders (
-    buyer_type, user_id, guest_access_token_hash, status, subtotal, discount, shipping_fee, total, coupon_issue_id,
+    buyer_type, user_id, guest_access_token_hash, status, subtotal, discount, discount_kind, shipping_fee, total, coupon_issue_id,
     orderer_name, orderer_phone, orderer_email, recipient_name, recipient_phone, postcode, address1, address2, delivery_memo,
     adult_verified_at, adult_verification_id, purchase_terms_agreed_at, purchase_terms_version, idempotency_key, expires_at,
     stock_state)
   values (
     v_buyer, p_user_id, case when v_buyer = 'guest' then p_input#>>'{guest,accessTokenHash}' end, 'pending_payment',
-    v_subtotal, v_disc, v_ship, v_total, v_issue_id,
+    v_subtotal, v_disc, v_kind, v_ship, v_total, v_issue_id,
     v_o->>'name', v_o->>'phone', nullif(v_o->>'email', ''),
     v_r->>'name', v_r->>'phone', v_r->>'postcode', v_r->>'address1', nullif(v_r->>'address2', ''), nullif(v_r->>'memo', ''),
     v_adult_at, v_adult_id, now(), p_input->>'termsVersion', p_input->>'idempotencyKey', v_expires, 'reserved')
@@ -528,6 +663,9 @@ begin
   if v_issue_id is not null then
     update public.coupon_issues set status = 'reserved', reserved_order_id = v_order_id, reserved_until = v_expires
      where id = v_issue_id;
+  end if;
+  if v_kind = 'first_order' then
+    insert into public.first_order_claims (ci_hash, order_id, state, discount) values (v_ci, v_order_id, 'reserved', v_disc);
   end if;
 
   insert into public.payments (payment_id, order_id, status) values (p_input->>'paymentId', v_order_id, 'ready');
@@ -566,7 +704,8 @@ begin
 
   return jsonb_build_object('ok', true, 'orderId', v_order_id, 'orderNo', v_order_no, 'paymentId', p_input->>'paymentId',
     'orderName', v_name, 'expiresAt', v_expires, 'status', 'pending_payment',
-    'amounts', jsonb_build_object('subtotal', v_subtotal, 'discount', v_disc, 'shippingFee', v_ship, 'total', v_total));
+    'amounts', jsonb_build_object('subtotal', v_subtotal, 'discount', v_disc, 'discountKind', v_kind,
+                                  'shippingFee', v_ship, 'total', v_total));
 exception
   when sqlstate 'P0001' then
     if sqlerrm = 'out_of_stock' then return jsonb_build_object('ok', false, 'error', 'out_of_stock'); end if;
@@ -578,8 +717,9 @@ end $$;
 
 -- ----------------------------------------------------------------------------
 -- 7. 결제 확정 (000 의 confirm_paid_order 를 바꿈: 재고 차감·늦은 결제 처리 추가)
---    반환: 'confirmed' | 'already_paid' | 'not_found' | 'invalid_status' | 'amount_mismatch' | 'out_of_stock'
---    amount_mismatch·out_of_stock 이면 호출 측(서버)이 즉시 포트원 전액 취소
+--    반환: 'confirmed' | 'already_paid' | 'not_found' | 'invalid_status' | 'amount_mismatch' | 'out_of_stock' | 'first_order_used'
+--    amount_mismatch·out_of_stock·first_order_used 이면 호출 측(서버)이 즉시 포트원 전액 취소
+--    (first_order_used: 만료된 첫 주문 할인 주문이 늦게 결제됐는데 그 사이 같은 사람이 다른 주문에서 할인을 씀)
 -- ----------------------------------------------------------------------------
 create or replace function public.confirm_paid_order(
   p_payment_id   text,
@@ -621,6 +761,7 @@ begin
      where id = v_order.id;     -- 트리거가 재고 차감 (풀려 있던 주문은 다시 잡아서 차감)
   exception when sqlstate 'P0001' then
     if sqlerrm = 'out_of_stock' then return 'out_of_stock'; end if;
+    if sqlerrm = 'first_order_used' then return 'first_order_used'; end if;
     raise;
   end;
 
@@ -708,7 +849,55 @@ $$;
 --   ③ finish_cancellation: 성공이면 금액·상태·재고·쿠폰·알림 반영, 실패면 'failed'
 --   ②와 ③ 사이에 서버가 멈추면 'requested' 가 남는데, 포트원 웹훅·재조회가 reconcile_cancellation 으로 마무리
 -- ----------------------------------------------------------------------------
+-- 상품별 부분 환불 금액 계산 (읽기만, ⓒ 화면 미리보기에도 씀). 할인(쿠폰·첫 주문)은 상품 금액 비율로 나눠 뺀다
+--   p_items: [{"sku":"latz-6","qty":1}]  아직 환불하지 않은 수량 안에서만
+--   줄마다: 상품 금액 = line_total × 환불 수량 / 주문 수량 (버림), 할인 몫 = 주문 할인 × 상품 금액 / 상품 합계 (버림)
+--   남은 상품을 모두 환불하는 경우엔 남은 결제 금액 전부(배송비·버림 차이 포함)
+--   반환: { ok, amount, allItems, lines:[{sku,qty,gross,discountShare,refund}], discount, discountKind } 또는 { ok:false, error:'invalid_items', sku? }
+create or replace function public.refund_quote(p_order_id uuid, p_items jsonb) returns jsonb
+language plpgsql stable security definer set search_path = '' as $$
+declare
+  v_order  public.orders%rowtype;
+  v_item   public.order_items%rowtype;
+  v_lines  jsonb := '[]'::jsonb;
+  v_sum    int := 0;
+  v_gross  int;
+  v_share  int;
+  v_all    boolean;
+  v_left   int;
+  r        record;
+begin
+  select * into v_order from public.orders where id = p_order_id;
+  if not found then return jsonb_build_object('ok', false, 'error', 'not_found'); end if;
+  if p_items is null or jsonb_typeof(p_items) <> 'array' or jsonb_array_length(p_items) = 0 then
+    return jsonb_build_object('ok', false, 'error', 'invalid_items');
+  end if;
+  for r in
+    select x->>'sku' as sku, sum((x->>'qty')::int) as qty from jsonb_array_elements(p_items) x group by 1 order by 1
+  loop
+    select * into v_item from public.order_items where order_id = p_order_id and sku = r.sku;
+    if not found or r.qty is null or r.qty < 1 or r.qty > v_item.qty - v_item.refunded_qty then
+      return jsonb_build_object('ok', false, 'error', 'invalid_items', 'sku', r.sku);
+    end if;
+    v_gross := floor(v_item.line_total::numeric * r.qty / v_item.qty)::int;
+    v_share := case when v_order.subtotal > 0 then floor(v_order.discount::numeric * v_gross / v_order.subtotal)::int else 0 end;
+    v_sum := v_sum + v_gross - v_share;
+    v_lines := v_lines || jsonb_build_object('sku', r.sku, 'qty', r.qty, 'gross', v_gross, 'discountShare', v_share,
+                                             'refund', v_gross - v_share);
+  end loop;
+  v_all := not exists (
+    select 1 from public.order_items i
+     where i.order_id = p_order_id
+       and i.qty - i.refunded_qty > coalesce((select sum((x->>'qty')::int) from jsonb_array_elements(p_items) x
+                                               where x->>'sku' = i.sku), 0));
+  v_left := v_order.total - v_order.refunded_amount;
+  if v_all then v_sum := v_left; end if;
+  return jsonb_build_object('ok', true, 'amount', greatest(0, least(v_sum, v_left)), 'allItems', v_all, 'lines', v_lines,
+                            'discount', v_order.discount, 'discountKind', v_order.discount_kind);
+end $$;
+
 -- p_amount: NULL = 남은 금액 전부
+-- p_items : 상품별 부분 환불 (관리자). 주면 금액은 refund_quote 로 계산(p_amount 를 같이 주면 같아야 함)
 -- p_requested_by: 'customer' | 'guest' | 'admin' | 'system'
 -- p_restock: '"all"' | '"none"' | '[{"sku":"latz-24","qty":1}]'  (환불 성공 때 재고 되돌리기)
 -- 고객·비회원: 결제 완료(배송 준비 전) 주문의 전액만 (D11)
@@ -720,7 +909,8 @@ create or replace function public.begin_cancellation(
   p_reason        text,
   p_requested_by  text,
   p_actor         text,
-  p_restock       jsonb default '"all"'::jsonb
+  p_restock       jsonb default '"all"'::jsonb,
+  p_items         jsonb default null
 ) returns jsonb
 language plpgsql security definer set search_path = '' as $$
 declare
@@ -729,6 +919,7 @@ declare
   v_left    int;
   v_amount  int;
   v_id      bigint;
+  v_q       jsonb;
 begin
   if p_requested_by not in ('customer','guest','admin','system') then raise exception 'invalid_requester' using errcode = 'P0001'; end if;
   if coalesce(btrim(p_reason), '') = '' then return jsonb_build_object('ok', false, 'error', 'reason_required'); end if;
@@ -753,7 +944,17 @@ begin
 
   v_left := least(v_order.total - v_order.refunded_amount, coalesce(v_pay.amount, v_order.total) - v_pay.cancelled_amount);
   if v_left <= 0 then return jsonb_build_object('ok', false, 'error', 'nothing_to_refund'); end if;
-  v_amount := coalesce(p_amount, v_left);
+  if p_items is not null then
+    if p_requested_by in ('customer','guest') then return jsonb_build_object('ok', false, 'error', 'full_cancel_only'); end if;
+    v_q := public.refund_quote(p_order_id, p_items);
+    if not (v_q->>'ok')::boolean then return v_q; end if;
+    if p_amount is not null and p_amount <> (v_q->>'amount')::int then
+      return jsonb_build_object('ok', false, 'error', 'invalid_amount', 'refundable', v_left, 'quote', v_q);
+    end if;
+    v_amount := least((v_q->>'amount')::int, v_left);
+  else
+    v_amount := coalesce(p_amount, v_left);
+  end if;
   if v_amount < 1 or v_amount > v_left then
     return jsonb_build_object('ok', false, 'error', 'invalid_amount', 'refundable', v_left);
   end if;
@@ -764,8 +965,9 @@ begin
     return jsonb_build_object('ok', false, 'error', 'invalid_restock');
   end if;
 
-  insert into public.payment_cancellations (payment_id, amount, reason, requested_by, status, restock, actor)
-  values (v_pay.payment_id, v_amount, left(p_reason, 200), p_requested_by, 'requested', coalesce(p_restock, '"none"'::jsonb), p_actor)
+  insert into public.payment_cancellations (payment_id, amount, reason, requested_by, status, restock, actor, items)
+  values (v_pay.payment_id, v_amount, left(p_reason, 200), p_requested_by, 'requested', coalesce(p_restock, '"none"'::jsonb), p_actor,
+          p_items)
   returning id into v_id;
 
   return jsonb_build_object('ok', true, 'cancellationId', v_id, 'paymentId', v_pay.payment_id, 'amount', v_amount,
@@ -837,6 +1039,21 @@ begin
 
   v_restock := public._stock_restock(v_order.id, v_c.restock, coalesce(v_c.actor, 'system'),
                                      'cancellation:' || v_c.id);
+
+  -- 환불한 상품 수량 (다음 부분 환불의 할인 안분 기준). 전액이면 전부
+  if v_full then
+    update public.order_items set refunded_qty = qty where order_id = v_order.id;
+  elsif v_c.items is not null then
+    update public.order_items i set refunded_qty = least(i.qty, i.refunded_qty + x.qty)
+      from (select e->>'sku' as sku, sum((e->>'qty')::int) as qty from jsonb_array_elements(v_c.items) e group by 1) x
+     where i.order_id = v_order.id and i.sku = x.sku;
+  end if;
+
+  -- 첫 주문 할인: 배송 전 전액 취소면 다시 쓸 수 있게 (반품 환불은 그대로 사용한 것으로)
+  if v_full and v_before then
+    update public.first_order_claims set state = 'released', updated_at = now()
+     where order_id = v_order.id and state = 'used';
+  end if;
 
   -- 쿠폰 복원 (D4: 배송 전 결제 취소면 유효기간 남은 경우 복원, 반품 환불은 복원 안 함)
   if v_full and v_before and v_order.coupon_issue_id is not null then
@@ -945,25 +1162,30 @@ revoke execute on function public.orders_stock_on_status() from public, anon, au
 revoke execute on function public._price_items(jsonb) from public, anon, authenticated, service_role;
 revoke execute on function public._order_name(uuid) from public, anon, authenticated, service_role;
 revoke execute on function public._coupon_discount(uuid, uuid, jsonb, int) from public, anon, authenticated, service_role;
+revoke execute on function public._buyer_ci_hash(uuid, jsonb) from public, anon, authenticated, service_role;
+revoke execute on function public._first_order_discount(text, int) from public, anon, authenticated, service_role;
+revoke execute on function public._member_identity_cleanup() from public, anon, authenticated, service_role;
 
-revoke execute on function public.quote_order(uuid, jsonb, uuid) from public, anon, authenticated;
+revoke execute on function public.quote_order(uuid, jsonb, uuid, jsonb) from public, anon, authenticated;
 revoke execute on function public.place_order(uuid, jsonb) from public, anon, authenticated;
 revoke execute on function public.close_unpaid_order(uuid, text, text) from public, anon, authenticated;
 revoke execute on function public.list_due_unpaid_orders(int) from public, anon, authenticated;
-revoke execute on function public.begin_cancellation(uuid, int, text, text, text, jsonb) from public, anon, authenticated;
+revoke execute on function public.begin_cancellation(uuid, int, text, text, text, jsonb, jsonb) from public, anon, authenticated;
 revoke execute on function public.finish_cancellation(bigint, boolean, text, timestamptz) from public, anon, authenticated;
 revoke execute on function public.reconcile_cancellation(text, text, int, text, timestamptz) from public, anon, authenticated;
 revoke execute on function public.admin_adjust_stock(text, text, int, text, uuid) from public, anon, authenticated;
 
-grant execute on function public.quote_order(uuid, jsonb, uuid) to service_role;
+grant execute on function public.quote_order(uuid, jsonb, uuid, jsonb) to service_role;
 grant execute on function public.place_order(uuid, jsonb) to service_role;
 grant execute on function public.confirm_paid_order(text,int,text,text,text,text,timestamptz) to service_role;
 grant execute on function public.close_unpaid_order(uuid, text, text) to service_role;
 grant execute on function public.list_due_unpaid_orders(int) to service_role;
-grant execute on function public.begin_cancellation(uuid, int, text, text, text, jsonb) to service_role;
+grant execute on function public.begin_cancellation(uuid, int, text, text, text, jsonb, jsonb) to service_role;
 grant execute on function public.finish_cancellation(bigint, boolean, text, timestamptz) to service_role;
 grant execute on function public.reconcile_cancellation(text, text, int, text, timestamptz) to service_role;
 grant execute on function public.admin_adjust_stock(text, text, int, text, uuid) to service_role;
+revoke execute on function public.refund_quote(uuid, jsonb) from public, anon, authenticated;
+grant execute on function public.refund_quote(uuid, jsonb) to service_role;
 grant execute on function public.product_availability() to anon, authenticated, service_role;
 
 -- ----------------------------------------------------------------------------

@@ -281,3 +281,48 @@ test('주문 생성 입력 검사: 금액·상태 같은 칸은 받지 않음, �
   const cross = await call('orders/create', { body: orderBody([{ sku: 'latz-6', qty: 1 }]), idem: secret(), headers: { origin: 'https://evil.example' } });
   assert.equal(cross.status, 403, '다른 사이트에서 온 요청 거부');
 });
+
+test('첫 주문 10% 할인: 본인인증 CI 로 1인 1회 (비회원 여러 번·회원 가입 후에도 한 번), 부분 환불은 할인 안분', async () => {
+  const ci = 'CI-' + secret().slice(0, 20);
+  // 인증 전 미리보기: 할인 여부 모름 / 인증 후 미리보기: 10%
+  const pre = await call('orders/quote', { body: { items: [{ sku: 'latz-6', qty: 2 }] } });
+  assert.deepEqual(pre.body.firstOrder, { rate: 10, eligible: null, discount: 0 });
+  const g1 = await guestOrder([{ sku: 'latz-6', qty: 2 }], { ci });
+  assert.equal(g1.order.status, 200, JSON.stringify(g1.order.body));
+  assert.deepEqual(g1.order.body.amounts, { subtotal: 66000, discount: 6600, discountKind: 'first_order', shippingFee: 0, total: 59400 });
+  const q = await call('orders/quote', { body: { items: [{ sku: 'latz-6', qty: 2 }], guest: { guestKey: g1.guestKey, identityVerificationId: g1.ivId } }, ip: g1.ip });
+  assert.equal(q.body.total, 59400, '인증한 브라우저는 할인된 최종 금액을 미리 볼 수 있음');
+  const { data: row } = await sb.from('identity_requests').select('ci_hash').eq('id', g1.ivId).single();
+  assert.ok(row.ci_hash && !row.ci_hash.includes(ci), 'CI 는 원문이 아닌 해시로만 저장');
+
+  fakePaid(g1.order.body.paymentId, 59400);
+  const done = await call('payments/complete', { body: { paymentId: g1.order.body.paymentId, guestToken: g1.accessToken } });
+  assert.equal(done.body.status, 'paid');
+  assert.equal(done.body.order.amounts.discountKind, 'first_order');
+
+  // 같은 사람이 다시 비회원으로 → 정가
+  const g2 = await guestOrder([{ sku: 'latz-6', qty: 2 }], { ci });
+  assert.equal(g2.order.body.amounts.total, 66000, '두 번째 비회원 주문은 할인 없음');
+  // 같은 사람이 회원 가입 후 본인인증 → 할인 대상 아님
+  const m = await makeMember();
+  const s = await call('identity/start', { body: {}, token: m.token });
+  fakeIdentity(s.body.identityVerificationId, '1990-01-01', 'VERIFIED', ci);
+  assert.equal((await call('identity/confirm', { body: { identityVerificationId: s.body.identityVerificationId }, token: m.token })).body.verified, true);
+  const mq = await call('orders/quote', { body: { items: [{ sku: 'latz-6', qty: 2 }] }, token: m.token });
+  assert.equal(mq.body.firstOrder.eligible, false, '회원이 돼도 같은 CI 면 이미 받은 것');
+  // 다른 사람은 받음
+  const g3 = await guestOrder([{ sku: 'latz-24', qty: 1 }], { ci: ci + 'x' });
+  assert.equal(g3.order.body.amounts.discount, 9600);
+
+  // 관리자 상품별 부분 환불: 6캔 1개 = 33,000 − 할인 몫 3,300 = 29,700
+  const admin = (await makeMember()).userId;
+  const r = await refundOrder({ orderId: g1.order.body.orderId, items: [{ sku: 'latz-6', qty: 1 }], reason: '1개 파손',
+    requestedBy: 'admin', admin: { userId: admin }, restock: 'items' });
+  assert.equal(r.status, 'succeeded');
+  assert.equal(r.amount, 29700);
+  assert.equal(fake.cancelCalls.at(-1).amount, 29700, '포트원에도 안분된 금액으로 취소');
+  const r2 = await refundOrder({ orderId: g1.order.body.orderId, items: [{ sku: 'latz-6', qty: 1 }], reason: '나머지',
+    requestedBy: 'admin', admin: { userId: admin } });
+  assert.equal(r2.amount, 29700, '남은 상품 전부 = 남은 금액 전부');
+  assert.equal(r2.orderStatus, 'cancelled');
+});

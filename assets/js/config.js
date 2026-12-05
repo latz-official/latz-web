@@ -29,7 +29,7 @@
     PORTONE_STORE_ID: 'store-cc0a6d08-8061-4532-8ed5-2397bb0f5092',
     PORTONE_CHANNEL_KEYS: {
       payment: 'channel-key-6dfc0717-778a-4a23-bf1e-eea94c823775',   // 토스페이먼츠 테스트 채널 '토스-테스트' (실운영 채널로 바꿀 때 교체)
-      identity: ''                                                    // 본인인증 채널 (아직 없음, 포트원 콘솔에서 만든 뒤 넣음)
+      identity: 'channel-key-ce7d9920-f3a3-4d05-adaf-60ae3efd8c6a'    // 본인인증 KG이니시스 통합인증 테스트 채널 (테스트 MID, 실운영 채널로 바꿀 때 교체)
     },
 
     // 화면 문구·버전 (동의 기록에 같이 저장)

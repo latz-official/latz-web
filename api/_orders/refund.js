@@ -4,10 +4,13 @@
 //   const r = await refundOrder({
 //     orderId,                       // 주문 UUID
 //     amount: 33000,                 // 생략·null = 남은 금액 전부 (전액)
+//     items: [{ sku: 'latz-6', qty: 1 }], // (amount 대신) 상품별 부분 환불. 금액은 DB(refund_quote)가 계산:
+//                                    //   상품 금액 − 할인(쿠폰·첫 주문) 안분. 남은 상품 전부면 남은 금액 전부(배송비 포함)
+//                                    //   미리보기: getRefundQuote(orderId, items)
 //     reason: '6캔 파손',             // 필수, 200자까지. 포트원 취소 사유로도 보냄
 //     requestedBy: 'admin',          // 'customer' | 'guest' | 'admin'
 //     admin: { userId, email },      // requestedBy 가 'admin' 일 때 필수 → 작업 기록(admin_audit_log 'order.refund')
-//     restock: 'all',                // 'all'(남은 수량 전부) | 'none' | [{ sku: 'latz-6', qty: 1 }]
+//     restock: 'all',                // 'all'(남은 수량 전부) | 'none' | 'items'(items 와 같은 수량) | [{ sku: 'latz-6', qty: 1 }]
 //                                    // 생략 시: 전액이면 'all', 부분이면 'none'
 //     request,                       // 작업 기록에 IP·브라우저 남길 때
 //   });
@@ -38,12 +41,22 @@ export async function cancelUnpaidOrder({ orderId, requestedBy, admin }) {
   return { status: 'succeeded', orderStatus: r.status, refundedAmount: 0, restocked: 0, fullRefund: true, amount: 0 };
 }
 
-export async function refundOrder({ orderId, amount = null, reason, requestedBy, admin, restock, request }) {
+/** 상품별 부분 환불 금액 미리보기 (ⓒ 화면). 반환 { ok, amount, allItems, lines:[{sku,qty,gross,discountShare,refund}], discount, discountKind } */
+export async function getRefundQuote(orderId, items) {
+  const q = await callRpc('refund_quote', { p_order_id: orderId, p_items: items });
+  if (!q || q.ok !== true) throw rpcError(q);
+  return q;
+}
+
+export async function refundOrder({ orderId, amount = null, items = null, reason, requestedBy, admin, restock, request }) {
   const actor = actorOf(requestedBy, admin);
-  const restockSpec = restock === undefined ? (amount == null ? 'all' : 'none') : restock;
+  if (restock === 'items' && !items) throw new ApiError(400, 'invalid_input', '입력값을 확인해 주세요.', { fields: ['restock'] });
+  const restockSpec = restock === 'items' ? items
+    : restock === undefined ? (amount == null && !items ? 'all' : 'none') : restock;
 
   const b = await callRpc('begin_cancellation', {
     p_order_id: orderId, p_amount: amount, p_reason: reason, p_requested_by: requestedBy, p_actor: actor, p_restock: restockSpec,
+    p_items: items || null,
   });
   if (!b || b.ok !== true) throw rpcError(b);
 
@@ -86,7 +99,7 @@ export async function refundOrder({ orderId, amount = null, reason, requestedBy,
   if (requestedBy === 'admin') {
     await logAdminAction({
       admin, action: 'order.refund', targetType: 'order', targetId: orderId, request,
-      detail: { amount: b.amount, full: !!b.fullRefund, restock: restockSpec, result: result.status, cancellationId: b.cancellationId },
+      detail: { amount: b.amount, items: items || undefined, full: !!b.fullRefund, restock: restockSpec, result: result.status, cancellationId: b.cancellationId },
     });
   }
   return result;

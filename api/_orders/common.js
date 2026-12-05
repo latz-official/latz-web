@@ -20,6 +20,11 @@ export const Uuid = z.string().uuid();
 export function hashSecret(kind, token) {
   return createHash('sha256').update(`latz:${kind}:${token}`).digest('base64url');
 }
+
+/** 본인인증 CI → 첫 주문 할인 1인 1회 판정용 일방향 해시. CI 원문은 저장·기록하지 않는다 (CI 는 88자 난수라 되돌릴 수 없음) */
+export function hashCi(ci) {
+  return ci ? hashSecret('ci', String(ci)) : null;
+}
 function sameText(a, b) {
   const x = Buffer.from(String(a || '')), y = Buffer.from(String(b || ''));
   return x.length === y.length && x.length > 0 && timingSafeEqual(x, y);
@@ -56,6 +61,7 @@ const MESSAGES = {
   invalid_restock: [400, '재고 되돌리기 수량을 확인해 주세요.'],
   below_reserved: [409, '결제 대기 주문이 잡아 둔 수량보다 적게 줄일 수 없습니다.'],
   invalid_input: [400, '입력값을 확인해 주세요.'],
+  invalid_items: [400, '환불할 상품·수량을 확인해 주세요.'],
   not_pending: [409, '이미 처리된 주문입니다.'],
 };
 
@@ -79,7 +85,7 @@ export async function callRpc(name, args) {
 }
 
 // ---------------------------------------------------------------- 주문 불러오기·본인 확인
-const ORDER_COLS = 'id, order_no, buyer_type, user_id, guest_access_token_hash, status, subtotal, discount, shipping_fee, total, refunded_amount, '
+const ORDER_COLS = 'id, order_no, buyer_type, user_id, guest_access_token_hash, status, subtotal, discount, discount_kind, shipping_fee, total, refunded_amount, '
   + 'orderer_name, orderer_phone, orderer_email, recipient_name, recipient_phone, postcode, address1, address2, delivery_memo, '
   + 'courier, tracking_no, paid_at, cancelled_at, cancel_reason, expires_at, created_at';
 
@@ -138,7 +144,7 @@ export function orderSummary(o) {
     status: o.status,
     statusLabel: STATUS_LABEL[o.status] || o.status,
     items: (o.order_items || []).map((i) => ({ sku: i.sku, name: i.name, qty: i.qty, unitPrice: i.unit_price, lineTotal: i.line_total, gift: i.gift })),
-    amounts: { subtotal: o.subtotal, discount: o.discount, shippingFee: o.shipping_fee, total: o.total, refunded: o.refunded_amount },
+    amounts: { subtotal: o.subtotal, discount: o.discount, discountKind: o.discount_kind || null, shippingFee: o.shipping_fee, total: o.total, refunded: o.refunded_amount },
     recipient: {
       name: o.recipient_name, phone: maskPhone(o.recipient_phone), postcode: o.postcode,
       address1: o.address1, address2: o.address2, memo: o.delivery_memo,

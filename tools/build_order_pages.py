@@ -6,7 +6,8 @@ index.html 의 푸터를 가져와 장바구니·주문서·주문 완료·비�
 화면 동작은 assets/js/cart.js·checkout.js, 모양은 assets/css/account.css + order.css (site.css 는 건드리지 않음).
 
 주문서 고지·동의 문구는 법 검토 초안 기준이며 대표·변호사 확인 전이다 (설계 D19·D27).
-마케팅 수신 동의의 혜택 문구는 총괄이 레퍼런스 조사 후 전달 → data-benefit 자리에 넣는다 (지금은 비어 있음).
+마케팅(광고성 정보) 수신 동의는 혜택과 연결하지 않는다 (대표 결정 261206): 기본 해제, 필수와 분리, '광고'임을 문구에 분명히.
+첫 주문 10% 할인은 동의와 무관하게 모든 구매자에게 (본인인증 뒤 서버가 계산해 최종 금액을 다시 보여 줌).
 """
 import re
 from pathlib import Path
@@ -82,6 +83,7 @@ SUMMARY = """
               <dt class="sum-total">합계</dt><dd data-sum="total">-</dd>
             </dl>
             <p class="hint" data-ship-hint></p>
+            <p class="hint" data-fo-hint hidden></p>
             {button}
           </div>"""
 
@@ -98,7 +100,7 @@ CART_BODY = """
           </div>
         </div>
         <aside class="ord-side">""" + SUMMARY.format(button='<a class="btn btn-buy btn-block" href="/checkout/" data-go-checkout>주문하기</a>') + """
-          <p class="note center">회원이 아니어도 주문할 수 있습니다. 결제 직전에 휴대폰 본인인증으로 만 19세 이상인지 확인합니다.</p>
+          <p class="note center">회원이 아니어도 주문할 수 있습니다. 결제 직전에 휴대폰 본인인증으로 만 19세 이상인지 확인하고, 첫 주문이면 10% 할인된 금액을 보여 드립니다.</p>
         </aside>
       </div>"""
 
@@ -167,8 +169,8 @@ CHECKOUT_BODY = """
               <details class="ck-detail">
                 <summary>주문·배송을 위한 개인정보 처리</summary>
                 <table>
-                  <tr><th>목적</th><td>주문 접수·결제·배송, 주문 확인 연락, 교환·환불·고객 문의 응대, 만 19세 이상 확인</td></tr>
-                  <tr><th>항목</th><td>주문하는 분 이름·휴대전화번호·이메일, 받는 분 이름·연락처·주소, 결제 기록, 본인인증 결과(성인 여부·인증 일시만)</td></tr>
+                  <tr><th>목적</th><td>주문 접수·결제·배송, 주문 확인 연락, 교환·환불·고객 문의 응대, 만 19세 이상 확인, 첫 주문 할인 중복 지급 방지</td></tr>
+                  <tr><th>항목</th><td>주문하는 분 이름·휴대전화번호·이메일, 받는 분 이름·연락처·주소, 결제 기록, 본인인증 결과(성인 여부·인증 일시, 연계정보(CI)를 되돌릴 수 없게 바꾼 값)</td></tr>
                   <tr><th>보유기간</th><td>「전자상거래법」에 따라 계약·결제·배송 기록 5년, 불만·분쟁 기록 3년</td></tr>
                 </table>
                 <p class="note">결제는 포트원·토스페이먼츠, 배송은 택배사에 맡겨 처리합니다. 자세한 위탁 내용은 <a href="/privacy" target="_blank" rel="noopener">개인정보처리방침</a>에 공개합니다.</p>
@@ -179,8 +181,7 @@ CHECKOUT_BODY = """
               </details>
 
               <div class="opt-box" data-marketing>
-                <label class="ck"><input type="checkbox" name="marketing_use"> <span><em class="ck-opt">[선택]</em> 신상품·혜택 소식을 받아 볼게요 <small>(마케팅 목적 개인정보 수집·이용)</small></span></label>
-                <p class="benefit-slot" data-benefit></p>
+                <label class="ck"><input type="checkbox" name="marketing_use"> <span><em class="ck-opt">[선택]</em> 광고성 정보 수신 동의 <small>(광고·마케팅 목적 개인정보 수집·이용)</small></span></label>
                 <span class="ck-sub">
                   <label><input type="checkbox" name="ad_email"> 이메일</label>
                   <label><input type="checkbox" name="ad_kakao"> 카카오톡</label>
@@ -188,11 +189,11 @@ CHECKOUT_BODY = """
                 <details class="ck-detail">
                   <summary>내용 보기</summary>
                   <table>
-                    <tr><th>목적</th><td>신상품·이벤트·할인 혜택 안내</td></tr>
+                    <tr><th>목적</th><td>신상품·이벤트 등 광고성 정보 전송</td></tr>
                     <tr><th>항목</th><td>이름, 휴대전화번호, 이메일, 구매 이력</td></tr>
                     <tr><th>보유기간</th><td>동의 철회 또는 회원 탈퇴 시까지 (비회원은 동의 철회 시까지)</td></tr>
                   </table>
-                  <p class="note">동의하지 않아도 주문·결제는 그대로 할 수 있습니다. 광고성 정보는 동의한 방법으로만 보내며, 언제든 수신을 거부할 수 있습니다.</p>
+                  <p class="note">동의하지 않아도 주문·결제와 첫 주문 할인 등 모든 혜택은 그대로입니다. 광고성 정보는 동의한 방법으로만 보내며, 언제든 수신을 거부할 수 있습니다.</p>
                 </details>
               </div>
             </div>

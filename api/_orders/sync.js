@@ -89,6 +89,10 @@ export async function syncPayment(paymentId, opt = {}) {
       await autoCancel(p, r);
       return { status: 'failed', reason: r };
     }
+    if (r === 'first_order_used') {   // 닫힌 첫 주문 할인 주문이 늦게 결제됨 + 그 사이 같은 사람이 할인을 다른 주문에 씀
+      await autoCancel(p, 'order_closed');
+      return { status: 'failed', reason: 'order_closed' };
+    }
     if (r === 'invalid_status') {
       // 이 결제가 이미 반영돼 있으면(확정 후 취소 등) 그대로. 아니면 닫힌 주문에 들어온 결제 → 돌려줌
       const { data: again } = await sb.from('payments').select('status').eq('payment_id', paymentId).maybeSingle();

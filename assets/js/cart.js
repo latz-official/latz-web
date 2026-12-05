@@ -71,6 +71,17 @@
     set('discount', '−' + won(q.discount || 0));
     set('total', won(q.total));
     Array.prototype.forEach.call(root.querySelectorAll('[data-row="discount"]'), function (e) { e.hidden = !q.discount; });
+    var dl = root.querySelector('dt[data-row="discount"]');
+    if (dl) dl.textContent = q.discountKind === 'first_order' ? '첫 주문 할인 (10%)' : '쿠폰 할인';
+    // 첫 주문 10% 할인 안내: 인증 전(모름)·대상·이미 받음
+    var fo = root.querySelector('[data-fo-hint]'), f = q.firstOrder;
+    if (fo && f) {
+      fo.hidden = false;
+      fo.textContent = f.eligible === null ? '첫 주문이면 결제 직전 본인인증 뒤 상품 금액의 ' + f.rate + '%를 할인해 드립니다.'
+        : f.eligible && q.discountKind === 'first_order' ? '첫 주문 ' + f.rate + '% 할인이 적용되었습니다.'
+        : f.eligible ? '쿠폰 할인이 더 커서 쿠폰을 적용했습니다. 첫 주문 할인은 다음 주문에 쓸 수 있습니다.'
+        : '첫 주문 할인은 이미 받으셨습니다.';
+    }
     var hint = root.querySelector('[data-ship-hint]');
     if (hint) hint.textContent = q.shippingFee ? '총 ' + q.freeMinCans + '캔부터 무료배송 (지금 ' + q.cans + '캔)' : '무료배송';
   }
