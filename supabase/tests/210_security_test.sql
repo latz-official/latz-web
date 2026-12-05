@@ -48,12 +48,14 @@ update public.orders set status = 'cancelled', cancelled_at = now() - interval '
 update public.orders set status = 'cancelled', cancelled_at = now() - interval '1 day' where idempotency_key = 'sec210-k2';
 insert into public.first_order_claims (ci_hash, state, discount, created_at, updated_at) values
   ('sec210-old', 'used', 1000, now() - interval '6 years', now() - interval '6 years'),
-  ('sec210-new', 'used', 1000, now(), now());
+  ('sec210-new', 'used', 1000, now(), now()),
+  ('sec210-rel', 'released', 1000, now() - interval '40 days', now() - interval '40 days');
 select lives_ok($$select public.run_retention()$$, '파기 작업 실행');
 select is((select count(*)::int from public.orders where idempotency_key = 'sec210-k1'), 0, '결제 없이 닫힌 지 30일 지난 주문 파기');
 select is((select count(*)::int from public.orders where idempotency_key = 'sec210-k2'), 1, '30일 안 된 것은 남김 (늦은 결제 대조용)');
 select is((select count(*)::int from public.first_order_claims where ci_hash = 'sec210-old'), 0, '첫 주문 할인 기록 5년 지나면 파기');
 select is((select count(*)::int from public.first_order_claims where ci_hash = 'sec210-new'), 1, '5년 안 된 기록은 남김');
+select is((select count(*)::int from public.first_order_claims where ci_hash = 'sec210-rel'), 0, '결제 안 돼 풀린 할인 예약은 30일 뒤 파기');
 select is(has_function_privilege('service_role', 'public.run_retention()', 'EXECUTE'), false, '파기 함수: 서버 키로도 못 부름 (DB 예약 작업만)');
 
 -- ---------------------------------------------------------------- 4. 관리자 ID·메모는 고객에게 안 보임
