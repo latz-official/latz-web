@@ -1,0 +1,82 @@
+/* 261206 장바구니·주문서·주문 완료·비회원 주문 조회 (묶음 ⓑ).
+   account.css(입력칸·동의·안내 상자)를 그대로 쓰고, 여기에는 주문 화면에만 필요한 것만. site.css 는 고치지 않음 */
+.ord .acct-box { max-width: 560px; }
+.ord-wide .acct-box { max-width: 1040px; }
+.ord-cols { display: grid; gap: 28px; align-items: start; }
+@media (min-width: 900px) { .ord-cols { grid-template-columns: minmax(0, 1fr) 360px; } .ord-side { position: sticky; top: 96px; } }
+
+.card { background: #fff; border-radius: var(--radius); padding: 20px; margin: 0 0 16px; }
+.card > h2 { font-family: var(--head-ko, var(--head)); font-weight: 900; color: var(--head-c); font-size: 18px; margin: 0 0 14px; }
+.card > h2 small { font-family: var(--sans); font-weight: 400; font-size: 13px; color: #8a7f84; margin-left: 6px; }
+
+/* 상품 줄 */
+.lines { list-style: none; margin: 0; padding: 0; }
+.line { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 12px 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.line:first-child { padding-top: 0; }
+.line:last-child { border-bottom: 0; padding-bottom: 0; }
+.line img { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; background: var(--photo-grey); }
+.line-name { font-weight: 700; color: var(--head-c); font-size: 15.5px; margin: 0 0 3px; }
+.line-sub { font-size: 13.5px; color: #8a7f84; margin: 0; }
+.line-sub s { margin-right: 6px; }
+.line-price { font-weight: 700; color: var(--plum); text-align: right; white-space: nowrap; }
+.line-ctl { grid-column: 2 / 4; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.line-warn { grid-column: 2 / 4; margin: 0; font-size: 13.5px; color: #8f1f33; }
+.line.is-out { opacity: .75; }
+.stepper { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; background: #fff; }
+.stepper button { font: inherit; width: 36px; height: 36px; border: 0; background: none; cursor: pointer; color: var(--plum); font-size: 18px; }
+.stepper button:disabled { opacity: .35; cursor: default; }
+.stepper output { min-width: 28px; text-align: center; font-weight: 700; }
+.rm { font: inherit; font-size: 13.5px; color: #8a7f84; background: none; border: 0; padding: 4px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
+/* 금액 */
+.sum { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 9px 0; font-size: 15px; }
+.sum dt { color: #5a4f54; }
+.sum dd { margin: 0; padding-left: 12px; text-align: right; color: var(--plum); font-weight: 700; }
+.sum .sum-total { padding-top: 12px; margin-top: 3px; border-top: 1px solid var(--line); font-size: 17px; color: var(--head-c); }
+.sum .sum-total + dd { padding-top: 12px; margin-top: 3px; border-top: 1px solid var(--line); font-size: 20px; color: var(--head-c); }
+.sum .neg { color: var(--accent); }
+.hint { font-size: 13.5px; color: #7a6f74; margin: 12px 0 0; line-height: 1.6; }
+.ord-side .btn { margin-top: 16px; }
+.btn.is-disabled, .btn:disabled { opacity: .5; cursor: not-allowed; }
+
+/* 주문서 입력 */
+.grid2 { display: grid; gap: 14px; }
+@media (min-width: 560px) { .grid2 { grid-template-columns: 1fr 1fr; } }
+.fld select, .fld textarea { font: inherit; font-weight: 400; font-size: 16px; color: var(--plum); background: #fff; border: 1px solid var(--line); border-radius: 10px; min-height: 50px; padding: 0 14px; width: 100%; box-sizing: border-box; }
+.fld textarea { padding: 12px 14px; min-height: 0; resize: vertical; }
+.fld select:focus, .fld textarea:focus { outline: 2px solid var(--btn); outline-offset: 1px; border-color: transparent; }
+.post { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.btn-line { font: inherit; font-weight: 700; font-size: 14.5px; min-height: 50px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--plum); cursor: pointer; white-space: nowrap; }
+.btn-line:hover { border-color: var(--plum); }
+.radios { display: grid; gap: 10px; border: 0; margin: 0; padding: 0; }
+@media (min-width: 560px) { .radios { grid-template-columns: 1fr 1fr; } }
+.radio { display: flex; align-items: center; gap: 10px; padding: 14px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; font-size: 15px; }
+.radio input { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; }
+.radio:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.card .consents { padding: 0; background: none; }
+.opt-box { border-top: 1px dashed var(--line); margin-top: 6px; padding-top: 14px; }
+.benefit-slot { font-size: 13.5px; color: #7a6f74; margin: -4px 0 0 30px; }
+.benefit-slot:empty { display: none; }
+.adult-note { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.6; color: #5a4f54; background: var(--tint); border-radius: 10px; padding: 12px 14px; margin: 0 0 4px; }
+.adult-note b { color: var(--head-c); }
+
+/* 시험용 본인인증 (로컬 전용) */
+.test-iv { border: 2px dashed #c4475a; border-radius: var(--radius); background: #fff6f7; padding: 16px; margin: 16px 0 0; }
+.test-iv p { margin: 0 0 10px; font-size: 14px; color: #8f1f33; }
+.test-iv .row { display: flex; gap: 8px; flex-wrap: wrap; }
+.test-iv input { font: inherit; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; }
+
+/* 완료·조회 */
+.result-icon { font-size: 40px; line-height: 1; margin: 0 0 8px; }
+.kv { margin: 0; display: grid; grid-template-columns: 96px 1fr; gap: 8px 12px; font-size: 15px; line-height: 1.6; }
+.kv dt { color: #8a7f84; }
+.kv dd { margin: 0; color: var(--plum); word-break: keep-all; overflow-wrap: anywhere; }
+.badge { display: inline-block; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--tint); color: var(--head-c); }
+.badge.is-ok { background: #e7f5ec; color: #1f5c3b; }
+.badge.is-off { background: #f6e9ec; color: #8f1f33; }
+.spinner { width: 28px; height: 28px; border: 3px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: ord-spin 1s linear infinite; margin: 8px 0 16px; }
+@keyframes ord-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+.empty { text-align: center; padding: 28px 12px; }
+.empty p { margin: 0 0 18px; color: #5a4f54; }
+.ord [hidden] { display: none !important; }
