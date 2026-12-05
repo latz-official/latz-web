@@ -7,7 +7,7 @@ import {
 } from './helpers.mjs';
 import { refundOrder } from '../../api/_orders/refund.js';
 
-before(async () => { await closeAllPending(); });
+before(async () => { await closeAllPending(); await sb.from('rate_limit_hits').delete().neq('key', ''); }); // 다시 돌려도 이전 실행의 호출 제한(전화번호·본인인증 시간당 5회)에 걸리지 않게 (로컬 시험 DB)
 beforeEach(async () => { resetFake(); await closeAllPending(); await setStock(240); delete process.env.LATZ_IDENTITY_TEST_BYPASS; });
 
 test('비회원: 인증 → 주문 → 결제 확인 → 조회 → 고객 취소(전액 환불·재고 복구)', async () => {
@@ -48,6 +48,10 @@ test('비회원: 인증 → 주문 → 결제 확인 → 조회 → 고객 취�
   assert.equal(byToken.body.order.cancellable, true);
   const cxPhone = await call('orders/cancel', { body: { orderNo: o.orderNo, phone: '01012345678' } });
   assert.equal(cxPhone.status, 403, '전화번호만으로 결제 주문 취소 불가');
+  // 가짜 토큰을 붙여도 전화번호당 제한(10분 5번)은 걸림 (지금까지 이 번호로 2번)
+  const tries = [];
+  for (let i = 0; i < 4; i++) tries.push((await call('orders/lookup', { body: { orderNo: o.orderNo, phone: '01012345678', guestToken: secret() } })).status);
+  assert.deepEqual(tries, [200, 200, 200, 429], '가짜 토큰으로 전화번호 제한 못 건너뜀');
   assert.equal(cxPhone.body.error.code, 'cancel_needs_token');
   assert.equal(fake.cancelCalls.length, 0);
 

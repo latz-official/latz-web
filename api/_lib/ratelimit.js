@@ -13,9 +13,16 @@ export function clientIp(request) {
   return first || request.headers.get('x-real-ip') || '0.0.0.0';
 }
 
+let warned = false;
 export function hashKey(raw) {
   // 공개 저장소의 기본 소금으로는 IP 해시를 되돌릴 수 있으므로 Vercel 위에서는 환경변수 필수 (261206 보안 점검)
-  const salt = process.env.VERCEL ? requireEnv('RATE_LIMIT_SALT') : env('RATE_LIMIT_SALT', 'latz-rl');
+  // 다만 값을 빠뜨려도 이미 운영 중인 가입·탈퇴가 500 이 되지 않게, 공개되지 않은 서버 키에서 소금을 만든다 (오류 로그로 알림)
+  let salt = env('RATE_LIMIT_SALT', '');
+  if (!salt && process.env.VERCEL) {
+    if (!warned) { warned = true; console.error(JSON.stringify({ level: 'error', code: 'missing_env', name: 'RATE_LIMIT_SALT', fallback: 'derived' })); }
+    salt = createHash('sha256').update(`rl-salt:${requireEnv('SUPABASE_SECRET_KEY')}`).digest('base64url');
+  }
+  if (!salt) salt = 'latz-rl';
   return createHash('sha256').update(`${salt}:${raw}`).digest('base64url').slice(0, 32);
 }
 

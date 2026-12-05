@@ -23,7 +23,7 @@ export const POST = createHandler({
     { name: 'orders.cancel', by: 'user', limit: 10, windowSec: 600 },
   ],
   async handler({ user, body }) {
-    if (body.phone && !body.guestToken) await guestPhoneLimit(body.phone);
+    if (body.phone) await guestPhoneLimit(body.phone); // 가짜 토큰을 붙여 제한을 건너뛰지 못하게 (토큰이 틀리면 전화번호로 확인하므로)
     const order = await loadOrder({ orderId: body.orderId, orderNo: body.orderNo });
     let who = assertOwner(order, { user, guestToken: body.guestToken, phone: body.phone });
     // 전화번호만으로는 결제한 주문을 취소할 수 없음 (전화번호를 아는 다른 사람일 수 있음). 결제 전 주문 닫기만 허용

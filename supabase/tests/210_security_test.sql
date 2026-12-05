@@ -58,6 +58,18 @@ select is((select count(*)::int from public.first_order_claims where ci_hash = '
 select is((select count(*)::int from public.first_order_claims where ci_hash = 'sec210-rel'), 0, '결제 안 돼 풀린 할인 예약은 30일 뒤 파기');
 select is(has_function_privilege('service_role', 'public.run_retention()', 'EXECUTE'), false, '파기 함수: 서버 키로도 못 부름 (DB 예약 작업만)');
 
+-- 닫힌 주문에 늦게 결제가 들어와 자동 환불(실패)된 경우: 돈이 오간 기록이라 30일 파기에서 빠지고 5년 보관 표시
+set local role service_role;
+select is((public.record_auto_cancel('pay-sec210-k2', (select total from public.orders where idempotency_key = 'sec210-k2'),
+  'order_closed', false, null))->>'ok', 'true', '늦은 결제 자동 환불 기록');
+reset role;
+select ok((select retain_until >= current_date + 1800 from public.orders where idempotency_key = 'sec210-k2'), '늦은 결제가 있던 주문: 5년 보관 표시');
+update public.orders set cancelled_at = now() - interval '40 days', created_at = now() - interval '40 days' where idempotency_key = 'sec210-k2';
+select lives_ok($$select public.run_retention()$$, '파기 작업 다시 실행');
+select is((select count(*)::int from public.orders where idempotency_key = 'sec210-k2'), 1, '자동 환불 기록이 있는 주문은 30일 지나도 남음');
+select is((select count(*)::int from public.payment_cancellations c join public.payments p using (payment_id)
+            where p.payment_id = 'pay-sec210-k2'), 1, '환불 기록도 남음');
+
 -- ---------------------------------------------------------------- 4. 관리자 ID·메모는 고객에게 안 보임
 insert into public.order_events (order_id, from_status, to_status, actor, note)
 select id, 'pending_payment', 'pending_payment', 'admin:11111111-1111-1111-1111-111111111111', '내부 메모'

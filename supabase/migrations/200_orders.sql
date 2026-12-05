@@ -567,7 +567,7 @@ begin
 
   -- 구매자 확인 + 성인 확인 근거
   if v_buyer = 'member' then
-    select * into v_profile from public.profiles where user_id = p_user_id;
+    select * into v_profile from public.profiles where user_id = p_user_id for update;  -- 같은 회원의 동시 주문을 줄 세움 (결제 대기 3건 제한이 동시 요청에 뚫리지 않게)
     if not found or v_profile.signup_completed_at is null then
       return jsonb_build_object('ok', false, 'error', 'signup_incomplete');
     end if;
@@ -577,7 +577,7 @@ begin
     select ci_hash into v_ci from public.member_identity where user_id = p_user_id;
     -- 회원 1명이 결제 없이 재고를 계속 잡아 두지 못하게: 결제 대기 주문은 회원당 동시에 3건까지 (261206 보안 점검)
     -- (결제 대기는 30분 뒤 만료되므로 정상 고객은 걸리지 않음. 막히면 주문 조회에서 이전 주문을 닫거나 30분 기다림)
-    select count(*) into v_count from public.orders where user_id = p_user_id and status = 'pending_payment';
+    select count(*) into v_count from public.orders where user_id = p_user_id and status = 'pending_payment' and expires_at > now();
     if v_count >= 3 then return jsonb_build_object('ok', false, 'error', 'too_many_pending'); end if;
   else
     if v_issue_id is not null then return jsonb_build_object('ok', false, 'error', 'coupon_members_only'); end if;
@@ -1219,6 +1219,11 @@ begin
   insert into public.payment_cancellations (payment_id, amount, reason, requested_by, portone_cancellation_id, status, restock, actor, finished_at)
   values (p_payment_id, p_amount, '자동 취소: ' || p_reason_code, 'system', p_portone_cancellation_id,
           case when p_succeeded then 'succeeded' else 'failed' end, '"none"'::jsonb, 'system', now());
+  -- 실제로 돈이 오간 결제·환불 기록이라 5년 보관 (결제 없이 닫힌 주문의 30일 파기 대상에서 빠짐)
+  update public.orders
+     set retained_reason = coalesce(retained_reason, 'ecommerce_law'),
+         retain_until = greatest(coalesce(retain_until, current_date), ((now() at time zone 'Asia/Seoul')::date + interval '5 years')::date)
+   where id = v_order.id;
 
   if p_succeeded then
     update public.payments

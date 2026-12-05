@@ -54,14 +54,17 @@ begin
   get diagnostics n = row_count; r := r || jsonb_build_object('cs_notes', n);
   delete from public.orders where retain_until is not null and retain_until < current_date;   -- 하위 표 cascade
   get diagnostics n = row_count; r := r || jsonb_build_object('orders_retained', n);
-  delete from public.orders where status = 'expired' and created_at < now() - interval '30 days';
-  get diagnostics n = row_count; r := r || jsonb_build_object('orders_expired', n);
   -- 결제 없이 닫힌 주문(결제 실패·결제 전 고객 취소·다른 주문으로 대체): 계약이 성립하지 않아 5년 보관 대상이 아님.
   -- 늦게 도착한 결제를 자동 취소·대조할 여유를 두고 30일 뒤 파기
   -- (탈퇴 때 5년 보관 표시가 붙은 결제 전 주문도 포함: 돈이 오가지 않은 주문서는 전자상거래법 보존 대상이 아님)
-  delete from public.orders
-   where status in ('cancelled','expired') and paid_at is null
-     and coalesce(cancelled_at, created_at) < now() - interval '30 days';
+  -- 단, 늦게 들어온 결제·자동 환불(성공·실패) 흔적이 있는 주문은 돈이 오간 기록이라 남긴다 (5년 보관 표시로 따로 파기)
+  delete from public.orders o
+   where o.status in ('cancelled','expired') and o.paid_at is null
+     and coalesce(o.cancelled_at, o.created_at) < now() - interval '30 days'
+     and not exists (select 1 from public.payments p
+                      where p.order_id = o.id
+                        and (p.status in ('paid','partial_cancelled','cancelled') or p.paid_at is not null
+                             or exists (select 1 from public.payment_cancellations c where c.payment_id = p.payment_id)));
   get diagnostics n = row_count; r := r || jsonb_build_object('orders_unpaid_cancelled', n);
   -- 첫 주문 할인 1인 1회 기록(CI 의 HMAC 해시): 마지막 변경 5년 뒤 파기 (처리방침에 고지)
   delete from public.first_order_claims where state = 'released' and updated_at < now() - interval '30 days';  -- 풀린 예약

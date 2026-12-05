@@ -22,7 +22,7 @@ export const POST = createHandler({
   ],
   async handler({ user, body }) {
     if (!user && !body.guestToken && !body.phone) throw new ApiError(400, 'invalid_input', '주문번호와 휴대전화번호를 입력해 주세요.');
-    if (body.phone && !body.guestToken) await guestPhoneLimit(body.phone);
+    if (body.phone) await guestPhoneLimit(body.phone); // 가짜 토큰을 붙여 제한을 건너뛰지 못하게 (토큰이 틀리면 전화번호로 확인하므로)
     const order = await loadOrder({ orderId: body.orderId, orderNo: body.orderNo });
     const who = assertOwner(order, { user, guestToken: body.guestToken, phone: body.phone });
     return { order: orderSummary(order, { masked: who === 'guest_phone' }) };
