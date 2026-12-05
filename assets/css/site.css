@@ -785,3 +785,33 @@ h1, h2, h3, .display, .h2, .serif { font-family: var(--head); }
 
 /* 261205-35 헤더 메뉴가 너무 진함(대표 피드백) → 굵기 900에서 700으로 */
 .hd-left, .hd-right, .hd-right .btn-sm { font-weight: 700; }
+
+/* 261205-36 영문 글씨를 Athletic 샵(/collections/shop-all, 1440px에서 잰 값)과 똑같이.
+   헤더 메뉴: Barlow 700 14px 자간 1px 대문자 (Condensed 아님) / 분류 탭: Barlow 700 12px 자간 .6px
+   상품 이름: Barlow 700 16px 자간 1px 대문자 / 배지: Barlow 400 12px 자간 .6px / 가격: Barlow 700 14px 자간 1px
+   버튼은 원래 Athletic과 같음 (Barlow Condensed 700 20px 자간 2px) */
+.hd-left, .hd-right { font-family: var(--sans); font-size: 14px; font-weight: 700; letter-spacing: 1px; }
+.sp-tabs button { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: .6px; }
+.sp-en { font-family: var(--sans); font-size: 16px; font-weight: 700; letter-spacing: 1px; line-height: 1.3; }
+.sp-badge { font-family: var(--sans); font-size: 12px; font-weight: 400; letter-spacing: .6px; text-transform: none; }
+.sp-price b, .sp-price em { font-family: var(--sans); font-size: 14px; font-weight: 700; letter-spacing: 1px; }
+@media (max-width: 760px) {
+  .hd-left, .hd-right { font-size: 13px; letter-spacing: .8px; }
+  .sp-en { font-size: 14px; }
+}
+
+/* 261205-37 혜택 띠: Athletic처럼 세로를 키우고 글씨를 키움. 문구는 가로로 흘러감(전광판식) */
+.promo-band { height: 52px; }
+.pb-msg { font-size: 16px; }
+.promo-band.pb-run { display: flex; align-items: center; }
+.pb-track { display: flex; flex: none; width: max-content; animation: pb-scroll 40s linear infinite; }
+.promo-band.pb-run:hover .pb-track { animation-play-state: paused; }
+.pb-group { display: flex; flex: none; }
+.pb-item { display: inline-flex; align-items: center; font-size: 16px; font-weight: 600; letter-spacing: .01em; white-space: nowrap; }
+.pb-item::after { content: "✦"; margin: 0 56px; font-size: 10px; opacity: .55; }
+@keyframes pb-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (max-width: 760px) {
+  .promo-band { height: 44px; }
+  .pb-msg, .pb-item { font-size: 14px; }
+  .pb-item::after { margin: 0 36px; }
+}
