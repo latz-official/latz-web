@@ -980,3 +980,4 @@ h1, h2, h3, .display, .h2, .serif { font-family: var(--head); }
 /* 머리 오른쪽 구매하기: 머리 링크 색(검정)이 버튼 글씨를 덮어 흐려 보이던 문제 */
 .hd-right a.btn-buy, .hd-right a.btn-buy:hover { color: #fff; }
 button.btn-buy { border: 0; cursor: pointer; } /* button 으로 만든 구매 버튼에 브라우저 기본 테두리가 남던 문제 */
+.subpage .promo-band { background: var(--wine); } /* 맨 위 띠: 메인과 서브 페이지 색을 와인 하나로 */
