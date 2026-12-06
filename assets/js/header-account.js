@@ -75,7 +75,9 @@
       if (l.cart && A) {
         var n = A.cartCount();
         if (n > 0) l.cart.setAttribute('data-count', String(n)); else l.cart.removeAttribute('data-count');
-        l.cart.textContent = n > 0 ? 'Cart ' + n : 'Cart';
+        // 261206 대표: 숫자에 색 넣어 다르게 보이게 → 키컬러 동그라미 뱃지
+        l.cart.innerHTML = n > 0 ? 'Cart<span class="hd-cart-n">' + n + '</span>' : 'Cart';
+        if (n > 0) l.cart.setAttribute('aria-label', '장바구니 ' + n + '개'); else l.cart.removeAttribute('aria-label');
       }
     }
     paint();
