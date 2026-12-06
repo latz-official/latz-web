@@ -65,6 +65,18 @@
     if (o.expiresAt) rows.push(['결제 기한', U.esc(fmtDate(o.expiresAt))]);
     dl.innerHTML = rows.map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + x[1] + '</dd>'; }).join('');
   }
+  // 가상계좌 입금 안내 (완료 화면·주문 조회)
+  function depositKv(dl, va, total) {
+    if (!va) { dl.innerHTML = '<dt>입금 계좌</dt><dd>주문 조회에서 확인해 주세요.</dd>'; return; }
+    var rows = [
+      ['은행', U.esc(va.bank || '')],
+      ['계좌번호', '<b>' + U.esc(va.accountNumber) + '</b>'],
+      ['예금주', U.esc(va.holder || '')],
+      ['입금할 금액', '<b>' + U.won(va.amount || total) + '</b>'],
+      ['입금 기한', U.esc(fmtDate(va.dueAt))]
+    ];
+    dl.innerHTML = rows.filter(function (x) { return x[1]; }).map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + x[1] + '</dd>'; }).join('');
+  }
   function itemsHtml(o) {
     return o.items.map(function (i) {
       return U.lineHtml({ sku: i.sku, name: i.name, qty: i.qty, unitPrice: i.unitPrice, listPrice: i.unitPrice, lineTotal: i.lineTotal, gift: i.gift, available: null }, false);
@@ -83,6 +95,24 @@
     var ivNeedsTest = !C.PORTONE_CHANNEL_KEYS.identity;
     // 포트원 스크립트를 미리 받아 둔다: 결제하기를 누른 뒤 기다림이 길면 본인인증·결제 팝업이 브라우저에 막힐 수 있음
     loadPortone().catch(function () { /* 누를 때 다시 시도 */ });
+
+    // 결제 수단: config.js PAY_METHODS 에 있는 것만 그 순서대로 보이고, 첫 번째를 기본 선택
+    (function payMethods() {
+      var want = C.PAY_METHODS || ['CARD'], box = form.querySelector('[name="pay_method"]').closest('fieldset');
+      var radios = Array.prototype.slice.call(form.querySelectorAll('[name="pay_method"]'));
+      radios.forEach(function (r) { r.closest('label').hidden = want.indexOf(r.value) < 0; });
+      want.forEach(function (v) { var r = radios.filter(function (x) { return x.value === v; })[0]; if (r) box.appendChild(r.closest('label')); });
+      var first = radios.filter(function (r) { return r.value === want[0]; })[0];
+      if (first) first.checked = true;
+      var hint = form.querySelector('[data-va-hint]');
+      function sync() { if (hint) hint.hidden = f.pay_method.value !== 'VIRTUAL_ACCOUNT'; }
+      box.addEventListener('change', sync); sync();
+      if (C.PAY_REQUIRES_EMAIL) {
+        f.orderer_email.required = true;
+        var lab = f.orderer_email.closest('label').querySelector('small');
+        if (lab) lab.textContent = '결제 확인과 주문 안내를 보내 드립니다 (필수)';
+      }
+    })();
 
     function refreshQuote() {
       var coupon = f.coupon && f.coupon.value ? f.coupon.value : null;
@@ -171,7 +201,7 @@
       function need(el, ok) { el.setAttribute('aria-invalid', ok ? 'false' : 'true'); if (!ok) bad.push(el); }
       need(f.orderer_name, !!f.orderer_name.value.trim());
       need(f.orderer_phone, /^010\d{7,8}$/.test(digits(f.orderer_phone.value)));
-      need(f.orderer_email, !f.orderer_email.value || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.orderer_email.value.trim()));
+      need(f.orderer_email, (!C.PAY_REQUIRES_EMAIL && !f.orderer_email.value) || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.orderer_email.value.trim()));
       need(f.recipient_name, !!f.recipient_name.value.trim());
       need(f.recipient_phone, /^0\d{8,10}$/.test(digits(f.recipient_phone.value)));
       need(f.postcode, /^\d{5}$/.test(f.postcode.value.trim()));
@@ -271,6 +301,10 @@
 
     function payMethodArgs(v) {
       if (v === 'TOSSPAY' || v === 'KAKAOPAY') return { payMethod: 'EASY_PAY', easyPay: { easyPayProvider: v } };
+      // 가상계좌: 입금 기한. 서버는 계좌가 발급되면 이 기한까지 주문·재고를 잡아 둔다 (최대 72시간)
+      if (v === 'VIRTUAL_ACCOUNT') return { payMethod: v, virtualAccount: { accountExpiry: { validHours: C.VIRTUAL_ACCOUNT_HOURS || 24 } } };
+      // 휴대폰 결제: 실물 상품이라고 알려야 함 (PG 필수 값)
+      if (v === 'MOBILE') return { payMethod: v, productType: 'PRODUCT_TYPE_REAL' };
       return { payMethod: v };
     }
 
@@ -375,6 +409,18 @@
           try { if (window.gtag) window.gtag('event', 'purchase', { transaction_id: o.orderNo, value: o.amounts.total, currency: 'KRW' }); } catch (e) { /* 무시 */ }
           return;
         }
+        if (r.status === 'awaiting_deposit') {
+          // 가상계좌 발급: 주문은 접수(재고 잡힘), 입금하면 웹훅이 확정. 장바구니는 비움
+          show('deposit');
+          depositKv(root.querySelector('[data-deposit-kv]'), r.virtualAccount, o.amounts.total);
+          orderKv(root.querySelector('[data-state="deposit"] [data-order-kv]'), o);
+          if (pending.skus) window.LatzCart.removeSkus(pending.skus);
+          root.querySelector('[data-guest-keep]').hidden = o.buyerType !== 'guest';
+          if (pending.guestToken) ss('latz_last_guest', { orderNo: o.orderNo, guestToken: pending.guestToken });
+          root.querySelector('[data-lookup-link]').href = '/order/lookup/?no=' + encodeURIComponent(o.orderNo);
+          ss(PENDING_KEY, null);
+          return;
+        }
         if (r.status === 'pending' && !code && tries < 4) { tries += 1; return setTimeout(check, 1500 * tries); }
         if (r.status === 'pending') { show('pending'); return; }
         show('fail');
@@ -410,6 +456,8 @@
       st.textContent = o.statusLabel;
       st.className = 'badge' + (['cancelled', 'refunded', 'expired'].indexOf(o.status) >= 0 ? ' is-off' : o.status === 'pending_payment' ? '' : ' is-ok');
       orderKv(res.querySelector('[data-order-kv]'), o);
+      var dep = res.querySelector('[data-deposit]');
+      if (dep) { dep.hidden = !o.deposit; if (o.deposit) depositKv(dep.querySelector('[data-deposit-kv]'), o.deposit, o.amounts.total); }
       res.querySelector('[data-lines]').innerHTML = itemsHtml(o);
       finalSum(res.querySelector('[data-sum-final]'), o.amounts);
       var cc = res.querySelector('[data-cancel-card]');

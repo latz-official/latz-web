@@ -164,7 +164,10 @@ CHECKOUT_BODY = """
               <label class="radio"><input type="radio" name="pay_method" value="TRANSFER"> 계좌이체</label>
               <label class="radio"><input type="radio" name="pay_method" value="TOSSPAY"> 토스페이</label>
               <label class="radio"><input type="radio" name="pay_method" value="KAKAOPAY"> 카카오페이</label>
+              <label class="radio" hidden><input type="radio" name="pay_method" value="VIRTUAL_ACCOUNT"> 무통장입금 (가상계좌)</label>
+              <label class="radio" hidden><input type="radio" name="pay_method" value="MOBILE"> 휴대폰 결제</label>
             </fieldset>
+            <p class="hint" data-va-hint hidden>주문하면 입금할 계좌가 바로 발급됩니다. 기한 안에 입금하지 않으면 주문이 자동으로 취소됩니다.</p>
           </div>
 
           <div class="card">
@@ -225,6 +228,13 @@ COMPLETE_BODY = """
           <h2>주문이 완료되었습니다</h2>
           <dl class="kv" data-order-kv></dl>
         </div>
+        <div class="card" data-state="deposit" hidden>
+          <p class="result-icon" aria-hidden="true">✓</p>
+          <h2>주문이 접수되었습니다. 아래 계좌로 입금해 주세요</h2>
+          <dl class="kv" data-deposit-kv></dl>
+          <p class="note">입금이 확인되면 주문이 확정되고 배송을 준비합니다. 기한이 지나면 주문은 자동으로 취소됩니다. 계좌는 주문 조회에서도 다시 볼 수 있습니다.</p>
+          <dl class="kv" data-order-kv></dl>
+        </div>
         <div class="card" data-state="pending" hidden>
           <h2>결제 확인이 늦어지고 있습니다</h2>
           <p class="note">결제가 끝났다면 잠시 뒤 주문이 자동으로 확정됩니다. 주문 조회에서 상태를 확인해 주세요.</p>
@@ -255,6 +265,11 @@ LOOKUP_BODY = """
         <div class="card">
           <h2><span data-order-no></span> <span class="badge" data-status></span></h2>
           <dl class="kv" data-order-kv></dl>
+        </div>
+        <div class="card" data-deposit hidden>
+          <h2>입금할 계좌</h2>
+          <dl class="kv" data-deposit-kv></dl>
+          <p class="note">기한 안에 입금하면 주문이 확정됩니다. 기한이 지나면 주문은 자동으로 취소됩니다.</p>
         </div>
         <div class="card">
           <h2>주문 상품</h2>
