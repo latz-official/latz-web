@@ -3,29 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
+<meta name="format-detection" content="telephone=no, address=no, email=no, date=no">
 <title>본인 확인 코드</title>
 </head>
-<body style="margin:0;padding:0;background:#F7EFE6;">
-<div style="display:none;max-height:0;overflow:hidden;opacity:0;">라츠 본인 확인 코드를 보내 드립니다.</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F7EFE6" style="background:#F7EFE6;">
-  <tr><td align="center" style="padding:36px 16px;">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px;font-family:'Apple SD Gothic Neo','Malgun Gothic','맑은 고딕',Pretendard,'Noto Sans KR',Arial,sans-serif;">
-      <tr><td style="padding:0 4px 18px;">
-        <a href="{{ .SiteURL }}" target="_blank" style="font-size:24px;font-weight:900;letter-spacing:3px;color:#2F0D1D;text-decoration:none;">LATZ</a>
-        <span style="font-size:13px;color:#9A6A7A;margin-left:6px;">라츠</span>
+<body style="margin:0;padding:0;background:#FFFFFF;-webkit-text-size-adjust:100%;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all;">라츠 본인 확인 코드를 보내 드립니다.&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="background:#FFFFFF;">
+  <tr><td height="4" bgcolor="#6B2340" style="height:4px;line-height:4px;font-size:0;background:#6B2340;">&nbsp;</td></tr>
+  <tr><td align="center" style="padding:0 20px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:480px;font-family:Pretendard,'Apple SD Gothic Neo','Malgun Gothic','맑은 고딕','Noto Sans KR',Arial,sans-serif;">
+      <tr><td align="center" style="padding:36px 0 28px;border-bottom:1px solid #E6E6E6;">
+        <a href="{{ .SiteURL }}" target="_blank" style="text-decoration:none;"><img src="{{ .SiteURL }}/assets/email/latz-logo.png" width="72" height="46" alt="LATZ 라츠" style="display:block;width:72px;height:auto;border:0;outline:none;color:#111111;font-size:20px;font-weight:800;"></a>
       </td></tr>
-      <tr><td bgcolor="#FFFFFF" style="background:#FFFFFF;border-radius:20px;padding:36px 32px;">
-            <h1 style="margin:0 0 16px;font-size:22px;line-height:1.4;font-weight:800;color:#2F0D1D;letter-spacing:-0.3px;">본인 확인 코드를 입력해 주세요</h1>
-            <p style="margin:0 0 12px;font-size:15.5px;line-height:1.75;color:#3A2F3F;">계정 정보를 바꾸기 전에 본인인지 한 번 더 확인합니다.</p><p style="margin:0 0 12px;font-size:15.5px;line-height:1.75;color:#3A2F3F;">아래 코드를 라츠 화면에 입력해 주세요.</p>
-            <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:26px 0 8px;">
-              <tr><td align="center" bgcolor="#F7EFE6" style="border-radius:14px;padding:18px 30px;font-size:30px;font-weight:800;letter-spacing:8px;color:#2F0D1D;font-family:'SFMono-Regular',Menlo,Consolas,monospace;">{{ .Token }}</td></tr>
-            </table>
-            <p style="margin:26px 0 0;padding-top:18px;border-top:1px solid #EFE4DA;font-size:13px;line-height:1.7;color:#8A7F84;">코드는 시간이 지나면 만료됩니다. 다른 사람에게 알려 주지 마세요.<br>직접 요청하지 않았다면 이 메일은 무시하고, 비밀번호를 바꿔 주세요.</p>
+      <tr><td style="padding:36px 0 0;">
+          <h1 style="margin:0 0 14px;font-size:24px;line-height:1.4;font-weight:700;color:#111111;letter-spacing:-0.3px;">본인 확인 코드</h1>
+          <p style="margin:0 0 14px;font-size:15px;line-height:1.7;color:#333333;">계정 정보를 바꾸기 전에 본인인지 한 번 더 확인합니다.</p><p style="margin:0 0 14px;font-size:15px;line-height:1.7;color:#333333;">아래 코드를 라츠 화면에 입력해 주세요.</p>
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:28px 0 0;">
+            <tr><td align="center" bgcolor="#F7F7F7" style="border-radius:12px;padding:22px 16px;font-family:'SFMono-Regular',Menlo,Consolas,monospace;font-size:32px;font-weight:700;letter-spacing:10px;color:#111111;">{{ .Token }}</td></tr>
+          </table>
+          <p style="margin:14px 0 0;font-size:13px;line-height:1.7;color:#888888;">이 코드는 1시간 동안, 한 번만 쓸 수 있습니다. 다른 사람에게 알려 주지 마세요.</p>
       </td></tr>
-      <tr><td style="padding:22px 6px 0;font-size:12px;line-height:1.75;color:#9A8E93;">
-        이 메일은 발신 전용입니다. 궁금한 점은 <a href="mailto:contact@lagerchill.com" style="color:#9A6A7A;">contact@lagerchill.com</a> 또는 <a href="https://pf.kakao.com/_VCIxnX/chat" style="color:#9A6A7A;">카카오톡 채널</a>로 문의해 주세요.<br><br>
-        주식회사 논알콜앤칠 · 공동대표 안영준, 윤정현 · 사업자등록번호 351-87-03624 · 통신판매업신고 제2026-경북포항-1008호<br>경상북도 포항시 남구 지곡로127번길 80, 101-11호 · <a href="mailto:contact@lagerchill.com" style="color:#9A6A7A;">contact@lagerchill.com</a>
+      <tr><td style="padding:32px 0 0;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid #E6E6E6;padding:20px 0 0;font-size:13px;line-height:1.7;color:#888888;">직접 요청하지 않았다면 이 메일은 무시하고 비밀번호를 바꿔 주세요.<br>라츠는 메일이나 전화로 비밀번호를 묻지 않습니다.</td></tr></table>
+      </td></tr>
+      <tr><td style="padding:28px 0 40px;font-size:12px;line-height:1.8;color:#A0A0A0;">
+        라츠 LATZ 회원 안내 메일입니다. 이 주소로는 답장을 받지 않습니다.<br>
+        문의 <a href="mailto:contact@lagerchill.com" style="color:#888888;text-decoration:underline;">contact@lagerchill.com</a> · 고객센터 070-8098-1664 · <a href="https://pf.kakao.com/_VCIxnX/chat" target="_blank" style="color:#888888;text-decoration:underline;">카카오톡 채널</a><br>
+        <a href="{{ .SiteURL }}/terms" target="_blank" style="color:#888888;text-decoration:underline;">이용약관</a> · <a href="{{ .SiteURL }}/privacy" target="_blank" style="color:#888888;text-decoration:underline;font-weight:700;">개인정보처리방침</a><br><br>
+        주식회사 논알콜앤칠 · 공동대표 안영준, 윤정현<br>
+        사업자등록번호 351-87-03624 · 통신판매업신고 제2026-경북포항-1008호<br>
+        경상북도 포항시 남구 지곡로127번길 80, 101-11호
       </td></tr>
     </table>
   </td></tr>

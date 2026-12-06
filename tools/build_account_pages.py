@@ -179,6 +179,13 @@ PAGES = [
         "body": '      <div class="spinner" aria-hidden="true"></div>',
     },
     {
+        # 261206 인증 메일 링크를 supabase.co 대신 latz.co.kr 로 받는 화면 (supabase/templates/, account.js H.confirm)
+        "path": "auth/confirm", "page": "confirm", "title": "확인 중", "h1": "확인하고 있습니다", "layout": "auth",
+        "lead": '<p class="acct-lead" data-lead>잠시만 기다려 주세요.</p>',
+        "body": """      <div class="spinner" aria-hidden="true" data-spinner></div>
+      <p class="acct-links" data-after hidden><a href="/login/">로그인</a><span class="sep" aria-hidden="true">|</span><a href="/account/reset-password/">비밀번호 찾기</a></p>""",
+    },
+    {
         "path": "account/welcome", "page": "welcome", "title": "가입 마무리", "h1": "가입을 마무리해 주세요", "layout": "auth", "wide": True,
         "lead": '<p class="acct-lead">라츠 회원 서비스를 이용하려면 아래 필수 항목에 동의해 주세요.</p>',
         "body": """

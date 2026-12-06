@@ -23,7 +23,7 @@
   /** ?next= 는 우리 사이트 안 경로만 (열린 리디렉트 방지) */
   function nextPath(fallback) {
     var n = new URLSearchParams(location.search).get('next') || '';
-    if (/^\/(?!\/)[^\s\\]*$/.test(n) && !/^\/(login|signup|auth\/callback)\//.test(n)) return n;
+    if (/^\/(?!\/)[^\s\\]*$/.test(n) && !/^\/(login|signup|auth\/(callback|confirm))\//.test(n)) return n;
     return fallback || '/account/';
   }
   function withNext(path) { return path + (path.indexOf('?') >= 0 ? '&' : '?') + 'next=' + encodeURIComponent(nextPath()); }
@@ -165,7 +165,7 @@
   $$('[data-keep-next]').forEach(function (a) { if (new URLSearchParams(location.search).get('next')) a.href = withNext(a.getAttribute('href')); });
   $$('[data-signout]').forEach(function (b) { b.addEventListener('click', function () { A.signOut().then(function () { go('/'); }); }); });
 
-  if (!C.ACCOUNTS_ENABLED && page !== 'callback') {
+  if (!C.ACCOUNTS_ENABLED && page !== 'callback' && page !== 'confirm') {
     msg('회원 서비스는 준비 중입니다. 지금은 회원가입 없이 구매하실 수 있습니다.');
     $$('form, [data-social]').forEach(function (f) { f.hidden = true; });
     return;
@@ -231,6 +231,51 @@
       if (!s) { msg('로그인 정보를 확인하지 못했습니다. 다시 로그인해 주세요.', 'error'); setTimeout(function () { go(withNext('/login/')); }, 1800); return; }
       return afterLogin(s);
     }).catch(function () { msg('로그인 정보를 확인하지 못했습니다. 다시 로그인해 주세요.', 'error'); });
+  };
+
+  /** 인증 메일 링크 (/auth/confirm/?token_hash=…&type=…&redirect_to=…)
+   *  메일 링크를 latz.co.kr 로 받아 여기서 확인한다. 다른 기기·브라우저에서 열어도 된다(PKCE 코드 불필요). */
+  H.confirm = function () {
+    var raw = location.search.replace(/^\?/, '');
+    var q = new URLSearchParams(raw.split('&redirect_to=')[0]);
+    var hash = q.get('token_hash') || '';
+    var type = ({ email: 'email', signup: 'email', magiclink: 'email', recovery: 'recovery', email_change: 'email_change' })[q.get('type') || ''];
+    // 가입 전에 보던 화면(next)만 꺼내고, 주소창에서 토큰을 지운다
+    var next = '';
+    var rt = raw.split('&redirect_to=')[1];
+    if (rt) {
+      try {
+        var u = new URL(decodeURIComponent(rt), location.origin);
+        if (u.origin === location.origin) next = u.searchParams.get('next') || '';
+      } catch (e) { next = ''; }
+    }
+    history.replaceState(null, '', location.pathname + (next ? '?next=' + encodeURIComponent(next) : ''));
+    var lead = $('[data-lead]'), spin = $('[data-spinner]'), after = $('[data-after]');
+    function fail(text) {
+      if (spin) spin.hidden = true;
+      if (lead) lead.hidden = true;
+      if (after) after.hidden = false;
+      msg(text, 'error');
+    }
+    if (!hash || !type) { fail('링크가 올바르지 않습니다. 메일의 버튼을 다시 눌러 주세요.'); return; }
+    A.getClient().then(function (client) {
+      return client.auth.verifyOtp({ token_hash: hash, type: type });
+    }).then(function (r) {
+      if (r.error) throw r.error;
+      var s = r.data && r.data.session;
+      if (type === 'recovery') { go('/account/reset-password/?mode=set'); return; }
+      if (type === 'email_change') {
+        if (spin) spin.hidden = true;
+        if (lead) lead.hidden = true;
+        if (s) { msg('이메일 주소를 바꿨습니다.', 'ok'); setTimeout(function () { go('/account/profile/'); }, 1400); }
+        else msg('확인했습니다. 다른 주소로 보낸 메일의 링크도 눌러 주시면 변경이 끝납니다.', 'ok');
+        return;
+      }
+      if (!s) { fail('확인하지 못했습니다. 로그인해 주세요.'); return; }
+      return afterLogin(s);
+    }).catch(function () {
+      fail('링크가 만료됐거나 이미 사용됐습니다. 로그인하거나 메일을 다시 받아 주세요.');
+    });
   };
 
   H.welcome = function () {
