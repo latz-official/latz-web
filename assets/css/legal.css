@@ -51,3 +51,7 @@
   .legal-meta { flex-direction: column; align-items: flex-start; gap: 6px; }
   .legal-meta span + a::before { display: none; }
 }
+
+/* 261206 대표: 키컬러는 CTA·강조에만. 목차·링크 표시는 검정 */
+.legal-toc a:hover { border-left-color: var(--l-ink); }
+.legal-prose a:hover { color: var(--l-ink); }

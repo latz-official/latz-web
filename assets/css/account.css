@@ -179,3 +179,8 @@
   .auth-main { padding-top: 4px; }
   .acct-wrap { padding-top: 24px; }
 }
+
+/* 261206 대표: 키컬러는 주 버튼과 '필수' 같은 강조에만. 체크·입력 표시·로딩은 검정 */
+.fld input:focus { border-bottom-color: #111111; box-shadow: 0 1px 0 0 #111111; }
+.acct input[type="checkbox"]:checked { background-color: #111111; border-color: #111111; }
+.spinner { border-top-color: #111111; }

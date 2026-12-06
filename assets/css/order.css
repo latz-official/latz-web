@@ -201,3 +201,10 @@
 .pm-toss { background: #0064FF; color: #fff; }
 .pm-samsung { background: #1428A0; color: #fff; }
 .pm-payco { background: #FA2828; color: #fff; }
+
+/* 261206 대표: 키컬러는 결제 버튼과 강조 금액에만. 진행 막대·선택·입력 표시·로딩은 검정 */
+.ship-bar .bar i { background: #111111; }
+.fld select:focus, .fld textarea:focus { border-color: #111111; box-shadow: 0 1px 0 0 #111111; }
+.radio input { accent-color: #111111; }
+.radio:has(input:checked) { border-color: #111111; box-shadow: inset 0 0 0 1px #111111; }
+.spinner { border-top-color: #111111; }

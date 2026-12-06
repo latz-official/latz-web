@@ -1052,3 +1052,10 @@ button.btn-buy { border: 0; cursor: pointer; } /* button 으로 만든 구매 �
   .home-shop .hs-grid::-webkit-scrollbar { display: none; }
   .home-shop .hs-grid > li { flex: 0 0 58%; scroll-snap-align: start; }
 }
+
+/* 261206 대표: 키컬러(#B0124A)는 CTA(구매·결제 버튼)와 꼭 눈에 띄어야 하는 강조(장바구니 수량)에만.
+   선택 표시는 검정, 꾸밈(별·따옴표·체크)은 와인으로 */
+.rv-star { color: var(--wine, #6B2340); }
+.rv blockquote::before { color: var(--wine, #6B2340); }
+.offer-perks li::before { background-color: rgba(255, 255, 255, .2); }
+.pd-opts button[aria-checked="true"] { border-color: #111111; box-shadow: inset 0 0 0 1px #111111; }
