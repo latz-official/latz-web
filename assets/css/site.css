@@ -1069,3 +1069,11 @@ html .ord .paybar { background: var(--paper); }
 html .legal-page { --l-ink: var(--ink); --l-text: var(--ink-2); --l-muted: var(--muted); --l-line: var(--hair); }
 html .legal-prose h2 { font-family: var(--serif); font-weight: 600; }
 .acct input, .acct select, .acct textarea { background: transparent; }
+/* 프리미엄 톤 다듬기: 남은 굵은 제목체를 명조로, 흰 상자·흰 사진 바탕이 아이보리 위에서 뜨던 것 */
+.offer-title, .shop-name, .shop-total b { font-family: var(--serif); font-weight: 600; letter-spacing: -.01em; text-transform: none; }
+.offer-title { color: var(--paper); }
+.shop-total { background: var(--stone); border-radius: 6px; }
+.feat-can img { mix-blend-mode: multiply; }
+.shop-photo img, .shop-photo { border-radius: 6px; }
+.seg button { background: transparent; }
+.seg button[aria-checked="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
