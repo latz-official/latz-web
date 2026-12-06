@@ -5,7 +5,7 @@ LATZ 공식 웹사이트 소스.
 - 소유: GitHub 조직 `latz-official`
 - 기본 브랜치: `main` (= 실서비스. 직접 push 금지, 브랜치 → 프리뷰 → 대표 승인 후 머지)
 - 비밀값(API 키, 결제 키)은 저장소에 넣지 않고 호스팅 서비스 환경변수에만 둔다.
-- 호스팅: Vercel Hobby (비상업 한정. 판매 시작 전 Pro로 전환)
+- 호스팅: Vercel Pro (261206 Hobby 에서 전환). 예약 작업: `/api/cron/expire-orders` 5분마다 (환경변수 `CRON_SECRET` 필요)
 - 저장소는 공개(public). 비밀값·내부 문서·고객 정보는 절대 커밋하지 않는다.
 
 ## 시험 (로컬)
