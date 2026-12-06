@@ -1079,3 +1079,6 @@ html .acct .acct-h2 { font-family: var(--serif); font-weight: 600; }
 .shop-photo img, .shop-photo { border-radius: 6px; }
 .seg button { background: transparent; }
 .seg button[aria-checked="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+/* 약관·처리방침 (legal.css 가 site.css 뒤에 읽혀서 html 로 우선) */
+html .legal-hero, html .legal-body { background: var(--paper); }
+html .legal-title { font-family: var(--serif); font-weight: 600; letter-spacing: -.015em; }
