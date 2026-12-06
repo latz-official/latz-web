@@ -1044,3 +1044,16 @@ button.btn-buy { border: 0; cursor: pointer; } /* button 으로 만든 구매 �
 .rv-sub { margin: 12px 0 0; font-size: 17px; color: #414042; }
 .rv-sub b { color: var(--wine, #6B2340); font-weight: 800; }
 @media (max-width: 760px) { .pc-facts { margin-left: auto; margin-right: auto; } }
+/* 261206 대표: 홈 샵 구역은 상품 카드만 (고르기는 상품 페이지에서) */
+.home-shop .hs-head { text-align: center; margin-bottom: 36px; }
+.home-shop .hs-title { font-family: var(--head-ko); font-weight: 900; font-size: clamp(30px, 3vw, 40px); color: var(--head-c); margin: 0; letter-spacing: -0.01em; }
+.home-shop .hs-sub { margin: 10px 0 0; font-size: 15px; color: #6b6466; }
+.home-shop .hs-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 960px; margin: 0 auto; }
+.home-shop .sp-ko { margin: 0 0 6px; font-weight: 700; color: var(--head-c); }
+.home-shop .hs-more { text-align: center; margin: 36px 0 0; }
+.home-shop .hs-more a { color: var(--head-c); font-weight: 700; text-decoration: none; border-bottom: 1.5px solid currentColor; padding-bottom: 2px; }
+@media (max-width: 760px) {
+  .home-shop .hs-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin: 0; padding: 0 0 4px; scrollbar-width: none; }
+  .home-shop .hs-grid::-webkit-scrollbar { display: none; }
+  .home-shop .hs-grid > li { flex: 0 0 58%; scroll-snap-align: start; }
+}
