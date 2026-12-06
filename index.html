@@ -156,17 +156,18 @@
   </section>
 
   <!-- 6. 구매: 상품 상세 구매 박스. 가격·배송비 261204 대표님 결정 (6캔만 배송비 3,000원, 수량과 관계없이 주문당 한 번) -->
-  <!-- 261206 대표: 홈에서 구성·수량 고르고 결제하던 상자 → 샵처럼 상품 카드만. 고르기·담기는 상품 페이지(/shop/latz/)에서. 카드 내용은 /shop/ 과 같은 데이터(assets/js/shop.js) -->
-  <section id="buy" class="sec home-shop sec-light" aria-labelledby="buy-title">
-    <div class="wrap">
-      <div class="hs-head">
-        <h2 id="buy-title" class="kicker">Shop</h2>
-        <p class="hs-title">라츠 355ml</p>
-        <p class="hs-sub">대체알코올 맥주 · 32kcal · 당류 1g · 12캔부터 무료배송</p>
-      </div>
-      <ul class="sp-grid hs-grid" id="home-grid"><li><a class="sp-card" href="/shop/?from=home_box"><p class="sp-ko">라츠 355ml 전체 보기</p></a></li></ul>
-      <p class="hs-more"><a href="/shop/?from=home_more">전체 상품 보기 →</a></p>
-    </div>
+  <!-- 261206 대표: 홈 샵은 상품 고르는 화면이 아니라 진열대처럼 보이게. 선반 위 캔이 한 줄로 서 있고, 어디를 눌러도 샵(/shop/)으로 바로 넘어감. 가격·구성 선택은 샵·상품 페이지에서 -->
+  <section id="buy" class="home-shelf" aria-labelledby="buy-title">
+    <a class="shelf" href="/shop/?from=home_shelf">
+      <span class="shelf-head">
+        <span id="buy-title" class="kicker">Shop</span>
+        <span class="shelf-title">라츠 355ml</span>
+        <span class="shelf-sub">6캔 · 12캔 · 24캔 · 12캔부터 무료배송</span>
+      </span>
+      <span class="shelf-row" aria-hidden="true"><img src="assets/img/can-ko-600.webp" alt="" width="600" height="1104" loading="lazy"><img src="assets/img/can-en-600.webp" alt="" width="600" height="1104" loading="lazy"><img src="assets/img/can-ko-600.webp" alt="" width="600" height="1104" loading="lazy"><img src="assets/img/can-en-600.webp" alt="" width="600" height="1104" loading="lazy"><img src="assets/img/can-ko-600.webp" alt="" width="600" height="1104" loading="lazy"><img src="assets/img/can-en-600.webp" alt="" width="600" height="1104" loading="lazy"><img src="assets/img/can-ko-600.webp" alt="" width="600" height="1104" loading="lazy"></span>
+      <span class="shelf-board" aria-hidden="true"></span>
+      <span class="btn btn-buy shelf-btn">샵 보러 가기</span>
+    </a>
   </section>
 
   <!-- 8. FAQ -->
@@ -273,23 +274,7 @@
   <a class="btn btn-buy btn-sm" href="/shop/?from=sticky">구매하기</a>
 </div>
 
-<script src="/assets/js/shop.js"></script>
-<script>
-// 261206 홈 샵: 상품 카드만 (샵 목록과 같은 모양). 누르면 상품 페이지에서 구성·수량 선택
-(function(){
-  var g=document.getElementById('home-grid'); if(!g||!window.LATZ_PACKS)return;
-  g.innerHTML=LATZ_PACKS.map(function(p){
-    var off=pct(p);
-    return '<li><a class="sp-card" href="/shop/latz/?n='+p.n+'&from=home_card">'+
-      '<div class="sp-img">'+(p.tag?'<span class="sp-badge">'+p.tag+'</span>':'')+
-      '<img src="/assets/img/gen/'+p.img+'-720.webp" alt="라츠 '+p.n+'캔" width="720" height="540" loading="lazy"></div>'+
-      '<p class="sp-ko">라츠 355ml '+p.n+'캔</p>'+
-      '<p class="sp-price">'+(off>0?'<s aria-label="'+basis(p)+' '+won(p.list)+'">'+won(p.list)+'</s> <em>'+off+'%</em> ':'')+'<b>'+won(p.price)+'</b></p>'+
-      '<p class="sp-meta">캔당 '+won(perCan(p))+' · '+(p.ship?'배송비 '+won(p.ship):'무료배송')+'</p>'+
-      '</a></li>';
-  }).join('');
-})();
-</script>
+
 <script>
 // 특징 4가지: 화면에 들어오면 차례로 나타남
 (function(){

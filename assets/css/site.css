@@ -1039,19 +1039,6 @@ button.btn-buy { border: 0; cursor: pointer; } /* button 으로 만든 구매 �
 .photo-card-text .pc-btn { margin-top: 32px; }
 .rv-sub { margin: 12px 0 0; font-size: 17px; color: #414042; }
 .rv-sub b { color: var(--wine, #6B2340); font-weight: 800; }
-/* 261206 대표: 홈 샵 구역은 상품 카드만 (고르기는 상품 페이지에서) */
-.home-shop .hs-head { text-align: center; margin-bottom: 36px; }
-.home-shop .hs-title { font-family: var(--head-ko); font-weight: 900; font-size: clamp(30px, 3vw, 40px); color: var(--head-c); margin: 0; letter-spacing: -0.01em; }
-.home-shop .hs-sub { margin: 10px 0 0; font-size: 15px; color: #6b6466; }
-.home-shop .hs-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 960px; margin: 0 auto; }
-.home-shop .sp-ko { margin: 0 0 6px; font-weight: 700; color: var(--head-c); }
-.home-shop .hs-more { text-align: center; margin: 36px 0 0; }
-.home-shop .hs-more a { color: var(--head-c); font-weight: 700; text-decoration: none; border-bottom: 1.5px solid currentColor; padding-bottom: 2px; }
-@media (max-width: 760px) {
-  .home-shop .hs-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin: 0; padding: 0 0 4px; scrollbar-width: none; }
-  .home-shop .hs-grid::-webkit-scrollbar { display: none; }
-  .home-shop .hs-grid > li { flex: 0 0 58%; scroll-snap-align: start; }
-}
 
 /* 261206 대표: 키컬러(#B0124A)는 CTA(구매·결제 버튼)와 꼭 눈에 띄어야 하는 강조(장바구니 수량)에만.
    선택 표시는 검정, 꾸밈(별·따옴표·체크)은 와인으로 */
@@ -1063,3 +1050,22 @@ button.btn-buy { border: 0; cursor: pointer; } /* button 으로 만든 구매 �
 @media (max-width: 760px) { .fab { display: none !important; } }
 /* 261206 대표 결정: 구매 버튼은 키컬러 A(#B0124A) 그대로 + 둥근 사각(모서리 8px), 화살표 없음. 알약 모양 버튼은 모두 8px로 */
 .btn { border-radius: 8px; }
+/* 261206 대표: 홈 샵 = 진열대. 선반 위에 캔이 한 줄로, 전체가 샵으로 가는 링크 */
+.home-shelf { background: #FAF7F2; padding: var(--sec-y, 96px) 0; overflow: hidden; }
+.shelf { display: block; text-decoration: none; color: inherit; max-width: 1120px; margin: 0 auto; padding: 0 20px; text-align: center; }
+.shelf-head { display: block; }
+.shelf-head .kicker { display: block; margin-bottom: 10px; }
+.shelf-title { display: block; font-family: var(--head-ko); font-weight: 900; font-size: clamp(30px, 3vw, 40px); color: var(--head-c); letter-spacing: -0.01em; }
+.shelf-sub { display: block; margin-top: 8px; font-size: 15px; color: #6b6466; }
+.shelf-row { display: flex; justify-content: center; align-items: flex-end; gap: clamp(4px, 1vw, 14px); margin: clamp(32px, 4vw, 56px) auto 0; height: clamp(170px, 24vw, 300px); }
+.shelf-row img { height: 100%; width: auto; filter: drop-shadow(0 10px 8px rgba(47, 13, 29, .18)); transition: transform .25s ease; }
+.shelf:hover .shelf-row img { transform: translateY(-6px); }
+.shelf:hover .shelf-row img:nth-child(even) { transition-delay: .04s; }
+.shelf-board { display: block; height: 14px; margin: 0 auto; max-width: 980px; border-radius: 3px; background: linear-gradient(180deg, #E7DCCD 0%, #D6C6B1 100%); box-shadow: 0 10px 18px -8px rgba(47, 13, 29, .35); }
+.shelf-btn { margin-top: 40px; }
+@media (max-width: 760px) {
+  .shelf-row { height: 120px; gap: 3px; }
+  .shelf-row img:nth-child(n+6) { display: none; }
+  .shelf-board { height: 10px; }
+  .shelf-btn { margin-top: 28px; }
+}
