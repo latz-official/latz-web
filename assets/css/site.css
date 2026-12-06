@@ -1022,3 +1022,13 @@ button.btn-buy { border: 0; cursor: pointer; } /* button 으로 만든 구매 �
 /* 261206 대표: 헤더 Cart 옆 숫자를 키컬러 뱃지로 (글자와 구분되게) */
 .hd-right a .hd-cart-n { display: inline-block; min-width: 18px; height: 18px; padding: 0 5px; margin-left: 5px; border-radius: 9px; background: #B0124A; color: #fff; font-size: 11px; line-height: 18px; font-weight: 700; letter-spacing: 0; text-align: center; vertical-align: 1px; box-sizing: border-box; }
 .hd-right a:hover .hd-cart-n { color: #fff; }
+
+/* 261206 대표: 로고·헤더 글씨·히어로 큰 글씨 색을 하나로 → 로고 플럼(#362046). 제목 글씨 전체(--head-c)가 같이 바뀜. 본문 회색은 그대로 */
+:root { --head-c: #362046; }
+/* 261206 대표: 휴대폰에서 히어로 사진이 둥근 상자 안에 든 것처럼 보이지 않게 → 화면 끝까지, 모서리 없음, 아래는 흰 바탕으로 흐려지게 */
+@media (max-width: 760px) {
+  .hero { padding-left: 0; padding-right: 0; }
+  .hero-photo { padding-top: 0; }
+  .hero-photo img { border-radius: 0; -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent); mask-image: linear-gradient(180deg, #000 82%, transparent); }
+  .hero-text { padding-left: 20px; padding-right: 20px; }
+}
