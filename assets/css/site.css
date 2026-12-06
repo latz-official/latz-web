@@ -1082,3 +1082,18 @@ html .acct .acct-h2 { font-family: var(--serif); font-weight: 600; }
 /* 약관·처리방침 (legal.css 가 site.css 뒤에 읽혀서 html 로 우선) */
 html .legal-hero, html .legal-body { background: var(--paper); }
 html .legal-title { font-family: var(--serif); font-weight: 600; letter-spacing: -.015em; }
+/* D25 B안 (261206): 글자는 한 줄로. 휴대폰 폭에선 MY PAGE → MY */
+.hd-right a { white-space: nowrap; }
+.hd-lbl-short { display: none; }
+@media (max-width: 480px) {
+  .hd-lbl-full { display: none; }
+  .hd-lbl-short { display: inline; }
+}
+@media (max-width: 400px) {
+  .hd-right { gap: 12px; }
+}
+/* 아주 좁은 화면에선 LOGOUT 을 숨기고 MY PAGE 를 남김 (로그아웃은 마이페이지 안에도 있음) */
+@media (max-width: 340px) {
+  .hd-right a[data-latz-signed-in] { display: inline; }
+  .hd-right a[data-latz-logout] { display: none; }
+}
