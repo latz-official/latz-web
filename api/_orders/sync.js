@@ -39,7 +39,7 @@ async function autoCancel(p, reasonCode) {
  * @param {string} paymentId 우리 결제 ID (payments.payment_id)
  * @param {{ abandoned?: boolean, source?: string }} [opt]
  *   abandoned: 고객이 결제창을 닫았거나 결제가 실패했다고 브라우저가 알림 → 포트원도 미결제면 주문을 닫고 재고를 푼다
- * @returns {Promise<{ status: 'paid'|'pending'|'failed'|'cancelled'|'unknown', reason?: string }>}
+ * @returns {Promise<{ status: 'paid'|'pending'|'awaiting_deposit'|'failed'|'cancelled'|'unknown', reason?: string, virtualAccount?: object }>}
  */
 export async function syncPayment(paymentId, opt = {}) {
   const sb = getServiceClient();
@@ -123,6 +123,65 @@ export async function syncPayment(paymentId, opt = {}) {
     return { status: 'cancelled' };
   }
 
-  // PAY_PENDING(승인 대기)·VIRTUAL_ACCOUNT_ISSUED(가상계좌, 지금은 안 씀)·CANCEL_PENDING 은 기다림
+  if (p.status === 'VIRTUAL_ACCOUNT_ISSUED') {
+    // 가상계좌 발급 → 입금 기한까지 주문(재고 예약)을 열어 둠. 입금되면 포트원이 Transaction.Paid 웹훅을 보냄
+    const va = virtualAccountOf(p);
+    if (orderStatus === 'pending_payment') {
+      const h = await callRpc('hold_for_deposit', { p_payment_id: paymentId, p_due: va && va.dueAt ? va.dueAt : null });
+      if (h && h.ok === false) log('error', 'hold_for_deposit_failed', { paymentId, err: h.error });
+      return { status: 'awaiting_deposit', virtualAccount: va };
+    }
+    return { status: 'failed', reason: orderStatus };
+  }
+
+  // PAY_PENDING(승인 대기)·CANCEL_PENDING 은 기다림
   return { status: 'pending', reason: String(p.status || '').toLowerCase() };
+}
+
+// 포트원 은행 코드 → 화면 이름 (자주 쓰는 곳만. 모르는 코드는 그대로 보여 줌)
+const BANK = {
+  KOOKMIN: 'KB국민은행', SHINHAN: '신한은행', WOORI: '우리은행', HANA: '하나은행', NONGHYUP: 'NH농협은행', LOCAL_NONGHYUP: '지역농축협',
+  IBK: 'IBK기업은행', KAKAO: '카카오뱅크', K_BANK: '케이뱅크', TOSS: '토스뱅크', SC: 'SC제일은행', CITI: '한국씨티은행',
+  BUSAN: '부산은행', DAEGU: 'iM뱅크(대구)', KWANGJU: '광주은행', JEONBUK: '전북은행', KYONGNAM: '경남은행', JEJU: '제주은행',
+  SUHYUP: '수협은행', POST: '우체국', SAEMAUL: '새마을금고', SHINHYUP: '신협', KDB: 'KDB산업은행',
+};
+
+/** 포트원 결제에서 입금할 가상계좌 정보만 꺼냄 (화면에 보여 줄 것만). 가상계좌가 아니면 null */
+export function virtualAccountOf(p) {
+  const m = p && p.method;
+  if (!m || m.type !== 'PaymentMethodVirtualAccount' || !m.accountNumber) return null;
+  return {
+    bank: BANK[m.bank] || (m.bank ? String(m.bank).slice(0, 30) : null),
+    accountNumber: String(m.accountNumber).slice(0, 40),
+    holder: m.remitteeName ? String(m.remitteeName).slice(0, 40) : null,
+    dueAt: m.expiredAt || null,
+    amount: p.amount && p.amount.total,
+  };
+}
+
+/** 결제 대기 주문에 발급된 가상계좌가 있으면 그 정보 (주문 조회 화면용). 없거나 포트원 오류면 null */
+export async function depositInfo(order) {
+  if (!order || order.status !== 'pending_payment') return null;
+  const ready = (order.payments || []).filter((x) => x.status === 'ready');
+  for (const pay of ready.reverse()) {
+    try {
+      const p = await portone.getPayment(pay.payment_id);
+      if (p && p.status === 'VIRTUAL_ACCOUNT_ISSUED') return virtualAccountOf(p);
+    } catch { /* 결제창을 안 연 결제(404) 등은 건너뜀 */ }
+  }
+  return null;
+}
+
+/** 결제 대기 주문을 닫기 전에, 발급된 가상계좌가 있으면 포트원에서 발급을 취소 (닫힌 주문에 입금되지 않게). 실패해도 주문은 닫음 */
+export async function cancelIssuedAccounts(order) {
+  for (const pay of (order && order.payments || []).filter((x) => x.status === 'ready')) {
+    try {
+      const p = await portone.getPayment(pay.payment_id);
+      if (p && p.status === 'VIRTUAL_ACCOUNT_ISSUED') {
+        await portone.cancelPayment({ paymentId: p.id, reason: '주문 취소(입금 전)', requester: 'CUSTOMER' });
+      }
+    } catch (e) {
+      log('error', 'virtual_account_cancel_failed', { paymentId: pay.payment_id, err: e && e.code });
+    }
+  }
 }

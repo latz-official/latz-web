@@ -101,7 +101,10 @@
               <label class="radio"><input type="radio" name="pay_method" value="TRANSFER"> 계좌이체</label>
               <label class="radio"><input type="radio" name="pay_method" value="TOSSPAY"> 토스페이</label>
               <label class="radio"><input type="radio" name="pay_method" value="KAKAOPAY"> 카카오페이</label>
+              <label class="radio" hidden><input type="radio" name="pay_method" value="VIRTUAL_ACCOUNT"> 무통장입금 (가상계좌)</label>
+              <label class="radio" hidden><input type="radio" name="pay_method" value="MOBILE"> 휴대폰 결제</label>
             </fieldset>
+            <p class="hint" data-va-hint hidden>주문하면 입금할 계좌가 바로 발급됩니다. 기한 안에 입금하지 않으면 주문이 자동으로 취소됩니다.</p>
           </div>
 
           <div class="card">

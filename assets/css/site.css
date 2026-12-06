@@ -52,9 +52,11 @@ p .ph, li .ph { font-size: .9em; }
 /* buttons */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 52px; padding: 0 32px; border-radius: 999px; font-weight: 700; text-decoration: none; font-size: 16px; transition: transform .15s ease, background .15s ease; }
 .btn:hover { transform: translateY(-1px); }
-.btn-buy { background: var(--btn); color: var(--btn-ink); }
-.btn-buy:hover { filter: brightness(1.06); }
+.btn-buy { background: #B0124A; color: #fff; } /* 261206 대표: 노란 구매 버튼 → 회원·주문 화면과 같은 키컬러 */
+.btn-buy:hover { background: #8E0E3B; }
 .final .btn-buy { background: #2F0D1D; color: #F8EDE4; }
+.offer .btn-buy { background: #fff; color: #111111; }
+.offer .btn-buy:hover { background: #F2F2F2; }
 .btn-sm { min-height: 40px; padding: 0 20px; font-size: 14px; }
 .btn-block { width: 100%; }
 .btn small { font-weight: 500; opacity: .7; }
@@ -847,3 +849,135 @@ h1, h2, h3, .display, .h2, .serif { font-family: var(--head); }
 @media (max-width: 720px) {
   .foot-bottom .foot-social { position: static; margin-top: 24px; }
 }
+
+/* ================================================================ 261206 대표: 신뢰감 있는 깔끔한 톤 + 라츠 와인 정체성 (tools/AUTH_DESIGN.md)
+   글씨는 검정, 브랜드 색은 와인(띠·꼬리·라벨·강조), 주 버튼은 키컬러(#B0124A), 쉬는 칸은 연회색.
+   레이아웃: 모든 구역이 같은 폭(--wrap 1120px)과 같은 위아래 간격. 사진(피치 배경)은 그대로.
+   되돌릴 때는 이 블록만 지우면 된다 */
+:root {
+  --wine: #6B2340; --wine-deep: #2F0D1D; --wine-tint: #F7F0F2;
+  --head-c: #111111; --plum: #333333; --soft: #888888;
+  --accent: var(--wine); --deep: var(--wine-deep);
+  --line: rgba(0, 0, 0, .1); --tint: #F5F5F5; --cream-light: #F7EFE6;
+  --btn: #B0124A; --btn-ink: #fff;
+  --sec-y: clamp(72px, 8vw, 120px);
+}
+
+/* 한 폭, 한 간격 */
+.feat-wrap { max-width: var(--wrap); padding: 0 clamp(16px, 4vw, 40px); }
+.features, .photo-card-sec, .reviews, .offer, .sec { padding: var(--sec-y) 0; }
+
+/* 구역 라벨(REVIEWS·SHOP·FAQ·THE FIRST ALTERNATIVE BEER)은 와인, 작고 또렷하게 */
+.kicker, .tagline { color: var(--wine); font-size: 14px; letter-spacing: .2em; margin-bottom: 14px; }
+.features .big-title, .pc-title, .rv-big, .display { color: #111111; }
+.features .big-title .hl, .rv-big b { color: var(--wine); }
+.feat h3 { color: #111111; }
+.feat svg { stroke: var(--wine); }
+.feat p, .pc-text { color: #555555; }
+
+/* 히어로: 글 영역 흰색, 사진은 오른쪽 */
+@media (min-width: 761px) {
+  .hero { background-color: #fff; }
+  .hero::before { background: linear-gradient(90deg, #fff 0%, #fff 32%, rgba(255,255,255,.85) 44%, rgba(255,255,255,0) 62%); }
+}
+@media (max-width: 760px) { .hero { background: #fff; } }
+
+/* 이야기 구역: 흰 바탕, 사진과 글을 반반 */
+.photo-card-sec.sec-light { background: #fff; }
+@media (min-width: 900px) {
+  .photo-card { grid-template-columns: 1fr 1fr; gap: clamp(40px, 5vw, 72px); }
+  .photo-card-text { text-align: left; align-items: flex-start; justify-self: start; padding: 0; }
+}
+.photo-card img { border-radius: 12px; }
+.stats b { color: var(--wine); }
+@media (min-width: 900px) {
+  .photo-card-text .stats { justify-content: flex-start; }
+  .photo-card-text .stats > div { align-items: flex-start; }
+}
+
+/* 첫 주문 혜택: 와인 띠 + 흰 버튼 */
+.offer { background: var(--wine); }
+.offer .btn-buy { background: #fff; color: var(--wine-deep); }
+.offer .btn-buy:hover { background: #F2E9EC; }
+.offer-grid img { border-radius: 12px; }
+
+/* 후기: 상자 없이 위쪽 와인 선 */
+.reviews { background: var(--wine-tint); }
+.rv blockquote { background: none; border-radius: 0; padding: 18px 0 0; border-top: 2px solid var(--wine); font-size: 15.5px; color: #333333; }
+.rv blockquote::before { color: var(--wine); font-size: 36px; margin-bottom: 6px; }
+.rv blockquote::after { display: none; }
+.rv figcaption { margin: 14px 0 0; color: #888888; }
+.rv-grid { gap: clamp(20px, 3vw, 40px); margin-top: 48px; }
+@media (max-width: 900px) { .rv-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) { .rv-grid { display: grid; grid-template-columns: 1fr; gap: 28px; margin: 32px 0 0; padding: 0; overflow: visible; } .rv { flex: none; } }
+
+/* 구매 구역 */
+#buy.sec-light { background: #fff; border-top: 1px solid var(--line); }
+.shop-chips li, .pd-gift { background: var(--wine-tint); color: var(--wine); }
+
+/* 자주 묻는 질문: 넓게, 줄마다 선, 오른쪽 + */
+#faq .narrow, #faq .wrap { max-width: 800px; }
+#faq details { padding: 0; border-bottom: 1px solid var(--line); }
+#faq details:first-of-type { border-top: 1px solid #111111; }
+#faq summary { list-style: none; position: relative; padding: 20px 36px 20px 0; font-size: 16.5px; color: #111111; }
+#faq summary::-webkit-details-marker { display: none; }
+#faq summary::after { content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-size: 22px; font-weight: 300; color: var(--wine); }
+#faq details[open] summary::after { content: "−"; }
+#faq details p { margin: 0 0 20px; color: #555555; }
+
+/* 마지막 구역·꼬리 */
+.final .btn-buy { background: var(--wine-deep); color: #fff; }
+.rv-star { color: var(--wine); }
+.offer-perks li::before { background-color: #fff; }
+
+/* 261206 샵·상품도 같은 톤: 회색은 중립, 뱃지·할인율·라벨은 와인, 선택은 키컬러 테두리, 상자 대신 선 */
+.sp-head-sub, .sp-meta, .sp-crumbs, .pd-unit, .pd-spec dt, .pd-opts button small, .pd-note, .pd-table th, .pd-slot, .pd-sub small { color: #888888; }
+.sp-ko, .sp-info p, .pd-desc, .pd-ship, .pd-feats p { color: #555555; }
+.sp-price s, .pd-price s { color: #AAAAAA; }
+.sp-tabs button { color: #888888; }
+.sp-tabs button[aria-pressed="true"] { color: #111111; border-bottom-color: var(--wine); }
+.sp-badge { background: var(--wine); border-radius: 999px; padding: 6px 10px; }
+.sp-img, .pd-main { border-radius: 12px; }
+.sp-en { color: #111111; }
+.sp-info { border-top-color: #111111; }
+.sp-info b { color: #111111; }
+.pd-name { font-weight: 800; color: #111111; }
+.pd-price b, .pd-total b { color: #111111; }
+.pd-spec { border-top-color: #111111; }
+.pd-thumbs button { border-radius: 10px; border-color: transparent; }
+.pd-thumbs button[aria-current="true"], .pd-thumbs button[aria-pressed="true"], .pd-thumbs button:hover { border-color: #111111; }
+.pd-opts button { border: 1px solid #E6E6E6; border-radius: 12px; }
+.pd-opts button:hover { border-color: #BDBDBD; }
+.pd-opts button[aria-checked="true"] { border-color: var(--btn); box-shadow: inset 0 0 0 1px var(--btn); }
+.pd-opts button i { color: var(--wine); }
+.pd-gift { background: var(--wine-tint); color: var(--wine); border-radius: 12px; }
+.pd-tabs a:hover { color: var(--wine); }
+.pd-taste dd span { background: linear-gradient(90deg, var(--wine) calc(var(--v) * 20%), #EEEEEE 0); }
+.pd-more a { color: var(--wine); }
+.pd-feats h3, .pd-sub { font-weight: 800; color: #111111; }
+
+/* 261206 서브 페이지(소개·제품·FAQ·배송·보도·IR·대량 구매 등)도 같은 톤: 머리는 흰 바탕(약관과 같음), 라벨은 와인, 제목 검정, 글은 중립 회색, 구역 위 얇은 선 */
+.page-hero { background: #fff; color: #111111; border-bottom: 1px solid var(--line); }
+.page-hero .kicker { color: var(--wine); font-size: 14px; letter-spacing: .2em; }
+.page-hero .page-title { color: #111111; font-weight: 800; }
+.page-hero .page-lead { color: #555555; max-width: 720px; }
+.page-hero .crumbs, .page-hero .crumbs a, .crumbs { color: #888888; }
+.page-hero .crumbs a:hover, .crumbs a:hover { color: var(--wine); }
+.prose { color: #333333; }
+.prose h2 { font-weight: 800; color: #111111; padding-top: 32px; border-top: 1px solid var(--line); }
+.prose h2:first-child { padding-top: 0; border-top: 0; }
+.prose a { color: var(--wine); }
+.prose .note, .prose summary .dt, .press-meta { color: #888888; }
+.prose th, .prose td, .prose details { border-bottom-color: #E6E6E6; }
+.prose thead th { color: #888888; border-bottom-color: #111111; }
+.prose tbody th, .prose summary, .press-title { color: #111111; }
+.prose summary::after { color: var(--wine); }
+.press-list { border-top-color: #111111; }
+.press-list a:hover .press-title { color: var(--wine); }
+.page-cta { background: var(--wine-tint); }
+.page-cta-title { color: #111111; font-weight: 800; }
+.page-cta p { color: #555555; }
+/* 머리 오른쪽 구매하기: 머리 링크 색(검정)이 버튼 글씨를 덮어 흐려 보이던 문제 */
+.hd-right a.btn-buy, .hd-right a.btn-buy:hover { color: #fff; }
+button.btn-buy { border: 0; cursor: pointer; } /* button 으로 만든 구매 버튼에 브라우저 기본 테두리가 남던 문제 */
+.subpage .promo-band { background: var(--wine); } /* 맨 위 띠: 메인과 서브 페이지 색을 와인 하나로 */

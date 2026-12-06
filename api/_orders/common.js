@@ -181,8 +181,14 @@ export function orderSummary(o, { masked = false } = {}) {
     cancelledAt: o.cancelled_at,
     expiresAt: o.status === 'pending_payment' ? o.expires_at : null,
     // 고객이 버튼으로 바로 취소할 수 있는지 (D11: 결제 전, 또는 결제 완료 후 배송 준비 전)
-    cancellable: o.status === 'pending_payment' || (!masked && o.status === 'paid' && (o.refunded_amount || 0) === 0),
+    // 가상계좌 결제는 환불 계좌가 필요해 버튼 취소 대신 문의 (cancel.js)
+    cancellable: o.status === 'pending_payment' || (!masked && o.status === 'paid' && (o.refunded_amount || 0) === 0 && !paidByVirtualAccount(o)),
   };
+}
+
+/** 확정된 결제가 가상계좌인지 (환불에 고객 계좌가 필요) */
+export function paidByVirtualAccount(o) {
+  return (o.payments || []).some((p) => ['paid', 'partial_cancelled'].includes(p.status) && p.method === 'virtual_account');
 }
 
 /** 결제 수단 이름 (포트원 method.type → 짧은 이름) */

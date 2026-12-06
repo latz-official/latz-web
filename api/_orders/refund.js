@@ -23,7 +23,8 @@
 import { ApiError } from '../_lib/errors.js';
 import { logAdminAction } from '../_lib/audit.js';
 import { portone } from './deps.js';
-import { callRpc, rpcError } from './common.js';
+import { callRpc, loadOrder, rpcError } from './common.js';
+import { cancelIssuedAccounts } from './sync.js';
 
 function actorOf(requestedBy, admin) {
   if (requestedBy === 'admin') {
@@ -36,6 +37,7 @@ function actorOf(requestedBy, admin) {
 
 /** 결제 전 주문 취소 (재고·쿠폰 예약은 DB 트리거가 풂) */
 export async function cancelUnpaidOrder({ orderId, requestedBy, admin }) {
+  await cancelIssuedAccounts(await loadOrder({ orderId }));   // 발급된 가상계좌가 있으면 먼저 발급 취소 (닫힌 주문에 입금되지 않게)
   const r = await callRpc('close_unpaid_order', { p_order_id: orderId, p_reason: 'customer_cancel', p_actor: actorOf(requestedBy, admin) });
   if (!r || r.ok !== true) throw rpcError(r);
   return { status: 'succeeded', orderStatus: r.status, refundedAmount: 0, restocked: 0, fullRefund: true, amount: 0 };

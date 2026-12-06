@@ -55,8 +55,8 @@ AUTH = HEAD_TOP + """<body class="acct acct-auth" data-page="{page}">
   </div>
 </main>
 <footer class="auth-ft">
-  <a href="/terms">이용약관</a><a href="/privacy"><b>개인정보처리방침</b></a><a href="mailto:contact@lagerchill.com">문의</a><br>
-  © 주식회사 논알콜앤칠
+  <p class="auth-ft-links"><a href="/terms">이용약관</a><a href="/privacy"><b>개인정보처리방침</b></a><a href="mailto:contact@lagerchill.com">문의</a></p>
+  <p class="auth-ft-biz">주식회사 논알콜앤칠 · 사업자등록번호 351-87-03624 · 통신판매업신고 제2026-경북포항-1008호</p>
 </footer>
 </body>
 </html>
@@ -153,7 +153,7 @@ PAGES = [
         <button class="btn-main" type="submit">로그인</button>
       </form>
       <p class="acct-links"><a href="/account/reset-password/">비밀번호 찾기</a><span class="sep" aria-hidden="true">|</span><a href="/signup/" data-keep-next>이메일로 가입</a></p>
-      <p class="note center">만 19세 이상만 가입할 수 있습니다. 회원이 아니어도 구매할 수 있습니다.</p>""",
+      <p class="acct-trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span>간편 로그인을 쓰면 라츠는 비밀번호를 받지 않습니다. 이메일 비밀번호는 암호화해 저장합니다.</span></p>""",
     },
     {
         "path": "signup", "page": "signup", "title": "회원가입", "h1": "회원가입", "layout": "auth", "wide": True,
@@ -170,7 +170,8 @@ PAGES = [
         <p><b data-email></b>(으)로 확인 메일을 보냈습니다.<br>메일의 링크를 누르면 가입이 끝납니다.</p>
         <p class="note">메일이 오지 않으면 스팸함을 확인해 주세요.</p>
       </div>
-      <p class="acct-links">이미 회원이신가요? <a href="/login/" data-keep-next>로그인</a></p>""",
+      <p class="acct-links">이미 회원이신가요? <a href="/login/" data-keep-next>로그인</a></p>
+      <p class="acct-trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span>입력한 정보는 암호화된 연결로 전송되며, 비밀번호는 암호화해 저장합니다.</span></p>""",
     },
     {
         "path": "auth/callback", "page": "callback", "title": "로그인 중", "h1": "로그인 중입니다", "layout": "auth",
@@ -219,7 +220,7 @@ PAGES = [
     },
     {
         "path": "account/profile", "page": "profile", "title": "회원정보", "h1": "회원정보",
-        "lead": "",
+        "lead": '<p class="acct-lead">연락처와 수신 동의를 확인하고 바꿀 수 있습니다.</p>',
         "body": """
       <form class="form" data-form="profile" novalidate>
         <label class="fld"><span>이메일 <small>로그인에 쓰는 주소는 바꿀 수 없습니다</small></span><input type="email" name="login_email" disabled></label>
@@ -233,7 +234,7 @@ PAGES = [
         <label class="ck"><input type="checkbox" name="ad_email"> <span><em class="ck-opt">[선택]</em> 광고성 정보 수신 — 이메일</span></label>
         <label class="ck"><input type="checkbox" name="ad_kakao"> <span><em class="ck-opt">[선택]</em> 광고성 정보 수신 — 카카오톡</span></label>
         <p class="note" data-consent-dates></p>
-        <button class="btn-main" type="submit">수신 동의 저장</button>
+        <button class="btn-main btn-sub" type="submit">수신 동의 저장</button>
       </form>
       <h2 class="acct-h2">성인 인증</h2>
       <p class="kv" data-adult>확인 중…</p>
@@ -241,7 +242,7 @@ PAGES = [
     },
     {
         "path": "account/delete", "page": "delete", "title": "회원 탈퇴", "h1": "회원 탈퇴",
-        "lead": "",
+        "lead": '<p class="acct-lead">탈퇴하기 전에 지워지는 정보와 보관되는 정보를 확인해 주세요.</p>',
         "body": """
       <div class="acct-prose">
         <h2>바로 지워지는 정보</h2>

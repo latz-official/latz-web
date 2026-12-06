@@ -97,7 +97,7 @@ select throws_ok($$insert into public.consents (item, version, agreed, source) v
 
 -- ---------------------------------------------------------------- 5. 공개 재고 함수는 20 까지만
 set local role anon;
-select ok((select max(available) from public.product_availability()) <= 20, '공개 재고: 최대 20 (창고 규모 숨김)');
+select ok((select coalesce(max(available), 0) from public.product_availability()) < 10, '공개 재고: 10개 미만일 때만 숫자 (창고 규모 숨김, 220)');
 reset role;
 
 select * from finish();
