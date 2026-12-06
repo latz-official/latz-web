@@ -192,3 +192,4 @@
 .thumb .qty-badge { background: #111111; }
 .badge { background: #F7F7F7; color: #111111; }
 .spinner { border-top-color: #B0124A; }
+.ord .acct-box { width: 100%; } /* 회원 화면 틀(가운데 정렬 flex)이 주문 화면 폭을 내용만큼 줄이던 문제 */
