@@ -103,7 +103,7 @@
         }
         if (q.coupon && !q.coupon.ok) { f.coupon.value = ''; U.msg('이 쿠폰은 지금 주문에 쓸 수 없습니다.', 'error'); return refreshQuote(); }
         if (q.coupon && q.coupon.ok && !q.coupon.applied) U.msg('첫 주문 할인(10%)이 쿠폰보다 커서 첫 주문 할인을 적용합니다. 쿠폰은 그대로 남아 있어요.', 'ok');
-        var blocked = q.lines.some(function (l) { return l.soldOut || l.qty > l.available; });
+        var blocked = q.lines.some(function (l) { return l.soldOut || l.short; });
         payBtn.disabled = blocked;
         if (blocked) U.msg('재고가 부족한 상품이 있습니다. 장바구니에서 수량을 바꿔 주세요.', 'error');
         return q;
@@ -280,7 +280,7 @@
       U.msg('');
       var body = collect();
       if (!body) return;
-      if (quote && quote.lines.some(function (l) { return l.soldOut || l.qty > l.available; })) {
+      if (quote && quote.lines.some(function (l) { return l.soldOut || l.short; })) {
         U.msg('재고가 부족한 상품이 있습니다. 장바구니에서 수량을 바꿔 주세요.', 'error'); return;
       }
       busy = true; payBtn.disabled = true; payBtn.textContent = '확인 중…';

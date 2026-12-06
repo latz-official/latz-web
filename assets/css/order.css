@@ -53,6 +53,7 @@
 .line-price { font-weight: 700; color: var(--head-c); text-align: right; white-space: nowrap; font-size: 16px; }
 .line-ctl { grid-column: 2 / 4; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .line-warn { grid-column: 2 / 4; margin: 0; font-size: 13.5px; color: #8f1f33; }
+.line-low { grid-column: 2 / 4; margin: 0; font-size: 13px; font-weight: 700; color: #b5651d; }
 .line.is-out .thumb, .line.is-out .line-name { opacity: .55; }
 .ord-side .line { grid-template-columns: 60px minmax(0, 1fr) auto; padding: 12px 0; border-color: rgba(58, 47, 79, .1); }
 .ord-side .thumb, .ord-side .thumb img { width: 60px; height: 60px; border-radius: 12px; }

@@ -49,7 +49,9 @@
     if (kind === 'error') el.scrollIntoView({ block: 'center', behavior: 'smooth' });
   }
   function lineHtml(l, editable) {
-    var out = l.soldOut || (l.available != null && l.qty > l.available);
+    // 재고 수량은 서버가 10개 미만일 때만 알려 줌(available). 부족 여부는 short
+    var out = l.soldOut || l.short;
+    var max = l.available != null ? Math.min(20, l.available) : 20;
     return '<li class="line' + (out ? ' is-out' : '') + '" data-sku="' + esc(l.sku) + '">' +
       '<span class="thumb"><img src="/assets/img/gen/' + (IMG[l.sku] || 'pack-6') + '-720.webp" alt="" width="76" height="76" loading="lazy">' +
       (editable ? '' : '<span class="qty-badge" aria-label="수량 ' + l.qty + '개">' + l.qty + '</span>') + '</span>' +
@@ -58,9 +60,11 @@
       (l.gift ? ' · 사은품 ' + esc(l.gift) : '') + '</p></div>' +
       '<p class="line-price">' + won(l.lineTotal) + '</p>' +
       (editable ? '<div class="line-ctl"><span class="stepper"><button type="button" data-d="-1" aria-label="수량 빼기"' + (l.qty <= 1 ? ' disabled' : '') + '>−</button>' +
-        '<output aria-live="polite">' + l.qty + '</output><button type="button" data-d="1" aria-label="수량 더하기"' + (l.qty >= Math.min(20, l.available || 20) ? ' disabled' : '') + '>+</button></span>' +
+        '<output aria-live="polite">' + l.qty + '</output><button type="button" data-d="1" aria-label="수량 더하기"' + (l.qty >= max ? ' disabled' : '') + '>+</button></span>' +
         '<button type="button" class="rm" data-rm aria-label="' + esc(l.name) + ' 삭제"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button></div>' : '') +
-      (out ? '<p class="line-warn">' + (l.soldOut ? '품절된 상품입니다. 삭제해 주세요.' : '남은 재고가 ' + l.available + '개입니다. 수량을 줄여 주세요.') + '</p>' : '') +
+      (out ? '<p class="line-warn">' + (l.soldOut ? '품절된 상품입니다. 삭제해 주세요.'
+        : l.available != null ? '남은 재고가 ' + l.available + '개입니다. 수량을 줄여 주세요.' : '재고가 부족합니다. 수량을 줄여 주세요.') + '</p>'
+        : editable && l.available != null ? '<p class="line-low">' + l.available + '개 남았어요</p>' : '') +
       '</li>';
   }
   function fillSummary(q) {
@@ -144,7 +148,7 @@
         msg('');
         linesEl.innerHTML = q.lines.map(function (l) { return lineHtml(l, true); }).join('');
         fillSummary(q);
-        var blocked = q.lines.some(function (l) { return l.soldOut || l.qty > l.available; }) || (q.shortage && q.shortage.length);
+        var blocked = q.lines.some(function (l) { return l.soldOut || l.short; }) || (q.shortage && q.shortage.length);
         go.classList.toggle('is-disabled', !!blocked);
         go.setAttribute('aria-disabled', blocked ? 'true' : 'false');
         if (blocked) msg('재고가 부족한 상품이 있습니다. 수량을 줄이거나 삭제한 뒤 주문해 주세요.', 'error');

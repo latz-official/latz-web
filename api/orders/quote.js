@@ -22,9 +22,13 @@ export const POST = createHandler({
         ? { identityRequestId: body.guest.identityVerificationId, keyHash: hashSecret('guest', body.guest.guestKey) } : null,
     });
     if (!q || q.ok !== true) throw rpcError(q);
+    const shortage = q.shortage || [];
     return {
+      // 재고 수량은 10개 미만일 때만 알려 줌 (대표 결정 261206). 부족 여부는 short 로 따로
       lines: q.lines.map((l) => ({ sku: l.sku, name: l.name, cans: l.cans, unitPrice: l.unitPrice, listPrice: l.listPrice,
-        qty: l.qty, lineTotal: l.lineTotal, gift: l.gift, available: l.available, soldOut: l.soldOut })),
+        qty: l.qty, lineTotal: l.lineTotal, gift: l.gift,
+        available: l.available < 10 ? l.available : null, soldOut: l.soldOut,
+        short: l.qty > l.available || shortage.includes(l.sku) })),
       subtotal: q.subtotal, cans: q.cans, shippingFee: q.shippingFee, freeMinCans: q.freeMinCans,
       discount: q.discount, discountKind: q.discountKind || null, total: q.total, shortage: q.shortage,
       firstOrder: q.firstOrder,   // { rate: 10, eligible: true|false|null(인증 전), discount }
