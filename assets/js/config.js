@@ -16,7 +16,7 @@
     SITE_URL: 'https://latz.co.kr',
     API_BASE: '/api',
 
-    CHECKOUT_MODE: 'smartstore',      // 'smartstore' | 'own'
+    CHECKOUT_MODE: 'own',             // 'smartstore' | 'own'  (261206 이니시스 실채널 연결, 사전심사 위해 자사 결제 오픈)
     // 로그인·가입 화면 공개 여부. 운영 주소(latz.co.kr)에서는 원격 DB 적용·환경변수 입력·대표 결정 뒤 true 로.
     // 미리보기(*.vercel.app)·로컬에서는 시험할 수 있게 켜 둔다
     ACCOUNTS_ENABLED: !IS_PROD,
@@ -37,15 +37,15 @@
 
     PORTONE_STORE_ID: 'store-cc0a6d08-8061-4532-8ed5-2397bb0f5092',
     PORTONE_CHANNEL_KEYS: {
-      payment: 'channel-key-6dfc0717-778a-4a23-bf1e-eea94c823775',   // 토스페이먼츠 테스트 채널 '토스-테스트' (실운영 채널로 바꿀 때 교체)
+      payment: 'channel-key-4c827b5b-32d5-44f3-863d-476d9ce64239',   // 261206 KG이니시스 실연동 채널 'KG이니시스-실연동' (MID MOI8570162). 시험은 'channel-key-6dfc0717-778a-4a23-bf1e-eea94c823775'(토스-테스트)
       identity: 'channel-key-ce7d9920-f3a3-4d05-adaf-60ae3efd8c6a'    // 본인인증 KG이니시스 통합인증 테스트 채널 (테스트 MID, 실운영 채널로 바꿀 때 교체)
     },
     // 주문서에 보일 결제 수단 (이 순서대로). 쓸 수 있는 값:
     //   CARD 카드 · TRANSFER 실시간 계좌이체 · VIRTUAL_ACCOUNT 무통장입금(가상계좌) · MOBILE 휴대폰 · TOSSPAY · KAKAOPAY
     // KG이니시스 실채널로 바꿀 때: payment 채널 키를 이니시스 키로 바꾸고 아래 두 줄을 이렇게 (README '결제 실연동' 참고)
     //   PAY_METHODS: ['CARD', 'TRANSFER', 'VIRTUAL_ACCOUNT', 'MOBILE'],  PAY_REQUIRES_EMAIL: true
-    PAY_METHODS: ['CARD', 'TRANSFER', 'TOSSPAY', 'KAKAOPAY'],
-    PAY_REQUIRES_EMAIL: false,          // KG이니시스는 결제창에 구매자 이메일이 꼭 있어야 함 → true 면 주문서 이메일 필수
+    PAY_METHODS: ['CARD', 'TRANSFER', 'VIRTUAL_ACCOUNT', 'MOBILE'],
+    PAY_REQUIRES_EMAIL: true,           // KG이니시스는 결제창에 구매자 이메일이 꼭 있어야 함 → true 면 주문서 이메일 필수
     VIRTUAL_ACCOUNT_HOURS: 24,          // 가상계좌 입금 기한 (시간). 이 시간 동안 재고를 잡아 둠 (서버가 최대 72시간으로 자름)
 
     // 화면 문구·버전 (동의 기록에 같이 저장)
