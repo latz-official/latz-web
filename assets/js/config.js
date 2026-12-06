@@ -42,11 +42,19 @@
       payment: IS_PROD ? 'channel-key-4c827b5b-32d5-44f3-863d-476d9ce64239' : 'channel-key-e925428e-8022-4ccb-935f-1680735de259',
       identity: 'channel-key-ce7d9920-f3a3-4d05-adaf-60ae3efd8c6a'    // 본인인증 KG이니시스 통합인증 테스트 채널 (테스트 MID, 실운영 채널로 바꿀 때 교체)
     },
+    // 본인인증을 어느 PG 로 여는지 (본인인증창에 넘기는 PG별 값이 달라짐, checkout.js identityBypass)
+    //   'inicis' = KG이니시스 통합인증 (지금: 테스트 채널, 은행·카카오·토스 앱 고르는 간편인증 화면)
+    //   'danal'  = 다날 휴대폰 본인인증 (PASS 앱·문자. 261206 대표 "휴대폰 인증이 낫다" → 계약 신청, 결정사항 38절)
+    // 다날 계약이 끝나면: 포트원 콘솔에 다날 실연동 채널(CPID·CPPWD·상품코드)을 추가하고, 그 채널 키를 위 identity 에 넣고 이 값을 'danal' 로.
+    // 다날 본인인증은 테스트 채널이 없다 (다날 정책) → dev·미리보기도 실채널 하나로 시험한다 (인증 1건마다 실제 요금)
+    IDENTITY_PG: 'inicis',
     // 주문서에 보일 결제 수단 (이 순서대로). 쓸 수 있는 값:
-    //   CARD 카드 · TRANSFER 실시간 계좌이체 · VIRTUAL_ACCOUNT 무통장입금(가상계좌) · MOBILE 휴대폰 · TOSSPAY · KAKAOPAY
-    // KG이니시스 실채널로 바꿀 때: payment 채널 키를 이니시스 키로 바꾸고 아래 두 줄을 이렇게 (README '결제 실연동' 참고)
-    //   PAY_METHODS: ['CARD', 'TRANSFER', 'VIRTUAL_ACCOUNT', 'MOBILE'],  PAY_REQUIRES_EMAIL: true
-    PAY_METHODS: ['CARD', 'TRANSFER', 'VIRTUAL_ACCOUNT', 'MOBILE'],
+    //   CARD 카드 · TRANSFER 실시간 계좌이체 · VIRTUAL_ACCOUNT 무통장입금(가상계좌) · MOBILE 휴대폰
+    //   간편결제: KAKAOPAY 카카오페이 · NAVERPAY 네이버페이 · TOSSPAY 토스페이 · SAMSUNGPAY 삼성페이 · PAYCO 페이코
+    // 간편결제는 KG이니시스에 수단별로 추가 신청·승인(261206 신청)이 끝난 것만 운영 목록에 넣는다.
+    // 승인 전에는 dev·미리보기(이니시스 테스트 채널)에서만 보인다. 승인되면 PAY_METHODS_LIVE 에 그 값을 추가
+    PAY_METHODS_LIVE: ['CARD', 'TRANSFER', 'VIRTUAL_ACCOUNT', 'MOBILE'],
+    PAY_METHODS_TEST: ['CARD', 'KAKAOPAY', 'NAVERPAY', 'TOSSPAY', 'SAMSUNGPAY', 'PAYCO', 'TRANSFER', 'VIRTUAL_ACCOUNT', 'MOBILE'],
     PAY_REQUIRES_EMAIL: true,           // KG이니시스는 결제창에 구매자 이메일이 꼭 있어야 함 → true 면 주문서 이메일 필수
     VIRTUAL_ACCOUNT_HOURS: 24,          // 가상계좌 입금 기한 (시간). 이 시간 동안 재고를 잡아 둠 (서버가 최대 72시간으로 자름)
 
@@ -54,6 +62,8 @@
     // api/_lib/policy.js 와 반드시 같아야 함. 시행일이 정해지면 'terms-2027-01-01' 처럼
     POLICY_VERSIONS: { terms: 'terms-2026-12-14', privacy: 'privacy-2026-12-14', marketing: 'marketing-draft-261206b' }
   };
+
+  C.PAY_METHODS = IS_PROD ? C.PAY_METHODS_LIVE : C.PAY_METHODS_TEST;
 
   // 운영 주소 시험용: https://latz.co.kr/login/?accounts_preview=1 로 한 번 열면 이 브라우저에서만 회원 화면이 켜진다
   // (?accounts_preview=0 으로 끔). 화면 표시만 바꾸는 스위치이고, 권한은 서버·DB(RLS)가 따로 막는다

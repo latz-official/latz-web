@@ -42,7 +42,7 @@
   var METHOD = { card: '카드', transfer: '계좌이체', virtual_account: '가상계좌', mobile: '휴대폰' };
   function methodText(m) {
     if (!m) return '';
-    if (m.indexOf('easy_pay') === 0) return { 'easy_pay:tosspay': '토스페이', 'easy_pay:kakaopay': '카카오페이' }[m] || '간편결제';
+    if (m.indexOf('easy_pay') === 0) return { 'easy_pay:kakaopay': '카카오페이', 'easy_pay:naverpay': '네이버페이', 'easy_pay:tosspay': '토스페이', 'easy_pay:samsungpay': '삼성페이', 'easy_pay:payco': '페이코' }[m] || '간편결제';
     return METHOD[m] || m;
   }
   function fmtDate(s) {
@@ -245,7 +245,8 @@
           return window.PortOne.requestIdentityVerification({
             storeId: C.PORTONE_STORE_ID, identityVerificationId: s.identityVerificationId,
             channelKey: C.PORTONE_CHANNEL_KEYS.identity,
-            redirectUrl: location.origin + '/checkout/'
+            redirectUrl: location.origin + '/checkout/',
+            bypass: identityBypass()
           });
         }).then(function (r) {
           ss('latz_iv_draft', null);
@@ -253,6 +254,13 @@
           return confirmIv(s.identityVerificationId, null);
         });
       });
+    }
+    // PG별로 본인인증창에 그대로 넘기는 값 (config.js IDENTITY_PG)
+    // 다날: AGELIMIT 19 = 만 19세 미만은 인증창에서 먼저 막음 (최종 판정은 서버가 생년월일로 다시 함)
+    //       CPTITLE = 본인확인 쓰는 사이트 주소 (KISA ePrivacy Clean 연동용, 안 넣으면 '포트원'으로 찍힘)
+    function identityBypass() {
+      if (C.IDENTITY_PG === 'danal') return { danal: { AGELIMIT: 19, CPTITLE: 'latz.co.kr' } };
+      return undefined;
     }
     function confirmIv(id, testBirthDate) {
       var body = { identityVerificationId: id };
@@ -299,8 +307,10 @@
         .catch(function (e) { U.msg(e.message, 'error'); });
     })();
 
+    var EASY_PAY = { KAKAOPAY: 1, NAVERPAY: 1, TOSSPAY: 1, SAMSUNGPAY: 1, PAYCO: 1 };
     function payMethodArgs(v) {
-      if (v === 'TOSSPAY' || v === 'KAKAOPAY') return { payMethod: 'EASY_PAY', easyPay: { easyPayProvider: v } };
+      // 간편결제: 이니시스 결제창이 그 회사 화면으로 바로 넘어간다 (config.js PAY_METHODS 에 넣어야 보임)
+      if (EASY_PAY[v]) return { payMethod: 'EASY_PAY', easyPay: { easyPayProvider: v } };
       // 가상계좌: 입금 기한. 서버는 계좌가 발급되면 이 기한까지 주문·재고를 잡아 둔다 (최대 72시간)
       if (v === 'VIRTUAL_ACCOUNT') return { payMethod: v, virtualAccount: { accountExpiry: { validHours: C.VIRTUAL_ACCOUNT_HOURS || 24 } } };
       // 휴대폰 결제: 실물 상품이라고 알려야 함 (PG 필수 값)

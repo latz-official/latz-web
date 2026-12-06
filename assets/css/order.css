@@ -193,3 +193,11 @@
 .badge { background: #F7F7F7; color: #111111; }
 .spinner { border-top-color: #B0124A; }
 .ord .acct-box { width: 100%; } /* 회원 화면 틀(가운데 정렬 flex)이 주문 화면 폭을 내용만큼 줄이던 문제 */
+
+/* 간편결제 표시 (261206): 로고 파일 대신 각 회사 색의 작은 글자 칩. 손님이 한눈에 고르게 */
+.radio .pm { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 20px; padding: 0 5px; margin-right: -2px; border-radius: 6px; font: 800 11px/1 Barlow, system-ui, sans-serif; font-style: normal; letter-spacing: -.01em; flex: none; }
+.pm-kakao { background: #FEE500; color: #191919; }
+.pm-naver { background: #03C75A; color: #fff; }
+.pm-toss { background: #0064FF; color: #fff; }
+.pm-samsung { background: #1428A0; color: #fff; }
+.pm-payco { background: #FA2828; color: #fff; }
