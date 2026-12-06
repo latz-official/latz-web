@@ -955,3 +955,25 @@ h1, h2, h3, .display, .h2, .serif { font-family: var(--head); }
 .pd-taste dd span { background: linear-gradient(90deg, var(--wine) calc(var(--v) * 20%), #EEEEEE 0); }
 .pd-more a { color: var(--wine); }
 .pd-feats h3, .pd-sub { font-weight: 800; color: #111111; }
+
+/* 261206 서브 페이지(소개·제품·FAQ·배송·보도·IR·대량 구매 등)도 같은 톤: 머리는 흰 바탕(약관과 같음), 라벨은 와인, 제목 검정, 글은 중립 회색, 구역 위 얇은 선 */
+.page-hero { background: #fff; color: #111111; border-bottom: 1px solid var(--line); }
+.page-hero .kicker { color: var(--wine); font-size: 14px; letter-spacing: .2em; }
+.page-hero .page-title { color: #111111; font-weight: 800; }
+.page-hero .page-lead { color: #555555; max-width: 720px; }
+.page-hero .crumbs, .page-hero .crumbs a, .crumbs { color: #888888; }
+.page-hero .crumbs a:hover, .crumbs a:hover { color: var(--wine); }
+.prose { color: #333333; }
+.prose h2 { font-weight: 800; color: #111111; padding-top: 32px; border-top: 1px solid var(--line); }
+.prose h2:first-child { padding-top: 0; border-top: 0; }
+.prose a { color: var(--wine); }
+.prose .note, .prose summary .dt, .press-meta { color: #888888; }
+.prose th, .prose td, .prose details { border-bottom-color: #E6E6E6; }
+.prose thead th { color: #888888; border-bottom-color: #111111; }
+.prose tbody th, .prose summary, .press-title { color: #111111; }
+.prose summary::after { color: var(--wine); }
+.press-list { border-top-color: #111111; }
+.press-list a:hover .press-title { color: var(--wine); }
+.page-cta { background: var(--wine-tint); }
+.page-cta-title { color: #111111; font-weight: 800; }
+.page-cta p { color: #555555; }
