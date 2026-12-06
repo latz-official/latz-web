@@ -185,7 +185,7 @@
 
     // 주소 찾기: 카카오(다음) 우편번호. 누를 때만 불러옴
     form.querySelector('[data-postcode]').addEventListener('click', function () {
-      loadScript('https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js').then(function () {
+      loadScript('https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js').then(function () {
         new window.daum.Postcode({
           oncomplete: function (d) {
             f.postcode.value = d.zonecode;
