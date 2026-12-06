@@ -128,7 +128,7 @@ CHECKOUT_BODY = """
                 <label class="fld"><span>이름</span><input type="text" name="orderer_name" autocomplete="name" required maxlength="40"></label>
                 <label class="fld"><span>휴대전화번호 <small>숫자만</small></span><input type="tel" name="orderer_phone" autocomplete="tel" inputmode="numeric" required maxlength="13"></label>
               </div>
-              <label class="fld"><span>이메일 <small>주문 확인 메일을 보내 드립니다</small></span><input type="email" name="orderer_email" autocomplete="email" maxlength="254"></label>
+              <label class="fld"><span>이메일 <small>주문 확인 메일을 보내 드립니다 (결제창에 필요)</small></span><input type="email" name="orderer_email" autocomplete="email" required maxlength="254"></label>
             </div>
           </div>
 
@@ -178,7 +178,7 @@ CHECKOUT_BODY = """
                   <tr><th>항목</th><td>주문하는 분 이름·휴대전화번호·이메일, 받는 분 이름·연락처·주소, 결제 기록, 본인인증 결과(성인 여부·인증 일시, 연계정보(CI)를 비밀 키로 바꾼 값 — 원래 값은 저장하지 않음)</td></tr>
                   <tr><th>보유기간</th><td>「전자상거래법」에 따라 계약·결제·배송 기록 5년, 불만·분쟁 기록 3년. 결제하지 않고 닫힌 주문은 30일 뒤 파기. 첫 주문 할인 중복 방지 기록 5년</td></tr>
                 </table>
-                <p class="note">결제는 포트원·토스페이먼츠, 배송은 택배사에 맡겨 처리합니다. 자세한 위탁 내용은 <a href="/privacy" target="_blank" rel="noopener">개인정보처리방침</a>에 공개합니다.</p>
+                <p class="note">결제는 포트원·KG이니시스, 배송은 택배사에 맡겨 처리합니다. 자세한 위탁 내용은 <a href="/privacy" target="_blank" rel="noopener">개인정보처리방침</a>에 공개합니다.</p>
               </details>
               <details class="ck-detail">
                 <summary>청약철회(주문 취소·반품) 안내</summary>

@@ -171,7 +171,7 @@
       function need(el, ok) { el.setAttribute('aria-invalid', ok ? 'false' : 'true'); if (!ok) bad.push(el); }
       need(f.orderer_name, !!f.orderer_name.value.trim());
       need(f.orderer_phone, /^010\d{7,8}$/.test(digits(f.orderer_phone.value)));
-      need(f.orderer_email, !f.orderer_email.value || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.orderer_email.value.trim()));
+      need(f.orderer_email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.orderer_email.value.trim()));
       need(f.recipient_name, !!f.recipient_name.value.trim());
       need(f.recipient_phone, /^0\d{8,10}$/.test(digits(f.recipient_phone.value)));
       need(f.postcode, /^\d{5}$/.test(f.postcode.value.trim()));
@@ -319,7 +319,7 @@
           var req = {
             storeId: C.PORTONE_STORE_ID, channelKey: C.PORTONE_CHANNEL_KEYS.payment,
             paymentId: o.paymentId, orderName: o.orderName, totalAmount: o.amounts.total, currency: 'KRW',
-            customer: { fullName: body.orderer.name, phoneNumber: body.orderer.phone, email: body.orderer.email || undefined },
+            customer: { fullName: body.orderer.name, phoneNumber: body.orderer.phone, email: body.orderer.email },
             redirectUrl: location.origin + '/order/complete/'
           };
           var pm = payMethodArgs(f.pay_method.value);

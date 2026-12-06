@@ -43,7 +43,7 @@
 
     // 화면 문구·버전 (동의 기록에 같이 저장)
     // api/_lib/policy.js 와 반드시 같아야 함. 시행일이 정해지면 'terms-2027-01-01' 처럼
-    POLICY_VERSIONS: { terms: 'terms-draft-261206b', privacy: 'privacy-draft-261206b', marketing: 'marketing-draft-261206b' }
+    POLICY_VERSIONS: { terms: 'terms-draft-261206c', privacy: 'privacy-draft-261206c', marketing: 'marketing-draft-261206b' }
   };
 
   // 운영 주소 시험용: https://latz.co.kr/login/?accounts_preview=1 로 한 번 열면 이 브라우저에서만 회원 화면이 켜진다
@@ -53,6 +53,16 @@
     if (ap === '1') localStorage.setItem('latz_accounts_preview', '1');
     if (ap === '0') localStorage.removeItem('latz_accounts_preview');
     if (localStorage.getItem('latz_accounts_preview') === '1') C.ACCOUNTS_ENABLED = true;
+  } catch (e) { /* 무시 */ }
+
+  // PG(KG이니시스) 사전검수·카드사 심사용: https://latz.co.kr/?checkout_preview=1 로 한 번 열면 이 브라우저에서만
+  // 구매하기·CART 가 자사 장바구니·주문서로 간다 (?checkout_preview=0 으로 끔). /cart/·/checkout/ 은 원래 공개 주소이고,
+  // 금액·재고·주문 확정은 서버가 따로 검사하므로 버튼 경로만 바꾸는 스위치다
+  try {
+    var cp = new URLSearchParams(location.search).get('checkout_preview');
+    if (cp === '1') localStorage.setItem('latz_checkout_preview', '1');
+    if (cp === '0') localStorage.removeItem('latz_checkout_preview');
+    if (localStorage.getItem('latz_checkout_preview') === '1') C.CHECKOUT_MODE = 'own';
   } catch (e) { /* 무시 */ }
 
   // 개발 DB 는 시험 사이트·미리보기 주소에서만 (운영 주소의 변형으로는 절대 안 바뀜)
