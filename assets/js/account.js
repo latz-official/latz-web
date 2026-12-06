@@ -6,6 +6,8 @@
   var page = document.body.getAttribute('data-page');
   if (!C || !A || !page) return;
   var PENDING_KEY = 'latz_pending_consents';
+  // 메일 확인을 7일 안에 안 끝낸 가입 대기값(이메일 포함)은 공용 PC 에 남지 않게 지운다
+  try { var _p = JSON.parse(localStorage.getItem(PENDING_KEY) || 'null'); if (_p && !(Date.now() - _p.at < 7 * 864e5)) localStorage.removeItem(PENDING_KEY); } catch (e) { try { localStorage.removeItem(PENDING_KEY); } catch (e2) {} }
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 

@@ -6,8 +6,11 @@
     "node": "22.x"
   },
   "scripts": {
-    "check": "for f in api/_lib/*.js api/*.js api/account/*.js scripts/*.mjs assets/js/*.js; do node --check $f || exit 1; done",
-    "test:rls": "supabase test db"
+    "check": "for f in api/_lib/*.js api/*.js api/*/*.js api/_orders/*.js scripts/*.mjs assets/js/*.js; do node --check $f || exit 1; done",
+    "test:rls": "sh scripts/test-db.sh",
+    "test:db": "sh scripts/test-db.sh",
+    "test:orders": "node --test --test-concurrency=1 tests/orders/*.test.mjs",
+    "test:security": "node --test tests/security/*.test.mjs"
   },
   "dependencies": {
     "@portone/server-sdk": "0.20.4",

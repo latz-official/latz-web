@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- tools/build_product_data.py 가 만든다. Merchant Center 피드 주소: https://latz.co.kr/feeds/google-merchant.xml -->
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+ <channel>
+  <title>라츠 LATZ</title>
+  <link>https://latz.co.kr/</link>
+  <description>라츠 논알콜 맥주 상품 피드</description>
+  <item>
+   <g:id>LATZ-355-6</g:id>
+   <g:item_group_id>LATZ-355</g:item_group_id>
+   <title>라츠 LATZ 논알콜 맥주 355ml 6캔</title>
+   <description>세븐브로이가 양조하고 포항공대 연구진과 함께 개발한 대체알코올 맥주. 맥주의 맛과 바디감은 살리고 알코올은 1% 미만으로 낮췄습니다. 355ml 캔, 한 캔 32kcal, 당류 1g.</description>
+   <link>https://latz.co.kr/shop/latz/?n=6</link>
+   <g:image_link>https://latz.co.kr/assets/img/gen/pack-6-1200.webp</g:image_link>
+   <g:availability>in_stock</g:availability>
+   <g:condition>new</g:condition>
+   <g:price>33000 KRW</g:price>
+   <g:brand>LATZ</g:brand>
+   <g:identifier_exists>no</g:identifier_exists>
+   <g:multipack>6</g:multipack>
+   <g:product_type>식품 &gt; 음료 &gt; 무알콜·논알콜 맥주</g:product_type>
+   <g:age_group>adult</g:age_group>
+   <g:shipping><g:country>KR</g:country><g:price>3000 KRW</g:price></g:shipping>
+  </item>
+  <item>
+   <g:id>LATZ-355-12</g:id>
+   <g:item_group_id>LATZ-355</g:item_group_id>
+   <title>라츠 LATZ 논알콜 맥주 355ml 12캔</title>
+   <description>세븐브로이가 양조하고 포항공대 연구진과 함께 개발한 대체알코올 맥주. 맥주의 맛과 바디감은 살리고 알코올은 1% 미만으로 낮췄습니다. 355ml 캔, 한 캔 32kcal, 당류 1g.</description>
+   <link>https://latz.co.kr/shop/latz/?n=12</link>
+   <g:image_link>https://latz.co.kr/assets/img/gen/pack-12-1200.webp</g:image_link>
+   <g:availability>in_stock</g:availability>
+   <g:condition>new</g:condition>
+   <g:price>59800 KRW</g:price>
+   <g:brand>LATZ</g:brand>
+   <g:identifier_exists>no</g:identifier_exists>
+   <g:multipack>12</g:multipack>
+   <g:product_type>식품 &gt; 음료 &gt; 무알콜·논알콜 맥주</g:product_type>
+   <g:age_group>adult</g:age_group>
+   <g:shipping><g:country>KR</g:country><g:price>0 KRW</g:price></g:shipping>
+  </item>
+  <item>
+   <g:id>LATZ-355-24</g:id>
+   <g:item_group_id>LATZ-355</g:item_group_id>
+   <title>라츠 LATZ 논알콜 맥주 355ml 24캔</title>
+   <description>세븐브로이가 양조하고 포항공대 연구진과 함께 개발한 대체알코올 맥주. 맥주의 맛과 바디감은 살리고 알코올은 1% 미만으로 낮췄습니다. 355ml 캔, 한 캔 32kcal, 당류 1g.</description>
+   <link>https://latz.co.kr/shop/latz/?n=24</link>
+   <g:image_link>https://latz.co.kr/assets/img/gen/pack-24-1200.webp</g:image_link>
+   <g:availability>in_stock</g:availability>
+   <g:condition>new</g:condition>
+   <g:price>96000 KRW</g:price>
+   <g:brand>LATZ</g:brand>
+   <g:identifier_exists>no</g:identifier_exists>
+   <g:multipack>24</g:multipack>
+   <g:product_type>식품 &gt; 음료 &gt; 무알콜·논알콜 맥주</g:product_type>
+   <g:age_group>adult</g:age_group>
+   <g:shipping><g:country>KR</g:country><g:price>0 KRW</g:price></g:shipping>
+  </item>
+ </channel>
+</rss>

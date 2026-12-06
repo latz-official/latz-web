@@ -9,6 +9,9 @@
    - 'own'       : 자사 결제 오픈 후 (PG 심사·대표 결정 뒤). 구매하기 → 장바구니·주문서. 헤더 CART → /cart/
    ACCOUNTS_ENABLED: 로그인 화면(ⓐ)이 배포된 뒤 true. false 면 헤더 LOGIN 은 지금처럼 아무 데도 안 감 */
 (function () {
+  // 끝 점(latz.co.kr.)·대문자 주소도 같은 주소로 본다
+  var HOST = location.hostname.replace(/\.$/, '').toLowerCase();
+  var IS_PROD = /^(www\.)?latz\.co\.kr$/.test(HOST);
   var C = {
     SITE_URL: 'https://latz.co.kr',
     API_BASE: '/api',
@@ -16,7 +19,7 @@
     CHECKOUT_MODE: 'smartstore',      // 'smartstore' | 'own'
     // 로그인·가입 화면 공개 여부. 운영 주소(latz.co.kr)에서는 원격 DB 적용·환경변수 입력·대표 결정 뒤 true 로.
     // 미리보기(*.vercel.app)·로컬에서는 시험할 수 있게 켜 둔다
-    ACCOUNTS_ENABLED: !/^(www\.)?latz\.co\.kr$/.test(location.hostname),
+    ACCOUNTS_ENABLED: !IS_PROD,
     // 로그인 방법별 켜기 (설계 5-1, D28). 'auto' = Supabase 대시보드에서 그 공급자를 켜면 버튼이 저절로 보임
     // 네이버는 커스텀 OIDC 공급자 식별자 NAVER_PROVIDER_ID 와 같은 이름으로 대시보드에 만든다
     AUTH_PROVIDERS: { email: true, kakao: 'auto', naver: true, google: 'auto' }, // 네이버는 커스텀 공급자라 /auth/v1/settings 에 안 나와서 true 로 고정
@@ -24,6 +27,10 @@
 
     SUPABASE_URL: 'https://grffukkiktmidxyqcbwn.supabase.co',          // 서울 ap-northeast-2
     SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_4pBYY1HUSw8v9f9VrYFkVg_OL6xVVLI',
+    // 시험 DB 분리 (설계 7-1, 점검표 B5): 개발용 Supabase 프로젝트를 만들면 공개 값 두 개를 넣는다.
+    // 넣으면 운영 주소(latz.co.kr)가 아닌 곳(dev.latz.co.kr·미리보기)은 개발 DB 로 가입·로그인한다.
+    // 그때 Vercel Preview 환경변수 SUPABASE_URL·SUPABASE_SECRET_KEY 도 개발 프로젝트 값으로, vercel.json CSP connect-src 에도 추가
+    SUPABASE_DEV: { url: '', key: '' },
     // supabase-js 는 CDN 에서 정확한 버전 + 무결성 해시(SRI)로만 불러온다. 버전 바꿀 때 두 줄을 같이 바꿀 것
     SUPABASE_JS_URL: 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js',
     SUPABASE_JS_SRI: 'sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV',
@@ -31,12 +38,12 @@
     PORTONE_STORE_ID: 'store-cc0a6d08-8061-4532-8ed5-2397bb0f5092',
     PORTONE_CHANNEL_KEYS: {
       payment: 'channel-key-6dfc0717-778a-4a23-bf1e-eea94c823775',   // 토스페이먼츠 테스트 채널 '토스-테스트' (실운영 채널로 바꿀 때 교체)
-      identity: ''                                                    // 본인인증 채널 (아직 없음, 포트원 콘솔에서 만든 뒤 넣음)
+      identity: 'channel-key-ce7d9920-f3a3-4d05-adaf-60ae3efd8c6a'    // 본인인증 KG이니시스 통합인증 테스트 채널 (테스트 MID, 실운영 채널로 바꿀 때 교체)
     },
 
     // 화면 문구·버전 (동의 기록에 같이 저장)
     // api/_lib/policy.js 와 반드시 같아야 함. 시행일이 정해지면 'terms-2027-01-01' 처럼
-    POLICY_VERSIONS: { terms: 'terms-draft-261206', privacy: 'privacy-draft-261206', marketing: 'marketing-draft-261206' }
+    POLICY_VERSIONS: { terms: 'terms-draft-261206b', privacy: 'privacy-draft-261206b', marketing: 'marketing-draft-261206b' }
   };
 
   // 운영 주소 시험용: https://latz.co.kr/login/?accounts_preview=1 로 한 번 열면 이 브라우저에서만 회원 화면이 켜진다
@@ -47,6 +54,11 @@
     if (ap === '0') localStorage.removeItem('latz_accounts_preview');
     if (localStorage.getItem('latz_accounts_preview') === '1') C.ACCOUNTS_ENABLED = true;
   } catch (e) { /* 무시 */ }
+
+  // 개발 DB 는 시험 사이트·미리보기 주소에서만 (운영 주소의 변형으로는 절대 안 바뀜)
+  if (!IS_PROD && /^(dev\.latz\.co\.kr|latz-[a-z0-9-]+-workspace-8581\.vercel\.app)$/.test(HOST) && C.SUPABASE_DEV.url && C.SUPABASE_DEV.key) {
+    C.SUPABASE_URL = C.SUPABASE_DEV.url; C.SUPABASE_PUBLISHABLE_KEY = C.SUPABASE_DEV.key;
+  }
 
   // 로컬 개발: http://localhost:3000/?dev_supabase=local 로 열면 로컬 Supabase(supabase start)를 쓴다.
   // localhost 에서만 동작. 값은 개발 서버(scripts/dev-server.mjs)가 알려 주는 로컬 공개 값

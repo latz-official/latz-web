@@ -28,7 +28,7 @@ HEAD_TOP = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;700&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
 <link rel="stylesheet" href="/assets/css/site.css">
 <link rel="stylesheet" href="/assets/css/account.css">
 <script src="/assets/js/ga.js" defer></script>
@@ -119,7 +119,7 @@ CONSENTS = """
           <summary>내용 보기</summary>
           <table>
             <tr><th>목적</th><td>신상품·이벤트·할인 혜택 안내, 맞춤 혜택 제공</td></tr>
-            <tr><th>항목</th><td>이메일, 휴대전화번호, 구매·이용 이력</td></tr>
+            <tr><th>항목</th><td>이름, 이메일, 휴대전화번호, 구매·이용 이력</td></tr>
             <tr><th>보유기간</th><td>탈퇴 또는 동의 철회 시까지</td></tr>
           </table>
           <p class="note">동의하지 않아도 회원가입과 구매를 그대로 이용할 수 있습니다. 마이페이지에서 언제든지 철회할 수 있습니다.</p>
@@ -249,7 +249,8 @@ PAGES = [
         </ul>
         <h2>법에 따라 보관되는 정보</h2>
         <ul>
-          <li>주문·결제·배송 기록 5년, 불만·분쟁 처리 기록 3년 (「전자상거래법」)</li>
+          <li>주문·결제·배송 기록 5년, 불만·분쟁 처리 기록 3년 (「전자상거래법」). 결제하지 않고 닫힌 주문은 30일 뒤 파기</li>
+          <li>첫 주문 할인을 받은 경우, 중복 지급을 막기 위한 기록(본인인증 연계정보를 비밀 키로 바꾼 값) 5년</li>
           <li>회원 정보와 연결을 끊은 상태로 따로 보관하고, 기간이 지나면 파기합니다</li>
         </ul>
         <p class="note">결제 완료·배송 준비·배송 중인 주문이 있으면 배송이 끝난 뒤 탈퇴할 수 있습니다. 보안을 위해 최근 10분 안에 로그인한 상태에서만 탈퇴할 수 있습니다.</p>

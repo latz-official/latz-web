@@ -4,3 +4,9 @@ supabase/
 .gitleaks.toml
 .env.example
 tests/
+# 생성 스크립트·로컬 개발 도구도 사이트로 서비스하지 않는다 (261206 보안 점검 F-5: 운영에서 /tools/*.py 가 내려받아졌음)
+tools/
+scripts/
+README.md
+*.py
+*.sh

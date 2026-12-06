@@ -146,6 +146,7 @@
     isSignedIn: function () { return state.signedIn; },
     onChange: function (fn) { listeners.push(fn); return function () { listeners = listeners.filter(function (f) { return f !== fn; }); }; },
     signOut: function () {
+      try { localStorage.removeItem('latz_pending_consents'); } catch (e) {}
       return getClient().then(function (c) { return c.auth.signOut(); })
         .catch(function () { /* 네트워크 실패여도 로컬 세션은 지움 */ try { localStorage.removeItem(STORAGE_KEY); } catch (e) {} })
         .then(function () { setState(null, 'SIGNED_OUT'); });

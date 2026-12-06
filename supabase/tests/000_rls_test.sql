@@ -1,6 +1,7 @@
 -- RLS·권한 시험 (설계 3-4). 로컬에서: supabase start → supabase test db
 -- 익명 / 회원 A / 회원 B / 서버(service_role) 로 역할을 바꿔 가며, 남의 주문·프로필·비회원 주문이 안 보이는지,
 -- 금액·상태·성인 인증·쿠폰·가격·관리자 역할을 브라우저가 못 바꾸는지 확인한다. 끝나면 rollback.
+-- 다른 시험(node 등)이 남긴 데이터가 있어도 통과하도록, 표 전체가 아니라 이 시험이 만든 행만 센다.
 begin;
 create extension if not exists pgtap with schema extensions;
 select * from no_plan();
@@ -12,6 +13,8 @@ insert into auth.users (id, email, raw_user_meta_data, aud, role) values
 
 select is((select count(*)::int from public.profiles where user_id in ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa','bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb')), 2, '가입 트리거: 프로필 자동 생성');
 select is((select display_name from public.profiles where user_id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'), '회원A', '가입 트리거: 이름 채움');
+-- 210: 선택 동의는 가입 동의를 마친 회원만 (A 는 마친 상태로 시작)
+update public.profiles set signup_completed_at = now() where user_id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa';
 
 insert into public.orders (id, buyer_type, user_id, subtotal, shipping_fee, total, orderer_name, orderer_phone,
   recipient_name, recipient_phone, postcode, address1, adult_verified_at, adult_verification_id,
@@ -132,8 +135,8 @@ select throws_ok($$select public.run_retention()$$, '42501', null, 'A: 파기 �
 
 -- 허용된 쓰기
 select lives_ok($$update public.profiles set display_name = '새이름', phone = '01099998888'$$, 'A: 이름·전화 수정 가능');
-select lives_ok($$insert into public.consents (item, version, agreed, source) values ('ad_email', 'v1', true, 'account')$$, 'A: 선택 동의(이메일 광고) 추가 가능');
-select lives_ok($$insert into public.consents (item, version, agreed, source) values ('ad_kakao', 'v1', false, 'account')$$, 'A: 카카오톡 광고 철회 줄 추가 가능');
+select lives_ok($$insert into public.consents (item, version, agreed, source) values ('ad_email', 'marketing-v1', true, 'account')$$, 'A: 선택 동의(이메일 광고) 추가 가능');
+select lives_ok($$insert into public.consents (item, version, agreed, source) values ('ad_kakao', 'marketing-v1', false, 'account')$$, 'A: 카카오톡 광고 철회 줄 추가 가능');
 select throws_ok($$insert into public.consents (item, version, agreed, source) values ('terms', 'v1', true, 'account')$$, '42501', null, 'A: 필수 동의는 직접 못 넣음');
 select throws_ok($$insert into public.consents (item, version, agreed, source) values ('ad_email', 'v1', true, 'checkout')$$, '42501', null, 'A: source=checkout 동의는 서버만');
 select throws_ok($$insert into public.consents (order_id, item, version, agreed, source) values ('90000000-0000-0000-0000-000000000001', 'ad_email', 'v1', false, 'account')$$, '42501', null, 'A: 비회원 주문 동의 못 건드림');
@@ -177,7 +180,8 @@ select is(public.confirm_paid_order('pay-a-00000001', 1000, 'card', 'toss', 'tx'
 select is(public.confirm_paid_order('pay-a-00000001', 96000, 'card', 'toss', 'tx', null, now()), 'confirmed', '서버: 회원 주문 결제 확정');
 select is(public.confirm_paid_order('pay-a-00000001', 96000, 'card', 'toss', 'tx', null, now()), 'already_paid', '서버: 결제 확정 멱등');
 select is(public.confirm_paid_order('pay-g-00000001', 59800, 'card', 'toss', 'tx', null, now()), 'confirmed', '서버: 비회원 주문 결제 확정');
-select is((select count(*)::int from public.notifications where kind = 'order_confirmed'), 4, '서버: 주문 확인 알림 대기열 2건씩');
+select is((select count(*)::int from public.notifications where kind = 'order_confirmed'
+   and order_id in ('a0000000-0000-0000-0000-000000000001', '90000000-0000-0000-0000-000000000001')), 4, '서버: 주문 확인 알림 대기열 2건씩');
 select is((select count(*)::int from public.cart_items where user_id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'), 1, '서버: 결제한 상품만 장바구니에서 빠짐');
 select is((select allowed from public.hit_rate_limit('t:x', 60, 2)), true, '호출 제한 1회째 통과');
 select is((select allowed from public.hit_rate_limit('t:x', 60, 2)), true, '호출 제한 2회째 통과');
@@ -199,9 +203,9 @@ delete from auth.users where id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa';
 select is((select count(*)::int from public.orders where id = 'a0000000-0000-0000-0000-000000000001' and user_id is null and retained_reason = 'ecommerce_law'), 1, '탈퇴: 주문은 회원 연결만 끊고 보존');
 select is((select count(*)::int from public.profiles where user_id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'), 0, '탈퇴: 프로필 삭제');
 select is((select count(*)::int from public.consents where user_id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'), 0, '탈퇴: 동의 이력 삭제');
-select is((select count(*)::int from public.adult_verifications), 0, '탈퇴: 성인 인증 삭제');
+select is((select count(*)::int from public.adult_verifications where user_id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'), 0, '탈퇴: 성인 인증 삭제');
 select is((select count(*)::int from public.cart_items where user_id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'), 0, '탈퇴: 장바구니 삭제');
-select is((select count(*)::int from public.addresses), 0, '탈퇴: 배송지 삭제');
+select is((select count(*)::int from public.addresses where user_id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'), 0, '탈퇴: 배송지 삭제');
 select is((select count(*)::int from public.coupon_redemptions where user_id is null), 0, '탈퇴: (쿠폰 사용 기록 없음 확인)');
 
 set local role authenticated;
