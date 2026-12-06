@@ -5,7 +5,9 @@ var LATZ_PACKS = [
   { n: 6,  price: 33000,  list: 33000,  ship: 3000, img: 'pack-6',  tag: '' },
   { n: 12, price: 59800,  list: 66000,  ship: 0,    img: 'pack-12', tag: '무료배송' },
   { n: 24, price: 96000,  list: 132000, ship: 0,    img: 'pack-24', tag: 'BEST' },
-  { n: 48, price: 179000, list: 264000, ship: 0,    img: 'pack-24', tag: 'GIFT', gift: '라츠 아이스박스' }
+  // 48캔(179,000원·아이스박스 사은품)은 대표님 확정 전이고 DB 에서도 판매 중지(is_active=false)라 숨김.
+  // 팔 때: 아래 줄 주석을 풀고 DB products 의 latz-48 을 is_active=true 로 (가격이 DB 와 같아야 함)
+  // { n: 48, price: 179000, list: 264000, ship: 0,    img: 'pack-24', tag: 'GIFT', gift: '라츠 아이스박스' }
 ];
 function won(v) { return v.toLocaleString('ko-KR') + '원'; }
 function pct(p) { return Math.round((1 - p.price / p.list) * 100); }

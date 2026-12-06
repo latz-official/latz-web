@@ -111,7 +111,7 @@
         if (!res.ok) {
           var err = (data && data.error) || {};
           var e = new Error(err.message || '요청을 처리하지 못했습니다.');
-          e.code = err.code || 'http_' + res.status; e.status = res.status; e.fields = err.fields; e.requestId = data && data.requestId;
+          e.code = err.code || 'http_' + res.status; e.status = res.status; e.fields = err.fields; e.sku = err.sku; e.requestId = data && data.requestId;
           throw e;
         }
         return data;
