@@ -101,12 +101,16 @@ export async function verifyWebhook(rawBody, headers) {
   for (const k of ['webhook-id', 'webhook-timestamp', 'webhook-signature']) {
     h[k] = typeof headers.get === 'function' ? headers.get(k) : headers[k];
   }
-  try {
-    return await Webhook.verify(requireEnv('PORTONE_WEBHOOK_SECRET'), rawBody, h);
-  } catch (e) {
-    if (e instanceof ApiError) throw e;
-    throw new ApiError(400, 'invalid_signature');
+  // 포트원은 테스트·실연동 웹훅 시크릿이 따로다. 실연동 시크릿은 PORTONE_WEBHOOK_SECRET_LIVE 에 (없으면 테스트 것만)
+  const secrets = [requireEnv('PORTONE_WEBHOOK_SECRET'), process.env.PORTONE_WEBHOOK_SECRET_LIVE].filter(Boolean);
+  for (const secret of secrets) {
+    try {
+      return await Webhook.verify(secret, rawBody, h);
+    } catch (e) {
+      if (e instanceof ApiError) throw e;
+    }
   }
+  throw new ApiError(400, 'invalid_signature');
 }
 
 /** 추측 불가한 ID (결제 ID·본인인증 ID). 포트원 ID 규칙: 영문·숫자·-_ 만, 64자 이하 */

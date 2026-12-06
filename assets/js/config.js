@@ -16,7 +16,7 @@
     SITE_URL: 'https://latz.co.kr',
     API_BASE: '/api',
 
-    CHECKOUT_MODE: 'smartstore',      // 'smartstore' | 'own'
+    CHECKOUT_MODE: 'own',             // 'smartstore' | 'own'  (261206 이니시스 실채널 연결, 사전심사 위해 자사 결제 오픈)
     // 로그인·가입 화면 공개 여부. 운영 주소(latz.co.kr)에서는 원격 DB 적용·환경변수 입력·대표 결정 뒤 true 로.
     // 미리보기(*.vercel.app)·로컬에서는 시험할 수 있게 켜 둔다
     ACCOUNTS_ENABLED: true,           // 261206 대표 "로그인 켜기": 운영에도 로그인·가입 공개 (이메일 가입 확인 메일은 Supabase SMTP 연결 뒤 손님에게 감)
@@ -37,7 +37,9 @@
 
     PORTONE_STORE_ID: 'store-cc0a6d08-8061-4532-8ed5-2397bb0f5092',
     PORTONE_CHANNEL_KEYS: {
-      payment: 'channel-key-e925428e-8022-4ccb-935f-1680735de259',   // KG이니시스 V2 테스트 채널 '이니시스-테스트' (공용 MID INIpayTest, 261206). 계약 완료 뒤 실연동 채널(MOI8570162) 키로 교체
+      // 261206 운영(latz.co.kr)은 KG이니시스 실연동 채널 'KG이니시스-실연동'(MID MOI8570162, 실제 결제),
+      // dev·미리보기·로컬은 KG이니시스 V2 테스트 채널 '이니시스-테스트'(공용 MID INIpayTest, 돈 안 나감)
+      payment: IS_PROD ? 'channel-key-4c827b5b-32d5-44f3-863d-476d9ce64239' : 'channel-key-e925428e-8022-4ccb-935f-1680735de259',
       identity: 'channel-key-ce7d9920-f3a3-4d05-adaf-60ae3efd8c6a'    // 본인인증 KG이니시스 통합인증 테스트 채널 (테스트 MID, 실운영 채널로 바꿀 때 교체)
     },
     // 주문서에 보일 결제 수단 (이 순서대로). 쓸 수 있는 값:
