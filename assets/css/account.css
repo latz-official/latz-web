@@ -40,7 +40,7 @@
 
 .acct-title { font-family: var(--sans); font-weight: 700; color: var(--a-ink); font-size: 24px; line-height: 1.3; letter-spacing: -.02em; margin: 0 0 6px; }
 .acct-lead { font-size: 14.5px; line-height: 1.65; color: var(--a-muted); margin: 0 0 26px; }
-.acct-h2 { font-family: var(--sans); font-weight: 800; color: var(--a-ink); font-size: 17px; margin: 36px 0 12px; }
+.acct-h2 { font-family: var(--sans); font-weight: 700; color: var(--a-ink); font-size: 17px; margin: 40px 0 14px; padding-top: 28px; border-top: 1px solid var(--a-line); }
 
 .acct-msg { scroll-margin-top: 96px; margin: 0 0 18px; padding: 12px 14px; border-radius: 10px; background: var(--a-soft); font-size: 14px; line-height: 1.6; color: var(--a-text); }
 .acct-msg.is-error { color: var(--a-err); background: #FDF2F4; }
@@ -94,6 +94,8 @@
 .btn-main[disabled] { opacity: .5; pointer-events: none; }
 .btn-danger { background: #fff; color: var(--a-err); box-shadow: inset 0 0 0 1.5px var(--a-err); }
 .btn-danger:hover { background: #FDF2F4; }
+.btn-sub { background: #fff; color: var(--a-ink); box-shadow: inset 0 0 0 1px var(--a-ink); }
+.btn-sub:hover { background: var(--a-soft); }
 
 /* ---------------------------------------------------------------- 체크박스 */
 .ck input, .ck-sub input, .acct input[type="checkbox"] {
@@ -151,7 +153,7 @@
 @keyframes acct-spin { to { transform: rotate(360deg); } }
 
 /* ---------------------------------------------------------------- 마이페이지 (사이트 머리·꼬리 그대로) */
-.acct-wrap { background: var(--a-bg); padding: clamp(36px, 6vw, 72px) 16px clamp(56px, 8vw, 96px); display: flex; justify-content: center; }
+.acct-wrap { background: var(--a-bg); padding: clamp(32px, 5vw, 56px) 20px clamp(64px, 8vw, 104px); display: flex; justify-content: center; }
 .acct-wrap .acct-card { max-width: 480px; }
 .acct-menu { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--a-line); border-bottom: 1px solid var(--a-line); }
 .acct-menu li + li { border-top: 1px solid var(--a-line); }

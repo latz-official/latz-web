@@ -219,7 +219,7 @@ PAGES = [
     },
     {
         "path": "account/profile", "page": "profile", "title": "회원정보", "h1": "회원정보",
-        "lead": "",
+        "lead": '<p class="acct-lead">연락처와 수신 동의를 확인하고 바꿀 수 있습니다.</p>',
         "body": """
       <form class="form" data-form="profile" novalidate>
         <label class="fld"><span>이메일 <small>로그인에 쓰는 주소는 바꿀 수 없습니다</small></span><input type="email" name="login_email" disabled></label>
@@ -233,7 +233,7 @@ PAGES = [
         <label class="ck"><input type="checkbox" name="ad_email"> <span><em class="ck-opt">[선택]</em> 광고성 정보 수신 — 이메일</span></label>
         <label class="ck"><input type="checkbox" name="ad_kakao"> <span><em class="ck-opt">[선택]</em> 광고성 정보 수신 — 카카오톡</span></label>
         <p class="note" data-consent-dates></p>
-        <button class="btn-main" type="submit">수신 동의 저장</button>
+        <button class="btn-main btn-sub" type="submit">수신 동의 저장</button>
       </form>
       <h2 class="acct-h2">성인 인증</h2>
       <p class="kv" data-adult>확인 중…</p>
@@ -241,7 +241,7 @@ PAGES = [
     },
     {
         "path": "account/delete", "page": "delete", "title": "회원 탈퇴", "h1": "회원 탈퇴",
-        "lead": "",
+        "lead": '<p class="acct-lead">탈퇴하기 전에 지워지는 정보와 보관되는 정보를 확인해 주세요.</p>',
         "body": """
       <div class="acct-prose">
         <h2>바로 지워지는 정보</h2>
