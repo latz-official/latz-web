@@ -1012,6 +1012,12 @@ button.btn-buy { border: 0; cursor: pointer; } /* button 으로 만든 구매 �
   .hero { background: #FAF7F2 url("../img/gen/hero-ivory-1920.webp") right center / auto 100% no-repeat; }
   .hero::before { background: linear-gradient(90deg, #FAF7F2 0%, #FAF7F2 30%, rgba(250,247,242,.7) 42%, rgba(250,247,242,0) 55%); }
 }
+/* 261206 대표: 휴대폰 히어로는 사진을 글 위로, 첫 화면 글은 첫 문장과 열량·당류·알코올만 (나머지는 컴퓨터에서만). 컴퓨터는 그대로 */
+@media (max-width: 760px) {
+  .hero-photo { order: -1; padding-top: 12px; }
+  .hero-text { padding: 24px 8px 28px; }
+  .hero .lead-long { display: none; }
+}
 
 /* 261206 대표: 헤더 Cart 옆 숫자를 키컬러 뱃지로 (글자와 구분되게) */
 .hd-right a .hd-cart-n { display: inline-block; min-width: 18px; height: 18px; padding: 0 5px; margin-left: 5px; border-radius: 9px; background: #B0124A; color: #fff; font-size: 11px; line-height: 18px; font-weight: 700; letter-spacing: 0; text-align: center; vertical-align: 1px; box-sizing: border-box; }
