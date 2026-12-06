@@ -71,7 +71,7 @@
       (p.n === 48 ? '<span class="sp-x2">×2</span>' : '') + '</div>' +
       '<p class="sp-en">LATZ ALTERNATIVE BEER [' + p.n + ' CANS]</p>' +
       '<p class="sp-ko">라츠 355ml ' + p.n + '캔' + (p.gift ? ' + ' + p.gift : '') + '</p>' +
-      '<p class="sp-price">' + (off > 0 ? '<s>' + won(p.list) + '</s><br><em>' + off + '%</em> ' : '') + '<b>' + won(p.price) + '</b></p>' +
+      '<p class="sp-price">' + (off > 0 ? '<s aria-label="' + basis(p) + ' ' + won(p.list) + '">' + won(p.list) + '</s> <small class="sp-basis" style="font-size:11px;opacity:.7">' + basis(p) + '</small><br><em>' + off + '%</em> ' : '') + '<b>' + won(p.price) + '</b></p>' +
       '<p class="sp-meta">캔당 ' + won(perCan(p)) + ' · ' + (p.ship ? '배송비 ' + won(p.ship) : '무료배송') + '</p>' +
       '</a></li>';
   }).join('');

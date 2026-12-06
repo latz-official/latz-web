@@ -247,6 +247,7 @@
         <h1 class="pd-name">라츠 355ml <span id="pd-n">24캔</span></h1>
         <p class="pd-desc">세븐브로이가 양조하고 포항공대 연구진과 함께 개발한 대체알코올 맥주입니다. 맥주의 맛과 바디감은 살리고, 알코올은 1% 미만으로 낮췄습니다.</p>
         <p class="pd-price"><s id="pd-list"></s> <em id="pd-off"></em> <b id="pd-price"></b></p>
+        <p class="pd-basis" id="pd-basis" style="font-size:12px;opacity:.7;margin-top:2px"></p>
         <p class="pd-unit" id="pd-unit"></p>
 
         <dl class="pd-spec">
@@ -365,6 +366,7 @@
     $('pd-n').textContent = cur.n + '캔';
     $('pd-list').textContent = off > 0 ? won(cur.list) : '';
     $('pd-off').textContent = off > 0 ? off + '%' : '';
+    $('pd-basis').textContent = off > 0 ? '할인율은 ' + basis(cur) + ' (' + won(cur.list) + ' 기준)' : '';
     $('pd-price').textContent = won(cur.price);
     $('pd-unit').textContent = '캔당 ' + won(perCan(cur));
     $('pd-img').src = '/assets/img/gen/' + cur.img + '-1200.webp';

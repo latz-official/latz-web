@@ -11,4 +11,6 @@ var LATZ_PACKS = [
 ];
 function won(v) { return v.toLocaleString('ko-KR') + '원'; }
 function pct(p) { return Math.round((1 - p.price / p.list) * 100); }
+// 할인 비교 기준을 꼭 같이 보인다: list 는 '정가'가 아니라 실제 판매가인 6캔 가격 × 묶음 수 (표시광고법상 근거 없는 정가 표시 방지)
+function basis(p) { return '6캔 ×' + (p.n / 6) + ' 가격 대비'; }
 function perCan(p) { return Math.round(p.price / p.n); }
