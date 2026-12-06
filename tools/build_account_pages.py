@@ -43,7 +43,7 @@ HEAD_TOP = """<!doctype html>
 AUTH = HEAD_TOP + """<body class="acct acct-auth" data-page="{page}">
 <header class="auth-hd">
   <a class="back" href="/shop/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>쇼핑 계속하기</span></a>
-  <a class="logo" href="/" aria-label="LATZ 홈"><img src="/assets/logo/latz-plum.svg" alt="LATZ" width="64" height="41"></a>
+  <a class="logo" href="/" aria-label="LATZ 홈"><img src="/assets/logo/latz-black.svg" alt="LATZ" width="64" height="41"></a>
   <span class="spacer" aria-hidden="true"></span>
 </header>
 <main class="auth-main">
@@ -71,7 +71,7 @@ SITE = HEAD_TOP + """<body class="subpage acct" data-page="{page}">
       <a href="/shop/">Shop</a>
       <a href="/press">Press</a>
     </nav>
-    <a class="logo hd-logo" href="/" aria-label="LATZ 홈"><img src="/assets/logo/latz-plum.svg" alt="LATZ" width="72" height="46"></a>
+    <a class="logo hd-logo" href="/" aria-label="LATZ 홈"><img src="/assets/logo/latz-black.svg" alt="LATZ" width="72" height="46"></a>
     <div class="hd-right">
       <a href="#">Login</a>
       <a href="/shop/">Cart</a>

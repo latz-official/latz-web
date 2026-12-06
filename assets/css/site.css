@@ -1023,8 +1023,8 @@ button.btn-buy { border: 0; cursor: pointer; } /* button 으로 만든 구매 �
 .hd-right a .hd-cart-n { display: inline-block; min-width: 18px; height: 18px; padding: 0 5px; margin-left: 5px; border-radius: 9px; background: #B0124A; color: #fff; font-size: 11px; line-height: 18px; font-weight: 700; letter-spacing: 0; text-align: center; vertical-align: 1px; box-sizing: border-box; }
 .hd-right a:hover .hd-cart-n { color: #fff; }
 
-/* 261206 대표: 로고·헤더 글씨·히어로 큰 글씨 색을 하나로 → 로고 플럼(#362046). 제목 글씨 전체(--head-c)가 같이 바뀜. 본문 회색은 그대로 */
-:root { --head-c: #362046; }
+/* 261206 대표: 로고·헤더 글씨·제목 색을 하나로 → 검정(#111). 로고도 검정판(latz-black.svg)으로 바꿈 (플럼으로 맞췄다가 대표 지시로 검정) */
+:root { --head-c: #111111; }
 /* 261206 대표: 휴대폰에서 히어로 사진이 둥근 상자 안에 든 것처럼 보이지 않게 → 화면 끝까지, 모서리 없음, 아래는 흰 바탕으로 흐려지게 */
 @media (max-width: 760px) {
   .hero { padding-left: 0; padding-right: 0; }
@@ -1034,16 +1034,11 @@ button.btn-buy { border: 0; cursor: pointer; } /* button 으로 만든 구매 �
 }
 /* 261206: 제목 글씨에 직접 박힌 #111 도 로고 플럼으로 */
 .features .big-title, .pc-title, .rv-big, .display { color: var(--head-c); }
-/* 261206 대표: 사진 카드 숫자(6,000만) 대신 연구·원료·특허 세 줄. 숫자는 리뷰 머리로 옮김 */
-.pc-facts { list-style: none; margin: 32px 0 0; padding: 24px 0 0; border-top: 1px solid rgba(47,13,29,.12); display: grid; gap: 16px; text-align: left; width: min(100%, 440px); }
-.pc-facts li { display: grid; grid-template-columns: 28px 1fr; column-gap: 12px; counter-increment: pcf; }
-.pc-facts li::before { content: counter(pcf); grid-row: span 2; width: 28px; height: 28px; border-radius: 50%; background: var(--wine-tint, #F7F0F2); color: var(--wine, #6B2340); font: 700 14px/28px var(--sans); text-align: center; }
-.pc-facts b { font-family: var(--head-ko); font-weight: 800; font-size: 17px; color: var(--head-c); line-height: 1.4; }
-.pc-facts span { font-size: 15px; line-height: 1.5; color: #414042; }
-.pc-facts { counter-reset: pcf; }
+/* 261206 대표: 사진 카드 글은 두 문단 (번호 목록 뺌) */
+.photo-card-text .pc-text + .pc-text { margin-top: 12px; }
+.photo-card-text .pc-btn { margin-top: 32px; }
 .rv-sub { margin: 12px 0 0; font-size: 17px; color: #414042; }
 .rv-sub b { color: var(--wine, #6B2340); font-weight: 800; }
-@media (max-width: 760px) { .pc-facts { margin-left: auto; margin-right: auto; } }
 /* 261206 대표: 홈 샵 구역은 상품 카드만 (고르기는 상품 페이지에서) */
 .home-shop .hs-head { text-align: center; margin-bottom: 36px; }
 .home-shop .hs-title { font-family: var(--head-ko); font-weight: 900; font-size: clamp(30px, 3vw, 40px); color: var(--head-c); margin: 0; letter-spacing: -0.01em; }

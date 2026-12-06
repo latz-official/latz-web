@@ -49,7 +49,7 @@ HEAD = """<!doctype html>
       <a href="/shop/">Shop</a>
       <a href="/press">Press</a>
     </nav>
-    <a class="logo hd-logo" href="/" aria-label="LATZ 홈"><img src="/assets/logo/latz-plum.svg" alt="LATZ" width="72" height="46"></a>
+    <a class="logo hd-logo" href="/" aria-label="LATZ 홈"><img src="/assets/logo/latz-black.svg" alt="LATZ" width="72" height="46"></a>
     <div class="hd-right">
       <a href="#">Login</a>
       <a href="/shop/">Cart</a>
