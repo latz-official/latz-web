@@ -1032,3 +1032,15 @@ button.btn-buy { border: 0; cursor: pointer; } /* button 으로 만든 구매 �
   .hero-photo img { border-radius: 0; -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent); mask-image: linear-gradient(180deg, #000 82%, transparent); }
   .hero-text { padding-left: 20px; padding-right: 20px; }
 }
+/* 261206: 제목 글씨에 직접 박힌 #111 도 로고 플럼으로 */
+.features .big-title, .pc-title, .rv-big, .display { color: var(--head-c); }
+/* 261206 대표: 사진 카드 숫자(6,000만) 대신 연구·원료·특허 세 줄. 숫자는 리뷰 머리로 옮김 */
+.pc-facts { list-style: none; margin: 32px 0 0; padding: 24px 0 0; border-top: 1px solid rgba(47,13,29,.12); display: grid; gap: 16px; text-align: left; width: min(100%, 440px); }
+.pc-facts li { display: grid; grid-template-columns: 28px 1fr; column-gap: 12px; counter-increment: pcf; }
+.pc-facts li::before { content: counter(pcf); grid-row: span 2; width: 28px; height: 28px; border-radius: 50%; background: var(--wine-tint, #F7F0F2); color: var(--wine, #6B2340); font: 700 14px/28px var(--sans); text-align: center; }
+.pc-facts b { font-family: var(--head-ko); font-weight: 800; font-size: 17px; color: var(--head-c); line-height: 1.4; }
+.pc-facts span { font-size: 15px; line-height: 1.5; color: #414042; }
+.pc-facts { counter-reset: pcf; }
+.rv-sub { margin: 12px 0 0; font-size: 17px; color: #414042; }
+.rv-sub b { color: var(--wine, #6B2340); font-weight: 800; }
+@media (max-width: 760px) { .pc-facts { margin-left: auto; margin-right: auto; } }
