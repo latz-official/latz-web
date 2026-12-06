@@ -315,10 +315,9 @@
       <table class="pd-table"><tbody>
         <tr><th>배송비</th><td>6캔 3,000원 · 12캔부터 무료 (주문당 한 번)</td></tr>
         <tr><th>배송 기간</th><td>결제 확인 후 1~3영업일(주말·공휴일 제외) 안에 우체국택배로 출고, 출고 후 보통 1~2일 안에 도착 (제주·도서산간 1~2일 추가)</td></tr>
-        <tr><th>사은품</th><td>48캔 구매 시 라츠 아이스박스 함께 발송</td></tr>
         <tr><th>결제·주문</th><td id="pd-payvia">네이버 스마트스토어</td></tr>
-        <tr><th>주문 취소</th><td>출고 전에는 주문 조회 화면에서 바로 취소, 결제 수단으로 즉시 환불 진행 (카드는 카드사 사정에 따라 3~5영업일). 출고 후에는 반품으로 처리</td></tr>
-        <tr><th>교환·반품</th><td>단순 변심: 받은 날부터 7일 이내, 왕복 배송비 고객 부담 (마시는 등 사용한 상품 제외)<br>상품 문제·오배송: 받은 날부터 3개월 이내 또는 문제를 안 날부터 30일 이내, 배송비 회사 부담</td></tr>
+        <tr><th>주문 취소</th><td>배송 준비가 시작되기 전에는 <a href="/order/lookup/">주문 조회</a> 화면에서 바로 취소, 결제 수단으로 즉시 환불 진행 (카드는 카드사 사정에 따라 3~5영업일). 그 뒤에는 카카오톡 채널로 요청해 주시면 반품으로 처리</td></tr>
+        <tr><th>교환·반품</th><td>단순 변심: 받은 날부터 7일 이내, 왕복 배송비 고객 부담 (마시는 등 사용한 상품 제외)<br>상품 문제·오배송: 받은 날부터 3개월 이내 또는 문제를 안 날부터 30일 이내, 배송비 회사 부담<br>교환은 같은 구성의 새 상품으로 보내 드리며, 기간과 배송비 기준은 반품과 같습니다</td></tr>
         <tr><th>환불</th><td>반품 상품이 도착한 날부터 3영업일 안에 결제 수단으로 환불</td></tr>
         <tr><th>접수</th><td><a href="https://pf.kakao.com/_VCIxnX/chat" rel="noopener">카카오톡 채널</a> · 고객센터 070-8098-1664 · <a href="/shipping">배송·교환·환불 자세히 보기</a></td></tr>
       </tbody></table>
@@ -351,12 +350,16 @@
     $('pd-badge').hidden = !cur.tag; $('pd-badge').textContent = cur.tag;
     $('pd-gift').hidden = !cur.gift;
     $('pd-gift').textContent = cur.gift ? '사은품: ' + cur.gift + '를 함께 보내드립니다.' : '';
-    $('pd-ship').textContent = cur.ship ? '배송비 ' + won(cur.ship) + ' (12캔부터 무료)' : '무료배송';
+    // 배송비는 주문 전체 캔 수로 (서버와 같게): 6캔 2팩 이상이면 12캔 이상이라 무료
+    var ship = cur.n * qty >= 12 ? 0 : cur.ship;
+    $('pd-ship').textContent = ship ? '배송비 ' + won(ship) + ' (12캔부터 무료)' : '무료배송';
     $('pd-qty').textContent = qty;
-    $('pd-total').textContent = won(cur.price * qty + cur.ship);
+    $('pd-total').textContent = won(cur.price * qty + ship);
     $('pd-buy').href = '/go/buy/?from=shop-detail-' + cur.n;
     opts.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-checked', +b.dataset.n === cur.n); });
-    history.replaceState(null, '', '?n=' + cur.n);
+    // n 만 바꾸고 다른 주소 값(?checkout_preview=1 등)은 남긴다: config.js 가 나중에 읽음
+    var sp = new URLSearchParams(location.search); sp.set('n', cur.n);
+    history.replaceState(null, '', '?' + sp.toString());
   }
   opts.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
@@ -412,6 +415,7 @@
         <h4>도움말</h4>
         <a href="/faq">자주 묻는 질문</a>
         <a href="/shipping">배송·교환·환불</a>
+        <a href="/order/lookup/">주문 조회·취소</a>
         <a href="https://pf.kakao.com/_VCIxnX/chat" rel="noopener">1:1 문의</a>
       </div>
     </div>
