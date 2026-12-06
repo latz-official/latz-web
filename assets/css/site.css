@@ -929,3 +929,29 @@ h1, h2, h3, .display, .h2, .serif { font-family: var(--head); }
 .final .btn-buy { background: var(--wine-deep); color: #fff; }
 .rv-star { color: var(--wine); }
 .offer-perks li::before { background-color: #fff; }
+
+/* 261206 샵·상품도 같은 톤: 회색은 중립, 뱃지·할인율·라벨은 와인, 선택은 키컬러 테두리, 상자 대신 선 */
+.sp-head-sub, .sp-meta, .sp-crumbs, .pd-unit, .pd-spec dt, .pd-opts button small, .pd-note, .pd-table th, .pd-slot, .pd-sub small { color: #888888; }
+.sp-ko, .sp-info p, .pd-desc, .pd-ship, .pd-feats p { color: #555555; }
+.sp-price s, .pd-price s { color: #AAAAAA; }
+.sp-tabs button { color: #888888; }
+.sp-tabs button[aria-pressed="true"] { color: #111111; border-bottom-color: var(--wine); }
+.sp-badge { background: var(--wine); border-radius: 999px; padding: 6px 10px; }
+.sp-img, .pd-main { border-radius: 12px; }
+.sp-en { color: #111111; }
+.sp-info { border-top-color: #111111; }
+.sp-info b { color: #111111; }
+.pd-name { font-weight: 800; color: #111111; }
+.pd-price b, .pd-total b { color: #111111; }
+.pd-spec { border-top-color: #111111; }
+.pd-thumbs button { border-radius: 10px; border-color: transparent; }
+.pd-thumbs button[aria-current="true"], .pd-thumbs button[aria-pressed="true"], .pd-thumbs button:hover { border-color: #111111; }
+.pd-opts button { border: 1px solid #E6E6E6; border-radius: 12px; }
+.pd-opts button:hover { border-color: #BDBDBD; }
+.pd-opts button[aria-checked="true"] { border-color: var(--btn); box-shadow: inset 0 0 0 1px var(--btn); }
+.pd-opts button i { color: var(--wine); }
+.pd-gift { background: var(--wine-tint); color: var(--wine); border-radius: 12px; }
+.pd-tabs a:hover { color: var(--wine); }
+.pd-taste dd span { background: linear-gradient(90deg, var(--wine) calc(var(--v) * 20%), #EEEEEE 0); }
+.pd-more a { color: var(--wine); }
+.pd-feats h3, .pd-sub { font-weight: 800; color: #111111; }
