@@ -19,7 +19,7 @@
     CHECKOUT_MODE: 'smartstore',      // 'smartstore' | 'own'
     // 로그인·가입 화면 공개 여부. 운영 주소(latz.co.kr)에서는 원격 DB 적용·환경변수 입력·대표 결정 뒤 true 로.
     // 미리보기(*.vercel.app)·로컬에서는 시험할 수 있게 켜 둔다
-    ACCOUNTS_ENABLED: !IS_PROD,
+    ACCOUNTS_ENABLED: true,           // 261206 대표 "로그인 켜기": 운영에도 로그인·가입 공개 (이메일 가입 확인 메일은 Supabase SMTP 연결 뒤 손님에게 감)
     // 로그인 방법별 켜기 (설계 5-1, D28). 'auto' = Supabase 대시보드에서 그 공급자를 켜면 버튼이 저절로 보임
     // 네이버는 커스텀 OIDC 공급자 식별자 NAVER_PROVIDER_ID 와 같은 이름으로 대시보드에 만든다
     AUTH_PROVIDERS: { email: true, kakao: 'auto', naver: true, google: 'auto' }, // 네이버는 커스텀 공급자라 /auth/v1/settings 에 안 나와서 true 로 고정
