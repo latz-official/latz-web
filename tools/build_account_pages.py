@@ -182,6 +182,7 @@ PAGES = [
         "lead": '<p class="acct-lead">라츠 회원 서비스를 이용하려면 아래 필수 항목에 동의해 주세요.</p>',
         "body": """
       <form class="form" data-form="welcome" novalidate>
+        <label class="fld" data-contact hidden><span>이메일 <small data-contact-hint>주문·배송 안내를 받을 주소</small></span><input type="email" name="contact_email" autocomplete="email" maxlength="254"></label>
 """ + CONSENTS + """
         <button class="btn-main" type="submit">동의하고 시작하기</button>
       </form>

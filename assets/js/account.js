@@ -59,11 +59,18 @@
   }
   function requiredOk(c) { return c.age_19 && c.terms && c.privacy_notice; }
 
-  function completeSignup(consents) {
-    return A.api('/account/complete-signup', {
-      auth: 'required',
-      body: { consents: consents, versions: { terms: C.POLICY_VERSIONS.terms, privacy: C.POLICY_VERSIONS.privacy, marketing: C.POLICY_VERSIONS.marketing } }
-    });
+  /** 네이버 회원이면 네이버 접근 토큰 (서버가 네이버 프로필에서 이메일·이름을 채움. 네이버 OIDC 토큰엔 이메일이 없음) */
+  function naverToken(session) {
+    var am = session && session.user && session.user.app_metadata || {};
+    var naver = am.provider === (C.NAVER_PROVIDER_ID || 'custom:naver') || (am.providers || []).indexOf(C.NAVER_PROVIDER_ID || 'custom:naver') >= 0;
+    return naver && session.provider_token ? session.provider_token : null;
+  }
+
+  function completeSignup(consents, extra) {
+    var body = { consents: consents, versions: { terms: C.POLICY_VERSIONS.terms, privacy: C.POLICY_VERSIONS.privacy, marketing: C.POLICY_VERSIONS.marketing } };
+    if (extra && extra.naver_token) body.naver_token = extra.naver_token;
+    if (extra && extra.contact_email) body.contact_email = extra.contact_email;
+    return A.api('/account/complete-signup', { auth: 'required', body: body });
   }
 
   function getProfile(client, userId) {
@@ -229,18 +236,40 @@
   H.welcome = function () {
     var f = $('[data-form=welcome]');
     wireConsents(f);
+    var contact = $('[data-contact]', f), contactInput = f.contact_email, hint = $('[data-contact-hint]', f);
+    var sess = null, contactRequired = false;
+    // 로그인 이메일이 없는 회원(네이버 등)은 주문·배송 안내용 이메일을 받는다.
+    // 네이버 토큰이 있으면 서버가 네이버에 등록된 이메일을 먼저 쓰므로 비워 둬도 된다
+    function showContact(required, text) {
+      contactRequired = required; contact.hidden = false; contactInput.required = required;
+      if (hint) hint.textContent = text;
+    }
     A.getSession().then(function (s) {
       if (!s) { go(withNext('/login/')); return; }
+      sess = s;
+      if (!s.user.email) {
+        if (naverToken(s)) showContact(false, '비워 두면 네이버에 등록된 이메일을 씁니다');
+        else showContact(true, '주문·배송 안내를 받을 주소');
+      }
       A.getClient().then(function (client) { return getProfile(client, s.user.id); })
-        .then(function (p) { if (p && p.signup_completed_at) go(nextPath()); });
+        .then(function (p) { if (p && p.signup_completed_at && p.email) go(nextPath()); });
     });
     f.addEventListener('submit', function (e) {
       e.preventDefault(); msg('');
       var c = readConsents(f);
       if (!requiredOk(c)) { msg('필수 항목에 모두 동의해 주세요.', 'error'); return; }
+      var ce = contact.hidden ? '' : contactInput.value.trim();
+      if (ce && !emailOk(ce)) { msg('이메일 주소를 확인해 주세요.', 'error'); return; }
+      if (contactRequired && !ce) { msg('주문·배송 안내를 받을 이메일을 적어 주세요.', 'error'); return; }
       busy(f, true);
-      completeSignup(c).then(function (r) {
+      completeSignup(c, { naver_token: naverToken(sess), contact_email: ce || null }).then(function (r) {
         try { localStorage.removeItem(PENDING_KEY); } catch (e2) {}
+        if (r && r.needsEmail) {
+          // 네이버에서 이메일을 받지 못함 → 가입은 끝났고, 이메일만 마저 받는다
+          showContact(true, '네이버에서 이메일을 받지 못했습니다. 주문·배송 안내를 받을 주소를 적어 주세요');
+          msg('이메일만 적어 주시면 끝납니다.', 'error'); busy(f, false); contactInput.focus();
+          return;
+        }
         go(nextPath());
       }, function (err) { msg(err.message || '처리하지 못했습니다.', 'error'); busy(f, false); });
     });
