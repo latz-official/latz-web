@@ -997,3 +997,18 @@ button.btn-buy { border: 0; cursor: pointer; } /* button 으로 만든 구매 �
   .hd-right a[data-latz-signed-in] { display: inline; }
   .hd-right a[data-latz-logout] { display: none; }
 }
+/* 프리미엄 톤 + 헤더 B안: 휴대폰 폭에서 넓은 자간 때문에 오른쪽 글자가 로고에 붙던 것 */
+@media (max-width: 480px) {
+  .site-header .nav a, .hd-left a, .hd-right a { font-size: 12px; letter-spacing: .06em; }
+  .site-header .nav, .hd-left, .hd-right { gap: 12px; }
+}
+@media (max-width: 400px) {
+  .site-header .nav a, .hd-left a, .hd-right a { font-size: 11.5px; letter-spacing: .03em; }
+  .site-header .nav, .hd-left, .hd-right { gap: 10px; }
+}
+/* 261206 히어로 사진 교체: 피치 → 아이보리 석재(Higgsfield 후보 A-ivory-1). 사진 바탕을 --paper 에 맞춰 보정해서 경계 없이 이어짐.
+   높이에 맞춰(auto 100%) 오른쪽에 붙여 캔·잔·받침이 잘리지 않게 */
+@media (min-width: 761px) {
+  .hero { background: #FAF7F2 url("../img/gen/hero-ivory-1920.webp") right center / auto 100% no-repeat; }
+  .hero::before { background: linear-gradient(90deg, #FAF7F2 0%, #FAF7F2 30%, rgba(250,247,242,.7) 42%, rgba(250,247,242,0) 55%); }
+}
