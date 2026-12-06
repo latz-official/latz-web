@@ -1068,7 +1068,9 @@ html .ord .acct-wrap, html .ord .fld input, html .ord .fld select, html .ord .fl
 html .ord .paybar { background: var(--paper); }
 html .legal-page { --l-ink: var(--ink); --l-text: var(--ink-2); --l-muted: var(--muted); --l-line: var(--hair); }
 html .legal-prose h2 { font-family: var(--serif); font-weight: 600; }
-.acct input, .acct select, .acct textarea { background: transparent; }
+html .acct .fld input, html .acct .fld select, html .acct .fld textarea { background: transparent; }
+html .acct .acct-title { font-family: var(--serif); font-weight: 600; font-size: 28px; letter-spacing: -.015em; }
+html .acct .acct-h2 { font-family: var(--serif); font-weight: 600; }
 /* 프리미엄 톤 다듬기: 남은 굵은 제목체를 명조로, 흰 상자·흰 사진 바탕이 아이보리 위에서 뜨던 것 */
 .offer-title, .shop-name, .shop-total b { font-family: var(--serif); font-weight: 600; letter-spacing: -.01em; text-transform: none; }
 .offer-title { color: var(--paper); }
