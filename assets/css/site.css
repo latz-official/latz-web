@@ -849,3 +849,23 @@ h1, h2, h3, .display, .h2, .serif { font-family: var(--head); }
 @media (max-width: 720px) {
   .foot-bottom .foot-social { position: static; margin-top: 24px; }
 }
+
+/* ================================================================ 261206 대표: 신뢰감 있는 깔끔한 톤으로 통일 (tools/AUTH_DESIGN.md 와 같은 규칙)
+   글씨·띠·꼬리는 검정, 쉬는 칸은 연회색, 색은 키컬러(#B0124A) 하나만 주 버튼에. 사진(피치 배경)은 그대로 둔다.
+   되돌릴 때는 이 블록만 지우면 이전 와인 팔레트로 돌아간다 */
+:root {
+  --head-c: #111111; --deep: #111111; --accent: #111111; --soft: #888888;
+  --plum: #333333; --line: rgba(0, 0, 0, .12); --tint: #F5F5F5; --cream-light: #F2F2F2;
+  --btn: #B0124A; --btn-ink: #fff;
+}
+.reviews { background: #F5F5F5; }
+.shop-chips li, .pd-gift { background: #F5F5F5; color: #111111; }
+.final .btn-buy { background: #111111; color: #fff; }
+.final .btn-buy:hover { background: #333333; }
+.rv-star { color: #111111; }
+.offer-perks li::before { background-color: #fff; }
+@media (max-width: 760px) { .hero { background: #fff; } }
+@media (min-width: 761px) {
+  .hero { background-color: #fff; }
+  .hero::before { background: linear-gradient(90deg, #fff 0%, #fff 30%, rgba(255,255,255,.85) 42%, rgba(255,255,255,0) 62%); }
+}
