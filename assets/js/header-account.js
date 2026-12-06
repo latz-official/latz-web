@@ -4,8 +4,8 @@
    1) config.js → latz-auth.js 를 순서대로 불러온다 (이미 있으면 건너뜀)
    2) 헤더 .hd-right 의 Login·Cart 링크에 훅을 단다. 글자·디자인(클래스·스타일)은 바꾸지 않는다
       - Login: data-latz-account="login". ACCOUNTS_ENABLED 일 때만 /login/?next=… 로 연결 (지금은 그대로 '#')
-               로그인 상태면 /account/ 로. 표시 방식(MY 등)은 D25 결정 뒤 site.css 쪽에서
-               [data-latz-auth="signed-in"] / [data-latz-signed-in] 로 꾸밀 수 있게 속성만 둔다
+               로그인 상태면 글자를 'Logout' 으로 바꾸고 누르면 로그아웃 뒤 첫 화면으로 (261206 대표 결정). 꾸밈은
+               [data-latz-auth="signed-in"] / [data-latz-signed-in] 로 할 수 있다
       - Cart : data-latz-cart, 주소는 CHECKOUT_MODE 에 따라 (/shop/ ↔ /cart/), 수량은 data-count 속성으로만
    3) <html data-latz-auth="signed-in|signed-out"> (latz-auth.js 가 설정) */
 (function () {
@@ -46,9 +46,12 @@
       var signedIn = !!(A && A.isSignedIn());
       if (l.login) {
         l.login.setAttribute('data-latz-account', signedIn ? 'account' : 'login');
-        if (signedIn) { l.login.setAttribute('data-latz-signed-in', ''); l.login.setAttribute('href', '/account/'); }
-        else {
+        if (signedIn) {
+          l.login.setAttribute('data-latz-signed-in', ''); l.login.setAttribute('href', '/');
+          l.login.textContent = 'Logout'; l.login.setAttribute('aria-label', '로그아웃');
+        } else {
           l.login.removeAttribute('data-latz-signed-in');
+          l.login.textContent = 'Login'; l.login.removeAttribute('aria-label');
           l.login.setAttribute('href', C.ACCOUNTS_ENABLED ? C.loginHref() : '#');
         }
       }
@@ -56,6 +59,13 @@
         var n = A.cartCount();
         if (n > 0) l.cart.setAttribute('data-count', String(n)); else l.cart.removeAttribute('data-count');
       }
+    }
+    if (l.login && A) {
+      l.login.addEventListener('click', function (e) {
+        if (!A.isSignedIn()) return;
+        e.preventDefault();
+        A.signOut().then(function () { location.href = '/'; });
+      });
     }
     paint();
     if (A) {
