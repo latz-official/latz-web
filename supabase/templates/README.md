@@ -6,7 +6,7 @@
 - 디자인: `tools/AUTH_DESIGN.md` 와 같은 규칙(흰 바탕, 상자 없음, 검정 글씨, 키컬러 버튼 하나, 맨 위 와인 띠).
 - 링크: `{{ .SiteURL }}/auth/confirm/?token_hash=…&type=…&redirect_to={{ .RedirectTo }}`. 메일에 supabase.co 주소가 보이지 않고,
   다른 기기·브라우저에서 열어도 확인된다. 이 화면(`auth/confirm/`)이 배포된 사이트에만 넣는다.
-- 로고: `{{ .SiteURL }}/assets/email/latz-logo.png` (latz-plum.svg 를 PNG로 바꾼 것, 240×152).
+- 로고: `https://latz.co.kr/assets/email/latz-logo.png` (dev 메일도 운영 주소 사용) (latz-plum.svg 를 PNG로 바꾼 것, 240×152).
 - "1시간"은 Supabase Email OTP Expiration 3600초 기준. 설정을 바꾸면 문구도 바꾼다.
 
 | 파일 | 대시보드 항목 | 제목 |

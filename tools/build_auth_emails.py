@@ -15,7 +15,7 @@ OUT = ROOT / "supabase" / "templates"
 
 INK, TEXT, MUTED, LINE, KEY, WINE = "#111111", "#333333", "#888888", "#E6E6E6", "#B0124A", "#6B2340"
 FONT = "Pretendard,'Apple SD Gothic Neo','Malgun Gothic','맑은 고딕','Noto Sans KR',Arial,sans-serif"
-LOGO = "{{ .SiteURL }}/assets/email/latz-logo.png"
+LOGO = "https://latz.co.kr/assets/email/latz-logo.png"  # dev 는 Vercel 로그인 뒤라 메일 앱이 이미지를 못 받음. 늘 운영 주소로
 
 
 def confirm_url(kind):
@@ -143,7 +143,7 @@ README = """# Supabase 인증 메일 템플릿
 - 디자인: `tools/AUTH_DESIGN.md` 와 같은 규칙(흰 바탕, 상자 없음, 검정 글씨, 키컬러 버튼 하나, 맨 위 와인 띠).
 - 링크: `{{ .SiteURL }}/auth/confirm/?token_hash=…&type=…&redirect_to={{ .RedirectTo }}`. 메일에 supabase.co 주소가 보이지 않고,
   다른 기기·브라우저에서 열어도 확인된다. 이 화면(`auth/confirm/`)이 배포된 사이트에만 넣는다.
-- 로고: `{{ .SiteURL }}/assets/email/latz-logo.png` (latz-plum.svg 를 PNG로 바꾼 것, 240×152).
+- 로고: `https://latz.co.kr/assets/email/latz-logo.png` (dev 메일도 운영 주소 사용) (latz-plum.svg 를 PNG로 바꾼 것, 240×152).
 - "1시간"은 Supabase Email OTP Expiration 3600초 기준. 설정을 바꾸면 문구도 바꾼다.
 
 | 파일 | 대시보드 항목 | 제목 |
