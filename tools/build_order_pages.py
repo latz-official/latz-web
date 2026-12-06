@@ -160,10 +160,14 @@ CHECKOUT_BODY = """
             <h2>결제 수단</h2>
             <fieldset class="radios">
               <legend class="sr-only">결제 수단</legend>
+              <!-- 보이는 것·순서는 config.js PAY_METHODS 가 정한다. 간편결제는 이니시스 승인 전이라 운영에서는 숨김 (261206) -->
               <label class="radio"><input type="radio" name="pay_method" value="CARD" checked> 신용·체크카드</label>
+              <label class="radio" hidden><input type="radio" name="pay_method" value="KAKAOPAY"> <i class="pm pm-kakao" aria-hidden="true">pay</i>카카오페이</label>
+              <label class="radio" hidden><input type="radio" name="pay_method" value="NAVERPAY"> <i class="pm pm-naver" aria-hidden="true">N</i>네이버페이</label>
+              <label class="radio" hidden><input type="radio" name="pay_method" value="TOSSPAY"> <i class="pm pm-toss" aria-hidden="true">toss</i>토스페이</label>
+              <label class="radio" hidden><input type="radio" name="pay_method" value="SAMSUNGPAY"> <i class="pm pm-samsung" aria-hidden="true">S</i>삼성페이</label>
+              <label class="radio" hidden><input type="radio" name="pay_method" value="PAYCO"> <i class="pm pm-payco" aria-hidden="true">P</i>페이코</label>
               <label class="radio"><input type="radio" name="pay_method" value="TRANSFER"> 계좌이체</label>
-              <label class="radio"><input type="radio" name="pay_method" value="TOSSPAY"> 토스페이</label>
-              <label class="radio"><input type="radio" name="pay_method" value="KAKAOPAY"> 카카오페이</label>
               <label class="radio" hidden><input type="radio" name="pay_method" value="VIRTUAL_ACCOUNT"> 무통장입금 (가상계좌)</label>
               <label class="radio" hidden><input type="radio" name="pay_method" value="MOBILE"> 휴대폰 결제</label>
             </fieldset>
