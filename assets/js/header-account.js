@@ -2,7 +2,7 @@
      <script src="/assets/js/header-account.js" defer></script>
    하는 일
    1) config.js → latz-auth.js 를 순서대로 불러온다 (이미 있으면 건너뜀)
-   2) 헤더 .hd-right 의 Login·Cart 링크에 훅을 단다. 글자·디자인(클래스·스타일)은 바꾸지 않는다
+   2) 헤더 .hd-right 의 Login·Cart 링크에 훅을 단다. 로그인 뒤 글자는 D25 B안(MY PAGE·LOGOUT·CART n)
       - Login: data-latz-account="login". ACCOUNTS_ENABLED 일 때만 /login/?next=… 로 연결 (지금은 그대로 '#')
                로그인 상태면 /account/ 로. 표시 방식(MY 등)은 D25 결정 뒤 site.css 쪽에서
                [data-latz-auth="signed-in"] / [data-latz-signed-in] 로 꾸밀 수 있게 속성만 둔다
@@ -42,19 +42,38 @@
       l.cart.setAttribute('data-latz-cart', '');
       l.cart.setAttribute('href', C.cartHref());
     }
+    // D25 (대표 결정 261206, B안 · 아티스트보틀클럽 참고): 로그인 전 LOGIN·CART, 로그인 뒤 MY PAGE·LOGOUT·CART n
+    var out = null;
+    function logoutLink() {
+      if (out) return out;
+      out = document.createElement('a');
+      out.href = '#'; out.textContent = 'Logout'; out.setAttribute('data-latz-logout', '');
+      out.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (A) A.signOut().then(function () { location.href = '/'; });
+      });
+      return out;
+    }
     function paint() {
       var signedIn = !!(A && A.isSignedIn());
       if (l.login) {
         l.login.setAttribute('data-latz-account', signedIn ? 'account' : 'login');
-        if (signedIn) { l.login.setAttribute('data-latz-signed-in', ''); l.login.setAttribute('href', '/account/'); }
-        else {
+        if (signedIn) {
+          l.login.setAttribute('data-latz-signed-in', '');
+          l.login.setAttribute('href', '/account/');
+          l.login.textContent = 'My Page';
+          if (!out || !out.parentNode) l.login.parentNode.insertBefore(logoutLink(), l.login.nextSibling);
+        } else {
           l.login.removeAttribute('data-latz-signed-in');
           l.login.setAttribute('href', C.ACCOUNTS_ENABLED ? C.loginHref() : '#');
+          l.login.textContent = 'Login';
+          if (out && out.parentNode) out.parentNode.removeChild(out);
         }
       }
       if (l.cart && A) {
         var n = A.cartCount();
         if (n > 0) l.cart.setAttribute('data-count', String(n)); else l.cart.removeAttribute('data-count');
+        l.cart.textContent = n > 0 ? 'Cart ' + n : 'Cart';
       }
     }
     paint();
