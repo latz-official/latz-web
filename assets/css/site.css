@@ -1003,7 +1003,7 @@ body { background: var(--paper); color: var(--ink-2); }
 
 /* 머리: 아이보리 + 흐림, 메뉴는 작고 자간 넓게 */
 .site-header { background: rgba(250, 247, 242, .9); border-bottom-color: var(--hair); }
-.site-header .nav a, .hd-right a { font-family: Barlow, var(--sans); font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); }
+.site-header .nav a, .hd-left a, .hd-right a { font-family: Barlow, var(--sans); font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); }
 .promo-band, .subpage .promo-band { background: var(--wine-deep); letter-spacing: .04em; font-size: 14px; }
 
 /* 제목: 명조, 굵기 600, 대문자·과한 자간 없음 */
@@ -1099,10 +1099,10 @@ html .legal-title { font-family: var(--serif); font-weight: 600; letter-spacing:
 }
 /* 프리미엄 톤 + 헤더 B안: 휴대폰 폭에서 넓은 자간 때문에 오른쪽 글자가 로고에 붙던 것 */
 @media (max-width: 480px) {
-  .site-header .nav a, .hd-right a { font-size: 12px; letter-spacing: .06em; }
-  .site-header .nav, .hd-right { gap: 12px; }
+  .site-header .nav a, .hd-left a, .hd-right a { font-size: 12px; letter-spacing: .06em; }
+  .site-header .nav, .hd-left, .hd-right { gap: 12px; }
 }
 @media (max-width: 400px) {
-  .site-header .nav a, .hd-right a { font-size: 11.5px; letter-spacing: .03em; }
-  .site-header .nav, .hd-right { gap: 10px; }
+  .site-header .nav a, .hd-left a, .hd-right a { font-size: 11.5px; letter-spacing: .03em; }
+  .site-header .nav, .hd-left, .hd-right { gap: 10px; }
 }
