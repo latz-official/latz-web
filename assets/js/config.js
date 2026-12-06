@@ -27,10 +27,10 @@
 
     SUPABASE_URL: 'https://grffukkiktmidxyqcbwn.supabase.co',          // 서울 ap-northeast-2
     SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_4pBYY1HUSw8v9f9VrYFkVg_OL6xVVLI',
-    // 시험 DB 분리 (설계 7-1, 점검표 B5): 개발용 Supabase 프로젝트를 만들면 공개 값 두 개를 넣는다.
-    // 넣으면 운영 주소(latz.co.kr)가 아닌 곳(dev.latz.co.kr·미리보기)은 개발 DB 로 가입·로그인한다.
-    // 그때 Vercel Preview 환경변수 SUPABASE_URL·SUPABASE_SECRET_KEY 도 개발 프로젝트 값으로, vercel.json CSP connect-src 에도 추가
-    SUPABASE_DEV: { url: '', key: '' },
+    // 시험 DB 분리 (설계 7-1, 점검표 B5): 개발용 Supabase 프로젝트 latz-dev (261206 생성, 서울). 공개 값 두 개.
+    // 운영 주소(latz.co.kr)가 아닌 곳(dev.latz.co.kr·home-skeleton 미리보기)은 이 개발 DB 로 가입·로그인한다.
+    // 서버 쪽은 Vercel Preview 환경변수 SUPABASE_URL·SUPABASE_SECRET_KEY 가 같은 개발 프로젝트를 가리켜야 함
+    SUPABASE_DEV: { url: 'https://nufkjgnsanlezooxzpey.supabase.co', key: 'sb_publishable_o7sTVkumQIAjlg_aMOwLCw_nyvu7Akb' },
     // supabase-js 는 CDN 에서 정확한 버전 + 무결성 해시(SRI)로만 불러온다. 버전 바꿀 때 두 줄을 같이 바꿀 것
     SUPABASE_JS_URL: 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js',
     SUPABASE_JS_SRI: 'sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV',
