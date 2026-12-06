@@ -184,3 +184,5 @@
 .fld input:focus { border-bottom-color: #111111; box-shadow: 0 1px 0 0 #111111; }
 .acct input[type="checkbox"]:checked { background-color: #111111; border-color: #111111; }
 .spinner { border-top-color: #111111; }
+/* 261206 대표 결정: 주 버튼 모양을 사이트와 같게 둥근 사각(8px) */
+.btn-main { border-radius: 8px; }

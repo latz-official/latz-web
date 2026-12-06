@@ -208,3 +208,5 @@
 .radio input { accent-color: #111111; }
 .radio:has(input:checked) { border-color: #111111; box-shadow: inset 0 0 0 1px #111111; }
 .spinner { border-top-color: #111111; }
+/* 261206 대표 결정: 버튼 모양 둥근 사각(8px) + 결제·주문 버튼 글자 뒤 화살표 (site.css 와 같게) */
+.btn-line { border-radius: 8px; }
