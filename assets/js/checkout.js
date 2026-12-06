@@ -307,9 +307,15 @@
         .catch(function (e) { U.msg(e.message, 'error'); });
     })();
 
-    var EASY_PAY = { KAKAOPAY: 1, NAVERPAY: 1, TOSSPAY: 1, SAMSUNGPAY: 1, PAYCO: 1 };
+    var EASY_PAY = { KAKAOPAY: 'KakaoPay', NAVERPAY: '네이버페이', TOSSPAY: 'toss pay', SAMSUNGPAY: '그외결제 → 삼성페이', PAYCO: 'PAYCO' };
+    // 모바일은 결제창이 페이지 이동(redirect)이라 팝업 문제가 없음
+    var IS_MOBILE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
     function payMethodArgs(v) {
       // 간편결제: 이니시스 결제창이 그 회사 화면으로 바로 넘어간다 (config.js PAY_METHODS 에 넣어야 보임)
+      // PC 에서 카카오페이·토스페이·페이코·삼성페이는 이니시스가 새 팝업 창을 여는데, 결제하기를 누른 뒤 주문 만들기를 기다리는 사이
+      // 브라우저가 팝업을 막을 수 있다(261206 시험: 화면이 회색으로만 남음). 그래서 PC 는 이니시스 결제창을 열고 손님이 그 안의
+      // 해당 버튼을 직접 누르게 한다(이 경로는 261206 카카오페이 실제 결제로 확인). 네이버페이는 PC 도 창 안에 바로 떠서 직접 호출
+      if (EASY_PAY[v] && !IS_MOBILE && v !== 'NAVERPAY') return { payMethod: 'CARD', easyPayHint: EASY_PAY[v] };
       if (EASY_PAY[v]) return { payMethod: 'EASY_PAY', easyPay: { easyPayProvider: v } };
       // 가상계좌: 입금 기한. 서버는 계좌가 발급되면 이 기한까지 주문·재고를 잡아 둔다 (최대 72시간)
       if (v === 'VIRTUAL_ACCOUNT') return { payMethod: v, virtualAccount: { accountExpiry: { validHours: C.VIRTUAL_ACCOUNT_HOURS || 24 } } };
@@ -367,6 +373,7 @@
             redirectUrl: location.origin + '/order/complete/'
           };
           var pm = payMethodArgs(f.pay_method.value);
+          if (pm.easyPayHint) { U.msg('결제창이 열리면 아래쪽의 \'' + pm.easyPayHint + '\' 버튼을 눌러 결제해 주세요.', 'ok'); delete pm.easyPayHint; }
           for (var k in pm) req[k] = pm[k];
           return window.PortOne.requestPayment(req);
         }).then(function (r) {
