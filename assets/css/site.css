@@ -52,9 +52,11 @@ p .ph, li .ph { font-size: .9em; }
 /* buttons */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 52px; padding: 0 32px; border-radius: 999px; font-weight: 700; text-decoration: none; font-size: 16px; transition: transform .15s ease, background .15s ease; }
 .btn:hover { transform: translateY(-1px); }
-.btn-buy { background: var(--btn); color: var(--btn-ink); }
-.btn-buy:hover { filter: brightness(1.06); }
+.btn-buy { background: #B0124A; color: #fff; } /* 261206 대표: 노란 구매 버튼 → 회원·주문 화면과 같은 키컬러 */
+.btn-buy:hover { background: #8E0E3B; }
 .final .btn-buy { background: #2F0D1D; color: #F8EDE4; }
+.offer .btn-buy { background: #fff; color: #111111; }
+.offer .btn-buy:hover { background: #F2F2F2; }
 .btn-sm { min-height: 40px; padding: 0 20px; font-size: 14px; }
 .btn-block { width: 100%; }
 .btn small { font-weight: 500; opacity: .7; }
