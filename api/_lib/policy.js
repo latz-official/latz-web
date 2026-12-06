@@ -4,7 +4,7 @@
 // 261206c: 결제대행사를 KG이니시스로 바꿔 약관 제5조의4·처리방침 1·5번 문구가 바뀌어 올림.
 // 시행일이 정해지면 'terms-2027-01-01' 처럼 시행일로 바꾼다 (지금은 초안).
 export const POLICY_VERSIONS = Object.freeze({
-  terms: 'terms-draft-261206c',
-  privacy: 'privacy-draft-261206c',
+  terms: 'terms-2026-12-14',
+  privacy: 'privacy-2026-12-14',
   marketing: 'marketing-draft-261206b',
 });
