@@ -270,7 +270,7 @@
         </div>
         <p class="pd-total"><span>총 상품금액</span> <b id="pd-total"></b></p>
         <a class="btn btn-buy btn-block" id="pd-buy" href="/go/buy/?from=shop-detail">구매하기</a>
-        <p class="pd-note">결제는 네이버 스마트스토어에서 진행됩니다.</p>
+        <p class="pd-note" id="pd-note">결제는 네이버 스마트스토어에서 진행됩니다.</p>
       </div>
     </div>
 
@@ -287,13 +287,7 @@
         <div><h3>언제든 한 잔</h3><p>운동 뒤에도, 평일 저녁 식사에도, 친구들과 모인 자리에서도.</p></div>
       </div>
       <img class="pd-wide" src="/assets/img/gen/three-1344.webp" alt="라츠 캔 세 개" width="1344" height="768" loading="lazy">
-      <h3 class="pd-sub">맛 노트</h3>
-      <!-- 시연: 수치는 대표님 확인 후 채움 (아티스트보틀클럽은 단맛·산미·바디 1~5) -->
-      <dl class="pd-taste">
-        <dt>쓴맛</dt><dd><span style="--v:0"></span><i class="ph">확인 필요</i></dd>
-        <dt>탄산</dt><dd><span style="--v:0"></span><i class="ph">확인 필요</i></dd>
-        <dt>바디</dt><dd><span style="--v:0"></span><i class="ph">확인 필요</i></dd>
-      </dl>
+      <!-- 맛 노트(쓴맛·탄산·바디 1~5): 수치는 대표님 확인 후 다시 넣음. PG 사전심사 때 '확인 필요' 같은 빈 자리가 보이지 않게 261206 뺌 -->
       <h3 class="pd-sub">영양정보 <small>355ml 한 캔 기준</small></h3>
       <table class="pd-table"><tbody>
         <tr><th>열량</th><td>32kcal</td></tr>
@@ -313,16 +307,20 @@
         <figure class="rv"><blockquote>부드러운 거품도 풍성하게 생기고 탄산감이 톡톡 터져서, 퀄리티 좋은 맥주를 마시는 기분을 제대로 낼 수 있었어요.</blockquote><figcaption>E* · 와디즈 체험리뷰</figcaption></figure>
         <figure class="rv"><blockquote>넘 상큼하고 청량해요. 무엇보다 달지 않아 좋구요.</blockquote><figcaption>와디즈 체험리뷰</figcaption></figure>
       </div>
-      <p class="pd-slot"><span class="ph">스마트스토어 구매평 연동 자리</span></p>
+      <!-- 스마트스토어 구매평 연동 자리: 결정 후 여기에 (PG 사전심사 때 빈 자리가 보이지 않게 261206 뺌) -->
     </section>
 
     <section id="ship" class="pd-sec">
       <h2 class="kicker">Shipping</h2>
       <table class="pd-table"><tbody>
         <tr><th>배송비</th><td>6캔 3,000원 · 12캔부터 무료 (주문당 한 번)</td></tr>
+        <tr><th>배송 기간</th><td>결제 확인 후 1~3영업일(주말·공휴일 제외) 안에 우체국택배로 출고, 출고 후 보통 1~2일 안에 도착 (제주·도서산간 1~2일 추가)</td></tr>
         <tr><th>사은품</th><td>48캔 구매 시 라츠 아이스박스 함께 발송</td></tr>
-        <tr><th>결제·주문</th><td>네이버 스마트스토어</td></tr>
-        <tr><th>교환·환불</th><td><a href="/shipping">배송·교환·환불 안내 보기</a></td></tr>
+        <tr><th>결제·주문</th><td id="pd-payvia">네이버 스마트스토어</td></tr>
+        <tr><th>주문 취소</th><td>출고 전에는 주문 조회 화면에서 바로 취소, 결제 수단으로 즉시 환불 진행 (카드는 카드사 사정에 따라 3~5영업일). 출고 후에는 반품으로 처리</td></tr>
+        <tr><th>교환·반품</th><td>단순 변심: 받은 날부터 7일 이내, 왕복 배송비 고객 부담 (마시는 등 사용한 상품 제외)<br>상품 문제·오배송: 받은 날부터 3개월 이내 또는 문제를 안 날부터 30일 이내, 배송비 회사 부담</td></tr>
+        <tr><th>환불</th><td>반품 상품이 도착한 날부터 3영업일 안에 결제 수단으로 환불</td></tr>
+        <tr><th>접수</th><td><a href="https://pf.kakao.com/_VCIxnX/chat" rel="noopener">카카오톡 채널</a> · 고객센터 070-8098-1664 · <a href="/shipping">배송·교환·환불 자세히 보기</a></td></tr>
       </tbody></table>
     </section>
   </div>
@@ -368,6 +366,14 @@
     b.addEventListener('click', function () { qty = Math.max(1, Math.min(20, qty + +b.dataset.d)); render(); });
   });
   // 자사 결제(config.js CHECKOUT_MODE 'own')일 때만 장바구니로. 지금(smartstore)은 위 /go/buy/ 그대로
+  // config.js 는 header-account.js 가 나중에 불러오므로 준비될 때까지 잠깐 기다렸다가 결제 안내 문구를 바꾼다
+  (function payText(tries) {
+    var C = window.LATZ_CONFIG;
+    if (!C) { if (tries < 50) setTimeout(function () { payText(tries + 1); }, 100); return; }
+    if (C.CHECKOUT_MODE !== 'own') return;
+    $('pd-note').textContent = '신용카드·계좌이체 등으로 바로 결제할 수 있습니다. 비회원도 주문할 수 있습니다.';
+    $('pd-payvia').textContent = '라츠 웹사이트 (신용카드·계좌이체 등, 비회원 주문 가능)';
+  })(0);
   $('pd-buy').addEventListener('click', function () {
     var C = window.LATZ_CONFIG;
     if (C && C.CHECKOUT_MODE === 'own') this.href = C.checkoutHref({ sku: 'latz-' + cur.n, qty: qty, from: 'shop-detail-' + cur.n });
