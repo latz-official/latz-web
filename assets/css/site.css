@@ -1059,3 +1059,5 @@ button.btn-buy { border: 0; cursor: pointer; } /* button 으로 만든 구매 �
 .rv blockquote::before { color: var(--wine, #6B2340); }
 .offer-perks li::before { background-color: rgba(255, 255, 255, .2); }
 .pd-opts button[aria-checked="true"] { border-color: #111111; box-shadow: inset 0 0 0 1px #111111; }
+/* 261206 대표: 휴대폰에서는 오른쪽 아래 인스타·카톡 아이콘 숨김 (푸터 링크는 그대로) */
+@media (max-width: 760px) { .fab { display: none !important; } }
