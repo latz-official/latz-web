@@ -61,12 +61,14 @@
         if (signedIn) {
           l.login.setAttribute('data-latz-signed-in', '');
           l.login.setAttribute('href', '/account/');
-          l.login.textContent = 'My Page';
+          l.login.innerHTML = '<span class="hd-lbl-full">My Page</span><span class="hd-lbl-short">My</span>';
+          l.login.setAttribute('aria-label', '마이페이지');
           if (!out || !out.parentNode) l.login.parentNode.insertBefore(logoutLink(), l.login.nextSibling);
         } else {
           l.login.removeAttribute('data-latz-signed-in');
           l.login.setAttribute('href', C.ACCOUNTS_ENABLED ? C.loginHref() : '#');
           l.login.textContent = 'Login';
+          l.login.removeAttribute('aria-label');
           if (out && out.parentNode) out.parentNode.removeChild(out);
         }
       }

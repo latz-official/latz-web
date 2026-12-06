@@ -982,7 +982,14 @@ h1, h2, h3, .display, .h2, .serif { font-family: var(--head); }
 button.btn-buy { border: 0; cursor: pointer; } /* button 으로 만든 구매 버튼에 브라우저 기본 테두리가 남던 문제 */
 .subpage .promo-band { background: var(--wine); } /* 맨 위 띠: 메인과 서브 페이지 색을 와인 하나로 */
 
-/* D25 B안 (261206): 아주 좁은 화면에선 LOGOUT 을 숨기고 MY PAGE 를 남김 (로그아웃은 마이페이지 안에도 있음) */
+/* D25 B안 (261206): 글자는 한 줄로. 휴대폰 폭에선 MY PAGE → MY */
+.hd-right a { white-space: nowrap; }
+.hd-lbl-short { display: none; }
+@media (max-width: 480px) {
+  .hd-lbl-full { display: none; }
+  .hd-lbl-short { display: inline; }
+}
+/* 아주 좁은 화면에선 LOGOUT 을 숨기고 MY PAGE 를 남김 (로그아웃은 마이페이지 안에도 있음) */
 @media (max-width: 340px) {
   .hd-right a[data-latz-signed-in] { display: inline; }
   .hd-right a[data-latz-logout] { display: none; }
