@@ -1050,19 +1050,29 @@ button.btn-buy { border: 0; cursor: pointer; } /* button 으로 만든 구매 �
 @media (max-width: 760px) { .fab { display: none !important; } }
 /* 261206 대표 결정: 구매 버튼은 키컬러 A(#B0124A) 그대로 + 둥근 사각(모서리 8px), 화살표 없음. 알약 모양 버튼은 모두 8px로 */
 .btn { border-radius: 8px; }
-/* 261206 대표: 홈 샵 = 진열대(쇼윈도). 컨셉샷만 한 줄로, 누르면 샵으로. 휴대폰은 옆으로 넘기기 */
+/* 261206 대표: 홈 샵 = 시안 A(애슬레틱형 진열대). 옆으로 넘기는 카드, 배지는 위, + 는 왼쪽 아래 */
 .home-shelf { padding: var(--sec-y, 96px) 0; }
-.shelf-head { text-align: center; margin-bottom: clamp(28px, 3vw, 44px); }
+.shelf-head { text-align: center; padding: 0 20px; margin-bottom: 20px; }
 .shelf-head .kicker { margin-bottom: 10px; }
 .shelf-title { margin: 0; font-family: var(--head-ko); font-weight: 900; font-size: clamp(30px, 3vw, 40px); color: var(--head-c); letter-spacing: -0.01em; }
-.cs-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.cs-tile { display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 6px; background: #E9E1EE; }
-.cs-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
-.cs-tile:hover img { transform: scale(1.04); }
-.shelf-cta { text-align: center; margin: 36px 0 0; }
-@media (max-width: 760px) {
-  .cs-row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 8px; scrollbar-width: none; --g: clamp(16px, 4vw, 40px); margin: 0 calc(-1 * var(--g)); padding: 0 var(--g); scroll-padding: 0 var(--g); }
-  .cs-row::-webkit-scrollbar { display: none; }
-  .cs-tile { flex: 0 0 72%; scroll-snap-align: start; }
-  .shelf-cta { margin-top: 24px; }
-}
+.shelf-tabs { display: flex; justify-content: center; gap: 24px; margin-top: 18px; }
+.shelf-tabs button { font: inherit; font-weight: 800; font-size: 16px; background: none; border: 0; padding: 8px 2px; min-height: 44px; color: #9a9196; cursor: pointer; }
+.shelf-tabs button[aria-pressed="true"] { color: #111111; box-shadow: inset 0 -2px 0 #111111; }
+.shelf-row { --g: max(20px, calc((100vw - 1120px) / 2 + 40px)); display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px var(--g) 8px; scroll-padding: 0 var(--g); scrollbar-width: none; }
+.shelf-row::-webkit-scrollbar { display: none; }
+.shelf-card { flex: 0 0 248px; scroll-snap-align: start; display: block; text-decoration: none; color: inherit; }
+.sc-ph { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; background: #CDB8E0; }
+.sc-ph img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
+.shelf-card:hover .sc-ph img { transform: scale(1.04); }
+.sc-bd { position: absolute; top: 12px; left: 12px; font-size: 13px; font-weight: 700; color: #fff; background: #111111; border-radius: 999px; padding: 5px 12px; }
+.sc-bd.k { background: #B0124A; }
+.sc-bd.soon { background: #F2B33D; color: #2b1b00; }
+.sc-plus { position: absolute; left: 12px; bottom: 12px; width: 44px; height: 44px; border-radius: 50%; background: #B0124A; color: #fff; display: grid; place-items: center; font-size: 26px; line-height: 1; }
+.sc-ty { display: block; margin-top: 12px; font-size: 13px; letter-spacing: .04em; color: #6b6466; }
+.sc-nm { display: block; margin-top: 2px; font-family: var(--head-ko); font-weight: 900; font-size: 18px; color: #111111; }
+.sc-sb { display: block; margin-top: 4px; font-size: 13px; color: #6b6466; }
+.sc-pr { display: block; margin-top: 6px; font-weight: 900; font-size: 17px; white-space: nowrap; color: #111111; }
+.sc-pr s { font-size: 13px; color: #9a9196; font-weight: 500; margin-right: 4px; }
+.sc-pr em { font-style: normal; color: #B0124A; margin-right: 4px; }
+.shelf-card.is-soon { cursor: default; }
+@media (max-width: 760px) { .shelf-card { flex-basis: 68%; } .shelf-row { gap: 12px; } }
