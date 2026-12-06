@@ -55,8 +55,8 @@ AUTH = HEAD_TOP + """<body class="acct acct-auth" data-page="{page}">
   </div>
 </main>
 <footer class="auth-ft">
-  <a href="/terms">이용약관</a><a href="/privacy"><b>개인정보처리방침</b></a><a href="mailto:contact@lagerchill.com">문의</a><br>
-  © 주식회사 논알콜앤칠
+  <p class="auth-ft-links"><a href="/terms">이용약관</a><a href="/privacy"><b>개인정보처리방침</b></a><a href="mailto:contact@lagerchill.com">문의</a></p>
+  <p class="auth-ft-biz">주식회사 논알콜앤칠 · 사업자등록번호 351-87-03624 · 통신판매업신고 제2026-경북포항-1008호</p>
 </footer>
 </body>
 </html>
@@ -152,7 +152,8 @@ PAGES = [
         <label class="fld"><span>비밀번호</span><span class="pw"><input type="password" name="password" autocomplete="current-password" required minlength="8" maxlength="72"><button type="button" class="pw-toggle" data-pw-toggle aria-label="비밀번호 보기" aria-pressed="false"><svg class="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7c1.7 0 3.2-.5 4.5-1.2"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></span></label>
         <button class="btn-main" type="submit">로그인</button>
       </form>
-      <p class="acct-links"><a href="/account/reset-password/">비밀번호 찾기</a><span class="sep" aria-hidden="true">|</span><a href="/signup/" data-keep-next>이메일로 가입</a></p>""",
+      <p class="acct-links"><a href="/account/reset-password/">비밀번호 찾기</a><span class="sep" aria-hidden="true">|</span><a href="/signup/" data-keep-next>이메일로 가입</a></p>
+      <p class="acct-trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span>간편 로그인을 쓰면 라츠는 비밀번호를 받지 않습니다. 이메일 비밀번호는 암호화해 저장합니다.</span></p>""",
     },
     {
         "path": "signup", "page": "signup", "title": "회원가입", "h1": "회원가입", "layout": "auth", "wide": True,
@@ -169,7 +170,8 @@ PAGES = [
         <p><b data-email></b>(으)로 확인 메일을 보냈습니다.<br>메일의 링크를 누르면 가입이 끝납니다.</p>
         <p class="note">메일이 오지 않으면 스팸함을 확인해 주세요.</p>
       </div>
-      <p class="acct-links">이미 회원이신가요? <a href="/login/" data-keep-next>로그인</a></p>""",
+      <p class="acct-links">이미 회원이신가요? <a href="/login/" data-keep-next>로그인</a></p>
+      <p class="acct-trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span>입력한 정보는 암호화된 연결로 전송되며, 비밀번호는 암호화해 저장합니다.</span></p>""",
     },
     {
         "path": "auth/callback", "page": "callback", "title": "로그인 중", "h1": "로그인 중입니다", "layout": "auth",
