@@ -145,3 +145,50 @@
 .ord-cols.is-empty { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; }
 .ord-cols.is-empty .ord-side, .ord-cols.is-empty .card > h2 { display: none; }
 .ord-cols.is-empty .empty { padding: 40px 0 24px; }
+
+/* ================================================================ 261206 회원 화면 톤 맞춤 (tools/AUTH_DESIGN.md)
+   흰 바탕·검정 글씨·상자 없음, 키컬러(#B0124A)는 주 버튼·선택·강조 금액에만. 사이트 머리·꼬리는 그대로 */
+.ord main, .ord .paybar { --head-c: #111111; --plum: #111111; --accent: #B0124A; --line: #E6E6E6; --tint: #F7F7F7; }
+.ord main .acct-title { font-weight: 700; }
+.ord main .card > h2 { font-family: var(--sans); font-weight: 700; font-size: 17px; }
+.steps { color: #AAAAAA; }
+.steps li + li::before { color: #CCCCCC; }
+.steps .is-done { color: #888888; }
+
+/* 주 버튼: 키컬러 알약 (사이트 머리의 구매하기 버튼은 그대로) */
+.ord main .btn-buy, .ord .paybar .btn-buy { background: #B0124A; color: #fff; font-family: var(--sans); font-size: 16px; letter-spacing: 0; text-transform: none; padding: 0 32px; min-height: 52px; box-shadow: none; }
+.ord main .btn-buy:hover, .ord .paybar .btn-buy:hover { background: #8E0E3B; transform: none; }
+
+/* 오른쪽 요약: 색 칸 대신 위쪽 검정 선 하나 */
+.ord-side { background: none; border-radius: 0; padding: 20px 0 0; border-top: 2px solid #111111; }
+/* 혼자 쓰는 화면(완료·조회)도 상자 없이 구분선 */
+.ord:not(.ord-wide) .card { border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 22px 0; margin: 0; }
+.ord:not(.ord-wide) .card:first-of-type { border-top: 0; padding-top: 4px; }
+
+/* 무료배송 막대: 칸 없이 글과 가는 막대만 */
+.ship-bar { background: none; border-radius: 0; padding: 0 0 18px; border-bottom: 1px solid var(--line); }
+.ship-bar .bar { height: 4px; background: #EEEEEE; }
+.ship-bar .bar i { background: #B0124A; }
+
+/* 글씨 회색 통일 */
+.line-sub, .card > h2 small, .kv dt, .paybar-sum small { color: #888888; }
+.sum dt, .ord .fld, .adult-note, .empty p { color: #555555; }
+.hint { color: #888888; }
+.rm { color: #AAAAAA; }
+
+/* 입력칸: 회원 화면과 같은 밑줄 */
+.ord .fld input, .ord .fld select, .ord .fld textarea { border: 0; border-bottom: 1px solid #CFCFCF; border-radius: 0; padding-left: 2px; padding-right: 2px; background: #fff; color: #111111; }
+.ord .fld textarea { border: 1px solid #CFCFCF; border-radius: 8px; padding: 10px 12px; }
+.fld select:focus, .fld textarea:focus { outline: none; border-color: #B0124A; box-shadow: 0 1px 0 0 #B0124A; }
+.btn-line { border-radius: 999px; border-color: #111111; color: #111111; }
+.btn-line:hover { background: #F7F7F7; }
+
+/* 결제 수단: 상자 대신 선택 줄 (선택하면 키컬러 테두리) */
+.radio { border-color: #E6E6E6; border-radius: 999px; color: #111111; }
+.radio input { accent-color: #B0124A; }
+.radio:has(input:checked) { border-color: #B0124A; box-shadow: inset 0 0 0 1px #B0124A; }
+
+/* 수량 표시·뱃지 */
+.thumb .qty-badge { background: #111111; }
+.badge { background: #F7F7F7; color: #111111; }
+.spinner { border-top-color: #B0124A; }
