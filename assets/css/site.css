@@ -909,7 +909,7 @@ h1, h2, h3, .display, .h2, .serif { font-family: var(--head); }
 .rv figcaption { margin: 14px 0 0; color: #888888; }
 .rv-grid { gap: clamp(20px, 3vw, 40px); margin-top: 48px; }
 @media (max-width: 900px) { .rv-grid { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 560px) { .rv-grid { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .rv-grid { display: grid; grid-template-columns: 1fr; gap: 28px; margin: 32px 0 0; padding: 0; overflow: visible; } .rv { flex: none; } }
 
 /* 구매 구역 */
 #buy.sec-light { background: #fff; border-top: 1px solid var(--line); }
