@@ -40,6 +40,9 @@
       // 261206 운영(latz.co.kr)은 KG이니시스 실연동 채널 'KG이니시스-실연동'(MID MOI8570162, 실제 결제),
       // dev·미리보기·로컬은 KG이니시스 V2 테스트 채널 '이니시스-테스트'(공용 MID INIpayTest, 돈 안 나감)
       payment: IS_PROD ? 'channel-key-4c827b5b-32d5-44f3-863d-476d9ce64239' : 'channel-key-e925428e-8022-4ccb-935f-1680735de259',
+      // 토스페이먼츠 테스트 채널 '토스-테스트'(tosspayments 신모듈, 공용 테스트 MID iamporttest_3, 돈 안 나감). 261206 토스 결제창 비교용.
+      // 운영에서는 절대 안 쓰임: 아래 ?pg=toss 스위치가 운영 주소에서는 무시된다 (결정사항 40절)
+      paymentTossTest: 'channel-key-6dfc0717-778a-4a23-bf1e-eea94c823775',
       identity: 'channel-key-ce7d9920-f3a3-4d05-adaf-60ae3efd8c6a'    // 본인인증 KG이니시스 통합인증 테스트 채널 (테스트 MID, 실운영 채널로 바꿀 때 교체)
     },
     // 본인인증을 어느 PG 로 여는지 (본인인증창에 넘기는 PG별 값이 달라짐, checkout.js identityBypass)
@@ -83,6 +86,20 @@
     if (cp === '0') localStorage.removeItem('latz_checkout_preview');
     if (localStorage.getItem('latz_checkout_preview') === '1') C.CHECKOUT_MODE = 'own';
   } catch (e) { /* 무시 */ }
+
+  // 결제창 PG 비교 (261206, 결정사항 40절): dev·미리보기·로컬에서 /checkout/?pg=toss 로 한 번 열면 이 브라우저에서만
+  // 결제창이 토스페이먼츠 테스트 채널로 열린다 (?pg=inicis 로 되돌림). 운영 주소(latz.co.kr)에서는 이 스위치를 보지 않는다
+  C.PAYMENT_PG = 'inicis';
+  if (!IS_PROD) {
+    try {
+      var pg = new URLSearchParams(location.search).get('pg');
+      if (pg === 'toss') localStorage.setItem('latz_pg', 'toss');
+      if (pg === 'inicis') localStorage.removeItem('latz_pg');
+      if (localStorage.getItem('latz_pg') === 'toss') {
+        C.PAYMENT_PG = 'toss'; C.PORTONE_CHANNEL_KEYS.payment = C.PORTONE_CHANNEL_KEYS.paymentTossTest;
+      }
+    } catch (e) { /* 무시 */ }
+  }
 
   // 개발 DB 는 시험 사이트·미리보기 주소에서만 (운영 주소의 변형으로는 절대 안 바뀜)
   if (!IS_PROD && /^(dev\.latz\.co\.kr|latz-[a-z0-9-]+-workspace-8581\.vercel\.app)$/.test(HOST) && C.SUPABASE_DEV.url && C.SUPABASE_DEV.key) {
