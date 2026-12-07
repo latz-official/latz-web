@@ -1,0 +1,148 @@
+/* 261207 뷰티톤 리디자인 방향 C '원료 노트' (결정사항 45)
+   모든 페이지에서 site.css·account.css·order.css·legal.css 뒤에 불러옴. 모양만 바꾸고 동작·내용은 그대로.
+   색: 흰 바탕, 쉬는 칸 홉 연두, 작은 글자 올리브 회색, 글자 검정. 키컬러(#B0124A)는 구매·결제 버튼만 (44번 그대로)
+   글꼴: 영문 Inter Tight, 한글 Pretendard. 굵은 대문자 Barlow 제목은 뺌 */
+:root {
+  --en: "Inter Tight", "Pretendard Variable", Pretendard, -apple-system, sans-serif;
+  --sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+  --head: var(--sans);
+  --head-ko: var(--sans);
+  --head-c: #111111;
+  --leaf: #EEF1E8;        /* 쉬는 칸: 홉 연두 */
+  --leaf-soft: #F5F7F1;
+  --olive: #66705C;       /* 작은 글자·꾸밈 */
+  --olive-deep: #4A5240;
+  --tint: var(--leaf-soft);
+  --wine: var(--olive-deep); --wine-tint: var(--leaf-soft);
+  --accent: #111111;      /* 선택 표시·진행 막대·강조 글자는 검정 */
+  --soft: var(--olive);
+  --deep: #1F241A;        /* 푸터 바탕 */
+  --line: rgba(31, 36, 26, .12);
+}
+body { font-family: var(--sans); color: #333333; }
+
+/* 제목: 대문자·아주 굵은 글씨 대신 차분한 굵기 */
+h1, h2, h3, .display, .big-title, .pc-title, .rv-big, .shelf-title, .sc-nm, .offer-title, .feat h3, .serif, .h2,
+.card > h2, .sum .sum-total + dd {
+  font-family: var(--sans); text-transform: none; letter-spacing: -0.02em; color: #111111;
+}
+h1, .display { font-weight: 600; }
+h2, .h2, .big-title, .pc-title, .rv-big, .shelf-title, .offer-title { font-weight: 600; }
+h3, .feat h3, .sc-nm, .card > h2 { font-weight: 600; }
+
+/* 영문 작은 머리말(Shop·Reviews·FAQ): Inter Tight, 대문자 아님 */
+.kicker, .tagline {
+  font-family: var(--en); font-weight: 400; font-size: 15px; letter-spacing: .01em; text-transform: none;
+  color: var(--olive); margin-bottom: 12px;
+}
+
+/* 버튼: 대문자 Barlow → Pretendard. 모양(8px)과 색은 그대로 */
+.btn, .pc-btn, .ord main .btn-buy, .ord .paybar .btn-buy {
+  font-family: var(--sans); font-size: 16px; font-weight: 600; letter-spacing: 0; text-transform: none;
+}
+.btn { min-height: 52px; padding: 0 40px; }
+.btn-sm { min-height: 40px; padding: 0 18px; font-size: 14px; }
+.link-more { font-family: var(--sans); font-size: 16px; font-weight: 500; letter-spacing: 0; text-transform: none; }
+
+/* 머리: 메뉴는 Inter Tight 보통 굵기. 로그인·장바구니 동작(header-account.js)은 그대로 */
+.site-header { background: rgba(255, 255, 255, .96); border-bottom-color: var(--line); }
+.hd-left, .hd-right, .site-header .nav {
+  font-family: var(--en); font-size: 15px; font-weight: 400; letter-spacing: .01em; text-transform: none;
+}
+.hd-right .btn-sm { font-weight: 500; letter-spacing: 0; }
+.hd-left a:hover, .hd-right a:hover, .hd-left a[aria-current="page"] { color: var(--olive); }
+
+/* 혜택 띠: 진한 올리브 바탕 (키컬러는 버튼에만) */
+.promo-band { background: var(--olive-deep); }
+
+/* 푸터: 짙은 올리브. 사업자 정보·약관 내용은 그대로 */
+.site-footer { background: var(--deep); }
+.foot-cols h4 { font-family: var(--en); font-size: 15px; font-weight: 500; letter-spacing: .01em; text-transform: none; }
+
+/* 리뷰: 연두 바탕, 따옴표는 올리브 */
+.reviews { background: var(--leaf-soft); padding: clamp(64px, 8vw, 112px) 0; }
+.rv-big { font-size: clamp(26px, 3vw, 36px); }
+.rv blockquote { border-top: 1px solid var(--olive); color: #333333; }
+.rv blockquote::before { font-family: var(--en); font-weight: 200; color: var(--olive); }
+
+/* FAQ */
+#faq details:first-of-type { border-top-color: #111111; }
+#faq summary { font-weight: 500; }
+
+/* 홈 샵 진열대: 구조 그대로, 글씨만 */
+.shelf-title { font-size: clamp(26px, 3vw, 36px); }
+.shelf-tabs button { font-weight: 500; color: #8a9180; }
+.sc-ph { background: var(--leaf); border-radius: 12px; }
+.sc-ty { font-family: var(--en); letter-spacing: .02em; color: var(--olive); }
+.sc-pr { font-weight: 600; }
+.sc-bd { font-weight: 500; }
+
+/* ---------- 홈 (index.html) ---------- */
+.hc-wrap { max-width: 1120px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 40px); }
+.hc-kick { font-family: var(--en); font-weight: 400; font-size: 15px; color: var(--olive); margin: 0 0 14px; }
+.hc-h2 { font-size: clamp(26px, 3vw, 36px); line-height: 1.3; margin: 0; }
+
+.hc-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--leaf); min-height: min(86vh, 760px); }
+.hc-hero-text { align-self: center; padding: clamp(48px, 6vw, 96px) clamp(24px, 6vw, 96px); max-width: 640px; justify-self: end; }
+.hc-en { font-family: var(--en); font-weight: 200; font-size: clamp(48px, 5.4vw, 80px); line-height: 1; letter-spacing: -0.03em; color: #111111; margin: 0 0 28px; }
+.hc-h1 { font-size: clamp(22px, 2.2vw, 30px); font-weight: 500; line-height: 1.4; margin: 0 0 16px; }
+.hc-lead { font-size: 17px; line-height: 1.7; color: #4a4a4a; margin: 0 0 32px; max-width: 30em; }
+.hc-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+.hc-more { color: #111111; font-size: 16px; text-underline-offset: 6px; }
+.hc-hero-photo { position: relative; overflow: hidden; }
+.hc-hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+.hc-nums { padding: clamp(72px, 9vw, 128px) 0; }
+.hc-num-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+.hc-num b { display: block; font-family: var(--en); font-weight: 200; font-size: clamp(56px, 8vw, 112px); line-height: 1; letter-spacing: -0.04em; color: #111111; white-space: nowrap; }
+.hc-num b small { font-family: var(--sans); font-size: .28em; font-weight: 400; letter-spacing: 0; margin-left: 6px; }
+.hc-num span { display: block; margin-top: 14px; font-size: 15px; color: var(--olive); }
+.hc-facts { margin: 48px 0 0; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; color: var(--olive); }
+
+.hc-qa { padding: clamp(72px, 9vw, 128px) 0; border-top: 1px solid var(--line); }
+.hc-qa-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 6vw, 80px); margin-top: 48px; }
+.hc-q { font-size: 15px; font-weight: 500; color: var(--olive); margin: 0 0 12px; letter-spacing: 0; }
+.hc-a { font-size: clamp(17px, 1.5vw, 19px); line-height: 1.8; color: #222222; margin: 0; }
+
+.hc-ing { background: var(--leaf); padding: clamp(72px, 9vw, 128px) 0; }
+.hc-ing-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
+.hc-card { background: #ffffff; border-radius: 12px; padding: 32px 28px 36px; }
+.hc-card svg { width: 44px; height: 44px; fill: none; stroke: var(--olive); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 28px; }
+.hc-card h3 { font-size: 19px; margin: 0 0 8px; }
+.hc-card p { font-size: 15px; line-height: 1.7; color: #555555; margin: 0; }
+.hc-disc { margin: 20px 0 0; font-size: 13px; color: var(--olive); }
+
+@media (max-width: 860px) {
+  .hc-hero { grid-template-columns: 1fr; min-height: 0; }
+  .hc-hero-photo { order: -1; aspect-ratio: 1 / 1; }
+  .hc-hero-text { justify-self: stretch; max-width: none; padding: 36px 20px 48px; }
+  .hc-en { font-size: clamp(40px, 11vw, 56px); margin-bottom: 20px; }
+  .hc-qa-grid { grid-template-columns: 1fr; margin-top: 32px; }
+  .hc-ing-row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin: 32px -20px 0; padding: 0 20px; scrollbar-width: none; }
+  .hc-ing-row::-webkit-scrollbar { display: none; }
+  .hc-card { flex: 0 0 78%; scroll-snap-align: start; }
+}
+@media (max-width: 520px) {
+  .hc-num-row { grid-template-columns: 1fr; gap: 36px; }
+}
+
+/* 남은 대문자 영문 라벨: 샵 카드·상품 머리 등 */
+.sp-en, .shop-label, .shop-name, .final-left p {
+  font-family: var(--en); font-weight: 400; letter-spacing: .01em; text-transform: none; color: var(--olive);
+}
+main .kicker, main .tagline, body .kicker { letter-spacing: .01em; text-transform: none; font-family: var(--en); font-weight: 400; }
+.page-hero .kicker, .sp-head .kicker, .shop-info .kicker { color: var(--olive); letter-spacing: .01em; text-transform: none; font-family: var(--en); font-weight: 400; }
+
+/* 261207 히어로 배지 3개 + 지금 만나보기 */
+.hc-badges { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: -8px 0 32px; padding: 0; }
+.hc-badges li { display: inline-flex; align-items: center; gap: 8px; background: #ffffff; border-radius: 8px; padding: 10px 16px 10px 12px; font-size: 15px; font-weight: 500; color: #111111; }
+.hc-badges svg { width: 22px; height: 22px; fill: none; stroke: var(--olive); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.hc-meet { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.hc-meet-photo img { width: 100%; height: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
+.hc-meet-text { align-self: center; padding: clamp(48px, 6vw, 96px) clamp(24px, 6vw, 96px); max-width: 600px; }
+.hc-meet-text .hc-lead { margin: 16px 0 28px; }
+@media (max-width: 860px) {
+  .hc-meet { grid-template-columns: 1fr; }
+  .hc-meet-text { padding: 36px 20px 56px; }
+  .hc-lead br { display: none; }
+}

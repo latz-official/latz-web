@@ -13,9 +13,11 @@
 <link rel="icon" href="assets/logo/latz-plum.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/tone.css">
+
 <script src="/assets/js/ga.js" defer></script>
 <script src="/assets/js/band.js" defer></script>
 <script src="/assets/js/header-account.js" defer></script>
@@ -31,7 +33,7 @@
 }
 </script>
 </head>
-<body>
+<body class="home-c">
 
 <header class="site-header hd2">
   <div class="wrap hd-row">
@@ -51,89 +53,94 @@
 
 <main>
 
-  <!-- 1. 히어로: 진한 색 띠 + 왼쪽 글 / 오른쪽 둥근 사진 (Athletic 구성 참고) -->
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-text">
-      <p class="tagline" lang="en">The first alternative beer</p>
-      <!-- 261205 한글로 번역 (Athletic 구조 참고). 숙취 표현은 뺌 -->
-      <h1 id="hero-title" class="display">내일을 위한 당신의 선택</h1>
-      <p class="lead">라츠는 어떤 자리에서도 즐길 수 있도록 풍부한 맛으로 빚은 논알콜 맥주입니다. <span class="lead-long">세븐브로이가 양조하고 포항공대 연구진과 함께 개발해, 잔에 따르면 맑은 황금빛이 돌고 끝맛은 깔끔하고 청량합니다. 퇴근 후의 건배, 러닝 뒤의 한 잔, 친구들과의 늦은 밤 수다. 그 모든 순간을 진짜 맥주 맛으로 채워 보세요. </span>한 캔 32kcal, 당류 1g, 알코올 1% 미만.</p>
-      <div class="cta-row">
+  <!-- 261207 뷰티톤 리디자인 방향 C '원료 노트'(결정 45). 사진은 새 원료 접사 나오기 전까지 지금 홉 플랫레이 -->
+  <section class="hc-hero" aria-labelledby="hero-title">
+    <div class="hc-hero-text">
+      <p class="hc-en" lang="en">Brewed on Research</p>
+      <h1 id="hero-title" class="hc-h1">맥주 맛 맥주 느낌 그대로,<br>대체알코올 맥주 라츠</h1>
+      <!-- 261207 히어로 설명·배지 3개 (대표 문구) -->
+      <p class="hc-lead">라츠는 건강한 즐거움을 주기 위해 탄생했습니다. <br>퇴근길 맥주 한 캔, 운동 끝 시원한 한 잔, 친구들과의 늦은 밤까지. <br>우리의 일상에 함께하는 건강한 맥주를 만듭니다.</p>
+      <!-- 배지: 제로슈거·저칼로리·논알콜 -->
+      <ul class="hc-badges" aria-label="제품 특징">
+        <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="7" width="18" height="18" rx="3"/><path d="M5 27 27 5"/></svg>제로슈거</li>
+        <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4c5 6 8 10 8 15a8 8 0 0 1-16 0c0-5 3-9 8-15z"/><path d="M13 21a3 3 0 0 0 3 3"/></svg>저칼로리</li>
+        <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 6h12l-1 6c2 2 2 5 1 8l-1 6H11l-1-6c-1-3-1-6 1-8z"/><path d="M6 26 26 6"/></svg>논알콜</li>
+      </ul>
+      <div class="hc-cta">
         <a class="btn btn-buy" href="/shop/?from=hero">구매하기</a>
-        <a class="link-more" href="#story">더 알아보기 →</a>
+        <a class="hc-more" href="#story">만든 이야기</a>
       </div>
     </div>
-    <div class="hero-photo">
-      <!-- AI 생성 사진(261206 Higgsfield, 아이보리 석재, 기준캔 레퍼런스. 후보 A-ivory-1, 바탕을 #FAF7F2 에 맞춰 색 보정). 컴퓨터에서는 섹션 배경으로, 모바일에서는 이 사진(오른쪽 자른 것)으로 보임. 실사 촬영 전까지 사용 -->
-      <img src="assets/img/gen/hero-ivory-m.webp" alt="아이보리 배경 위 트래버틴 돌 받침에 놓인 라츠 캔과 맥주잔, 홉" width="900" height="620" fetchpriority="high">
+    <div class="hc-hero-photo">
+      <img src="assets/img/gen/g-flatlay-800.webp" alt="라벤더 리넨 위에 놓인 라츠 캔과 홉, 맥주잔" width="800" height="800" fetchpriority="high">
     </div>
   </section>
 
-  <!-- 3. 특징 4가지: Athletic 구도, 문구는 라츠 사실에 맞춰 바꿈(261205). 알코올 1% 미만·32kcal·당 0·포항공대·세븐브로이. 숙취·효능 표현은 쓰지 않음 -->
-  <section class="features" aria-labelledby="feat-title">
-    <div class="feat-wrap">
-      <h2 id="feat-title" class="big-title"><span class="nowrap">건강 문제 없는,</span> <span class="nowrap">국내 유일</span> <span class="nowrap hl">대체알코올 맥주</span></h2>
-      <div class="feat-grid">
-        <div class="feat-col">
-          <div class="feat">
-            <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="18" r="10"/><circle cx="24" cy="18" r="5"/><path d="M17 26l-4 16 6-3 4 5 1-10M31 26l4 16-6-3-4 5-1-10"/></svg>
-            <h3>진한 맛</h3>
-            <p>맥주 본연의 바디감과 향 그대로, 물 탄 듯한 대용품이 아닙니다.</p>
-          </div>
-          <div class="feat">
-            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6c6 4 10 10 10 18s-4 14-10 18c-6-4-10-10-10-18S18 10 24 6z"/><path d="M24 12v28M18 20l6 4 6-4M17 28l7 5 7-5"/></svg>
-            <h3>제대로 된 양조</h3>
-            <p>포항공대 연구진과 함께 개발하고 세븐브로이가 정성껏 양조합니다.</p>
-          </div>
+
+  <!-- 질문과 답 (아누아 브랜드 스토리 방식). 특허는 '출원'(2026-10). 효과·기작 표현 없음 -->
+  <section id="story" class="hc-qa" aria-labelledby="qa-title">
+    <div class="hc-wrap">
+      <p class="hc-kick" lang="en">How we brew</p>
+      <h2 id="qa-title" class="hc-h2">국내 유일 대체알코올 맥주, 이렇게 만듭니다</h2>
+      <div class="hc-qa-grid">
+        <div>
+          <h3 class="hc-q">왜 만들었나요?</h3>
+          <p class="hc-a">맥주는 좋아하지만 알코올은 줄이고 싶은 사람이 많았어요. 그런데 대부분의 논알콜 맥주는 맛이 밍밍해서, 마셔도 맥주를 마시는 느낌이 들지 않았죠. 라츠는 맛을 포기하지 않는 한 캔에서 시작했어요.</p>
         </div>
-        <div class="feat-can">
-          <img src="assets/img/gen/glass-800.webp" alt="라츠 로고가 찍힌 맥주잔" width="800" height="800" loading="lazy">
-        </div>
-        <div class="feat-col">
-          <div class="feat">
-            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 8h16l-1 8c3 2 3 6 2 10l-2 14H17l-2-14c-1-4-1-8 2-10z"/><path d="M17 40h14"/></svg>
-            <h3>알코올 1% 미만</h3>
-            <p>한 캔에 32kcal, 당류는 1g입니다.</p>
-          </div>
-          <div class="feat">
-            <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="15" y="8" width="18" height="32" rx="4"/><path d="M15 14h18M15 34h18"/></svg>
-            <h3>언제든 한 잔</h3>
-            <p>평일 저녁에도, 주말에도, 그리고 그 사이 언제든.</p>
-          </div>
+        <div>
+          <h3 class="hc-q">어떻게 만들었나요?</h3>
+          <p class="hc-a">포항공대 연구진과 함께 원료 배합부터 다시 연구했어요. 세 가지 원료를 맥주 맛에 어울리게 맞추는 데 오래 공을 들였고, 그 배합으로 특허를 출원했어요. 양조는 세븐브로이가 맡아요.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 4. Athletic 홈 "craft" 섹션 구도·문구 그대로 (구도 확인용 참고 문구, 공개 전 교체: "Zero hangovers" 등). 숫자 대신 연구·특허 (261206) -->
-  <section id="story" class="photo-card-sec sec-light" aria-labelledby="mood-title">
-    <div class="feat-wrap">
-      <div class="photo-card">
-        <div class="photo-card-text">
-          <h2 id="mood-title" class="pc-title"><span class="nowrap">맥주 맛, 맥주 느낌</span><br><span class="nowrap">대체알코올로 즐기세요</span></h2>
-          <p class="pc-text">대부분의 논알콜·무알콜 맥주는 맛이 밍밍하고, 마셔도 맥주를 마시는 느낌이 들지 않았습니다.</p>
-          <!-- 261206 대표: 번호 목록(1·2·3)은 AI 티가 나서 문장으로. 원료명은 원재료명 표기 그대로, 특허는 출원(2026-10). 효과·기작 표현은 261120 카피 기준으로 넣지 않음 -->
-          <p class="pc-text">그래서 라츠는 포항공대 연구진과 함께 원료 배합부터 다시 연구했습니다. 테아닌, 유단백가수분해물, 레몬밤추출분말을 맥주 맛에 어울리게 맞추는 데 오래 공을 들였고, 그 배합으로 특허를 출원했습니다.</p>
-          <a class="btn btn-buy pc-btn" href="/shop/?from=photo">지금 구매하기</a>
-        </div>
-        <!-- AI 생성 사진(261204, 기준캔 레퍼런스). 실사 촬영 전까지 사용 -->
-        <img src="assets/img/gen/pour-1200.webp" srcset="assets/img/gen/pour-720.webp 720w, assets/img/gen/pour-1200.webp 1200w" sizes="(max-width: 750px) 100vw, 684px" alt="라츠 캔에서 잔으로 따르는 장면" width="1200" height="1200" loading="lazy">
+  <!-- 원료 카드. 원료가 무엇인지만, 효능 표현 없음 + 아누아식 문구. 원재료명 표기 그대로 -->
+  <section class="hc-ing" aria-labelledby="ing-title">
+    <div class="hc-wrap">
+      <p class="hc-kick" lang="en">Ingredients</p>
+      <h2 id="ing-title" class="hc-h2">주요 성분</h2>
+      <div class="hc-ing-row">
+        <article class="hc-card">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38C10 20 22 10 40 9c0 18-11 29-29 29z"/><path d="M10 38 30 18"/></svg>
+          <h3>테아닌</h3>
+          <p>녹차 잎에 들어 있는 아미노산의 한 종류예요.</p>
+        </article>
+        <article class="hc-card">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 7c7 10 12 17 12 24a12 12 0 0 1-24 0c0-7 5-14 12-24z"/><path d="M18 31a6 6 0 0 0 6 6"/></svg>
+          <h3>유단백가수분해물</h3>
+          <p>우유 단백질을 잘게 나눈 원료로, 프랑스산을 써요.</p>
+        </article>
+        <article class="hc-card">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 41V19"/><path d="M24 25c-9 0-14-6-14-14 9 0 14 5 14 14z"/><path d="M24 22c0-9 5-14 14-14 0 9-5 14-14 14z"/></svg>
+          <h3>레몬밤추출분말</h3>
+          <p>허브 레몬밤의 잎에서 얻은 분말이에요.</p>
+        </article>
       </div>
+      <p class="hc-disc">원료에 대한 설명이며 제품의 효능과 무관합니다.</p>
     </div>
   </section>
 
+  <!-- 지금 만나보기: 사진 + 버튼 (261207 대표) -->
+  <section class="hc-meet" aria-labelledby="meet-title">
+    <div class="hc-meet-photo"><img src="assets/img/gen/pour-1200.webp" srcset="assets/img/gen/pour-720.webp 720w, assets/img/gen/pour-1200.webp 1200w" sizes="(max-width: 860px) 100vw, 50vw" alt="라츠 캔에서 잔으로 따르는 장면" width="1200" height="1200" loading="lazy"></div>
+    <div class="hc-meet-text">
+      <p class="hc-kick" lang="en">Shop</p>
+      <h2 id="meet-title" class="hc-h2">지금 만나보기</h2>
+      <p class="hc-lead">6캔부터 주문할 수 있고, 12캔부터는 배송비 없이 보내드려요.</p>
+      <a class="btn btn-buy" href="/shop/?from=meet">지금 만나보기</a>
+    </div>
+  </section>
 
-  <!-- 5. 첫 구매 혜택. 10% 할인은 데모: 실제 혜택 정해지면 교체. 12캔부터 무료배송은 실제 -->
-  <section class="offer" aria-labelledby="offer-title">
-    <div class="feat-wrap offer-grid">
-      <div class="offer-text">
-        <h2 id="offer-title" class="offer-title">첫 주문 10% 할인<br><span class="offer-sub">부담 없이 경험해보세요</span></h2>
-        <!-- 혜택 문구: 실제 가격·배송 정책 기준 (24캔 96,000원 = 캔당 4,000원) -->
-        <p class="offer-lead">12캔부터는 배송비 없이 보내드리고, 24캔을 고르면 캔당 4,000원까지 가벼워집니다. 주문 전에 궁금한 점은 카카오톡 채널로 편하게 물어보세요.</p>
-        <a class="btn btn-buy pc-btn" href="/shop/?from=offer">할인받고 구매하기</a>
+  <!-- 숫자: 와디즈 숫자가 주인공. 영양 정보는 작은 줄로(261120 카피 기준: 수치를 대표 판매 포인트로 쓰지 않음). 서포터 = 1,030 + 740 -->
+  <section class="hc-nums" aria-label="와디즈 기록">
+    <div class="hc-wrap">
+      <p class="hc-kick" lang="en">Since Wadiz</p>
+      <div class="hc-num-row">
+        <div class="hc-num"><b>1,770<small>명</small></b><span>와디즈 서포터</span></div>
+        <div class="hc-num"><b>6,000만<small>원+</small></b><span>와디즈 판매 금액</span></div>
       </div>
-      <!-- AI 생성 사진(261204). 실사 촬영 전까지 사용 -->
-      <img src="assets/img/gen/g-two-800.webp" alt="라츠 캔 두 개와 맥주잔" width="800" height="800" loading="lazy">
+      <p class="hc-facts">355ml 한 캔 32kcal · 당류 1g · 알코올 1% 미만 · 세븐브로이 양조</p>
     </div>
   </section>
 
@@ -142,9 +149,8 @@
   <section class="reviews" aria-labelledby="rv-title">
     <div class="feat-wrap">
       <div class="rv-head">
-        <h2 id="rv-title" class="kicker">Reviews</h2>
-        <p class="rv-big">와디즈 서포터 <b>1,770명</b>의 선택</p>
-        <p class="rv-sub">와디즈에서 이미 <b>6,000만 원</b> 넘게 팔린 맥주예요</p>
+        <h2 id="rv-title" class="kicker" lang="en">Reviews</h2>
+        <p class="rv-big">마셔 본 분들의 이야기</p>
       </div>
       <div class="rv-grid">
         <figure class="rv"><blockquote>생각보다 훨씬 맥주에 가까운 맛이라, 맥주가 생각날 때 충분히 대체할 수 있겠다는 생각이 들었어요.</blockquote><figcaption>새콤** · 와디즈 체험리뷰</figcaption></figure>
@@ -300,32 +306,6 @@
   draw('all');
   document.querySelectorAll('.shelf-tabs button').forEach(function(b){b.addEventListener('click',function(){
     document.querySelectorAll('.shelf-tabs button').forEach(function(x){x.setAttribute('aria-pressed',x===b);}); draw(b.dataset.f);});});
-})();
-</script>
-<script>
-// 특징 4가지: 화면에 들어오면 차례로 나타남
-(function(){
-  var items=document.querySelectorAll('.feat');
-  items.forEach(function(el,i){el.style.setProperty('--i',i);});
-  if(!('IntersectionObserver' in window)){items.forEach(function(el){el.classList.add('is-visible')});return;}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target);}})},{threshold:.2});
-  items.forEach(function(el){io.observe(el)});
-})();
-</script>
-<script>
-// 스크롤 모션: 화면에 들어오면 아래에서 살짝 떠오르며 나타남 (같은 묶음은 차례로)
-(function(){
-  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var sel=['.features .big-title','.feat-can']; // 모션은 히어로·특징까지만. 아래 섹션은 모션 없음
-  var els=document.querySelectorAll(sel.join(','));
-  if(!('IntersectionObserver' in window))return;
-  els.forEach(function(el){
-    var sibs=[].filter.call(el.parentNode.children,function(c){return c.matches(sel.join(','))});
-    el.style.setProperty('--d',Math.min(sibs.indexOf(el),4));
-    el.classList.add('reveal');
-  });
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}})},{threshold:.1,rootMargin:'0px 0px -4% 0px'});
-  els.forEach(function(el){io.observe(el)});
 })();
 </script>
 <!-- 261206 오른쪽 아래 SNS 아이콘 (푸터 링크는 그대로 둠). 인스타 주소는 https://www.instagram.com/latz_official/ 자리 -->
