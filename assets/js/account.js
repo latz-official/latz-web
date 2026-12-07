@@ -295,7 +295,7 @@
       sess = s;
       if (!s.user.email) {
         if (naverToken(s)) showContact(false, '비워 두면 네이버에 등록된 이메일을 씁니다');
-        else showContact(true, '주문·배송 안내를 받을 주소');
+        else showContact(true, '주문/배송 안내를 받을 주소');
       }
       A.getClient().then(function (client) { return getProfile(client, s.user.id); })
         .then(function (p) { if (p && p.signup_completed_at && p.email) go(nextPath()); });
@@ -306,13 +306,13 @@
       if (!requiredOk(c)) { msg('필수 항목에 모두 동의해 주세요.', 'error'); return; }
       var ce = contact.hidden ? '' : contactInput.value.trim();
       if (ce && !emailOk(ce)) { msg('이메일 주소를 확인해 주세요.', 'error'); return; }
-      if (contactRequired && !ce) { msg('주문·배송 안내를 받을 이메일을 적어 주세요.', 'error'); return; }
+      if (contactRequired && !ce) { msg('주문/배송 안내를 받을 이메일을 적어 주세요.', 'error'); return; }
       busy(f, true);
       completeSignup(c, { naver_token: naverToken(sess), contact_email: ce || null }).then(function (r) {
         try { localStorage.removeItem(PENDING_KEY); } catch (e2) {}
         if (r && r.needsEmail) {
           // 네이버에서 이메일을 받지 못함 → 가입은 끝났고, 이메일만 마저 받는다
-          showContact(true, '네이버에서 이메일을 받지 못했습니다. 주문·배송 안내를 받을 주소를 적어 주세요');
+          showContact(true, '네이버에서 이메일을 받지 못했습니다. 주문/배송 안내를 받을 주소를 적어 주세요');
           msg('이메일만 적어 주시면 끝납니다.', 'error'); busy(f, false); contactInput.focus();
           return;
         }
@@ -383,12 +383,12 @@
         (r.data || []).forEach(function (row) { current[row.item] = row; var i = mf[row.item]; if (i) i.checked = !!row.agreed; });
         var dates = ['ad_email', 'ad_kakao'].filter(function (k) { return current[k] && current[k].agreed; })
           .map(function (k) { return (k === 'ad_email' ? '이메일' : '카카오톡') + ' ' + current[k].agreed_at.slice(0, 10) + ' 동의'; });
-        $('[data-consent-dates]').textContent = dates.length ? dates.join(' · ') + ' (2년마다 다시 확인합니다)' : '언제든지 켜고 끌 수 있습니다.';
+        $('[data-consent-dates]').textContent = dates.length ? dates.join(' / ') + ' (2년마다 다시 확인합니다)' : '언제든지 켜고 끌 수 있습니다.';
       });
 
       client.from('adult_verifications').select('verified_at,valid_until').maybeSingle().then(function (r) {
         var a = r.data, el = $('[data-adult]');
-        if (a && new Date(a.valid_until) > new Date()) el.textContent = '인증 완료 · ' + a.valid_until.slice(0, 10) + '까지 유효합니다.';
+        if (a && new Date(a.valid_until) > new Date()) el.textContent = '인증 완료 / ' + a.valid_until.slice(0, 10) + '까지 유효합니다.';
         else el.textContent = '아직 없습니다. 첫 결제 직전에 휴대폰 본인인증으로 한 번 확인합니다(1년 유효).';
       });
 

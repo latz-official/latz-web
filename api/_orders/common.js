@@ -71,7 +71,7 @@ const MESSAGES = {
   invalid_restock: [400, '재고 되돌리기 수량을 확인해 주세요.'],
   below_reserved: [409, '결제 대기 주문이 잡아 둔 수량보다 적게 줄일 수 없습니다.'],
   invalid_input: [400, '입력값을 확인해 주세요.'],
-  invalid_items: [400, '환불할 상품·수량을 확인해 주세요.'],
+  invalid_items: [400, '환불할 상품/수량을 확인해 주세요.'],
   not_pending: [409, '이미 처리된 주문입니다.'],
 };
 

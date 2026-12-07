@@ -60,7 +60,7 @@
       ['주소', U.esc('(' + (r.postcode || '') + ') ' + (r.address1 || '') + ' ' + (r.address2 || ''))]
     ];
     if (r.memo) rows.push(['배송 메모', U.esc(r.memo)]);
-    if (o.payment) rows.push(['결제', U.esc(methodText(o.payment.method)) + (o.payment.receiptUrl ? ' · <a href="' + U.esc(o.payment.receiptUrl) + '" target="_blank" rel="noopener">영수증</a>' : '')]);
+    if (o.payment) rows.push(['결제', U.esc(methodText(o.payment.method)) + (o.payment.receiptUrl ? ' / <a href="' + U.esc(o.payment.receiptUrl) + '" target="_blank" rel="noopener">영수증</a>' : '')]);
     if (o.shipping) rows.push(['운송장', U.esc(o.shipping.courier + ' ' + o.shipping.trackingNo)]);
     if (o.expiresAt) rows.push(['결제 기한', U.esc(fmtDate(o.expiresAt))]);
     dl.innerHTML = rows.map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + x[1] + '</dd>'; }).join('');
@@ -162,7 +162,7 @@
         if (d.addresses.length) {
           var sel = form.querySelector('[data-saved]');
           sel.innerHTML = '<option value="">새 배송지 입력</option>' + d.addresses.map(function (a, i) {
-            return '<option value="' + i + '">' + U.esc((a.label ? a.label + ' · ' : '') + a.recipient + ' · ' + a.address1) + '</option>';
+            return '<option value="' + i + '">' + U.esc((a.label ? a.label + ' / ' : '') + a.recipient + ' / ' + a.address1) + '</option>';
           }).join('');
           form.querySelector('[data-saved-wrap]').hidden = false;
           sel.value = '0'; fillAddress(d.addresses[0]);
@@ -208,7 +208,7 @@
       need(f.address1, !!f.address1.value.trim());
       need(f.agree_purchase, f.agree_purchase.checked);
       if (bad.length) {
-        U.msg(f.agree_purchase.checked ? '빨간 칸을 확인해 주세요. 휴대전화번호는 010으로 시작하는 숫자만 적어 주세요.' : '주문 내용 확인·동의(필수)에 체크해 주세요.', 'error');
+        U.msg(f.agree_purchase.checked ? '빨간 칸을 확인해 주세요. 휴대전화번호는 010으로 시작하는 숫자만 적어 주세요.' : '주문 내용 확인/동의(필수)에 체크해 주세요.', 'error');
         bad[0].focus();
         return null;
       }
@@ -484,7 +484,7 @@
       var guestPaid = o.masked && o.status === 'paid' && !(o.amounts && o.amounts.refunded);
       help.textContent = guestPaid
         ? '전화번호로 조회한 주문은 받는 분 정보를 일부 가리고, 결제한 주문의 취소는 주문 완료 화면의 조회 링크나 카카오톡 채널로 요청해 주세요.'
-        : '배송 준비가 시작된 주문은 카카오톡 채널로 취소·반품을 요청해 주세요.';
+        : '배송 준비가 시작된 주문은 카카오톡 채널로 취소/반품을 요청해 주세요.';
       help.hidden = !guestPaid && (o.cancellable || ['preparing', 'shipping', 'delivered'].indexOf(o.status) < 0);
       res.querySelector('[data-cancel-note]').textContent = o.status === 'pending_payment'
         ? '아직 결제 전인 주문입니다. 취소하면 주문이 닫힙니다.'

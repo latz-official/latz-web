@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """상품 정보를 기계가 읽는 형태로 만든다 (261206, 에이전틱 커머스 준비).
 
-AI 에이전트·검색엔진·Google Merchant Center 가 같은 값을 읽도록 한 곳에서 만든다.
-- shop/latz/index.html : <!-- product-data --> 사이에 설명·OG 태그와 Product JSON-LD
+AI 에이전트/검색엔진/Google Merchant Center 가 같은 값을 읽도록 한 곳에서 만든다.
+- shop/latz/index.html : <!-- product-data --> 사이에 설명/OG 태그와 Product JSON-LD
 - llms.txt             : AI 어시스턴트용 사이트 요약
 - feeds/google-merchant.xml : Merchant Center 상품 피드 (RSS 2.0)
 
 값은 assets/js/shop.js 의 PACKS 와 /shipping 페이지를 따른다. 가격을 바꾸면 shop.js 와 이 표를 같이 고치고
 `python3 tools/build_product_data.py` 를 다시 돌린다.
-48캔·아이스박스는 시연값(결정사항 D9)이라 기계용 데이터에는 넣지 않는다.
+48캔/아이스박스는 시연값(결정사항 D9)이라 기계용 데이터에는 넣지 않는다.
 """
 import json
 import re
@@ -22,9 +22,9 @@ NAME = "라츠(LATZ) 논알콜 맥주 355ml"
 DESC = ("세븐브로이가 양조하고 포항공대 연구진과 함께 개발한 대체알코올 맥주. "
         "맥주의 맛과 바디감은 살리고 알코올은 1% 미만으로 낮췄습니다. 355ml 캔, 한 캔 32kcal, 당류 1g.")
 PACKS = [  # n, 판매가, 정가(기계용 데이터에는 안 씀: 정가 근거 확인 전), 배송비, 이미지
-    (6, 33000, 39000, 3000, "pack-6"),
-    (12, 59800, 78000, 0, "pack-12"),
-    (24, 96000, 156000, 0, "pack-24"),
+    (6, 33000, 39000, 3000, "shop2-p6"),
+    (12, 59800, 78000, 0, "shop2-p12"),
+    (24, 99000, 156000, 0, "shop2-p24"),
 ]
 SELLER = {"@type": "Organization", "name": "주식회사 논알콜앤칠", "url": BASE + "/"}
 RETURN_POLICY = {
@@ -104,7 +104,7 @@ def head_block():
 <meta property="og:title" content="라츠 355ml | 라츠 LATZ 샵">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{BASE}/shop/latz/">
-<meta property="og:image" content="{img('pack-24')}">
+<meta property="og:image" content="{img('shop2-p24')}">
 <script type="application/ld+json">
 {ld}
 </script>
@@ -146,11 +146,11 @@ def llms_txt():
         f"- [샵]({BASE}/shop/): 구성별 가격",
         f"- [제품 정보]({BASE}/product): 원료, 맛, 영양 정보",
         f"- [대체알코올이란]({BASE}/alternative-alcohol)",
-        f"- [무알콜·논알콜 차이]({BASE}/non-alcoholic-vs-alcohol-free)",
+        f"- [무알콜/논알콜 차이]({BASE}/non-alcoholic-vs-alcohol-free)",
         f"- [술 대신 마실 음료]({BASE}/instead-of-alcohol)",
-        f"- [선물·대량 주문]({BASE}/bulk)",
+        f"- [선물/대량 주문]({BASE}/bulk)",
         f"- [자주 묻는 질문]({BASE}/faq)",
-        f"- [배송·교환·환불]({BASE}/shipping)",
+        f"- [배송/교환/환불]({BASE}/shipping)",
         f"- [회사 소개]({BASE}/about)",
         f"- [언론 보도]({BASE}/press)",
         f"- [라거앤칠(이전 이름)]({BASE}/lagerchill)",
@@ -179,7 +179,7 @@ def merchant_feed():
    <g:brand>LATZ</g:brand>
    <g:identifier_exists>no</g:identifier_exists>
    <g:multipack>{n}</g:multipack>
-   <g:product_type>{escape('식품 > 음료 > 무알콜·논알콜 맥주')}</g:product_type>
+   <g:product_type>{escape('식품 > 음료 > 무알콜/논알콜 맥주')}</g:product_type>
    <g:age_group>adult</g:age_group>
    <g:shipping><g:country>KR</g:country><g:price>{ship} KRW</g:price></g:shipping>
   </item>""")

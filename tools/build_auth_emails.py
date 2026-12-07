@@ -4,7 +4,7 @@
 Supabase Auth → Emails → Templates 에 넣는 한국어 메일 5종을 supabase/templates/ 에 만든다.
 고칠 때는 이 파일만 고치고 다시 실행한 뒤, 대시보드에 붙여 넣는다:  python3 tools/build_auth_emails.py
 
-디자인은 tools/AUTH_DESIGN.md 와 같다: 흰 바탕, 상자·그림자 없음, 검정 글씨,
+디자인은 tools/AUTH_DESIGN.md 와 같다: 흰 바탕, 상자/그림자 없음, 검정 글씨,
 키컬러(#B0124A) 버튼 하나, 와인(#6B2340)은 맨 위 띠에만. 메일 안에 supabase.co 주소가 보이지 않게
 링크는 latz.co.kr/auth/confirm/ 으로 보내고, 그 화면(assets/js/account.js H.confirm)이 확인한다.
 """
@@ -72,10 +72,10 @@ def page(title, preheader, heading, body, action, after, notice):
       </td></tr>
       <tr><td style="padding:28px 0 40px;font-size:12px;line-height:1.8;color:#A0A0A0;">
         라츠 LATZ 회원 안내 메일입니다. 이 주소로는 답장을 받지 않습니다.<br>
-        문의 <a href="mailto:contact@lagerchill.com" style="color:{MUTED};text-decoration:underline;">contact@lagerchill.com</a> · 고객센터 070-8098-1664 · <a href="https://pf.kakao.com/_VCIxnX/chat" target="_blank" style="color:{MUTED};text-decoration:underline;">카카오톡 채널</a><br>
-        <a href="{{{{ .SiteURL }}}}/terms" target="_blank" style="color:{MUTED};text-decoration:underline;">이용약관</a> · <a href="{{{{ .SiteURL }}}}/privacy" target="_blank" style="color:{MUTED};text-decoration:underline;font-weight:700;">개인정보처리방침</a><br><br>
-        주식회사 논알콜앤칠 · 공동대표 안영준, 윤정현<br>
-        사업자등록번호 351-87-03624 · 통신판매업신고 제2026-경북포항-1008호<br>
+        문의 <a href="mailto:contact@lagerchill.com" style="color:{MUTED};text-decoration:underline;">contact@lagerchill.com</a> / 고객센터 070-8098-1664 / <a href="https://pf.kakao.com/_VCIxnX/chat" target="_blank" style="color:{MUTED};text-decoration:underline;">카카오톡 채널</a><br>
+        <a href="{{{{ .SiteURL }}}}/terms" target="_blank" style="color:{MUTED};text-decoration:underline;">이용약관</a> / <a href="{{{{ .SiteURL }}}}/privacy" target="_blank" style="color:{MUTED};text-decoration:underline;font-weight:700;">개인정보처리방침</a><br><br>
+        주식회사 논알콜앤칠 / 공동대표 안영준, 윤정현<br>
+        사업자등록번호 351-87-03624 / 통신판매업신고 제2026-경북포항-1008호<br>
         경상북도 포항시 남구 지곡로127번길 80, 101-11호
       </td></tr>
     </table>
@@ -138,11 +138,11 @@ T = [
 README = """# Supabase 인증 메일 템플릿
 
 운영 Supabase(Auth → Emails → Templates)에 넣는 한국어 메일. 대시보드에 저장한 값의 원본이다.
-`tools/build_auth_emails.py` 가 만든다. 문구·디자인은 그 파일에서 고치고 다시 실행한 뒤 대시보드에 붙여 넣는다.
+`tools/build_auth_emails.py` 가 만든다. 문구/디자인은 그 파일에서 고치고 다시 실행한 뒤 대시보드에 붙여 넣는다.
 
 - 디자인: `tools/AUTH_DESIGN.md` 와 같은 규칙(흰 바탕, 상자 없음, 검정 글씨, 키컬러 버튼 하나, 맨 위 와인 띠).
 - 링크: `{{ .SiteURL }}/auth/confirm/?token_hash=…&type=…&redirect_to={{ .RedirectTo }}`. 메일에 supabase.co 주소가 보이지 않고,
-  다른 기기·브라우저에서 열어도 확인된다. 이 화면(`auth/confirm/`)이 배포된 사이트에만 넣는다.
+  다른 기기/브라우저에서 열어도 확인된다. 이 화면(`auth/confirm/`)이 배포된 사이트에만 넣는다.
 - 로고: `https://latz.co.kr/assets/email/latz-logo.png` (dev 메일도 운영 주소 사용) (latz-plum.svg 를 PNG로 바꾼 것, 240×152).
 - "1시간"은 Supabase Email OTP Expiration 3600초 기준. 설정을 바꾸면 문구도 바꾼다.
 

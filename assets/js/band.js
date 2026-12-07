@@ -7,7 +7,7 @@
   var items = band.querySelectorAll('.pb-msg');
   if (items.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var texts = Array.prototype.map.call(items, function (s) { return s.textContent; });
-  var label = texts.join(' · ');
+  var label = texts.join(' / ');
   function group() {
     var g = document.createElement('span');
     g.className = 'pb-group';

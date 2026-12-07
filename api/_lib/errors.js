@@ -31,7 +31,7 @@ const DEFAULT_MESSAGES = {
   rate_limited: '요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.',
   conflict: '이미 처리되었거나 처리할 수 없는 상태입니다.',
   server_misconfigured: '일시적인 문제가 생겼습니다. 잠시 후 다시 시도해 주세요.',
-  upstream_error: '결제·인증 서비스와 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.',
+  upstream_error: '결제/인증 서비스와 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.',
   internal_error: '일시적인 문제가 생겼습니다. 잠시 후 다시 시도해 주세요.',
 };
 

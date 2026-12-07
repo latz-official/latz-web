@@ -6,7 +6,7 @@
 .legal-title { font-family: var(--sans); font-weight: 700; color: var(--l-ink); font-size: clamp(28px, 3.2vw, 40px); letter-spacing: -.02em; line-height: 1.25; margin: 0 0 14px; }
 .legal-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 18px; font-size: 13.5px; }
 .legal-meta span { color: var(--l-ink); font-weight: 600; }
-.legal-meta span + a::before { content: "·"; margin-right: 14px; color: var(--l-muted); display: inline-block; }
+.legal-meta span + a::before { content: "/"; margin-right: 14px; color: var(--l-muted); display: inline-block; }
 .legal-meta a { color: var(--l-muted); text-underline-offset: 3px; }
 .legal-meta a:hover { color: var(--l-ink); }
 .legal-lead { max-width: 720px; font-size: 15.5px; line-height: 1.75; color: var(--l-text); margin: 0; }

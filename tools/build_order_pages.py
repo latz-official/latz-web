@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """주문 화면 생성기 (261206, 묶음 ⓑ).
 
-index.html 의 푸터를 가져와 장바구니·주문서·주문 완료·비회원 주문 조회 화면을 만든다.
+index.html 의 푸터를 가져와 장바구니/주문서/주문 완료/비회원 주문 조회 화면을 만든다.
 문구를 고칠 때는 이 파일만 고치고 다시 실행한다:  python3 tools/build_order_pages.py
-화면 동작은 assets/js/cart.js·checkout.js, 모양은 assets/css/account.css + order.css (site.css 는 건드리지 않음).
+화면 동작은 assets/js/cart.js/checkout.js, 모양은 assets/css/account.css + order.css (site.css 는 건드리지 않음).
 
-주문서 고지·동의 문구는 법 검토 초안 기준이며 대표·변호사 확인 전이다 (설계 D19·D27).
+주문서 고지/동의 문구는 법 검토 초안 기준이며 대표/변호사 확인 전이다 (설계 D19/D27).
 마케팅(광고성 정보) 수신 동의는 혜택과 연결하지 않는다 (대표 결정 261206): 기본 해제, 필수와 분리, '광고'임을 문구에 분명히.
 첫 주문 10% 할인은 동의와 무관하게 모든 구매자에게 (본인인증 뒤 서버가 계산해 최종 금액을 다시 보여 줌).
 """
@@ -161,8 +161,8 @@ CHECKOUT_BODY = """
             <h2>결제 수단</h2>
             <fieldset class="radios">
               <legend class="sr-only">결제 수단</legend>
-              <!-- 보이는 것·순서는 config.js PAY_METHODS 가 정한다. 간편결제는 이니시스 승인 전이라 운영에서는 숨김 (261206) -->
-              <label class="radio"><input type="radio" name="pay_method" value="CARD" checked> 신용·체크카드</label>
+              <!-- 보이는 것/순서는 config.js PAY_METHODS 가 정한다. 간편결제는 이니시스 승인 전이라 운영에서는 숨김 (261206) -->
+              <label class="radio"><input type="radio" name="pay_method" value="CARD" checked> 신용/체크카드</label>
               <label class="radio" hidden><input type="radio" name="pay_method" value="KAKAOPAY"> <i class="pm pm-kakao" aria-hidden="true">pay</i>카카오페이</label>
               <label class="radio" hidden><input type="radio" name="pay_method" value="NAVERPAY"> <i class="pm pm-naver" aria-hidden="true">N</i>네이버페이</label>
               <label class="radio" hidden><input type="radio" name="pay_method" value="TOSSPAY"> <i class="pm pm-toss" aria-hidden="true">toss</i>토스페이</label>
@@ -180,21 +180,21 @@ CHECKOUT_BODY = """
             <div class="consents">
               <label class="ck"><input type="checkbox" name="agree_purchase" required> <span><em class="ck-req">[필수]</em> 주문 내용을 확인했으며, 아래 내용에 동의하고 결제합니다.</span></label>
               <details class="ck-detail">
-                <summary>주문·배송을 위한 개인정보 처리</summary>
+                <summary>주문/배송을 위한 개인정보 처리</summary>
                 <table>
-                  <tr><th>목적</th><td>주문 접수·결제·배송, 주문 확인 연락, 교환·환불·고객 문의 응대, 만 19세 이상 확인, 첫 주문 할인 중복 지급 방지</td></tr>
-                  <tr><th>항목</th><td>주문하는 분 이름·휴대전화번호·이메일, 받는 분 이름·연락처·주소, 결제 기록, 본인인증 결과(성인 여부·인증 일시, 연계정보(CI)를 비밀 키로 바꾼 값 — 원래 값은 저장하지 않음)</td></tr>
-                  <tr><th>보유기간</th><td>「전자상거래법」에 따라 계약·결제·배송 기록 5년, 불만·분쟁 기록 3년. 결제하지 않고 닫힌 주문은 30일 뒤 파기. 첫 주문 할인 중복 방지 기록 5년</td></tr>
+                  <tr><th>목적</th><td>주문 접수/결제/배송, 주문 확인 연락, 교환/환불/고객 문의 응대, 만 19세 이상 확인, 첫 주문 할인 중복 지급 방지</td></tr>
+                  <tr><th>항목</th><td>주문하는 분 이름/휴대전화번호/이메일, 받는 분 이름/연락처/주소, 결제 기록, 본인인증 결과(성인 여부/인증 일시, 연계정보(CI)를 비밀 키로 바꾼 값 — 원래 값은 저장하지 않음)</td></tr>
+                  <tr><th>보유기간</th><td>「전자상거래법」에 따라 계약/결제/배송 기록 5년, 불만/분쟁 기록 3년. 결제하지 않고 닫힌 주문은 30일 뒤 파기. 첫 주문 할인 중복 방지 기록 5년</td></tr>
                 </table>
-                <p class="note">결제는 포트원·KG이니시스, 배송은 택배사에 맡겨 처리합니다. 자세한 위탁 내용은 <a href="/privacy" target="_blank" rel="noopener">개인정보처리방침</a>에 공개합니다.</p>
+                <p class="note">결제는 포트원/KG이니시스, 배송은 택배사에 맡겨 처리합니다. 자세한 위탁 내용은 <a href="/privacy" target="_blank" rel="noopener">개인정보처리방침</a>에 공개합니다.</p>
               </details>
               <details class="ck-detail">
-                <summary>청약철회(주문 취소·반품) 안내</summary>
-                <p class="note">상품을 받은 날부터 7일 안에 청약철회(반품)를 할 수 있습니다. 상품이 표시·광고 내용과 다르거나 계약과 다르게 이행된 경우에는 받은 날부터 3개월, 그 사실을 안 날부터 30일 안에 할 수 있습니다. 배송 준비 전에는 주문 조회 화면에서 취소할 수 있습니다(비회원은 주문한 브라우저 창(탭)을 닫기 전에 조회하거나 카카오톡 채널로). 반품이 도착한 날부터 3영업일 안에 환불합니다. 단순 변심 반품의 배송비는 구매자가 부담합니다. 자세한 내용은 <a href="/shipping" target="_blank" rel="noopener">배송·교환·환불 안내</a>와 <a href="/terms" target="_blank" rel="noopener">이용약관</a>을 확인해 주세요.</p>
+                <summary>청약철회(주문 취소/반품) 안내</summary>
+                <p class="note">상품을 받은 날부터 7일 안에 청약철회(반품)를 할 수 있습니다. 상품이 표시/광고 내용과 다르거나 계약과 다르게 이행된 경우에는 받은 날부터 3개월, 그 사실을 안 날부터 30일 안에 할 수 있습니다. 배송 준비 전에는 주문 조회 화면에서 취소할 수 있습니다(비회원은 주문한 브라우저 창(탭)을 닫기 전에 조회하거나 카카오톡 채널로). 반품이 도착한 날부터 3영업일 안에 환불합니다. 단순 변심 반품의 배송비는 구매자가 부담합니다. 자세한 내용은 <a href="/shipping" target="_blank" rel="noopener">배송/교환/환불 안내</a>와 <a href="/terms" target="_blank" rel="noopener">이용약관</a>을 확인해 주세요.</p>
               </details>
 
               <div class="opt-box" data-marketing>
-                <label class="ck"><input type="checkbox" name="marketing_use"> <span><em class="ck-opt">[선택]</em> 광고성 정보 수신 동의 <small>(광고·마케팅 목적 개인정보 수집·이용)</small></span></label>
+                <label class="ck"><input type="checkbox" name="marketing_use"> <span><em class="ck-opt">[선택]</em> 광고성 정보 수신 동의 <small>(광고/마케팅 목적 개인정보 수집/이용)</small></span></label>
                 <span class="ck-sub">
                   <label><input type="checkbox" name="ad_email"> 이메일</label>
                   <label><input type="checkbox" name="ad_kakao"> 카카오톡</label>
@@ -202,11 +202,11 @@ CHECKOUT_BODY = """
                 <details class="ck-detail">
                   <summary>내용 보기</summary>
                   <table>
-                    <tr><th>목적</th><td>신상품·이벤트 등 광고성 정보 전송</td></tr>
-                    <tr><th>항목</th><td>이름, 이메일, 휴대전화번호, 구매·이용 이력</td></tr>
+                    <tr><th>목적</th><td>신상품/이벤트 등 광고성 정보 전송</td></tr>
+                    <tr><th>항목</th><td>이름, 이메일, 휴대전화번호, 구매/이용 이력</td></tr>
                     <tr><th>보유기간</th><td>동의 철회 또는 회원 탈퇴 시까지 (비회원은 동의 철회 시까지)</td></tr>
                   </table>
-                  <p class="note">동의하지 않아도 주문·결제와 첫 주문 할인 등 모든 혜택은 그대로입니다. 광고성 정보는 동의한 방법으로만 보내며, 언제든 수신을 거부할 수 있습니다.</p>
+                  <p class="note">동의하지 않아도 주문/결제와 첫 주문 할인 등 모든 혜택은 그대로입니다. 광고성 정보는 동의한 방법으로만 보내며, 언제든 수신을 거부할 수 있습니다.</p>
                 </details>
               </div>
             </div>
@@ -257,7 +257,7 @@ COMPLETE_BODY = """
         <div class="card" data-guest-keep hidden>
           <p class="note"><b>비회원 주문</b>은 주문번호와 휴대전화번호로 조회할 수 있습니다. 결제한 주문의 취소는 이 창(탭)을 닫기 전에 주문 조회에서 하거나, 그 뒤에는 카카오톡 채널로 요청해 주세요. 주문번호를 꼭 적어 두세요.</p>
         </div>
-        <p class="acct-links"><a href="/order/lookup/" data-lookup-link>주문 조회</a> <span aria-hidden="true">·</span> <a href="/shop/">쇼핑 계속하기</a> <span data-retry hidden><span aria-hidden="true">·</span> <a href="/checkout/">주문서로 돌아가기</a></span></p>
+        <p class="acct-links"><a href="/order/lookup/" data-lookup-link>주문 조회</a> <span aria-hidden="true">/</span> <a href="/shop/">쇼핑 계속하기</a> <span data-retry hidden><span aria-hidden="true">/</span> <a href="/checkout/">주문서로 돌아가기</a></span></p>
       </div>"""
 
 LOOKUP_BODY = """
@@ -287,7 +287,7 @@ LOOKUP_BODY = """
           <label class="fld"><span>취소 사유 <small>선택</small></span><input type="text" name="cancel_reason" maxlength="100"></label>
           <button type="button" class="btn btn-block btn-danger" data-cancel>주문 취소하기</button>
         </div>
-        <p class="note" data-cancel-help hidden>배송 준비가 시작된 주문은 카카오톡 채널로 취소·반품을 요청해 주세요.</p>
+        <p class="note" data-cancel-help hidden>배송 준비가 시작된 주문은 카카오톡 채널로 취소/반품을 요청해 주세요.</p>
       </div>
       <p class="acct-links"><a href="/shop/">쇼핑 계속하기</a></p>"""
 

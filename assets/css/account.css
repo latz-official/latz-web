@@ -30,7 +30,7 @@
 .auth-ft p { margin: 0; }
 .auth-ft-biz { margin-top: 4px !important; font-size: 11.5px; color: #A0A0A0; word-break: keep-all; }
 .auth-ft a { color: inherit; text-underline-offset: 3px; }
-.auth-ft a + a::before { content: "·"; margin: 0 8px; text-decoration: none; display: inline-block; }
+.auth-ft a + a::before { content: "/"; margin: 0 8px; text-decoration: none; display: inline-block; }
 
 .acct-card {
   width: 100%; max-width: 400px; background: var(--a-card);

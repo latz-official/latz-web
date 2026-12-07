@@ -420,3 +420,43 @@ main .kicker, main .tagline, body .kicker { letter-spacing: .01em; text-transfor
 .pd-main { border-radius: 0; background: #F4F4F2; }
 .pd-thumbs button { border-radius: 0; }
 .pp-sale .pd-price em { color: #B0124A; }
+
+/* 261207 샵 사진(뷰티톤): 정사각 사진, 오른쪽 위 구성 표시, 상품 상세는 옆으로 넘기는 사진 칸 */
+.sp-img { aspect-ratio: 1 / 1; border-radius: 0; background: #F3F1EA; }
+.sp-img .sp-badge, .pd-tagline { left: auto; right: 14px; top: 14px; background: rgba(255,255,255,.92); color: #111111; font-weight: 600; font-size: 12.5px; letter-spacing: 0; padding: 6px 11px; border-radius: 999px; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+.pd-gallery { min-width: 0; }
+.pd-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; background: #F3F1EA; }
+.pd-track::-webkit-scrollbar { display: none; }
+.pd-slide { position: relative; flex: 0 0 100%; scroll-snap-align: start; aspect-ratio: 1 / 1; }
+.pd-slide img { width: 100%; height: 100%; object-fit: cover; display: block; aspect-ratio: auto; }
+.pd-track .pd-main { border-radius: 0; background: none; overflow: visible; }
+.pd-tagline { position: absolute; z-index: 1; }
+.pd-dots { display: flex; justify-content: center; gap: 10px; margin-top: 18px; }
+.pd-dots i { width: 44px; height: 3px; background: #D8D8D8; }
+.pd-dots i.on { background: #333333; }
+
+/* 261207 대표: 로그인/회원가입/주문조회 화면 로고도 다른 페이지 헤더와 같은 크기 (높이 30px) */
+.auth-hd { padding-top: 19px; padding-bottom: 19px; }
+.auth-hd .logo img { width: auto; height: 30px; }
+@media (max-width: 760px) { .auth-hd .logo img { height: 26px; } }
+
+/* 261207 대표: 상품 상세 리뷰는 사진 바로 아래 (샵 목록에서는 뺌) */
+.pd-rv { margin-top: 28px; border-top: 1px solid #E4E4E4; padding-top: 22px; scroll-margin-top: 90px; }
+.pd-rv-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pd-stars { position: relative; display: inline-block; font-size: 17px; letter-spacing: 2px; color: #D8D8D8; line-height: 1; }
+.pd-stars i { position: absolute; left: 0; top: 0; overflow: hidden; white-space: nowrap; color: #111111; font-style: normal; }
+.pd-rv-score { font-family: var(--en, inherit); font-size: 20px; font-weight: 600; color: #111111; }
+.pd-rv-src { font-size: 13.5px; color: #777777; }
+.pd-rv-list { margin-top: 16px; display: grid; gap: 0; }
+.pd-rv-list .rv { margin: 0; padding: 16px 0; border-bottom: 1px solid #EFEFEF; }
+.pd-rv-list .rv blockquote { margin: 0; padding: 0; border: 0; font-size: 14.5px; line-height: 1.65; color: #333333; }
+.pd-rv-list .rv blockquote::before { content: none; }
+.pd-rv-list .rv figcaption { margin-top: 6px; font-size: 12.5px; color: #8A8A8A; }
+/* 폰: 사진 → 구매 칸 → 리뷰 순서 (구매 정보가 리뷰에 밀려 내려가지 않게) */
+@media (max-width: 900px) {
+  .pd-gallery { display: contents; }
+  .pd-track { order: 1; min-width: 0; }
+  .pd-dots { order: 2; margin-top: -14px; }
+  .pd-info { order: 3; }
+  .pd-rv { order: 4; margin-top: 8px; }
+}
