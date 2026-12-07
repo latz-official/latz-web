@@ -89,7 +89,7 @@ insert into t select 'o1', public.place_order('e1111111-1111-1111-1111-111111111
   pg_temp.inp('k-m1-0000000001', '[{"sku":"latz-24","qty":1},{"sku":"latz-6","qty":1}]',
               '{"consents":{"marketing_use":false,"ad_email":true},"saveAddress":true}'));
 select is((select v->>'ok' from t where k = 'o1'), 'true', '회원 주문 생성');
-select is((select v#>>'{amounts,total}' from t where k = 'o1'), '129000', '금액: 96,000 + 33,000, 30캔 무료배송');
+select is((select v#>>'{amounts,total}' from t where k = 'o1'), '132000', '금액: 99,000 + 33,000, 30캔 무료배송');
 select is((select v->>'orderName' from t where k = 'o1'), '라츠 24캔 외 1건', '주문 이름: 금액 큰 상품 + 외 N건');
 select is((select (on_hand, reserved)::text from public.inventory_items where code = 'latz-can'), '(100,30)', '주문 생성: 30캔 예약, 창고 수량 그대로');
 select is((select stock_state from public.orders where id = (select (v->>'orderId')::uuid from t where k = 'o1')), 'reserved', '주문 재고 상태 reserved');
@@ -140,10 +140,10 @@ select is((select reserved from public.inventory_items where code = 'latz-can'),
 -- ---------------------------------------------------------------- 결제 확정
 select is(public.confirm_paid_order('pay-k-m1-0000000001', 1000, 'card', 'tosspayments', 'tx', null, now()), 'amount_mismatch', '금액 다르면 확정 안 함');
 select is((select status::text from public.orders where id = (select (v->>'orderId')::uuid from t where k = 'o1')), 'pending_payment', '금액 불일치: 주문 그대로');
-select is(public.confirm_paid_order('pay-k-m1-0000000001', 129000, 'card', 'tosspayments', 'tx', null, now()), 'confirmed', '결제 확정');
+select is(public.confirm_paid_order('pay-k-m1-0000000001', 132000, 'card', 'tosspayments', 'tx', null, now()), 'confirmed', '결제 확정');
 select is((select (on_hand, reserved)::text from public.inventory_items where code = 'latz-can'), '(70,12)', '확정: 30캔 차감, 예약에서 빠짐');
 select is((select stock_state from public.orders where id = (select (v->>'orderId')::uuid from t where k = 'o1')), 'committed', '주문 재고 상태 committed');
-select is(public.confirm_paid_order('pay-k-m1-0000000001', 129000, 'card', 'tosspayments', 'tx', null, now()), 'already_paid', '확정 두 번 → already_paid (웹훅·완료 화면 중복)');
+select is(public.confirm_paid_order('pay-k-m1-0000000001', 132000, 'card', 'tosspayments', 'tx', null, now()), 'already_paid', '확정 두 번 → already_paid (웹훅·완료 화면 중복)');
 select is((select on_hand from public.inventory_items where code = 'latz-can'), 70, '중복 확정해도 두 번 차감 안 함');
 select is((select count(*)::int from public.notifications where order_id = (select (v->>'orderId')::uuid from t where k = 'o1')), 2, '주문 확인 알림 대기열 2줄');
 
@@ -167,7 +167,7 @@ insert into t select 'o2', public.place_order('e1111111-1111-1111-1111-111111111
 select is((public.close_unpaid_order((select (v->>'orderId')::uuid from t where k = 'o2'), 'payment_failed', 'customer'))->>'ok', 'true', '회원 주문 결제 실패로 닫음');
 select is((public.admin_adjust_stock('latz-can', 'set', 20, '실사', 'e1111111-1111-1111-1111-111111111111'))->>'onHand', '20', '관리자: 실사 수량 20으로 맞춤');
 select is((public.admin_adjust_stock('latz-can', 'set', 5, '실사', 'e1111111-1111-1111-1111-111111111111'))->>'error', 'below_reserved', '예약(12)보다 적게는 못 줄임');
-select is(public.confirm_paid_order('pay-k-m1-0000000003', 96000, 'card', 'tosspayments', 'tx3', null, now()), 'out_of_stock', '늦은 결제 + 재고 없음 → out_of_stock');
+select is(public.confirm_paid_order('pay-k-m1-0000000003', 99000, 'card', 'tosspayments', 'tx3', null, now()), 'out_of_stock', '늦은 결제 + 재고 없음 → out_of_stock');
 select is((select status::text from public.orders where id = (select (v->>'orderId')::uuid from t where k = 'o2')), 'cancelled', 'out_of_stock: 주문 상태 그대로');
 select is((select (on_hand, reserved)::text from public.inventory_items where code = 'latz-can'), '(20,12)', 'out_of_stock: 재고 그대로 (음수 없음)');
 select is((public.admin_adjust_stock('latz-can', 'receive', 80, '입고', 'e1111111-1111-1111-1111-111111111111'))->>'onHand', '100', '관리자: 입고 +80');
@@ -231,7 +231,7 @@ select is((public.begin_cancellation((select (v->>'orderId')::uuid from t where 
 update public.orders set status = 'delivered' where id = (select (v->>'orderId')::uuid from t where k = 'o1');
 insert into t select 'x4', public.begin_cancellation((select (v->>'orderId')::uuid from t where k = 'o1'), null, '반품', 'admin',
   'admin:e1111111-1111-1111-1111-111111111111', '"all"');
-select is((select v->>'amount' from t where k = 'x4'), '96000', '남은 금액 96,000');
+select is((select v->>'amount' from t where k = 'x4'), '99000', '남은 금액 99,000');
 select is((public.finish_cancellation((select (v->>'cancellationId')::bigint from t where k = 'x4'), true, 'pc-4', now()))->>'orderStatus', 'refunded', '배송 후 전액 → refunded');
 select is((select on_hand from public.inventory_items where code = 'latz-can'), 130, '남은 24캔 되돌림');
 select is((public.begin_cancellation((select (v->>'orderId')::uuid from t where k = 'o1'), null, '또', 'admin', 'admin:e1111111-1111-1111-1111-111111111111'))->>'error',

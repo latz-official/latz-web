@@ -19,7 +19,7 @@ update public.profiles set signup_completed_at = now() where user_id = 'aaaaaaaa
 insert into public.orders (id, buyer_type, user_id, subtotal, shipping_fee, total, orderer_name, orderer_phone,
   recipient_name, recipient_phone, postcode, address1, adult_verified_at, adult_verification_id,
   purchase_terms_agreed_at, purchase_terms_version, expires_at, guest_access_token_hash) values
-  ('a0000000-0000-0000-0000-000000000001', 'member', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 96000, 0, 96000, 'A', '01011112222',
+  ('a0000000-0000-0000-0000-000000000001', 'member', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 99000, 0, 99000, 'A', '01011112222',
    'A', '01011112222', '04524', '서울 중구', now(), 'iv-a', now(), 'terms-test', now() + interval '30 minutes', null),
   ('b0000000-0000-0000-0000-000000000001', 'member', 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 33000, 3000, 36000, 'B', '01033334444',
    'B', '01033334444', '04524', '서울 중구', now(), 'iv-b', now(), 'terms-test', now() + interval '30 minutes', null),
@@ -27,9 +27,9 @@ insert into public.orders (id, buyer_type, user_id, subtotal, shipping_fee, tota
    '비회원', '01055556666', '04524', '서울 중구', now(), 'iv-g', now(), 'terms-test', now() + interval '30 minutes', 'hash-guest');
 
 insert into public.order_items (order_id, sku, name, cans, unit_price, list_price, qty, line_total) values
-  ('a0000000-0000-0000-0000-000000000001', 'latz-24', '라츠 24캔', 24, 96000, 132000, 1, 96000),
-  ('b0000000-0000-0000-0000-000000000001', 'latz-6',  '라츠 6캔',   6, 33000,  33000, 1, 33000),
-  ('90000000-0000-0000-0000-000000000001', 'latz-12', '라츠 12캔', 12, 59800,  66000, 1, 59800);
+  ('a0000000-0000-0000-0000-000000000001', 'latz-24', '라츠 24캔', 24, 99000, 156000, 1, 99000),
+  ('b0000000-0000-0000-0000-000000000001', 'latz-6',  '라츠 6캔',   6, 33000,  39000, 1, 33000),
+  ('90000000-0000-0000-0000-000000000001', 'latz-12', '라츠 12캔', 12, 59800,  78000, 1, 59800);
 insert into public.order_events (order_id, to_status, actor) values
   ('a0000000-0000-0000-0000-000000000001', 'pending_payment', 'customer'),
   ('b0000000-0000-0000-0000-000000000001', 'pending_payment', 'customer'),
@@ -61,7 +61,9 @@ insert into public.cs_notes (channel, summary, created_by) values ('kakao', 'x',
 
 select is((select count(*)::int from public.coupons where is_active), 0, '시연 쿠폰은 꺼져 있음');
 select is((select count(*)::int from public.products where is_active), 3, '48캔은 판매 안 함');
-select is((select count(*)::int from public.product_price_history), 4, '가격 이력 자동 기록');
+select is((select count(*)::int from public.products p where exists (select 1 from public.product_price_history h
+   where h.sku = p.sku and h.price = p.price and h.list_price = p.list_price)),
+  (select count(*)::int from public.products), '가격 이력 자동 기록 (모든 상품의 지금 가격이 이력에 있음)');
 
 -- ================================================================ 익명 (anon)
 set local role anon;
@@ -129,7 +131,7 @@ select throws_ok($$update public.products set price = 1$$, '42501', null, 'A: �
 select throws_ok($$insert into public.admin_roles (user_id, role) values (auth.uid(), 'owner')$$, '42501', null, 'A: 관리자 역할 못 넣음');
 select throws_ok($$update public.profiles set signup_completed_at = now()$$, '42501', null, 'A: 가입 완료 시각 못 바꿈');
 select throws_ok($$update public.profiles set age_self_declared_at = now()$$, '42501', null, 'A: 연령 확인 시각 못 바꿈');
-select throws_ok($$select public.confirm_paid_order('pay-a-00000001', 96000, 'card', 'toss', 'tx', null, now())$$, '42501', null, 'A: 결제 확정 RPC 실행 불가');
+select throws_ok($$select public.confirm_paid_order('pay-a-00000001', 99000, 'card', 'toss', 'tx', null, now())$$, '42501', null, 'A: 결제 확정 RPC 실행 불가');
 select throws_ok($$select public.hit_rate_limit('x', 60, 10)$$, '42501', null, 'A: 호출 제한 RPC 실행 불가');
 select throws_ok($$select public.run_retention()$$, '42501', null, 'A: 파기 함수 실행 불가');
 
@@ -177,8 +179,8 @@ select is((select count(*)::int from public.addresses where user_id = 'aaaaaaaa-
 -- ================================================================ 서버 (service_role)
 set local role service_role;
 select is(public.confirm_paid_order('pay-a-00000001', 1000, 'card', 'toss', 'tx', null, now()), 'amount_mismatch', '서버: 금액 다르면 확정 안 함');
-select is(public.confirm_paid_order('pay-a-00000001', 96000, 'card', 'toss', 'tx', null, now()), 'confirmed', '서버: 회원 주문 결제 확정');
-select is(public.confirm_paid_order('pay-a-00000001', 96000, 'card', 'toss', 'tx', null, now()), 'already_paid', '서버: 결제 확정 멱등');
+select is(public.confirm_paid_order('pay-a-00000001', 99000, 'card', 'toss', 'tx', null, now()), 'confirmed', '서버: 회원 주문 결제 확정');
+select is(public.confirm_paid_order('pay-a-00000001', 99000, 'card', 'toss', 'tx', null, now()), 'already_paid', '서버: 결제 확정 멱등');
 select is(public.confirm_paid_order('pay-g-00000001', 59800, 'card', 'toss', 'tx', null, now()), 'confirmed', '서버: 비회원 주문 결제 확정');
 select is((select count(*)::int from public.notifications where kind = 'order_confirmed'
    and order_id in ('a0000000-0000-0000-0000-000000000001', '90000000-0000-0000-0000-000000000001')), 4, '서버: 주문 확인 알림 대기열 2건씩');
