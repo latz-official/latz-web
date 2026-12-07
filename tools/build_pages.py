@@ -393,7 +393,6 @@ PAGES = [
 <li><a href="https://www.foodtoday.or.kr/news/article.html?no=208345" target="_blank" rel="noopener"><span class="press-meta">2026. 09. 28 · 푸드투데이</span><span class="press-title">[기획①] “술은 안 마시는데, 맥주는 마신다”…무알콜·논알콜 시장 1000억원 시대</span></a></li>
 <li><a href="https://www.foodtoday.or.kr/news/article.html?no=207746" target="_blank" rel="noopener"><span class="press-meta">2026. 09. 04 · 푸드투데이</span><span class="press-title">[푸드언박싱113] 논알콜앤칠 ‘라거앤칠’ VS 스트롱 레몬 제로</span></a></li>
 <li><a href="https://www.foodtoday.or.kr/news/article.html?no=207214" target="_blank" rel="noopener"><span class="press-meta">2026. 08. 14 · 푸드투데이</span><span class="press-title">[인터뷰] 맥주? “우리도 좋아해요...그치만요” 포스텍 출신 20대 청년이 논알콜에 빠진 이유는?</span></a></li>
-<li><a href="https://www.socialvalue.kr/news/view/1065579265105149" target="_blank" rel="noopener"><span class="press-meta">2026. 08. 14 · 소셜밸류</span><span class="press-title">“술은 싫지만 취하고 싶어”…논알콜앤칠, 국내 대체알코올 시장 첫발</span></a></li>
 <li><a href="https://www.newstap.co.kr/news/articleView.html?idxno=331600" target="_blank" rel="noopener"><span class="press-meta">2026. 08. 05 · 뉴스탭</span><span class="press-title">‘국내 첫 대체알코올 맥주’ 라거앤칠, 13일 와디즈서 2,500캔 한정 공개</span></a></li>
 <li><a href="https://www.koreareport.co.kr/news/articleView.html?idxno=51934" target="_blank" rel="noopener"><span class="press-meta">2026. 08. 05 · 코리아리포트</span><span class="press-title">생활기업, 신제품 마케팅…풀무원샘물 ‘선점’·논알콜앤칠 ‘선도’</span></a></li>
 </ul>
