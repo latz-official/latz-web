@@ -364,3 +364,16 @@ main .kicker, main .tagline, body .kicker { letter-spacing: .01em; text-transfor
 .ord-auth .fld small { font-weight: 400; color: #8A8F82; margin-left: 4px; }
 .ord-auth .btn-main { width: 100%; margin-top: 8px; }
 .ord-auth [data-result] .card { border-radius: 12px; }
+
+/* 261207 원료 2차(대표): 세로줄 없앰, 색 바탕 정사각 타일 꽉 차게, 타일 사이 가로 여백. 한 줄에 4개(+다음 칸 살짝), 넘치면 옆으로 넘김 */
+.hc-ing-row { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: calc((100% - 3 * 20px) / 4.25); gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 24px 0 0; padding: 0; }
+.hc-ing-row::-webkit-scrollbar { display: none; }
+.hc-ing-item, .hc-ing-item:first-child { padding: 0; border-left: 0; scroll-snap-align: start; }
+.hc-ing-item img { aspect-ratio: 1 / 1; object-fit: cover; border-radius: 6px; background: #F3F1EC; }
+.hc-ing-item h3 { margin: 18px 0 6px; font-size: 18px; }
+.hc-ing-item p { padding-right: 6px; }
+@media (max-width: 860px) {
+  .hc-ing-row { grid-auto-columns: 62%; gap: 12px; margin: 20px -20px 0; padding: 0 20px; scroll-padding: 0 20px; }
+  .hc-ing-item, .hc-ing-item:first-child { padding: 0; }
+  .hc-ing-item h3 { font-size: 16.5px; }
+}
