@@ -356,4 +356,4 @@ main .kicker, main .tagline, body .kicker { letter-spacing: .01em; text-transfor
 /* 논알코올 설명 두 줄(컴퓨터): 설명 폭 넓힘, 휴대폰은 자연 줄바꿈 */
 .hc-spec-list { max-width: 1040px; }
 .hc-spec-row dd p { max-width: none; }
-@media (max-width: 860px) { .pc-br { display: none; } }
+/* 줄바꿈은 휴대폰에서도 유지 */
