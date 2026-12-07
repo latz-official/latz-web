@@ -135,10 +135,10 @@ CONSENTS = """
         <p class="note">광고성 정보는 동의한 방법으로만 보내고, 2년마다 수신 동의 여부를 다시 확인합니다. 거부해도 주문·배송 안내는 받으실 수 있습니다.</p>
       </fieldset>"""
 
+# 261207 대표: 카카오 간편 로그인 버튼 뺌(네이버·구글만)
 SOCIAL = """
       <div class="social" data-social>
         <button type="button" class="sbtn sbtn-naver" data-provider="naver" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M15.3 12.6 8.5 3H3v18h5.7v-9.6L15.5 21H21V3h-5.7z"/></svg>네이버 1초 로그인·회원가입</button>
-        <button type="button" class="sbtn sbtn-kakao" data-provider="kakao" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#000" d="M12 3.2c-5.3 0-9.6 3.4-9.6 7.6 0 2.7 1.8 5.1 4.5 6.4l-.9 3.4c-.1.3.3.6.5.4l4-2.6c.5.1 1 .1 1.5.1 5.3 0 9.6-3.4 9.6-7.7S17.3 3.2 12 3.2z"/></svg>카카오 1초 로그인·회원가입</button>
         <button type="button" class="sbtn sbtn-google" data-provider="google" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.6-.2-2.3H12v4.3h5.9c-.3 1.4-1 2.5-2.2 3.3v2.8h3.6c2.1-1.9 3.3-4.8 3.3-8.1z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.8c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.9C3.9 20.5 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.8 14.1c-.2-.7-.4-1.4-.4-2.1s.1-1.4.4-2.1V7H2.1C1.4 8.5 1 10.2 1 12s.4 3.5 1.1 5l3.7-2.9z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2C17.5 2.1 15 1 12 1 7.7 1 3.9 3.5 2.1 7l3.7 2.9C6.7 7.3 9.1 5.4 12 5.4z"/></svg>구글 1초 로그인·회원가입</button>
       </div>
       <p class="or" data-or hidden><span>또는</span></p>"""
