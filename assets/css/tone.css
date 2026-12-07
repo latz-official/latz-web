@@ -483,3 +483,21 @@ main .kicker, main .tagline, body .kicker { letter-spacing: .01em; text-transfor
   .hc-ing-item h3 { font-size: 18px; }
   .hc-ing-item p { font-size: 14.5px; }
 }
+
+/* 261207 대표 2차: 원료 칸 좌우 여백 같게(지금의 약 70%), 한 화면에 4장, 사진/글씨 작게 */
+.hc-ing .hc-wrap { max-width: 1240px; }
+.hc-ing-title { font-size: clamp(32px, 3.2vw, 44px); }
+.hc-ing-title small { font-size: clamp(16px, 1.4vw, 19px); margin-top: 8px; }
+.hc-ing-head { margin-top: clamp(40px, 5vw, 64px); }
+.hc-ing-head .hc-ing-sub { font-size: 17px; }
+.hc-ing-nav { gap: 20px; }
+.hc-ing-nav button { font-size: 22px; }
+.hc-ing-row { grid-auto-columns: calc((100% - 3 * 20px) / 4); gap: 20px; margin-top: 24px; margin-right: 0; padding-right: 0; }
+.hc-ing-item h3 { margin: 16px 0 6px; font-size: 16px; }
+.hc-ing-item p { font-size: 13.5px; line-height: 1.7; }
+@media (max-width: 860px) {
+  .hc-ing-title { font-size: 30px; }
+  .hc-ing-row { grid-auto-columns: 62%; gap: 12px; margin: 18px -20px 0; padding: 0 20px; }
+  .hc-ing-item h3 { font-size: 15.5px; }
+  .hc-ing-item p { font-size: 13.5px; }
+}

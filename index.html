@@ -316,16 +316,16 @@ document.querySelectorAll('.hc-ing-head').forEach(function (h) {
   var by={}; LATZ_PACKS.forEach(function(p){by[p.n]=p;});
   var six=by[6];
   var cards=[{g:'daily',ty:'SINGLE',nm:'라츠 1캔',sb:'6캔부터 주문',pr:'<b>'+won(perCan(six))+'</b>',img:'gen/g-flatlay-800.webp',href:'/shop/latz/?n=6&from=home_shelf_1'}];
-  [6,12,24].forEach(function(n){var p=by[n]; if(!p)return; var off=pct(p);
-    cards.push({g:n>=24?'big':'daily',ty:n+' CANS',nm:'라츠 '+n+'캔',sb:'캔당 '+won(perCan(p))+' / '+(p.ship?'배송비 '+won(p.ship):'무료배송'),
+  // 261207 대표: 동그란 딱지(무료배송/BEST/출시 예정)와 + 버튼 뺌, 캔당 가격 뺌. 48캔은 세트(맥주잔 + 맥주 가방)로
+  [6,12,24,48].forEach(function(n){var p=by[n]; if(!p)return; var off=pct(p);
+    cards.push({g:n>=24?'big':'daily',ty:n+' CANS',nm:'라츠 '+n+'캔'+(p.gift?' 세트':''),sb:p.gift?p.gift:(p.ship?'배송비 '+won(p.ship):'무료배송'),
       pr:(off>0?'<s aria-label="'+basis(p)+' '+won(p.list)+'">'+won(p.list)+'</s><em>'+off+'%</em>':'')+'<b>'+won(p.price)+'</b>',
-      img:'gen/'+p.img+'-720.webp',bd:p.tag,bk:p.tag==='BEST',href:'/shop/latz/?n='+n+'&from=home_shelf'});});
-  cards.push({g:'big',ty:'48 CANS',nm:'라츠 48캔',sb:'대용량 / 준비 중',pr:'<b>출시 예정</b>',img:'gen/three-800.webp',bd:'출시 예정',soon:1});
+      img:'gen/'+p.img+'-720.webp',href:'/shop/latz/?n='+n+'&from=home_shelf'});});
   function draw(f){
     row.innerHTML=cards.filter(function(c){return f==='all'||c.g===f;}).map(function(c){
       var tag=c.soon?'div':'a', href=c.soon?'':' href="'+c.href+'"';
       return '<'+tag+' class="shelf-card'+(c.soon?' is-soon':'')+'"'+href+'><span class="sc-ph"><img src="/assets/img/'+c.img+'" alt="'+c.nm+'" loading="lazy">'+
-        (c.bd?'<span class="sc-bd'+(c.bk?' k':'')+(c.soon?' soon':'')+'">'+c.bd+'</span>':'')+(c.soon?'':'<span class="sc-plus" aria-hidden="true">+</span>')+'</span>'+
+        '</span>'+
         '<span class="sc-ty">'+c.ty+'</span><span class="sc-nm">'+c.nm+'</span><span class="sc-sb">'+c.sb+'</span><span class="sc-pr">'+c.pr+'</span></'+tag+'>';
     }).join(''); row.scrollLeft=0;
   }
