@@ -59,123 +59,106 @@
       <p class="hc-en" lang="en">Brewed on Research</p>
       <h1 id="hero-title" class="hc-h1">맥주 맛 맥주 느낌 그대로,<br>대체알코올 맥주 라츠</h1>
       <!-- 261207 히어로 설명·배지 3개 (대표 문구) -->
-      <p class="hc-lead">라츠는 건강한 즐거움을 주기 위해 탄생했습니다. <br>퇴근길 맥주 한 캔, 운동 끝 시원한 한 잔, 친구들과의 늦은 밤까지. <br>우리의 일상에 함께하는 건강한 맥주를 만듭니다.</p>
-      <!-- 배지: 제로슈거·저칼로리·논알콜 -->
-      <ul class="hc-badges" aria-label="제품 특징">
-        <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="7" width="18" height="18" rx="3"/><path d="M5 27 27 5"/></svg>제로슈거</li>
-        <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4c5 6 8 10 8 15a8 8 0 0 1-16 0c0-5 3-9 8-15z"/><path d="M13 21a3 3 0 0 0 3 3"/></svg>저칼로리</li>
-        <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 6h12l-1 6c2 2 2 5 1 8l-1 6H11l-1-6c-1-3-1-6 1-8z"/><path d="M6 26 26 6"/></svg>논알콜</li>
-      </ul>
+      <p class="hc-lead">라츠는 건강한 즐거움을 주기 위해 탄생했습니다. <br>퇴근길 맥주 한 캔, 운동 끝 시원한 한 잔, 친구들과의 늦은 밤까지. <br>우리의 즐거운 일상에 함께하는 맥주, <br>이제는 숙취 없이, 걱정 없이 편하게 즐기세요.</p>
       <div class="hc-cta">
         <a class="btn btn-buy" href="/shop/?from=hero">구매하기</a>
         <a class="hc-more" href="#story">만든 이야기</a>
       </div>
     </div>
     <div class="hc-hero-photo">
-      <img src="assets/img/gen/g-flatlay-800.webp" alt="라벤더 리넨 위에 놓인 라츠 캔과 홉, 맥주잔" width="800" height="800" fetchpriority="high">
+      <img src="assets/img/gen/hero-ing-800.webp" srcset="assets/img/gen/hero-ing-800.webp 800w, assets/img/gen/hero-ing-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 50vw" alt="라벤더 리넨 위에 놓인 라츠 캔과 홉, 레몬밤, 찻잎, 맥아, 맥주잔" width="800" height="800" fetchpriority="high">
+    </div>
+  </section>
+
+  <!-- 제품 특징 3줄 (세로 목록). 한 캔 355ml 기준 -->
+  <section class="hc-spec" aria-label="제품 특징">
+    <div class="hc-wrap">
+      <dl class="hc-spec-list">
+        <div class="hc-spec-row"><dt>제로슈거</dt><dd><b>Zero</b><span>한 캔 당류</span><p>요즘은 설탕을 줄이거나 아예 안 드시는 분이 많습니다. 그런 분들도 마음 편히 고를 수 있도록, 라츠는 라츠만의 양조 방식으로 제로슈거를 맞췄습니다.</p></dd></div>
+        <div class="hc-spec-row"><dt>저칼로리</dt><dd><b>32<small>kcal</small></b><span>한 캔 열량</span><p>맥주 칼로리의 대부분은 알코올에서 나옵니다. 라츠는 알코올을 덜어 내고 따로 설계한 양조 방식을 써서, 맥주 맛은 지키면서 한 캔 32kcal까지 낮췄습니다.</p></dd></div>
+        <div class="hc-spec-row"><dt>논알코올</dt><dd><b>0.35<small>%</small></b><span>알코올 도수</span><p>알코올을 완전히 0으로 만들면 맥주 특유의 향과 바디감도 함께 사라져, 맥주 맛 음료에 가까워집니다. 라츠가 지키고 싶은 건 맥주를 마시는 즐거움 그대로입니다. 그래서 0이 아닌 0.35%를 골랐습니다. 355ml 한 캔에 든 알코올은 약 1g입니다.</p></dd></div>
+      </dl>
     </div>
   </section>
 
 
-  <!-- 질문과 답 (아누아 브랜드 스토리 방식). 특허는 '출원'(2026-10). 효과·기작 표현 없음 -->
-  <section id="story" class="hc-qa" aria-labelledby="qa-title">
-    <div class="hc-wrap">
+  <!-- How we brew: 아누아 브랜드 스토리 구성 참고(왼쪽 사진 고정, 오른쪽 영문 질문 + 한글 질문 + 문단). 특허는 '출원' -->
+  <section id="story" class="hc-brew" aria-labelledby="qa-title">
+    <div class="hc-brew-head hc-wrap">
       <p class="hc-kick" lang="en">How we brew</p>
       <h2 id="qa-title" class="hc-h2">국내 유일 대체알코올 맥주, 이렇게 만듭니다</h2>
-      <div class="hc-qa-grid">
-        <div>
-          <h3 class="hc-q">왜 만들었나요?</h3>
-          <p class="hc-a">맥주는 좋아하지만 알코올은 줄이고 싶은 사람이 많았어요. 그런데 대부분의 논알콜 맥주는 맛이 밍밍해서, 마셔도 맥주를 마시는 느낌이 들지 않았죠. 라츠는 맛을 포기하지 않는 한 캔에서 시작했어요.</p>
-        </div>
-        <div>
-          <h3 class="hc-q">어떻게 만들었나요?</h3>
-          <p class="hc-a">포항공대 연구진과 함께 원료 배합부터 다시 연구했어요. 세 가지 원료를 맥주 맛에 어울리게 맞추는 데 오래 공을 들였고, 그 배합으로 특허를 출원했어요. 양조는 세븐브로이가 맡아요.</p>
-        </div>
+    </div>
+    <div class="hc-brew-grid">
+      <div class="hc-brew-photo"><img src="assets/img/gen/brew-hand-1200.webp" srcset="assets/img/gen/brew-hand-720.webp 720w, assets/img/gen/brew-hand-1200.webp 1200w" sizes="(max-width: 860px) 100vw, 50vw" alt="연노랑 바탕에서 차가운 라츠 캔을 손에 든 모습, 아래에 보리 이삭" width="1200" height="1500" loading="lazy"></div>
+      <div class="hc-brew-qa">
+        <article>
+          <p class="hc-bq" lang="en">How did LATZ get started?</p>
+          <h3>라츠는 어떻게 시작했나요?</h3>
+          <p>라츠는 ‘맥주 맛은 그대로 두고, 알코올 부담만 덜 수는 없을까?’라는 질문에서 시작했습니다.</p>
+          <p>맥주를 좋아하지만 알코올은 줄이고 싶은 사람이 많았어요. 그런데 마셔 본 논알콜 맥주는 맛이 밍밍해서, 결국 다시 맥주를 찾게 됐죠.</p>
+        </article>
+        <article>
+          <p class="hc-bq" lang="en">What is our mission?</p>
+          <h3>라츠가 추구하는 것은?</h3>
+          <p>어떤 자리에서도 편하게 꺼낼 수 있는 한 캔을 만드는 것입니다.</p>
+          <p>평일 저녁에도, 운동을 마친 뒤에도, 친구들과의 자리에서도 맥주 맛을 포기하지 않아도 되도록요.</p>
+        </article>
+        <article>
+          <p class="hc-bq" lang="en">How do we brew?</p>
+          <h3>어떻게 만드나요?</h3>
+          <p>포항공대 연구진과 함께 원료 배합부터 다시 연구했습니다. 세 가지 원료를 맥주 맛에 어울리게 맞추는 데 오래 공을 들였고, 그 배합으로 특허를 출원했습니다.</p>
+          <p>양조는 세븐브로이가 맡아, 맥주와 같은 방식으로 빚습니다.</p>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- 원료 카드. 원료가 무엇인지만, 효능 표현 없음 + 아누아식 문구. 원재료명 표기 그대로 -->
+  <!-- 원료: 아누아 몰 '주요 성분' 구성(흰 바탕, 누끼 원료 사진, 세로 구분선, 오른쪽 아래 안내). 원료가 무엇인지만, 효능 표현 없음. 원재료명 표기 그대로 -->
   <section class="hc-ing" aria-labelledby="ing-title">
     <div class="hc-wrap">
-      <p class="hc-kick" lang="en">Ingredients</p>
-      <h2 id="ing-title" class="hc-h2">주요 성분</h2>
+      <h2 id="ing-title" class="hc-ing-title"><span lang="en">Ingredients</span><small>주요 성분</small></h2>
+      <p class="hc-ing-sub"><b lang="en">Brewed with</b> 라츠에 넣은 원료</p>
       <div class="hc-ing-row">
-        <article class="hc-card">
-          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38C10 20 22 10 40 9c0 18-11 29-29 29z"/><path d="M10 38 30 18"/></svg>
+        <article class="hc-ing-item">
+          <img src="assets/img/gen/ing-tea-600.webp" alt="녹차 잎" width="600" height="600" loading="lazy">
           <h3>테아닌</h3>
           <p>녹차 잎에 들어 있는 아미노산의 한 종류예요.</p>
         </article>
-        <article class="hc-card">
-          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 7c7 10 12 17 12 24a12 12 0 0 1-24 0c0-7 5-14 12-24z"/><path d="M18 31a6 6 0 0 0 6 6"/></svg>
+        <article class="hc-ing-item">
+          <img src="assets/img/gen/ing-milk-600.webp" alt="우유와 흰 분말" width="600" height="600" loading="lazy">
           <h3>유단백가수분해물</h3>
           <p>우유 단백질을 잘게 나눈 원료로, 프랑스산을 써요.</p>
         </article>
-        <article class="hc-card">
-          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 41V19"/><path d="M24 25c-9 0-14-6-14-14 9 0 14 5 14 14z"/><path d="M24 22c0-9 5-14 14-14 0 9-5 14-14 14z"/></svg>
+        <article class="hc-ing-item">
+          <img src="assets/img/gen/ing-balm-600.webp" alt="레몬밤 잎" width="600" height="600" loading="lazy">
           <h3>레몬밤추출분말</h3>
           <p>허브 레몬밤의 잎에서 얻은 분말이에요.</p>
         </article>
       </div>
-      <p class="hc-disc">원료에 대한 설명이며 제품의 효능과 무관합니다.</p>
+      <p class="hc-disc">* 위 내용은 원료에 대한 설명이며, 제품의 효능과 무관합니다.</p>
     </div>
   </section>
 
-  <!-- 지금 만나보기: 사진 + 버튼 (261207 대표) -->
-  <section class="hc-meet" aria-labelledby="meet-title">
-    <div class="hc-meet-photo"><img src="assets/img/gen/pour-1200.webp" srcset="assets/img/gen/pour-720.webp 720w, assets/img/gen/pour-1200.webp 1200w" sizes="(max-width: 860px) 100vw, 50vw" alt="라츠 캔에서 잔으로 따르는 장면" width="1200" height="1200" loading="lazy"></div>
-    <div class="hc-meet-text">
-      <p class="hc-kick" lang="en">Shop</p>
-      <h2 id="meet-title" class="hc-h2">지금 만나보기</h2>
-      <p class="hc-lead">6캔부터 주문할 수 있고, 12캔부터는 배송비 없이 보내드려요.</p>
-      <a class="btn btn-buy" href="/shop/?from=meet">지금 만나보기</a>
-    </div>
-  </section>
-
-  <!-- 숫자: 와디즈 숫자가 주인공. 영양 정보는 작은 줄로(261120 카피 기준: 수치를 대표 판매 포인트로 쓰지 않음). 서포터 = 1,030 + 740 -->
-  <section class="hc-nums" aria-label="와디즈 기록">
-    <div class="hc-wrap">
-      <p class="hc-kick" lang="en">Since Wadiz</p>
-      <div class="hc-num-row">
-        <div class="hc-num"><b>1,770<small>명</small></b><span>와디즈 서포터</span></div>
-        <div class="hc-num"><b>6,000만<small>원+</small></b><span>와디즈 판매 금액</span></div>
-      </div>
-      <p class="hc-facts">355ml 한 캔 32kcal · 당류 1g · 알코올 1% 미만 · 세븐브로이 양조</p>
-    </div>
-  </section>
-
-  <!-- 5-2. 후기. 와디즈 409212(1차)·424470(2차) 체험리뷰에서 맛 관련 문장만 발췌(261205). 닉네임 일부 가림.
-       취기·숙취·건강 관련 문장은 효능 표현이라 제외. 서포터 수 = 1,030 + 740, 만족도 4.7 = 1차 만족도 리뷰 -->
-  <section class="reviews" aria-labelledby="rv-title">
-    <div class="feat-wrap">
-      <div class="rv-head">
-        <h2 id="rv-title" class="kicker" lang="en">Reviews</h2>
-        <p class="rv-big">마셔 본 분들의 이야기</p>
-      </div>
-      <div class="rv-grid">
-        <figure class="rv"><blockquote>생각보다 훨씬 맥주에 가까운 맛이라, 맥주가 생각날 때 충분히 대체할 수 있겠다는 생각이 들었어요.</blockquote><figcaption>새콤** · 와디즈 체험리뷰</figcaption></figure>
-        <figure class="rv"><blockquote>펍에서 먹었던 수제 맥주, 에일맥주의 그 맛이 느껴졌네요. 논알콜 맞나 의심 한번 했네요.</blockquote><figcaption>와디즈 체험리뷰</figcaption></figure>
-        <figure class="rv"><blockquote>부드러운 거품도 풍성하게 생기고 탄산감이 톡톡 터져서, 퀄리티 좋은 맥주를 마시는 기분을 제대로 낼 수 있었어요.</blockquote><figcaption>E* · 와디즈 체험리뷰</figcaption></figure>
-        <figure class="rv"><blockquote>넘 상큼하고 청량해요. 무엇보다 달지 않아 좋구요.</blockquote><figcaption>와디즈 체험리뷰</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. 구매: 상품 상세 구매 박스. 가격·배송비 261204 대표님 결정 (6캔만 배송비 3,000원, 수량과 관계없이 주문당 한 번) -->
-  <!-- 261206 대표: 홈 샵 = 시안 A(애슬레틱형 진열대). 옆으로 넘기는 카드(1캔·6·12·24·48캔), 첫 카드는 홉 플랫레이 컨셉샷.
+  <!-- 지금 만나보기 + 샵 진열대 (261207 대표: 진열대는 유지, 따르는 사진 분위기로 합침).
        가격은 assets/js/shop.js(샵과 같은 데이터). 1캔은 따로 안 팔아서 6캔 기준 캔당 가격, 48캔은 판매 전이라 '출시 예정'만. 카드를 누르면 그 구성의 상품 페이지로 -->
-  <section id="buy" class="home-shelf" aria-labelledby="buy-title">
-    <div class="shelf-head">
-      <h2 id="buy-title" class="kicker">Shop</h2>
-      <p class="shelf-title">오늘 밤은 라츠로</p>
-      <div class="shelf-tabs" role="group" aria-label="묶음 보기">
-        <button type="button" aria-pressed="true" data-f="all">전체</button>
-        <button type="button" aria-pressed="false" data-f="daily">데일리</button>
-        <button type="button" aria-pressed="false" data-f="big">쟁여두기</button>
+  <section id="buy" class="hc-shop home-shelf" aria-labelledby="buy-title">
+    <div class="hc-shop-photo"><img src="assets/img/gen/pour-open-1200.webp" srcset="assets/img/gen/pour-open-720.webp 720w, assets/img/gen/pour-open-1200.webp 1200w" sizes="(max-width: 860px) 100vw, 45vw" alt="뚜껑이 통째로 열린 라츠 캔에서 잔으로 따르는 장면" width="1200" height="1200" loading="lazy"></div>
+    <div class="hc-shop-body">
+      <div class="shelf-head">
+        <p class="hc-kick" lang="en">Shop</p>
+        <h2 id="buy-title" class="hc-h2">지금 만나보기</h2>
+        <p class="hc-lead">6캔부터 주문할 수 있고, 12캔부터는 배송비 없이 보내드려요.</p>
+        <div class="shelf-tabs" role="group" aria-label="묶음 보기">
+          <button type="button" aria-pressed="true" data-f="all">전체</button>
+          <button type="button" aria-pressed="false" data-f="daily">데일리</button>
+          <button type="button" aria-pressed="false" data-f="big">쟁여두기</button>
+        </div>
       </div>
+      <div class="shelf-row" id="shelf-row"><a class="shelf-card" href="/shop/?from=home_shelf"><span class="sc-nm">라츠 355ml 전체 보기</span></a></div>
+      <a class="hc-more hc-shop-all" href="/shop/?from=meet">전체 상품 보기</a>
     </div>
-    <div class="shelf-row" id="shelf-row"><a class="shelf-card" href="/shop/?from=home_shelf"><span class="sc-nm">라츠 355ml 전체 보기</span></a></div>
   </section>
+
 
   <!-- 8. FAQ -->
 <!-- FAQ: 내용은 Athletic FAQ 참고해 라츠 사실에 맞게 옮김 (초안 · 대표님 확인 전). 운전 답변은 기존 문구 그대로 -->

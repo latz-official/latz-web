@@ -137,29 +137,46 @@ CONSENTS = """
 
 SOCIAL = """
       <div class="social" data-social>
-        <button type="button" class="sbtn sbtn-kakao" data-provider="kakao" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#000" d="M12 3.2c-5.3 0-9.6 3.4-9.6 7.6 0 2.7 1.8 5.1 4.5 6.4l-.9 3.4c-.1.3.3.6.5.4l4-2.6c.5.1 1 .1 1.5.1 5.3 0 9.6-3.4 9.6-7.7S17.3 3.2 12 3.2z"/></svg>카카오로 계속하기</button>
-        <button type="button" class="sbtn sbtn-naver" data-provider="naver" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M15.3 12.6 8.5 3H3v18h5.7v-9.6L15.5 21H21V3h-5.7z"/></svg>네이버로 계속하기</button>
-        <button type="button" class="sbtn sbtn-google" data-provider="google" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.6-.2-2.3H12v4.3h5.9c-.3 1.4-1 2.5-2.2 3.3v2.8h3.6c2.1-1.9 3.3-4.8 3.3-8.1z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.8c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.9C3.9 20.5 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.8 14.1c-.2-.7-.4-1.4-.4-2.1s.1-1.4.4-2.1V7H2.1C1.4 8.5 1 10.2 1 12s.4 3.5 1.1 5l3.7-2.9z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2C17.5 2.1 15 1 12 1 7.7 1 3.9 3.5 2.1 7l3.7 2.9C6.7 7.3 9.1 5.4 12 5.4z"/></svg>Google로 계속하기</button>
+        <button type="button" class="sbtn sbtn-naver" data-provider="naver" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M15.3 12.6 8.5 3H3v18h5.7v-9.6L15.5 21H21V3h-5.7z"/></svg>네이버 1초 로그인·회원가입</button>
+        <button type="button" class="sbtn sbtn-kakao" data-provider="kakao" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#000" d="M12 3.2c-5.3 0-9.6 3.4-9.6 7.6 0 2.7 1.8 5.1 4.5 6.4l-.9 3.4c-.1.3.3.6.5.4l4-2.6c.5.1 1 .1 1.5.1 5.3 0 9.6-3.4 9.6-7.7S17.3 3.2 12 3.2z"/></svg>카카오 1초 로그인·회원가입</button>
+        <button type="button" class="sbtn sbtn-google" data-provider="google" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.6-.2-2.3H12v4.3h5.9c-.3 1.4-1 2.5-2.2 3.3v2.8h3.6c2.1-1.9 3.3-4.8 3.3-8.1z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.8c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.9C3.9 20.5 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.8 14.1c-.2-.7-.4-1.4-.4-2.1s.1-1.4.4-2.1V7H2.1C1.4 8.5 1 10.2 1 12s.4 3.5 1.1 5l3.7-2.9z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2C17.5 2.1 15 1 12 1 7.7 1 3.9 3.5 2.1 7l3.7 2.9C6.7 7.3 9.1 5.4 12 5.4z"/></svg>구글 1초 로그인·회원가입</button>
       </div>
       <p class="or" data-or hidden><span>또는</span></p>"""
+
+# 261207 대표: 아누아 로그인 구성(간편가입 -> 혜택 -> 또는 -> 이메일). SOCIAL 을 버튼 묶음과 '또는' 줄로 나눠 씀
+SOCIAL_TOP, _or_rest = SOCIAL.split('      <p class="or" data-or hidden>')
+OR = '\n      <p class="or" data-or hidden>' + _or_rest + '\n'
+BENEFIT = """
+      <div class="acct-benefit"><p class="ab-kick">처음 주문하는 분 누구나</p><p class="ab-big">첫 주문 10% 할인</p><p class="ab-note">본인인증 후 1인 1회 적용돼요</p></div>
+"""
 
 PAGES = [
     {
         "path": "login", "page": "login", "title": "로그인", "h1": "로그인", "layout": "auth",
-        "lead": '<p class="acct-lead">라츠 계정으로 로그인하거나 간편하게 가입하세요.</p>',
-        "body": SOCIAL + """
+        "lead": '<p class="acct-lead">아이디와 비밀번호 입력하기 번거로우시죠?<br>1초 회원가입으로 입력 없이 간편하게 로그인하세요.</p>',
+        "body": SOCIAL_TOP + BENEFIT + OR + """
+      <div class="acct-seg"><span aria-current="true">기존 회원이세요?</span><a href="/order/lookup/">비회원 주문조회</a></div>
       <form class="form" data-form="login" novalidate>
         <label class="fld"><span>이메일</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
         <label class="fld"><span>비밀번호</span><span class="pw"><input type="password" name="password" autocomplete="current-password" required minlength="8" maxlength="72"><button type="button" class="pw-toggle" data-pw-toggle aria-label="비밀번호 보기" aria-pressed="false"><svg class="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7c1.7 0 3.2-.5 4.5-1.2"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></span></label>
-        <button class="btn-main" type="submit">로그인</button>
+        <button class="btn-main btn-soft" type="submit">기존 회원 로그인</button>
       </form>
-      <p class="acct-links"><a href="/account/reset-password/">비밀번호 찾기</a><span class="sep" aria-hidden="true">|</span><a href="/signup/" data-keep-next>이메일로 가입</a></p>
-      <p class="acct-trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span>간편 로그인을 쓰면 라츠는 비밀번호를 받지 않습니다. 이메일 비밀번호는 암호화해 저장합니다.</span></p>""",
+      <p class="acct-links acct-links-split"><a href="/account/reset-password/">비밀번호 찾기</a><a href="/signup/" data-keep-next>회원가입</a></p>
+      <p class="acct-foot">첫 구매가 빨라지는 <b>1초 회원가입</b><br>저장한 배송지로 다음 주문은 더 간단하게</p>""",
     },
     {
-        "path": "signup", "page": "signup", "title": "회원가입", "h1": "회원가입", "layout": "auth", "wide": True,
-        "lead": '<p class="acct-lead">카카오·네이버·구글 계정으로 바로 가입하거나, 이메일로 가입하세요.</p>',
-        "body": SOCIAL + """
+        # 261207 대표: 가입 첫 화면은 간편가입 버튼만, 이메일 가입은 다음 화면으로 (아누아 회원가입 구성)
+        "path": "signup", "page": "signup", "title": "회원가입", "h1": "회원가입", "layout": "auth",
+        "lead": '<p class="acct-lead">아이디와 비밀번호 입력하기 번거로우시죠?<br>1초 회원가입으로 입력 없이 간편하게 가입하세요.</p>',
+        "body": SOCIAL_TOP + BENEFIT + OR + """
+      <a class="btn-sub" href="/signup/email/" data-keep-next>이메일·비밀번호로 가입하기</a>
+      <p class="acct-links">이미 회원이신가요? <a href="/login/" data-keep-next>로그인</a></p>
+      <p class="acct-foot">첫 구매가 빨라지는 <b>1초 회원가입</b><br>저장한 배송지로 다음 주문은 더 간단하게</p>""",
+    },
+    {
+        "path": "signup/email", "page": "signup", "title": "이메일로 가입", "h1": "이메일로 가입", "layout": "auth", "wide": True,
+        "lead": '<p class="acct-lead">이메일과 비밀번호를 정하고, 아래 항목에 동의해 주세요.</p>',
+        "body": """
       <form class="form" data-form="signup" novalidate>
         <label class="fld"><span>이메일</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
         <label class="fld"><span>비밀번호 <small>8자 이상, 영문·숫자 포함</small></span><span class="pw"><input type="password" name="password" autocomplete="new-password" required minlength="8" maxlength="72"><button type="button" class="pw-toggle" data-pw-toggle aria-label="비밀번호 보기" aria-pressed="false"><svg class="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7c1.7 0 3.2-.5 4.5-1.2"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></span></label>
@@ -171,8 +188,7 @@ PAGES = [
         <p><b data-email></b>(으)로 확인 메일을 보냈습니다.<br>메일의 링크를 누르면 가입이 끝납니다.</p>
         <p class="note">메일이 오지 않으면 스팸함을 확인해 주세요.</p>
       </div>
-      <p class="acct-links">이미 회원이신가요? <a href="/login/" data-keep-next>로그인</a></p>
-      <p class="acct-trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span>입력한 정보는 암호화된 연결로 전송되며, 비밀번호는 암호화해 저장합니다.</span></p>""",
+      <p class="acct-links"><a href="/signup/" data-keep-next>다른 방법으로 가입</a><span class="sep" aria-hidden="true">|</span><a href="/login/" data-keep-next>로그인</a></p>""",
     },
     {
         "path": "auth/callback", "page": "callback", "title": "로그인 중", "h1": "로그인 중입니다", "layout": "auth",

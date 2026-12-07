@@ -167,7 +167,7 @@
 
   if (!C.ACCOUNTS_ENABLED && page !== 'callback' && page !== 'confirm') {
     msg('회원 서비스는 준비 중입니다. 지금은 회원가입 없이 구매하실 수 있습니다.');
-    $$('form, [data-social]').forEach(function (f) { f.hidden = true; });
+    $$('form, [data-social], .btn-sub').forEach(function (f) { f.hidden = true; });
     return;
   }
 
@@ -195,6 +195,7 @@
   H.signup = function () {
     wireSocial();
     var f = $('[data-form=signup]');
+    if (!f) return;   // 261207 가입 첫 화면(/signup/)은 간편가입 버튼만, 이메일 가입 양식은 /signup/email/
     wireConsents(f);
     f.addEventListener('submit', function (e) {
       e.preventDefault(); msg('');
