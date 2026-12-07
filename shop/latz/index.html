@@ -292,18 +292,15 @@
         <p class="sp-en">LATZ ALTERNATIVE BEER</p>
         <h1 class="pd-name">라츠 355ml <span id="pd-n">24캔</span></h1>
         <p class="pd-desc">세븐브로이가 양조하고 포항공대 연구진과 함께 개발한 대체알코올 맥주입니다. 맥주의 맛과 바디감은 살리고, 알코올은 1% 미만으로 낮췄습니다.</p>
-        <p class="pd-price"><s id="pd-list"></s> <em id="pd-off"></em> <b id="pd-price"></b></p>
-        <p class="pd-basis" id="pd-basis" style="font-size:12px;opacity:.7;margin-top:2px"></p>
-        <p class="pd-unit" id="pd-unit"></p>
-
-        <dl class="pd-spec">
-          <dt>용량</dt><dd>355ml 캔</dd>
-          <dt>알코올</dt><dd>1% 미만</dd>
-          <dt>열량·당류</dt><dd>32kcal · 당류 1g</dd>
-          <dt>양조</dt><dd>세븐브로이</dd>
-        </dl>
-
-        <p class="pd-label">구성</p>
+        <!-- 261207 대표: 아누아 상품 상세 구성(정상가/판매가 줄, 배송비, 혜택 띠, 옵션, 배송 안내 상자, 총 상품금액) -->
+        <div class="pp">
+          <div class="pp-row pp-list"><span>정상가</span><s id="pd-list"></s></div>
+          <div class="pp-row pp-sale"><span>판매가</span><p class="pd-price"><b id="pd-price"></b> <em id="pd-off"></em></p></div>
+          <div class="pp-row pp-unit"><span></span><p><span class="pd-unit" id="pd-unit"></span><span class="pd-basis" id="pd-basis"></span></p></div>
+          <div class="pp-row pp-ship"><span>배송비</span><p>6캔 3,000원 · 12캔부터 무료배송</p></div>
+        </div>
+        <a class="pd-benefit" href="/signup/">1초 회원가입하고 <b>첫 주문 10% 할인</b> 받기</a>
+        <p class="pd-label">옵션 <small>구성을 골라 주세요</small></p>
         <div class="pd-opts" id="pd-opts" role="radiogroup" aria-label="구성 선택"></div>
         <p class="pd-gift" id="pd-gift" hidden></p>
 
@@ -314,6 +311,10 @@
             <button type="button" data-d="1" aria-label="수량 더하기">+</button>
           </div>
           <p class="pd-ship" id="pd-ship"></p>
+        </div>
+        <div class="pd-shipbox">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg></span>
+          <p><b>결제 확인 후 1~3영업일 안에 출고</b><span>우체국택배로 보내드려요 · 주말·공휴일 제외</span></p>
         </div>
         <p class="pd-total"><span>총 상품금액</span> <b id="pd-total"></b></p>
         <a class="btn btn-buy btn-block" id="pd-buy" href="/go/buy/?from=shop-detail">구매하기</a>

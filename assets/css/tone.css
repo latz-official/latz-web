@@ -377,3 +377,46 @@ main .kicker, main .tagline, body .kicker { letter-spacing: .01em; text-transfor
   .hc-ing-item, .hc-ing-item:first-child { padding: 0; }
   .hc-ing-item h3 { font-size: 16.5px; }
 }
+
+/* 261207 상품 상세(/shop/latz/): 아누아 구성. 가격 줄, 혜택 띠, 옵션 목록, 배송 안내 상자, 총 상품금액 */
+.pd-name { font-family: var(--sans); font-weight: 700; color: #111111; font-size: clamp(24px, 2.4vw, 32px); letter-spacing: -.02em; margin: 6px 0 10px; }
+.pd-desc { font-size: 14.5px; line-height: 1.7; color: #666666; margin: 0 0 22px; padding-bottom: 22px; border-bottom: 1px solid #EEEEEE; }
+.pp { display: grid; gap: 10px; margin: 0 0 22px; }
+.pp-row { display: grid; grid-template-columns: 88px 1fr; align-items: baseline; }
+.pp-row > span { font-size: 15px; color: #888888; }
+.pp-row p { margin: 0; }
+.pp-list s { font-size: 17px; color: #AAAAAA; }
+.pp-list:has(s:empty) { display: none; }
+.pp-sale > span { color: #111111; }
+.pp-sale .pd-price b { font-family: var(--sans); font-weight: 700; font-size: clamp(28px, 2.8vw, 36px); letter-spacing: -.02em; color: #111111; }
+.pp-sale .pd-price em { font-family: var(--sans); font-style: normal; font-weight: 700; font-size: clamp(26px, 2.6vw, 34px); color: var(--accent); margin-left: 8px; }
+.pp-unit { margin-top: -6px; }
+.pp-unit .pd-unit { margin: 0; font-size: 13.5px; color: #888888; }
+.pp-unit .pd-basis { display: block; font-size: 12px; color: #AAAAAA; margin-top: 2px; }
+.pp-ship p { font-size: 15px; color: #333333; font-weight: 500; }
+.pd-benefit { display: block; margin: 0 0 28px; padding: 15px 16px; background: var(--leaf-soft); border-radius: 4px; text-align: center; font-size: 15px; color: #222222; text-decoration: none; }
+.pd-benefit b { color: var(--olive); font-weight: 700; }
+.pd-label { font-size: 15px; font-weight: 600; color: #111111; margin: 0 0 10px; }
+.pd-label small { font-weight: 400; color: #999999; font-size: 13px; margin-left: 6px; }
+.pd-opts { grid-template-columns: 1fr; gap: 0; border: 1px solid #222222; }
+.pd-opts button { flex-direction: row; align-items: center; justify-content: space-between; border: 0; border-top: 1px solid #E5E5E5; border-radius: 0; padding: 16px 18px; background: #fff; }
+.pd-opts button:first-child { border-top: 0; }
+.pd-opts button b { font-size: 16px; font-weight: 600; }
+.pd-opts button span { display: flex; align-items: baseline; gap: 10px; font-size: 15.5px; font-weight: 600; color: #111111; }
+.pd-opts button small { display: inline; font-weight: 400; }
+.pd-opts button i { position: static; margin-left: 8px; }
+.pd-opts button[aria-checked="true"] { box-shadow: none; background: var(--leaf-soft); }
+.pd-opts button[aria-checked="true"] b::before { content: "✓"; margin-right: 8px; color: var(--olive); }
+.pd-row { margin: 18px 0 14px; }
+.pd-shipbox { display: flex; align-items: center; gap: 14px; margin: 0 0 24px; padding: 18px; background: #F5F7F1; border-radius: 4px; }
+.pd-shipbox .ico { flex: 0 0 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: var(--olive); color: #fff; }
+.pd-shipbox p { margin: 0; display: grid; gap: 3px; }
+.pd-shipbox b { font-size: 15.5px; font-weight: 700; color: #111111; }
+.pd-shipbox span { font-size: 14px; color: #555555; }
+.pd-total { padding-top: 22px; border-top: 2px solid #111111; margin-bottom: 22px; }
+.pd-total span { font-size: 19px; font-weight: 700; color: #111111; }
+.pd-total b { font-family: var(--sans); font-weight: 700; font-size: 28px; color: #111111; }
+#pd-buy { min-height: 58px; border-radius: 4px; font-size: 17px; }
+.pd-main { border-radius: 0; background: #F4F4F2; }
+.pd-thumbs button { border-radius: 0; }
+.pp-sale .pd-price em { color: #B0124A; }
