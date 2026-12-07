@@ -117,7 +117,7 @@
   <section class="hc-ing" aria-labelledby="ing-title">
     <div class="hc-wrap">
       <h2 id="ing-title" class="hc-ing-title"><span lang="en">Ingredients</span><small>주요 성분</small></h2>
-      <p class="hc-ing-sub"><b lang="en">Base</b> 맥주 원료</p>
+      <div class="hc-ing-head"><p class="hc-ing-sub"><b lang="en">Base</b> 맥주 원료</p><span class="hc-ing-nav"><button type="button" class="hc-ing-prev" aria-label="이전 원료">&lt;</button><button type="button" class="hc-ing-next" aria-label="다음 원료">&gt;</button></span></div>
       <div class="hc-ing-row">
         <article class="hc-ing-item">
           <img src="assets/img/gen/ing4-water-800.webp" alt="맑은 물에 떨어지는 물방울과 물결" width="800" height="800" loading="lazy">
@@ -140,7 +140,7 @@
           <p>맥아즙을 발효시켜 맥주의 맛을 만드는 원료예요.</p>
         </article>
       </div>
-      <p class="hc-ing-sub hc-ing-sub-2"><b lang="en">Alternative alcohol</b> 대체알코올 원료</p>
+      <div class="hc-ing-head hc-ing-head-2"><p class="hc-ing-sub hc-ing-sub-2"><b lang="en">Alternative alcohol</b> 대체알코올 원료</p><span class="hc-ing-nav"><button type="button" class="hc-ing-prev" aria-label="이전 원료">&lt;</button><button type="button" class="hc-ing-next" aria-label="다음 원료">&gt;</button></span></div>
       <div class="hc-ing-row">
         <article class="hc-ing-item">
           <img src="assets/img/gen/ing3-tea-800.webp" alt="차밭의 어린 녹차 잎" width="800" height="800" loading="lazy">
@@ -171,6 +171,16 @@
       <p class="hc-disc">* 위 내용은 원료에 대한 설명이며, 제품의 효능과 무관합니다.</p>
     </div>
   </section>
+<script>
+/* 261207 대표: 원료 칸 아누아처럼 크게, 오른쪽 위 화살표로 넘기기 */
+document.querySelectorAll('.hc-ing-head').forEach(function (h) {
+  var row = h.nextElementSibling;
+  if (!row || !row.classList.contains('hc-ing-row')) return;
+  function go(d) { var it = row.querySelector('.hc-ing-item'); row.scrollBy({ left: d * (it ? it.getBoundingClientRect().width + 28 : 300), behavior: 'smooth' }); }
+  h.querySelector('.hc-ing-prev').addEventListener('click', function () { go(-1); });
+  h.querySelector('.hc-ing-next').addEventListener('click', function () { go(1); });
+});
+</script>
 
   <!-- 지금 만나보기 + 샵 진열대 (261207 대표: 진열대는 유지, 따르는 사진 분위기로 합침).
        가격은 assets/js/shop.js(샵과 같은 데이터). 1캔은 따로 안 팔아서 6캔 기준 캔당 가격, 48캔은 판매 전이라 '출시 예정'만. 카드를 누르면 그 구성의 상품 페이지로 -->

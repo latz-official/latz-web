@@ -463,3 +463,23 @@ main .kicker, main .tagline, body .kicker { letter-spacing: .01em; text-transfor
 
 /* 261207 대표: 상품 상세 옵션 칸 뺌 (수량별 상품이 따로 있음) */
 .pd-opts[hidden] { display: none !important; }
+
+/* 261207 대표: 원료 칸 아누아처럼 크게. 제목 크게, 묶음 제목 오른쪽에 < > 화살표, 카드는 오른쪽 끝까지 이어지게 (한 화면에 3장 조금 넘게) */
+.hc-ing-title { font-size: clamp(40px, 4.6vw, 64px); }
+.hc-ing-title small { font-size: clamp(19px, 1.8vw, 24px); margin-top: 12px; }
+.hc-ing-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: clamp(48px, 6vw, 80px); }
+.hc-ing-head .hc-ing-sub { margin: 0; font-size: clamp(18px, 1.6vw, 22px); }
+.hc-ing-nav { display: inline-flex; gap: 28px; }
+.hc-ing-nav button { background: none; border: 0; padding: 4px 6px; font-family: var(--en); font-size: 26px; font-weight: 500; line-height: 1; color: #111111; cursor: pointer; min-width: 44px; min-height: 44px; }
+.hc-ing-nav button:hover { opacity: .55; }
+.hc-ing-row { grid-auto-columns: clamp(300px, 29vw, 520px); gap: 28px; margin-top: 32px; margin-right: calc(50% - 50vw); padding-right: 40px; scroll-padding-left: 0; }
+.hc-ing-item img { border-radius: 4px; }
+.hc-ing-item h3 { margin: 22px 0 8px; font-size: clamp(19px, 1.5vw, 22px); }
+.hc-ing-item p { font-size: 15px; line-height: 1.75; }
+@media (max-width: 860px) {
+  .hc-ing-title { font-size: 38px; }
+  .hc-ing-nav { display: none; }
+  .hc-ing-row { grid-auto-columns: 78%; gap: 16px; margin: 20px -20px 0; padding: 0 20px; scroll-padding: 0 20px; }
+  .hc-ing-item h3 { font-size: 18px; }
+  .hc-ing-item p { font-size: 14.5px; }
+}
