@@ -269,9 +269,9 @@ main .kicker, main .tagline, body .kicker { letter-spacing: .01em; text-transfor
 }
 
 /* 261207 대표: How we brew 는 양조 느낌으로 연노랑 톤 (맥아·거품 색) */
-.hc-brew { --butter: #F7F1DE; background: var(--butter); border-top: 0; }
-.hc-brew .hc-kick { color: #8A7A4E; }
-.hc-brew-qa article { border-bottom-color: rgba(90, 74, 30, .16); }
+.hc-brew { --butter: #FBF8EF; background: var(--butter); border-top: 0; }
+.hc-brew .hc-kick { color: #8C8468; }
+.hc-brew-qa article { border-bottom-color: rgba(90, 74, 30, .12); }
 .hc-brew-photo { background: var(--butter); }
 
 /* 261207 대표: 주요 성분을 아누아 몰처럼 (흰 바탕 · 누끼 원료 사진 · 세로 구분선) */
@@ -316,3 +316,44 @@ main .kicker, main .tagline, body .kicker { letter-spacing: .01em; text-transfor
 .acct-links-split a:first-child { color: var(--olive); }
 .acct-foot { margin: 40px 0 0; font-size: 13.5px; line-height: 1.7; color: #555; }
 .acct-foot b { font-weight: 600; color: #111111; }
+
+/* 261207 세로 길이 줄이기(결정 45): How we brew 제목을 사진 오른쪽 위로, 사진 정사각, 간격 축소 */
+.hc-brew { padding: 0; }
+.hc-brew-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; grid-template-areas: "photo head" "photo qa"; }
+.hc-brew-photo { grid-area: photo; align-self: start; }
+.hc-brew-photo img { aspect-ratio: 1 / 1; }
+.hc-brew-head { grid-area: head; margin: 0; padding: clamp(48px, 5.4vw, 80px) clamp(24px, 6vw, 96px) clamp(20px, 2.4vw, 32px); }
+.hc-brew-head .hc-h2 { font-size: clamp(24px, 2.3vw, 32px); }
+.hc-brew-qa { grid-area: qa; padding: 0 clamp(24px, 6vw, 96px) clamp(40px, 4.4vw, 64px); }
+.hc-brew-qa article { padding: clamp(18px, 2vw, 28px) 0; }
+.hc-bq { font-size: clamp(22px, 2vw, 28px); margin: 0 0 8px; }
+.hc-brew-qa h3 { font-size: 16px; margin: 0 0 8px; }
+.hc-brew-qa p:not(.hc-bq) { font-size: 15px; line-height: 1.7; margin: 0 0 6px; }
+@media (max-width: 860px) {
+  .hc-brew-grid { grid-template-columns: 1fr; grid-template-rows: none; grid-template-areas: "head" "photo" "qa"; }
+  .hc-brew-head { padding: 56px 20px 24px; }
+  .hc-brew-photo img { aspect-ratio: 4 / 3; }
+  .hc-brew-qa { padding: 4px 20px 48px; }
+  .hc-brew-qa article:first-child { padding-top: 24px; }
+}
+
+/* 제품 특징(제로슈거·저칼로리·논알코올) 살짝 줄이기 */
+.hc-spec { padding: clamp(44px, 5.4vw, 76px) 0; }
+.hc-spec-row { padding: clamp(16px, 2.2vw, 30px) 0; }
+.hc-spec-row dd b { font-size: clamp(38px, 4.6vw, 62px); }
+.hc-spec-row dd p { margin-top: 10px; }
+@media (max-width: 860px) { .hc-spec-row { padding: 16px 0; } }
+
+/* 원료 두 묶음: 맥주 원료 / 대체알코올 원료 */
+.hc-ing-sub-2 { margin-top: clamp(40px, 5vw, 64px); }
+.hc-ing-item:first-child { padding-right: 28px; }
+@media (max-width: 860px) { .hc-ing-item:first-child { padding-right: 16px; } }
+@media (max-width: 860px) { .hc-brew-photo img { object-position: center 30%; } }
+
+/* 제품 특징: 세로줄을 설명 끝까지 */
+.hc-spec-row { align-items: stretch; }
+.hc-spec-row dt { align-self: stretch; }
+/* 논알코올 설명 두 줄(컴퓨터): 설명 폭 넓힘, 휴대폰은 자연 줄바꿈 */
+.hc-spec-list { max-width: 1040px; }
+.hc-spec-row dd p { max-width: none; }
+@media (max-width: 860px) { .pc-br { display: none; } }
