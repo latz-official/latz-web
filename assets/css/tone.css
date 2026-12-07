@@ -460,3 +460,6 @@ main .kicker, main .tagline, body .kicker { letter-spacing: .01em; text-transfor
   .pd-info { order: 3; }
   .pd-rv { order: 4; margin-top: 8px; }
 }
+
+/* 261207 대표: 상품 상세 옵션 칸 뺌 (수량별 상품이 따로 있음) */
+.pd-opts[hidden] { display: none !important; }
