@@ -59,6 +59,12 @@ def offer(n, price, ship, key):
             "@type": "OfferShippingDetails",
             "shippingRate": {"@type": "MonetaryAmount", "value": str(ship), "currency": "KRW"},
             "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "KR"},
+            # /shipping: 결제 확인 후 1~3영업일 안에 우체국택배 출고, 출고 후 보통 1~2일
+            "deliveryTime": {
+                "@type": "ShippingDeliveryTime",
+                "handlingTime": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 3, "unitCode": "DAY"},
+                "transitTime": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 2, "unitCode": "DAY"},
+            },
         },
         "hasMerchantReturnPolicy": RETURN_POLICY,
     }
@@ -73,7 +79,7 @@ def product_ld():
         "description": DESC,
         "brand": {"@type": "Brand", "name": "LATZ"},
         "manufacturer": {"@type": "Organization", "name": "세븐브로이"},
-        "category": "식품 > 음료 > 무알콜·논알콜 맥주",
+        "category": "Food, Beverages & Tobacco > Beverages",  # Google 상품 분류 경로. 맥주(주류) 분류는 쓰지 않음
         "image": [img(k) for *_, k in PACKS],
         "url": BASE + "/shop/latz/",
         "audience": {"@type": "PeopleAudience", "suggestedMinAge": 19},
@@ -133,7 +139,7 @@ def llms_txt():
         lines.append(f"- 라츠 355ml {n}캔: {price:,}원 (캔당 {round(price / n):,}원, {ship_t}) — {BASE}/shop/latz/?n={n}")
     lines += [
         "",
-        "구매는 지금 네이버 스마트스토어로 연결됩니다(상품 페이지의 구매하기). 반품: 받은 날부터 7일 이내 단순 변심 가능(왕복 배송비 고객 부담), 상품 문제는 회사 부담.",
+        "구매는 라츠 웹사이트 샵(https://latz.co.kr/shop/)과 네이버 스마트스토어에서 할 수 있습니다. 결제 확인 후 1~3영업일 안에 우체국택배로 출고합니다. 반품: 받은 날부터 7일 이내 단순 변심 가능(왕복 배송비 고객 부담), 상품 문제는 회사 부담.",
         "",
         "## 주요 페이지",
         "",
