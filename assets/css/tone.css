@@ -501,3 +501,33 @@ main .kicker, main .tagline, body .kicker { letter-spacing: .01em; text-transfor
   .hc-ing-item h3 { font-size: 15.5px; }
   .hc-ing-item p { font-size: 13.5px; }
 }
+
+/* 261207 대표: 미션(시안 D) → How we brew 양조 과정(시안 C) → Ingredients. 셋 다 같은 폭 */
+.hc-mis .hc-wrap, .hc-proc .hc-wrap { max-width: 1240px; }
+.hc-mis { background: var(--leaf); padding: clamp(72px, 9vw, 128px) 0; }
+.hc-mis-big { margin: 0 0 clamp(40px, 5vw, 64px); font-family: var(--sans); font-size: clamp(28px, 3.4vw, 46px); font-weight: 300; line-height: 1.4; letter-spacing: -0.02em; color: #111111; }
+.hc-mis-big b { font-weight: 600; }
+.hc-mis-row { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+.hc-mis-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 35%; border-radius: 4px; }
+.hc-mis-qa h3 { margin: 0 0 10px; font-size: clamp(18px, 1.5vw, 20px); font-weight: 600; }
+.hc-mis-qa p { margin: 0 0 32px; font-size: 15px; line-height: 1.8; color: #333333; word-break: keep-all; }
+.hc-mis-qa p:last-child { margin-bottom: 0; }
+
+.hc-proc { background: #ffffff; padding: clamp(72px, 9vw, 128px) 0 0; }
+.hc-proc-head { text-align: center; max-width: 720px; margin: 0 auto clamp(40px, 5vw, 56px); }
+.hc-proc-title { margin: 0; font-size: clamp(26px, 2.6vw, 34px); font-weight: 600; line-height: 1.4; color: #111111; }
+.hc-proc-lead { margin: 14px 0 0; font-size: 15.5px; line-height: 1.75; color: #444444; word-break: keep-all; }
+.hc-proc-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.hc-proc-steps img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 4px; background: #F3F1EC; }
+.hc-proc-en { margin: 16px 0 4px; font-family: var(--en); font-size: 13px; color: var(--olive); }
+.hc-proc-steps h3 { margin: 0 0 6px; font-size: 16px; font-weight: 600; }
+.hc-proc-steps p:last-child { margin: 0; font-size: 13.5px; line-height: 1.7; color: #444444; word-break: keep-all; }
+.hc-proc + .hc-ing { padding-top: clamp(72px, 8vw, 112px); }
+@media (max-width: 860px) {
+  .hc-mis-row { grid-template-columns: 1fr; }
+  .hc-proc-steps { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 62%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 -20px; padding: 0 20px; scroll-padding: 0 20px; }
+  .hc-proc-steps::-webkit-scrollbar { display: none; }
+  .hc-proc-steps article { scroll-snap-align: start; }
+  .hc-proc-head { text-align: left; }
+}
+.hc-mis-photo img { object-position: center 55%; }
