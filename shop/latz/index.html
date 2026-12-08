@@ -250,6 +250,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
 <link rel="stylesheet" href="/assets/css/site.css">
 <link rel="stylesheet" href="/assets/css/tone.css">
+<link rel="stylesheet" href="/assets/css/detail.css">
 <script src="/assets/js/ga.js" defer></script>
 <script src="/assets/js/band.js" defer></script>
 <script src="/assets/js/header-account.js" defer></script>
@@ -340,24 +341,167 @@
       <a href="#detail">상세정보</a><a href="#review">구매평</a><a href="#info">상품정보</a><a href="#ship">배송/교환</a>
     </nav>
 
-    <section id="detail" class="pd-sec">
-      <h2 class="kicker">Product</h2>
-      <div class="pd-feats">
-        <div><h3>진한 맛</h3><p>맥주 본연의 바디감과 향 그대로, 물 탄 듯한 대용품이 아닙니다.</p></div>
-        <div><h3>제대로 된 양조</h3><p>포항공대 연구진과 함께 개발하고 세븐브로이가 정성껏 양조합니다.</p></div>
-        <div><h3>알코올 1% 미만</h3><p>법적으로 주류가 아닌 비알코올 음료로 분류됩니다.</p></div>
-        <div><h3>언제든 한 잔</h3><p>운동 뒤에도, 평일 저녁 식사에도, 친구들과 모인 자리에서도.</p></div>
+    <!-- 261208 상세 기획안: 와디즈/네이버/쿠팡 흐름 + 뷰티/이너뷰티/웰니스 상세 참고, 방향 C 톤.
+         문구는 261120 카피 기준(취한다/숙취/건강/다이어트/원료 작용 금지, 도수를 판매 포인트로 쓰지 않음)을 따름.
+         리뷰는 와디즈 체험 리뷰/응원글 원문에서 맛에 관한 문장만 옮김 -->
+    <section id="detail" class="dt" aria-label="상세정보">
+
+      <div class="dt-open">
+        <div class="dt-open-text">
+          <p class="kicker">Product story</p>
+          <p class="dt-en">Brewed<br>like beer.</p>
+          <h2 class="dt-h2">맥주를 좋아하는 사람을 위해,<br>맥주처럼 빚었습니다.</h2>
+          <p class="dt-lead">라츠는 양조장에서 맥아와 홉, 효모로 맥주를 빚는 방식 그대로 만들고, 포항공대 연구진과 함께 원료 배합을 연구한 대체알코올 맥주입니다. 맥주를 고를 때처럼 맛으로 골라 주세요.</p>
+        </div>
+        <figure class="dt-open-photo"><img src="/assets/img/gen/shop2-c-still-1200.webp" alt="라츠 캔과 거품이 올라온 맥주잔, 홉과 레몬밤" width="1200" height="1200" loading="lazy"></figure>
       </div>
-      <img class="pd-wide" src="/assets/img/gen/three-1344.webp" alt="라츠 캔 세 개" width="1344" height="768" loading="lazy">
-      <!-- 맛 노트(쓴맛·탄산·바디 1~5): 수치는 대표님 확인 후 다시 넣음. PG 사전심사 때 '확인 필요' 같은 빈 자리가 보이지 않게 261206 뺌 -->
-      <h3 class="pd-sub">영양정보 <small>355ml 한 캔 기준</small></h3>
-      <table class="pd-table"><tbody>
-        <tr><th>열량</th><td>32kcal</td></tr>
-        <tr><th>당류</th><td>1g</td></tr>
-        <tr><th>알코올</th><td>1% 미만</td></tr>
-      </tbody></table>
-      <p class="pd-more"><a href="/product">원료와 자세한 제품 정보 →</a></p>
+
+      <div class="dt-band dt-leaf dt-why">
+        <div class="dt-why-q">
+          <p class="kicker">Why LATZ</p>
+          <h2 class="dt-h2">논알콜 맥주, 마셔 보고<br>아쉬웠던 적 있나요?</h2>
+          <p class="dt-body">라츠는 이 아쉬움에서 시작했습니다. 그래서 출발점을 음료가 아니라 맥주에 두었습니다. 맥아를 끓이고 홉으로 향을 내고 효모로 발효하는, 맥주를 만드는 순서를 그대로 밟습니다.</p>
+        </div>
+        <div class="dt-why-a">
+          <blockquote>“옛날과 다르게 논알콜 맥주들의 맛이 좋아졌다고는 하지만 무언가 부족함이 있었어요.”</blockquote>
+          <blockquote>“처음에는 대체알코올이라는 워딩을 보고 이게 말이 되나 싶었거든요.”</blockquote>
+          <p class="dt-src">와디즈 펀딩 응원글과 고객 인터뷰에서 그대로 옮김</p>
+        </div>
+      </div>
+
+      <div class="dt-made">
+        <figure class="dt-made-photo"><img src="/assets/img/gen/brew-hand-1200.webp" alt="연노랑 바탕에서 라츠 캔을 든 손과 보리 이삭" width="1200" height="1490" loading="lazy"></figure>
+        <div class="dt-made-text">
+          <p class="kicker">Who makes it</p>
+          <h2 class="dt-h2">만드는 곳과 만드는 사람</h2>
+          <dl class="dt-made-list">
+            <div><dt>양조</dt><dd><b>세븐브로이</b>곰표 밀맥주를 만들었던 수제맥주 양조장 세븐브로이가 빚습니다.<small>곰표는 대한제분의 상표이며, 곰표 밀맥주는 세븐브로이가 과거에 만든 제품입니다.</small></dd></div>
+            <div><dt>연구</dt><dd><b>포항공대 연구진</b>포항공대 연구진과 함께 원료 배합을 연구했고, 맛과 저장 안정성에 관한 기술은 포항공과대학교 산학협력단이 특허를 출원했습니다(2026년 10월).</dd></div>
+            <div><dt>기준</dt><dd><b>수제맥주의 맛</b>개발부터 양조까지 맛의 기준은 처음부터 펍에서 마시는 수제맥주였습니다.</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="dt-band dt-cream dt-taste">
+        <div class="dt-head">
+          <p class="kicker">Taste note</p>
+          <h2 class="dt-h2">캔을 따서 마지막 한 모금까지</h2>
+        </div>
+        <div class="dt-taste-grid">
+          <figure class="dt-taste-photo"><img src="/assets/img/gen/pour-open-1200.webp" alt="뚜껑이 통째로 열린 라츠 캔을 잔에 따르는 모습" width="1200" height="1200" loading="lazy"></figure>
+          <ol class="dt-notes">
+            <li><span class="dt-en-s">Open</span><h3>뚜껑이 통째로 열려요</h3><p>캔 윗면이 통째로 열리는 풀탭 캔이라, 따는 순간 홉 향이 한 번에 올라옵니다.</p></li>
+            <li><span class="dt-en-s">Foam</span><h3>부드러운 거품</h3><p>잔에 따르면 고운 거품이 소복하게 올라옵니다.</p><q>부드러운 거품도 풍성하게 생기고 탄산감이 톡톡 터져서</q></li>
+            <li><span class="dt-en-s">Body</span><h3>맥주다운 바디</h3><p>물을 탄 듯 가볍지 않고, 목을 넘길 때 맥주다운 무게가 있습니다.</p><q>마시는 순간부터 삼키는 순간까지 그냥 진짜 맥주였습니다</q></li>
+            <li><span class="dt-en-s">Finish</span><h3>달지 않은 끝맛</h3><p>끝에는 홉의 쌉쌀함이 살짝 남고, 단맛은 거의 없습니다.</p><q>넘 상큼하고 청량해요. 무엇보다 달지 않아 좋구요</q></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="dt-voice">
+        <div class="dt-voice-score">
+          <p class="kicker">Reviews</p>
+          <p class="dt-score"><b>4.7</b><span>/ 5</span></p>
+          <p class="dt-score-src">와디즈 1차 펀딩 리뷰 18건 평균<br>와디즈 서포터 1,770명</p>
+        </div>
+        <div class="dt-voice-list">
+          <figure><blockquote>논알콜, 무알콜 맥주 많이 드셔보신 분들이라면 이 제품이 얼마나 다른지 바로 느끼실 거예요.</blockquote><figcaption>와디즈 체험 리뷰</figcaption></figure>
+          <figure><blockquote>예전에 수제맥주집을 운영했었는데 수제맥주 같다고 바로 이야기 하더라구요.</blockquote><figcaption>와디즈 펀딩 응원글</figcaption></figure>
+          <figure><blockquote>펍에서 먹었던 수제 맥주, 에일맥주의 그 맛이 느껴졌네요. 논알콜 맞나 의심 한번 했네요.</blockquote><figcaption>와디즈 체험 리뷰</figcaption></figure>
+        </div>
+        <p class="dt-note">와디즈 1차/2차 펀딩의 체험 리뷰와 응원글에서 맛에 관한 문장만 그대로 옮겼습니다. 체험 리뷰는 체험단이 제품을 제공받아 작성했습니다. 1차 펀딩 제품은 같은 연구에서 나온 이전 제품(라거앤칠)입니다.</p>
+      </div>
+
+      <div class="dt-band dt-leaf dt-moment">
+        <div class="dt-head">
+          <p class="kicker">Moments</p>
+          <h2 class="dt-h2">이런 날, 한 캔</h2>
+        </div>
+        <div class="dt-moment-row">
+          <figure><img src="/assets/img/gen/shop2-c-hand-720.webp" alt="물방울 맺힌 라츠 캔을 든 손" width="720" height="720" loading="lazy"><figcaption><b>퇴근하고 냉장고 앞에서</b>내일 일정이 있는 평일 저녁에도 맥주 맛은 그대로.</figcaption></figure>
+          <figure><img src="/assets/img/gen/shop2-c-pour-720.webp" alt="창가에서 잔에 라츠를 따르는 손" width="720" height="720" loading="lazy"><figcaption><b>아이를 재우고 난 밤</b>하루를 정리하는 조용한 한 잔.</figcaption></figure>
+          <figure><img src="/assets/img/gen/brew-mix-720.webp" alt="거품 가득한 맥주잔과 라츠 캔을 든 손" width="720" height="900" loading="lazy"><figcaption><b>운동을 마친 저녁</b>땀 흘린 뒤 시원하게 따는 한 캔.</figcaption></figure>
+          <figure><img src="/assets/img/gen/login-750.webp" alt="세이지 리넨 위 라츠 캔과 맥주잔, 레몬밤과 홉" width="750" height="1000" loading="lazy"><figcaption><b>다 같이 건배하는 자리</b>술이 약해도 같은 잔을 들고 함께.</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="dt-ing">
+        <div class="dt-head">
+          <p class="kicker">Ingredients</p>
+          <h2 class="dt-h2">라츠에 들어가는 원료</h2>
+        </div>
+        <p class="dt-ing-label"><span class="dt-en-s">Base</span> 맥주 원료</p>
+        <ul class="dt-ing-row">
+          <li><img src="/assets/img/gen/ing4-water-800.webp" alt="" width="800" height="800" loading="lazy"><b>정제수</b><span>맥주의 대부분을 차지하는 깨끗한 물</span></li>
+          <li><img src="/assets/img/gen/ing3-malt-800.webp" alt="" width="800" height="800" loading="lazy"><b>맥아</b><span>독일/네덜란드/호주 등</span></li>
+          <li><img src="/assets/img/gen/ing3-hop-800.webp" alt="" width="800" height="800" loading="lazy"><b>호프펠렛</b><span>독일/미국</span></li>
+          <li><img src="/assets/img/gen/ing3-yeast-800.webp" alt="" width="800" height="800" loading="lazy"><b>효모</b><span>맥아즙을 발효시키는 원료</span></li>
+        </ul>
+        <p class="dt-ing-label"><span class="dt-en-s">Alternative alcohol</span> 대체알코올 원료</p>
+        <ul class="dt-ing-row">
+          <li><img src="/assets/img/gen/ing3-tea-800.webp" alt="" width="800" height="800" loading="lazy"><b>테아닌</b><span>녹차 잎에 들어 있는 아미노산</span></li>
+          <li><img src="/assets/img/gen/ing3-milk-800.webp" alt="" width="800" height="800" loading="lazy"><b>유단백가수분해물</b><span>우유 단백질을 잘게 나눈 원료, 프랑스</span></li>
+          <li><img src="/assets/img/gen/ing3-balm-800.webp" alt="" width="800" height="800" loading="lazy"><b>레몬밤추출분말</b><span>허브 레몬밤의 잎에서 얻은 분말</span></li>
+          <li><img src="/assets/img/gen/ing4-guarana-800.webp" alt="" width="800" height="800" loading="lazy"><b>과라나추출분말</b><span>남미 식물 과라나의 열매에서 얻은 분말</span></li>
+          <li><img src="/assets/img/gen/ing3-lacto-800.webp" alt="" width="800" height="800" loading="lazy"><b>유산균발효추출분말</b><span>유산균으로 발효해 얻은 분말</span></li>
+        </ul>
+        <p class="dt-disc">위 내용은 원료에 대한 설명이며, 제품의 효능과 무관합니다. 전체 원재료명은 아래 상품정보제공고시에 있습니다.</p>
+      </div>
+
+      <div class="dt-facts" aria-label="제품 정보 요약">
+        <div><span>용량</span><b>355<small>ml</small></b></div>
+        <div><span>열량</span><b>32<small>kcal</small></b></div>
+        <div><span>당류</span><b>1<small>g</small></b></div>
+        <div><span>양조</span><b class="dt-facts-ko">세븐브로이</b></div>
+        <p>355ml 한 캔 기준. 알코올 1% 미만 함유 성인용 비알코올 음료입니다.</p>
+      </div>
+
+      <div class="dt-band dt-cream dt-ritual">
+        <div class="dt-head">
+          <p class="kicker">How to enjoy</p>
+          <h2 class="dt-h2">더 맛있게 마시는 법</h2>
+        </div>
+        <ol class="dt-steps">
+          <li><b>차갑게</b><p>냉장고에서 충분히 차갑게 두었다가 꺼내 주세요. 얼리면 캔이 상할 수 있어요.</p></li>
+          <li><b>통째로 열고</b><p>풀탭을 끝까지 당겨 윗면을 통째로 여세요. 향이 먼저 올라옵니다.</p></li>
+          <li><b>잔에 따라서</b><p>잔을 기울여 반쯤 따르고, 마지막에 세워 따르면 거품이 고르게 올라옵니다.</p></li>
+        </ol>
+      </div>
+
+      <div class="dt-pick">
+        <div class="dt-head">
+          <p class="kicker">Choose your pack</p>
+          <h2 class="dt-h2">처음이라면, 이렇게 고르세요</h2>
+        </div>
+        <div class="dt-pick-row" id="dt-pick">
+          <a href="/shop/latz/?n=6" data-n="6"><img src="/assets/img/gen/shop2-p6-720.webp" alt="라츠 6캔" width="720" height="720" loading="lazy"><b>6캔</b><span>먼저 맛보기</span><em></em></a>
+          <a href="/shop/latz/?n=12" data-n="12"><img src="/assets/img/gen/shop2-p12-720.webp" alt="라츠 12캔" width="720" height="720" loading="lazy"><b>12캔</b><span>배송비 없이 시작하기</span><em></em></a>
+          <a href="/shop/latz/?n=24" data-n="24"><img src="/assets/img/gen/shop2-p24-720.webp" alt="라츠 24캔" width="720" height="720" loading="lazy"><b>24캔</b><span>넉넉하게 두고 마시기</span><em></em></a>
+        </div>
+      </div>
+
+      <div class="dt-care">
+        <h3>드시기 전에 확인해 주세요</h3>
+        <p>라츠는 알코올이 1% 미만 들어 있는 성인용 음료입니다. 운전을 앞두고 있거나, 임신/수유 중이거나, 복용 중인 약 등으로 알코올을 피해야 하는 분은 드시지 마세요. 우유와 대두가 들어 있습니다.</p>
+      </div>
+
+      <div class="dt-faq">
+        <div class="dt-faq-head"><p class="kicker">FAQ</p><h2 class="dt-h2">자주 묻는 질문</h2></div>
+        <div class="dt-faq-list">
+        <details><summary>정말 맥주 맛이 나나요?</summary><p>맥주와 같은 방식으로 양조장에서 빚기 때문에 맥아의 고소함, 홉의 쌉쌀한 향, 거품이 있습니다. 와디즈 체험 리뷰에서 “논알콜 맞나 의심했다”는 말이 나온 이유예요. 다만 맛은 사람마다 다르게 느낄 수 있어, 처음이라면 6캔으로 먼저 드셔 보시길 권해요.</p></details>
+        <details><summary>왜 알코올이 0%가 아닌가요?</summary><p>알코올이 전혀 없으면 맥주 특유의 향과 바디감도 함께 사라집니다. 라츠는 맥주의 맛을 지키기 위해 알코올을 1% 미만으로 낮추는 논알콜 양조 방식을 택했습니다. 그래서 법적으로는 주류가 아닌 비알코올 음료로 분류됩니다.</p></details>
+        <details><summary>마시면 취하나요?</summary><p>라츠는 취하려고 마시는 음료가 아니라, 맥주 맛을 즐기기 위한 음료입니다. 알코올이 1% 미만 들어 있으니 운전 전에는 드시지 마세요.</p></details>
+        <details><summary>대체알코올 원료는 무엇인가요?</summary><p>테아닌, 유단백가수분해물, 레몬밤추출분말, 과라나추출분말, 유산균발효추출분말을 넣었습니다. 원료 이름과 출처를 그대로 알려 드리는 것이며, 제품의 효능을 뜻하지 않습니다.</p></details>
+        <details><summary>얼마나 두고 마실 수 있나요?</summary><p>캔 밑면의 제조일로부터 12개월입니다. 직사광선을 피해 서늘한 곳에 두고, 마시기 전에 차갑게 해 주세요. 원료 때문에 침전물이 생길 수 있으나 품질에는 이상이 없습니다.</p></details>
+        </div>
+      </div>
     </section>
+
+    <!-- 261208 휴대폰 아래 고정 구매 바: 구매 상자가 화면 밖일 때만 보임. 누르면 위의 구매하기(#pd-buy)를 그대로 누름 -->
+    <div class="dt-bar" id="dt-bar" aria-hidden="true">
+      <p><span id="dt-bar-n">라츠 355ml</span><b id="dt-bar-price"></b></p>
+      <button type="button" class="btn btn-buy" id="dt-bar-buy" tabindex="-1">구매하기</button>
+    </div>
 
 
     <section id="info" class="pd-sec">
@@ -398,6 +542,7 @@
 </main>
 
 <script src="/assets/js/shop.js"></script>
+<script src="/assets/js/detail.js" defer></script>
 <script>
 (function () {
   var q = new URLSearchParams(location.search);
