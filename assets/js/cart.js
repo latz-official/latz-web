@@ -56,7 +56,7 @@
       '<span class="thumb"><img src="/assets/img/gen/' + (IMG[l.sku] || 'shop2-p6') + '-720.webp" alt="" width="76" height="76" loading="lazy">' +
       (editable ? '' : '<span class="qty-badge" aria-label="수량 ' + l.qty + '개">' + l.qty + '</span>') + '</span>' +
       '<div><p class="line-name">' + esc(l.name) + '</p><p class="line-sub">' +
-      (l.listPrice > l.unitPrice ? '<s title="6캔 묶음 가격 기준">' + won(l.listPrice) + '</s> ' : '') + won(l.unitPrice) +
+      (l.listPrice > l.unitPrice ? '<s title="캔당 6,500원 정상가 기준">' + won(l.listPrice) + '</s> ' : '') + won(l.unitPrice) +
       (l.listPrice > l.unitPrice ? ' <small style="opacity:.7">(캔당 6,500원 정상가 대비)</small>' : '') +
       (l.gift ? ' / 사은품 ' + esc(l.gift) : '') + '</p></div>' +
       '<p class="line-price">' + won(l.lineTotal) + '</p>' +
