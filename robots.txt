@@ -2,5 +2,6 @@
 User-agent: *
 Allow: /
 Disallow: /go/
+Disallow: /admin/
 
 Sitemap: https://latz.co.kr/sitemap.xml

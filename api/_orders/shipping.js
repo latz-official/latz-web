@@ -1,0 +1,70 @@
+// 출고 처리 서버 함수 (관리자 화면 /admin/orders/ 가 api/admin/orders/shipping.js 를 거쳐 부른다)
+//
+//   listShippingOrders({ statuses, limit, admin, request })
+//     → [{ orderId, orderNo, status, createdAt, paidAt, shippedAt, deliveredAt, total, refunded, buyerType,
+//          orderer:{name,phone}, recipient:{name,phone,postcode,address1,address2,memo}, items:[{name,qty,gift}],
+//          courier, trackingNo, cancellationPending }]
+//     받는 분 정보를 그대로 돌려주므로 작업 기록 'order.list' 를 남긴다 (몇 건 봤는지만, 개인정보 원문은 안 남김)
+//   setShipping({ orderId, action, courier, trackingNo, admin, request })
+//     action: 'preparing' | 'shipping' | 'delivered'  → DB 함수 admin_set_shipping (supabase/migrations/260_shipping.sql)
+//     작업 기록 'order.status' (운송장 입력은 'order.tracking')
+import { ApiError } from '../_lib/errors.js';
+import { getServiceClient } from '../_lib/supabase.js';
+import { logAdminAction } from '../_lib/audit.js';
+import { callRpc } from './common.js';
+
+export const SHIPPING_STATUSES = ['paid', 'preparing', 'shipping', 'delivered'];
+export const DEFAULT_COURIER = '우체국택배';
+
+const ERRORS = {
+  invalid_input: [400, '운송장 번호를 확인해 주세요. 숫자와 영문 6~30자입니다.'],
+  not_found: [404, '주문을 찾을 수 없습니다.'],
+  invalid_status: [409, '지금 주문 상태에서는 할 수 없습니다. 새로고침해 주세요.'],
+  cancellation_pending: [409, '취소/환불이 진행 중인 주문이라 출고할 수 없습니다.'],
+};
+
+export async function listShippingOrders({ statuses, limit = 100, admin, request }) {
+  const list = (statuses && statuses.length ? statuses : ['paid', 'preparing', 'shipping']).filter((s) => SHIPPING_STATUSES.includes(s));
+  if (!list.length) throw new ApiError(400, 'invalid_input');
+  const sb = getServiceClient();
+  const { data, error } = await sb.from('orders')
+    .select('id, order_no, buyer_type, status, total, refunded_amount, orderer_name, orderer_phone, recipient_name, recipient_phone, '
+      + 'postcode, address1, address2, delivery_memo, courier, tracking_no, paid_at, shipped_at, delivered_at, created_at, '
+      + 'order_items(name, qty, gift), payments(payment_id, payment_cancellations(status))')
+    .in('status', list)
+    // 결제 순서대로 (먼저 결제한 주문부터 출고). 배송 완료는 최근 것부터
+    .order(list.length === 1 && list[0] === 'delivered' ? 'delivered_at' : 'paid_at', { ascending: !(list.length === 1 && list[0] === 'delivered'), nullsFirst: false })
+    .limit(Math.min(Math.max(limit, 1), 200));
+  if (error) {
+    console.error(JSON.stringify({ level: 'error', code: 'db_error', ctx: 'listShippingOrders', pgCode: error.code }));
+    throw new ApiError(500, 'internal_error');
+  }
+  await logAdminAction({ admin, action: 'order.list', targetType: 'order', request,
+    detail: { purpose: 'shipping', statuses: list, count: data.length } });
+  return data.map((o) => ({
+    orderId: o.id, orderNo: o.order_no, status: o.status, buyerType: o.buyer_type,
+    createdAt: o.created_at, paidAt: o.paid_at, shippedAt: o.shipped_at, deliveredAt: o.delivered_at,
+    total: o.total, refunded: o.refunded_amount,
+    orderer: { name: o.orderer_name, phone: o.orderer_phone },
+    recipient: { name: o.recipient_name, phone: o.recipient_phone, postcode: o.postcode, address1: o.address1, address2: o.address2, memo: o.delivery_memo },
+    items: (o.order_items || []).map((i) => ({ name: i.name, qty: i.qty, gift: i.gift })),
+    courier: o.courier, trackingNo: o.tracking_no,
+    cancellationPending: (o.payments || []).some((p) => (p.payment_cancellations || []).some((c) => c.status === 'requested')),
+  }));
+}
+
+export async function setShipping({ orderId, action, courier, trackingNo, admin, request }) {
+  if (!admin || !admin.userId) throw new ApiError(500, 'internal_error');
+  const r = await callRpc('admin_set_shipping', {
+    p_order_id: orderId, p_action: action, p_courier: courier || null, p_tracking_no: trackingNo || null, p_admin_user_id: admin.userId,
+  });
+  if (!r || r.ok !== true) {
+    const code = (r && r.error) || 'conflict';
+    const [status, message] = ERRORS[code] || [409, undefined];
+    throw new ApiError(status, code, message, r && r.status ? { status: r.status } : undefined);
+  }
+  await logAdminAction({ admin, action: action === 'shipping' ? 'order.tracking' : 'order.status', targetType: 'order', targetId: orderId, request,
+    detail: { orderNo: r.orderNo, from: r.from, to: r.status, courier: r.courier || null, trackingNo: r.trackingNo || null, corrected: !!r.corrected } });
+  return { orderId, orderNo: r.orderNo, status: r.status, from: r.from, courier: r.courier, trackingNo: r.trackingNo,
+    shippedAt: r.shippedAt, deliveredAt: r.deliveredAt, corrected: !!r.corrected };
+}

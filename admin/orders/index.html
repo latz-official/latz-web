@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>출고 처리 | 라츠 관리자</title>
+<link rel="icon" href="/assets/logo/latz-plum.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/account.css">
+<style>
+  /* 261208 관리자 출고 화면 전용 (공개 화면과 섞이지 않게 이 파일 안에만) */
+  .adm { max-width: 1120px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 40px) 64px; }
+  .adm h1 { font-size: 24px; margin: 0 0 6px; color: var(--a-ink); }
+  .adm .lead { color: var(--a-muted); font-size: 14px; margin: 0 0 18px; }
+  .adm-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
+  .adm-tab { border: 1px solid var(--a-line); background: #fff; border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 14px; cursor: pointer; min-height: 40px; color: var(--a-text); }
+  .adm-tab[aria-pressed="true"] { background: var(--a-ink); border-color: var(--a-ink); color: #fff; }
+  .adm-tab .n { opacity: .7; margin-left: 4px; }
+  .adm-bar .sp { flex: 1; }
+  .adm-link { background: none; border: 0; color: var(--a-muted); font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; min-height: 40px; }
+  .adm-msg { padding: 10px 14px; border-radius: 10px; background: var(--a-soft); font-size: 14px; margin: 0 0 14px; }
+  .adm-msg.err { background: #FBECEE; color: var(--a-err); }
+  .adm-msg.ok { background: #EAF5EE; color: var(--a-ok); }
+  .adm-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .adm-card { border: 1px solid var(--a-line); border-radius: var(--a-r); background: #fff; padding: 16px; display: grid; gap: 12px; grid-template-columns: 1.1fr 1.4fr 1fr 1.4fr; align-items: start; }
+  .adm-card.warn { border-color: var(--a-err); }
+  .adm-card h3 { font-size: 12px; font-weight: 600; color: var(--a-muted); margin: 0 0 4px; letter-spacing: .02em; }
+  .adm-card p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--a-text); word-break: keep-all; overflow-wrap: anywhere; }
+  .adm-card .no { font-weight: 700; color: var(--a-ink); font-size: 15px; }
+  .adm-card .st { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--a-soft); margin-top: 4px; }
+  .adm-card .st.paid { background: #FFF4D6; }
+  .adm-card .st.preparing { background: #E8F0FF; }
+  .adm-card .st.shipping { background: #EAF5EE; }
+  .adm-card .memo { color: var(--a-key); }
+  .adm-card .copy { background: none; border: 1px solid var(--a-line); border-radius: 6px; font: inherit; font-size: 12px; padding: 2px 8px; margin-top: 6px; cursor: pointer; color: var(--a-muted); }
+  .adm-act form { display: grid; gap: 8px; }
+  .adm-act .row { display: flex; gap: 6px; }
+  .adm-act select, .adm-act input { font: inherit; font-size: 15px; border: 1px solid var(--a-line); border-radius: 8px; padding: 9px 10px; min-height: 42px; width: 100%; background: #fff; }
+  .adm-act select { width: auto; flex: 0 0 auto; }
+  .adm-act button { font: inherit; font-size: 14px; border-radius: 8px; min-height: 42px; padding: 0 14px; cursor: pointer; border: 1px solid var(--a-ink); background: var(--a-ink); color: #fff; }
+  .adm-act button.ghost { background: #fff; color: var(--a-ink); border-color: var(--a-line); }
+  .adm-act button:disabled { opacity: .5; cursor: default; }
+  .adm-act .track a { color: var(--a-ink); }
+  .adm-empty { padding: 32px; text-align: center; color: var(--a-muted); border: 1px dashed var(--a-line); border-radius: var(--a-r); }
+  .adm-gate { max-width: 420px; margin: 40px auto; border: 1px solid var(--a-line); border-radius: var(--a-r); padding: 24px; display: grid; gap: 12px; }
+  .adm-gate h2 { margin: 0; font-size: 18px; }
+  .adm-gate p { margin: 0; font-size: 14px; color: var(--a-text); line-height: 1.6; }
+  .adm-gate img { width: 200px; height: 200px; justify-self: center; }
+  .adm-gate code { font-size: 13px; word-break: break-all; background: var(--a-soft); padding: 6px 8px; border-radius: 6px; }
+  .adm-gate input { font: inherit; font-size: 20px; letter-spacing: .3em; text-align: center; border: 1px solid var(--a-line); border-radius: 8px; padding: 10px; }
+  .adm-gate button { font: inherit; border-radius: 8px; min-height: 44px; border: 0; background: var(--a-ink); color: #fff; cursor: pointer; }
+  @media (max-width: 860px) {
+    .adm-card { grid-template-columns: 1fr 1fr; }
+    .adm-act { grid-column: 1 / -1; }
+  }
+  @media (max-width: 520px) {
+    .adm-card { grid-template-columns: 1fr; }
+  }
+</style>
+<script src="/assets/js/config.js" defer></script>
+<script src="/assets/js/latz-auth.js" defer></script>
+<script src="/assets/js/admin-orders.js" defer></script>
+</head>
+<body class="acct acct-auth">
+<header class="auth-hd">
+  <span></span>
+  <a class="logo" href="/admin/orders/" aria-label="라츠 관리자"><img src="/assets/logo/latz-black.svg" alt="LATZ" width="64" height="40"></a>
+  <span></span>
+</header>
+
+<main class="adm">
+  <h1>출고 처리</h1>
+  <p class="lead">결제된 주문을 포장하고 운송장 번호를 넣으면 고객 주문 조회와 마이페이지에 배송 조회가 뜨고, 배송 시작 메일이 나갑니다.</p>
+  <p class="adm-msg" data-msg role="status" aria-live="polite" hidden></p>
+
+  <section data-gate hidden></section>
+
+  <section data-main hidden>
+    <div class="adm-bar" role="group" aria-label="주문 상태">
+      <button type="button" class="adm-tab" data-tab="paid" aria-pressed="true">결제 완료<span class="n"></span></button>
+      <button type="button" class="adm-tab" data-tab="preparing" aria-pressed="false">배송 준비 중<span class="n"></span></button>
+      <button type="button" class="adm-tab" data-tab="shipping" aria-pressed="false">배송 중<span class="n"></span></button>
+      <button type="button" class="adm-tab" data-tab="delivered" aria-pressed="false">배송 완료<span class="n"></span></button>
+      <span class="sp"></span>
+      <button type="button" class="adm-link" data-refresh>새로고침</button>
+      <button type="button" class="adm-link" data-signout>로그아웃</button>
+    </div>
+    <ul class="adm-list" data-list aria-busy="true"><li class="adm-empty">불러오는 중입니다</li></ul>
+  </section>
+</main>
+</body>
+</html>
