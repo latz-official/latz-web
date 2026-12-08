@@ -439,6 +439,33 @@
         else el.textContent = '아직 없습니다. 첫 결제 직전에 휴대폰 본인인증으로 한 번 확인합니다(1년 유효).';
       });
 
+      // 261208 저장한 배송지: 주문서에서 '이 배송지를 저장'한 주소를 보고 지운다 (주문서 안내 문구가 여기를 가리킴)
+      var al = $('[data-addresses]');
+      var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+      function addrEmpty() { al.innerHTML = '<li class="addr-empty">저장한 배송지가 없습니다. 주문서에서 배송지를 저장하면 여기에 보입니다.</li>'; }
+      client.from('addresses').select('id,label,recipient,postcode,address1,address2,is_default').eq('user_id', uid)
+        .order('created_at', { ascending: false }).then(function (r) {
+          al.removeAttribute('aria-busy');
+          if (r.error) { al.innerHTML = '<li class="addr-empty">배송지를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</li>'; return; }
+          if (!r.data || !r.data.length) { addrEmpty(); return; }
+          al.innerHTML = r.data.map(function (a) {
+            return '<li class="addr" data-id="' + esc(a.id) + '"><div><b>' + esc(a.label || a.recipient) + (a.is_default ? ' <em>기본</em>' : '') + '</b>' +
+              '<span>' + esc(a.recipient) + ' / (' + esc(a.postcode) + ') ' + esc(a.address1) + (a.address2 ? ' ' + esc(a.address2) : '') + '</span></div>' +
+              '<button type="button" class="addr-del">지우기</button></li>';
+          }).join('');
+        });
+      al.addEventListener('click', function (e) {
+        var b = e.target.closest('.addr-del'); if (!b) return;
+        var li = b.closest('.addr');
+        if (!window.confirm('이 배송지를 지울까요?')) return;
+        b.disabled = true;
+        client.from('addresses').delete().eq('id', li.dataset.id).then(function (r) {
+          if (r.error) { b.disabled = false; msg('지우지 못했습니다. 잠시 후 다시 시도해 주세요.', 'error'); return; }
+          li.remove(); msg('배송지를 지웠습니다.', 'ok');
+          if (!al.querySelector('.addr')) addrEmpty();
+        });
+      });
+
       pf.addEventListener('submit', function (e) {
         e.preventDefault(); msg('');
         var name = pf.display_name.value.trim(), phone = pf.phone.value.replace(/\D/g, '');

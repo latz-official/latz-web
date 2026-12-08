@@ -203,3 +203,14 @@
 .ord .badge { display: inline-block; font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--a-soft); color: var(--a-ink); white-space: nowrap; }
 .ord .badge.is-ok { background: #e7f5ec; color: #1f5c3b; }
 .ord .badge.is-off { background: #f6e9ec; color: #8f1f33; }
+
+/* 261208 회원정보: 저장한 배송지 */
+.addr-list { list-style: none; margin: 0 0 8px; padding: 0; border-top: 1px solid var(--line, #E6E6E6); }
+.addr { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line, #E6E6E6); }
+.addr div { min-width: 0; }
+.addr b { display: block; font-size: 15px; font-weight: 600; color: #111111; }
+.addr b em { font-style: normal; font-size: 11px; font-weight: 600; color: #6F7468; background: #F1F2EE; padding: 2px 7px; border-radius: 999px; margin-left: 6px; vertical-align: 2px; }
+.addr span { display: block; margin-top: 3px; font-size: 13.5px; line-height: 1.6; color: #666666; word-break: keep-all; }
+.addr-del { flex: none; min-height: 36px; padding: 0 14px; border: 1px solid #D9D9D9; border-radius: 999px; background: #FFFFFF; font: inherit; font-size: 13px; color: #333333; cursor: pointer; }
+.addr-del:disabled { opacity: .5; }
+.addr-empty { padding: 14px 0; font-size: 14px; color: #888888; border-bottom: 1px solid var(--line, #E6E6E6); }

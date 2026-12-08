@@ -148,7 +148,7 @@ CHECKOUT_BODY = """
               <label class="fld"><span>주소</span><input type="text" name="address1" autocomplete="shipping address-line1" required maxlength="200"></label>
               <label class="fld"><span>상세 주소</span><input type="text" name="address2" autocomplete="shipping address-line2" maxlength="200"></label>
               <label class="fld"><span>배송 메모 <small>선택</small></span><input type="text" name="memo" maxlength="100" placeholder="예: 문 앞에 놓아 주세요"></label>
-              <label class="ck" data-save-address hidden><input type="checkbox" name="save_address"> <span><em class="ck-opt">[선택]</em> 이 배송지를 저장합니다 (마이페이지에서 지울 수 있어요)</span></label>
+              <label class="ck" data-save-address hidden><input type="checkbox" name="save_address"> <span><em class="ck-opt">[선택]</em> 이 배송지를 저장합니다 (마이페이지 회원정보에서 지울 수 있어요)</span></label>
             </div>
           </div>
 

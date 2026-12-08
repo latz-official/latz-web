@@ -37,7 +37,7 @@
   window.LatzCart = api;
 
   // ------------------------------------------------------------ 공통 화면 도우미 (checkout.js 도 씀)
-  var IMG = { 'latz-6': 'shop2-p6', 'latz-12': 'shop2-p12', 'latz-24': 'shop2-p24', 'latz-48': 'shop2-p24' };
+  var IMG = { 'latz-6': 'shop2-p6', 'latz-12': 'shop2-p12', 'latz-24': 'shop2-p24', 'latz-48': 'shop2-p48' };
   function won(v) { return (+v || 0).toLocaleString('ko-KR') + '원'; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function msg(text, kind) {
@@ -57,7 +57,7 @@
       (editable ? '' : '<span class="qty-badge" aria-label="수량 ' + l.qty + '개">' + l.qty + '</span>') + '</span>' +
       '<div><p class="line-name">' + esc(l.name) + '</p><p class="line-sub">' +
       (l.listPrice > l.unitPrice ? '<s title="6캔 묶음 가격 기준">' + won(l.listPrice) + '</s> ' : '') + won(l.unitPrice) +
-      (l.listPrice > l.unitPrice ? ' <small style="opacity:.7">(6캔 묶음 가격 대비)</small>' : '') +
+      (l.listPrice > l.unitPrice ? ' <small style="opacity:.7">(캔당 6,500원 정상가 대비)</small>' : '') +
       (l.gift ? ' / 사은품 ' + esc(l.gift) : '') + '</p></div>' +
       '<p class="line-price">' + won(l.lineTotal) + '</p>' +
       (editable ? '<div class="line-ctl"><span class="stepper"><button type="button" data-d="-1" aria-label="수량 빼기"' + (l.qty <= 1 ? ' disabled' : '') + '>−</button>' +

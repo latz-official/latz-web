@@ -237,7 +237,6 @@ PAGES = [
       <ul class="acct-menu">
         <li><a href="/account/profile/"><b>회원정보</b><span>이름/연락처, 수신 동의, 성인 인증 상태</span></a></li>
         <li><a href="/account/orders/"><b>주문 내역</b><span>주문 상태, 배송 조회, 취소</span></a></li>
-        <li><span class="soon"><b>쿠폰</b><span>준비 중입니다</span></span></li>
         <li><a href="/account/delete/"><b>회원 탈퇴</b><span>탈퇴하면 지워지는 정보와 보관되는 정보 안내</span></a></li>
       </ul>
       <p class="acct-links"><button type="button" class="linkbtn" data-signout>로그아웃</button></p>""",
@@ -270,6 +269,8 @@ PAGES = [
       </form>
       <h2 class="acct-h2">성인 인증</h2>
       <p class="kv" data-adult>확인 중…</p>
+      <h2 class="acct-h2">저장한 배송지</h2>
+      <ul class="addr-list" data-addresses aria-busy="true"><li class="addr-empty">확인 중…</li></ul>
       <p class="acct-links"><a href="/account/">마이페이지로</a></p>""",
     },
     {
