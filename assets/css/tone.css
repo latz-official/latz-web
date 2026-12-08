@@ -504,7 +504,7 @@ main .kicker, main .tagline, body .kicker { letter-spacing: .01em; text-transfor
 
 /* 261207 대표: 미션(시안 D) → How we brew 양조 과정(시안 C) → Ingredients. 셋 다 같은 폭 */
 .hc-mis .hc-wrap, .hc-proc .hc-wrap { max-width: 1240px; }
-.hc-mis { background: var(--leaf); padding: clamp(72px, 9vw, 128px) 0; }
+.hc-mis { background: #F4EEE6; padding: clamp(72px, 9vw, 128px) 0; }
 .hc-mis-big { margin: 0 0 clamp(40px, 5vw, 64px); font-family: var(--sans); font-size: clamp(28px, 3.4vw, 46px); font-weight: 300; line-height: 1.4; letter-spacing: -0.02em; color: #111111; }
 .hc-mis-big b { font-weight: 600; }
 .hc-mis-row { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
