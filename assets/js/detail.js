@@ -1,23 +1,36 @@
-/* 261208 상품 상세(/shop/latz/) 아래쪽 상세정보 구역.
-   - 구성 고르기 카드: 가격은 shop.js 의 LATZ_PACKS 그대로 (값을 여기서 따로 두지 않음)
+/* 261208 상품 상세(/shop/latz/) 상세정보 아래쪽.
+   - 상세 이미지 시안 A/B/C: 시험 주소(dev.latz.co.kr, 로컬)에서만 오른쪽 아래 단추로 바꿔 봄. ?d=b 처럼 주소로도 고름.
+     실제 사이트에서는 단추가 없고 HTML 에 보이는 시안(A)만 보임.
    - 휴대폰 아래 고정 구매 바: 위 구매 상자의 구매하기(#pd-buy)가 화면 위로 지나가면 보임. 누르면 #pd-buy 를 그대로 누름 (결제 동작은 그대로) */
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var packs = window.LATZ_PACKS || [];
-  var curN = +new URLSearchParams(location.search).get('n') || 24;
 
-  var pick = $('dt-pick');
-  if (pick && typeof won === 'function') {
-    pick.querySelectorAll('a[data-n]').forEach(function (a) {
-      var p = packs.filter(function (x) { return x.n === +a.dataset.n; })[0];
-      if (!p) return;
-      a.querySelector('em').textContent = won(p.price) + (p.ship ? ' + 배송비 ' + won(p.ship) : ' / 무료배송');
+  var host = location.hostname;
+  var isDev = host === 'dev.latz.co.kr' || host === 'localhost' || host === '127.0.0.1';
+  var detail = $('detail');
+  if (detail && isDev) {
+    var sets = detail.querySelectorAll('.dt-set');
+    var show = function (v) {
+      sets.forEach(function (s) { s.hidden = s.dataset.set !== v; });
+      sw.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.set === v ? 'true' : 'false'); });
+    };
+    var sw = document.createElement('div');
+    sw.className = 'dt-switch';
+    sw.innerHTML = '<span>시안</span>';
+    sets.forEach(function (s) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.dataset.set = s.dataset.set; b.title = s.dataset.name;
+      b.textContent = s.dataset.set.toUpperCase();
+      b.addEventListener('click', function () {
+        show(s.dataset.set);
+        var u = new URL(location.href); u.searchParams.set('d', s.dataset.set); history.replaceState(null, '', u);
+        detail.scrollIntoView();
+      });
+      sw.appendChild(b);
     });
-    function mark() {
-      var n = +new URLSearchParams(location.search).get('n') || curN;
-      pick.querySelectorAll('a[data-n]').forEach(function (a) { a.classList.toggle('on', +a.dataset.n === n); });
-    }
-    mark();
+    document.body.appendChild(sw);
+    var want = new URLSearchParams(location.search).get('d');
+    show(want && detail.querySelector('.dt-set[data-set="' + want + '"]') ? want : 'a');
   }
 
   var bar = $('dt-bar'), buy = $('pd-buy');
