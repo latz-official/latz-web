@@ -370,8 +370,55 @@
     });
   };
 
+  // 261208 주문 내역: 회원 본인 주문만 (RLS orders_select_own). 자세히/취소는 주문 조회 화면으로 넘김
+  H.orders = function () {
+    var box = $('[data-orders]');
+    var LABEL = { pending_payment: '결제 대기', paid: '결제 완료', preparing: '배송 준비 중', shipping: '배송 중', delivered: '배송 완료',
+                  cancelled: '주문 취소', refunded: '환불 완료' };
+    var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+    var won = function (n) { return Number(n || 0).toLocaleString('ko-KR') + '원'; };
+    var day = function (iso) { var d = new Date(iso); return d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '.'; };
+    function trackUrl(o) {
+      if (!o.tracking_no) return '';
+      var no = String(o.tracking_no).replace(/[^0-9A-Za-z]/g, '');
+      if (!o.courier || /우체국/.test(o.courier)) return 'https://service.epost.go.kr/trace.RetrieveDomRigiTraceList.comm?sid1=' + encodeURIComponent(no);
+      return '';
+    }
+    requireMember().then(function (m) {
+      return A.getClient().then(function (client) {
+        return client.from('orders')
+          .select('id,order_no,status,total,courier,tracking_no,created_at,order_items(name,qty,gift)')
+          .eq('user_id', m.session.user.id).neq('status', 'expired')
+          .order('created_at', { ascending: false }).limit(50);
+      });
+    }).then(function (r) {
+      if (r.error) throw r.error;
+      var rows = r.data || [];
+      box.removeAttribute('aria-busy');
+      if (!rows.length) {
+        box.innerHTML = '<li class="ord-empty">아직 주문이 없습니다. <a href="/shop/">샵 둘러보기</a></li>';
+        return;
+      }
+      box.innerHTML = rows.map(function (o) {
+        var items = (o.order_items || []).map(function (i) { return esc(i.name) + ' ' + esc(i.qty) + '개'; }).join(', ');
+        var off = ['cancelled', 'refunded'].indexOf(o.status) >= 0;
+        var tu = trackUrl(o);
+        var track = o.tracking_no
+          ? '<p class="ord-track">' + esc(o.courier || '우체국택배') + ' ' + esc(o.tracking_no) + (tu ? ' <a href="' + esc(tu) + '" target="_blank" rel="noopener">배송 조회</a>' : '') + '</p>'
+          : '';
+        return '<li class="ord"><a class="ord-main" href="/order/lookup/?no=' + encodeURIComponent(o.order_no) + '">'
+          + '<span class="ord-top"><b>' + esc(o.order_no) + '</b><span class="badge' + (off ? ' is-off' : o.status === 'pending_payment' ? '' : ' is-ok') + '">' + esc(LABEL[o.status] || o.status) + '</span></span>'
+          + '<span class="ord-items">' + items + '</span>'
+          + '<span class="ord-meta">' + day(o.created_at) + ' / ' + won(o.total) + '</span></a>' + track + '</li>';
+      }).join('');
+    }).catch(function () {
+      box.removeAttribute('aria-busy');
+      box.innerHTML = '<li class="ord-empty">주문 내역을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</li>';
+    });
+  };
+
   H.profile = function () {
-    var pf = $('[data-form=profile]'), mf = $('[data-form=marketing]');
+    var pf =$('[data-form=profile]'), mf = $('[data-form=marketing]');
     var current = {};
     requireMember().then(function (m) {
       var client = m.client, uid = m.session.user.id;

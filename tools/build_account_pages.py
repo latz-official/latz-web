@@ -236,11 +236,19 @@ PAGES = [
         "body": """
       <ul class="acct-menu">
         <li><a href="/account/profile/"><b>회원정보</b><span>이름/연락처, 수신 동의, 성인 인증 상태</span></a></li>
-        <li><span class="soon"><b>주문 내역</b><span>자사몰 결제가 열리면 여기에서 볼 수 있습니다</span></span></li>
-        <li><span class="soon"><b>쿠폰</b><span>자사몰 결제가 열리면 여기에서 볼 수 있습니다</span></span></li>
+        <li><a href="/account/orders/"><b>주문 내역</b><span>주문 상태, 배송 조회, 취소</span></a></li>
+        <li><span class="soon"><b>쿠폰</b><span>준비 중입니다</span></span></li>
         <li><a href="/account/delete/"><b>회원 탈퇴</b><span>탈퇴하면 지워지는 정보와 보관되는 정보 안내</span></a></li>
       </ul>
       <p class="acct-links"><button type="button" class="linkbtn" data-signout>로그아웃</button></p>""",
+    },
+    {
+        "path": "account/orders", "page": "orders", "title": "주문 내역", "h1": "주문 내역", "card": " acct-card-orders",
+        "lead": '<p class="acct-lead">회원으로 주문한 내역입니다. 주문을 누르면 자세히 보고 취소할 수 있습니다.</p>',
+        "body": """
+      <ul class="ord-list" data-orders aria-busy="true"><li class="ord-empty">불러오는 중입니다</li></ul>
+      <p class="note">비회원으로 주문했다면 <a href="/order/lookup/">비회원 주문조회</a>에서 확인해 주세요.</p>
+      <p class="acct-links"><a href="/account/">마이페이지로</a></p>""",
     },
     {
         "path": "account/profile", "page": "profile", "title": "회원정보", "h1": "회원정보",
@@ -294,7 +302,7 @@ PAGES = [
 def build(p):
     tpl = AUTH if p.get("layout") == "auth" else SITE
     page = tpl.format(title=p["title"], page=p["page"], h1=p["h1"], lead=p["lead"], body=p["body"],
-                      footer=footer, card_cls=" acct-card-wide" if p.get("wide") else "")
+                      footer=footer, card_cls=p.get("card") or (" acct-card-wide" if p.get("wide") else ""))
     out = ROOT / p["path"] / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page)
