@@ -186,3 +186,20 @@
 .spinner { border-top-color: #111111; }
 /* 261206 대표 결정: 주 버튼 모양을 사이트와 같게 둥근 사각(8px) */
 .btn-main { border-radius: 8px; }
+
+/* 261208 주문 내역 (/account/orders/) */
+.acct-wrap .acct-card.acct-card-orders { max-width: 640px; }
+.ord-list { list-style: none; margin: 8px 0 18px; padding: 0; border-top: 1px solid var(--a-line); }
+.ord { border-bottom: 1px solid var(--a-line); padding: 16px 0; }
+.ord-main { display: grid; gap: 4px; text-decoration: none; color: var(--a-text); }
+.ord-main:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.ord-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.ord-top b { color: var(--a-ink); font-size: 15.5px; font-weight: 700; }
+.ord-items { font-size: 14.5px; color: var(--a-ink); }
+.ord-meta { font-size: 13.5px; color: var(--a-muted); white-space: nowrap; }
+.ord-track { margin: 8px 0 0; font-size: 13.5px; color: var(--a-text); }
+.ord-track a { color: var(--a-key); font-weight: 600; margin-left: 6px; }
+.ord-empty { padding: 22px 0; color: var(--a-muted); font-size: 14.5px; border-bottom: 1px solid var(--a-line); }
+.ord .badge { display: inline-block; font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--a-soft); color: var(--a-ink); white-space: nowrap; }
+.ord .badge.is-ok { background: #e7f5ec; color: #1f5c3b; }
+.ord .badge.is-off { background: #f6e9ec; color: #8f1f33; }

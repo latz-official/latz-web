@@ -112,7 +112,8 @@ DRIVE = ("마시고 운전해도 되나요?",
 PRICES = table([
     ["6캔", "33,000원", "캔당 5,500원", "배송비 3,000원"],
     ["12캔", "59,800원", "캔당 약 4,983원", "무료배송"],
-    ["24캔", "96,000원", "캔당 4,000원", "무료배송"],
+    ["24캔", "99,000원", "캔당 4,125원", "무료배송"],
+    ["48캔 세트", "189,000원", "캔당 약 3,938원", "무료배송, 맥주잔 + 맥주 가방 (카카오톡 구매 문의)"],
 ], ["구성", "가격", "캔당", "배송"])
 
 FAQ_PRODUCT = [
@@ -179,7 +180,7 @@ PAGES = [
         "ld": lambda url: {"@type": "Product", "name": "라츠(LATZ) 논알콜 맥주 355ml", "brand": {"@type": "Brand", "name": "LATZ"},
                            "description": "알코올 1% 미만 대체알코올 맥주. 355ml 32kcal, 당류 1g.", "url": url,
                            "nutrition": {"@type": "NutritionInformation", "servingSize": "355ml", "calories": "32 kcal", "sugarContent": "1 g", "proteinContent": "2 g", "carbohydrateContent": "9 g", "fatContent": "0 g", "sodiumContent": "66 mg"},
-                           "offers": {"@type": "AggregateOffer", "priceCurrency": "KRW", "lowPrice": "33000", "highPrice": "96000", "offerCount": "3"}},
+                           "offers": {"@type": "AggregateOffer", "priceCurrency": "KRW", "lowPrice": "33000", "highPrice": "99000", "offerCount": "3"}},
     },
     {
         "slug": "bulk", "crumb": "선물/대량 주문", "kicker": "Gifts & bulk",
