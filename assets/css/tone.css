@@ -531,3 +531,8 @@ main .kicker, main .tagline, body .kicker { letter-spacing: .01em; text-transfor
   .hc-proc-head { text-align: left; }
 }
 .hc-mis-photo img { object-position: center 55%; }
+
+/* 261208 How we brew 카드 4장 삭제, How we brew 제목 아래로 원료가 바로 이어짐 */
+.hc-ing .hc-proc-head { margin-bottom: clamp(8px, 2vw, 24px); }
+.hc-ing .hc-proc-head + .hc-ing-head .hc-ing-sub { margin-top: 0; }
+@media (max-width: 860px) { .hc-ing .hc-proc-head { text-align: left; } }
