@@ -316,6 +316,18 @@ main .kicker, main .tagline, body .kicker { letter-spacing: .01em; text-transfor
 .acct-links-split a:first-child { color: var(--olive); }
 .acct-foot { margin: 40px 0 0; font-size: 13.5px; line-height: 1.7; color: #555; }
 .acct-foot b { font-weight: 600; color: #111111; }
+/* 261209 와디즈 서포터 전용 가입(/signup/wadiz/): 동봉물 쿠폰과 같은 말(Limited Coupon / 20,000원 / 와디즈 서포터님 전용 쿠폰 / 1. QR 찍기 2. 회원가입 3. 쿠폰 받기) */
+.acct-lead b { font-weight: 600; color: #111111; white-space: nowrap; }
+.ab-wadiz .ab-en { font-family: var(--en); font-size: 13px; letter-spacing: .02em; color: var(--olive); }
+.ab-wadiz .ab-big { margin-top: 4px !important; font-size: clamp(30px, 3.4vw, 34px); }
+.ab-wadiz .ab-kick { margin-top: 4px !important; font-size: 14.5px; font-weight: 600; color: #111111; line-height: 1.5; }
+.ab-steps { list-style: none; margin: 18px 0 0; padding: 14px 0 0; border-top: 1px solid #E3E6DC; display: flex; justify-content: center; gap: 18px; font-size: 13px; color: #555; }
+.ab-steps li { display: flex; align-items: center; gap: 6px; }
+.ab-steps span { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: #ffffff; color: var(--olive); font-family: var(--en); font-size: 11px; font-weight: 500; }
+.ab-steps .is-done span { background: var(--olive); color: #ffffff; }
+.ab-wadiz .ab-note { margin-top: 14px !important; line-height: 1.65; color: #6F7468; }
+.ab-wadiz .ab-note b { font-weight: 600; color: #111111; }
+.acct-benefit[hidden] { display: none; }
 
 /* 261207 세로 길이 줄이기(결정 45): How we brew 제목을 사진 오른쪽 위로, 사진 정사각, 간격 축소 */
 .hc-brew { padding: 0; }
