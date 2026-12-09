@@ -8,6 +8,29 @@
   var PENDING_KEY = 'latz_pending_consents';
   // 메일 확인을 7일 안에 안 끝낸 가입 대기값(이메일 포함)은 공용 PC 에 남지 않게 지운다
   try { var _p = JSON.parse(localStorage.getItem(PENDING_KEY) || 'null'); if (_p && !(Date.now() - _p.at < 7 * 864e5)) localStorage.removeItem(PENDING_KEY); } catch (e) { try { localStorage.removeItem(PENDING_KEY); } catch (e2) {} }
+  // 261209 가입 경로 표시 (예: /signup/wadiz/ = 와디즈 동봉물 QR). 그 화면에서 시작한 가입을 소셜 로그인·이메일 확인 뒤에도 알아볼 수 있게
+  // 이 브라우저에 7일 두었다가, 가입을 마치기 전 회원의 user_metadata.signup_source 에 옮겨 적는다. 쿠폰 지급은 이 값 + 서버 시각(auth.users.created_at)으로 따로 한다
+  var SOURCE_KEY = 'latz_signup_source';
+  function readSource() {
+    try { var v = JSON.parse(localStorage.getItem(SOURCE_KEY) || 'null'); if (v && /^[a-z0-9_-]{1,20}$/.test(v.src) && Date.now() - v.at < 7 * 864e5) return v; localStorage.removeItem(SOURCE_KEY); } catch (e) { try { localStorage.removeItem(SOURCE_KEY); } catch (e2) {} }
+    return null;
+  }
+  function clearSource() { try { localStorage.removeItem(SOURCE_KEY); } catch (e) {} }
+  (function markSource() {
+    var src = document.body.getAttribute('data-signup-source'); if (!src) return;
+    var until = Date.parse(document.body.getAttribute('data-source-until') || '');
+    var open = !(until && Date.now() >= until);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-source-open]'), function (el) { el.hidden = !open; });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-source-closed]'), function (el) { el.hidden = open; });
+    if (open) { try { localStorage.setItem(SOURCE_KEY, JSON.stringify({ src: src, at: Date.now() })); } catch (e) {} }
+  })();
+  /** 가입을 마치기 전 회원에게만 경로를 적는다 (이미 적혀 있으면 그대로). 실패해도 가입은 계속 */
+  function tagSource(client, user) {
+    var v = readSource(), meta = (user && user.user_metadata) || {};
+    if (!v || meta.signup_source) { clearSource(); return Promise.resolve(); }
+    return client.auth.updateUser({ data: { signup_source: v.src, signup_source_at: new Date(v.at).toISOString() } })
+      .then(function (r) { if (!(r && r.error)) clearSource(); }, function () {});
+  }
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
@@ -82,16 +105,18 @@
   function afterLogin(session) {
     return A.getClient().then(function (client) {
       return getProfile(client, session.user.id).then(function (p) {
-        if (p && p.signup_completed_at) { go(nextPath()); return; }
-        var pending = null;
-        try { pending = JSON.parse(localStorage.getItem(PENDING_KEY) || 'null'); } catch (e) { pending = null; }
-        var fresh = pending && pending.email && session.user.email && pending.email.toLowerCase() === session.user.email.toLowerCase()
-          && Date.now() - pending.at < 7 * 864e5 && requiredOk(pending.consents || {});
-        if (!fresh) { go(withNext('/account/welcome/')); return; }
-        return completeSignup(pending.consents).then(function () {
-          try { localStorage.removeItem(PENDING_KEY); } catch (e) {}
-          go(nextPath());
-        }, function () { go(withNext('/account/welcome/')); });
+        if (p && p.signup_completed_at) { clearSource(); go(nextPath()); return; }
+        return tagSource(client, session.user).then(function () {
+          var pending = null;
+          try { pending = JSON.parse(localStorage.getItem(PENDING_KEY) || 'null'); } catch (e) { pending = null; }
+          var fresh = pending && pending.email && session.user.email && pending.email.toLowerCase() === session.user.email.toLowerCase()
+            && Date.now() - pending.at < 7 * 864e5 && requiredOk(pending.consents || {});
+          if (!fresh) { go(withNext('/account/welcome/')); return; }
+          return completeSignup(pending.consents).then(function () {
+            try { localStorage.removeItem(PENDING_KEY); } catch (e) {}
+            go(nextPath());
+          }, function () { go(withNext('/account/welcome/')); });
+        });
       });
     });
   }
@@ -209,7 +234,9 @@
       // 메일 확인 뒤 콜백에서 바로 기록할 수 있게 동의 내용을 이 브라우저에 잠시 둔다 (서버가 다시 검증)
       try { localStorage.setItem(PENDING_KEY, JSON.stringify({ email: email, consents: c, at: Date.now() })); } catch (e2) {}
       A.getClient().then(function (client) {
-        return client.auth.signUp({ email: email, password: pw, options: { emailRedirectTo: callbackUrl() } });
+        var src = readSource(), opts = { emailRedirectTo: callbackUrl() };
+        if (src) opts.data = { signup_source: src.src, signup_source_at: new Date(src.at).toISOString() };
+        return client.auth.signUp({ email: email, password: pw, options: opts });
       }).then(function (r) {
         if (r.error) throw r.error;
         if (r.data && r.data.session) return afterLogin(r.data.session);   // 메일 확인을 끈 환경
