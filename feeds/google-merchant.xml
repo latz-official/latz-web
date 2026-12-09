@@ -14,13 +14,13 @@
    <g:image_link>https://latz.co.kr/assets/img/gen/shop2-p6-1200.webp</g:image_link>
    <g:availability>in_stock</g:availability>
    <g:condition>new</g:condition>
-   <g:price>33000 KRW</g:price>
+   <g:price>38400 KRW</g:price>
    <g:brand>LATZ</g:brand>
    <g:identifier_exists>no</g:identifier_exists>
    <g:multipack>6</g:multipack>
    <g:product_type>식품 &gt; 음료 &gt; 무알콜/논알콜 맥주</g:product_type>
    <g:age_group>adult</g:age_group>
-   <g:shipping><g:country>KR</g:country><g:price>3000 KRW</g:price></g:shipping>
+   <g:shipping><g:country>KR</g:country><g:price>0 KRW</g:price></g:shipping>
   </item>
   <item>
    <g:id>LATZ-355-12</g:id>
@@ -31,7 +31,7 @@
    <g:image_link>https://latz.co.kr/assets/img/gen/shop2-p12-1200.webp</g:image_link>
    <g:availability>in_stock</g:availability>
    <g:condition>new</g:condition>
-   <g:price>59800 KRW</g:price>
+   <g:price>64800 KRW</g:price>
    <g:brand>LATZ</g:brand>
    <g:identifier_exists>no</g:identifier_exists>
    <g:multipack>12</g:multipack>
@@ -48,7 +48,7 @@
    <g:image_link>https://latz.co.kr/assets/img/gen/shop2-p24-1200.webp</g:image_link>
    <g:availability>in_stock</g:availability>
    <g:condition>new</g:condition>
-   <g:price>99000 KRW</g:price>
+   <g:price>109000 KRW</g:price>
    <g:brand>LATZ</g:brand>
    <g:identifier_exists>no</g:identifier_exists>
    <g:multipack>24</g:multipack>

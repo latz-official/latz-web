@@ -22,9 +22,9 @@ NAME = "라츠(LATZ) 논알콜 맥주 355ml"
 DESC = ("세븐브로이가 양조하고 포항공대 연구진과 함께 개발한 대체알코올 맥주. "
         "맥주의 맛과 바디감은 살리고 알코올은 1% 미만으로 낮췄습니다. 355ml 캔, 한 캔 32kcal, 당류 1g.")
 PACKS = [  # n, 판매가, 정가(기계용 데이터에는 안 씀: 정가 근거 확인 전), 배송비, 이미지
-    (6, 33000, 39000, 3000, "shop2-p6"),
-    (12, 59800, 78000, 0, "shop2-p12"),
-    (24, 99000, 156000, 0, "shop2-p24"),
+    (6, 38400, 39000, 0, "shop2-p6"),
+    (12, 64800, 78000, 0, "shop2-p12"),
+    (24, 109000, 156000, 0, "shop2-p24"),
 ]
 SELLER = {"@type": "Organization", "name": "주식회사 프로그레스", "url": BASE + "/"}
 RETURN_POLICY = {
@@ -88,7 +88,7 @@ def product_ld():
             {"@type": "PropertyValue", "name": "알코올", "value": "1% 미만"},
             {"@type": "PropertyValue", "name": "열량", "value": "32kcal (1캔)"},
             {"@type": "PropertyValue", "name": "당류", "value": "1g (1캔)"},
-            {"@type": "PropertyValue", "name": "배송비", "value": "6캔 3,000원, 12캔부터 무료"},
+            {"@type": "PropertyValue", "name": "배송비", "value": "전 상품 무료배송"},
         ],
         "offers": [offer(n, p, s, k) for n, p, _, s, k in PACKS],
     }
@@ -96,7 +96,7 @@ def product_ld():
 
 def head_block():
     lo, hi = PACKS[0][1], PACKS[-1][1]
-    desc = f"라츠 355ml 논알콜 맥주. 6캔 {lo:,}원부터, 12캔부터 무료배송. 알코올 1% 미만, 한 캔 32kcal."
+    desc = f"라츠 355ml 논알콜 맥주. 6캔 {lo:,}원부터, 전 상품 무료배송. 알코올 1% 미만, 한 캔 32kcal."
     ld = json.dumps(product_ld(), ensure_ascii=False, indent=1)
     return f"""<!-- product-data: tools/build_product_data.py 가 만든다. 직접 고치지 말 것 -->
 <meta name="description" content="{desc}">
