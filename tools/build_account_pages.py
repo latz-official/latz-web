@@ -71,6 +71,7 @@ SITE = HEAD_TOP + """<body class="subpage acct" data-page="{page}">
     <nav class="hd-left" aria-label="주요 메뉴">
       <a href="/shop/">Shop</a>
       <a href="/press">Press</a>
+      <a href="/alternative-alcohol">Guide</a>
     </nav>
     <a class="logo hd-logo" href="/" aria-label="LATZ 홈"><img src="/assets/logo/latz-black.svg" alt="LATZ" width="72" height="46"></a>
     <div class="hd-right">

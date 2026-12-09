@@ -1076,3 +1076,4 @@ button.btn-buy { border: 0; cursor: pointer; } /* button 으로 만든 구매 �
 .sc-pr em { font-style: normal; color: #B0124A; margin-right: 4px; }
 .shelf-card.is-soon { cursor: default; }
 @media (max-width: 760px) { .shelf-card { flex-basis: 68%; } .shelf-row { gap: 12px; } }
+.page-meta { font-size: 13.5px; color: #888888; margin: 16px 0 0; }
