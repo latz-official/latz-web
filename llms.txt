@@ -8,15 +8,20 @@
 - 라츠 355ml 12캔: 59,800원 (캔당 4,983원, 무료배송) — https://latz.co.kr/shop/latz/?n=12
 - 라츠 355ml 24캔: 99,000원 (캔당 4,125원, 무료배송) — https://latz.co.kr/shop/latz/?n=24
 
-구매는 라츠 웹사이트 샵(https://latz.co.kr/shop/)과 네이버 스마트스토어에서 할 수 있습니다. 결제 확인 후 1~3영업일 안에 우체국택배로 출고합니다. 반품: 받은 날부터 7일 이내 단순 변심 가능(왕복 배송비 고객 부담), 상품 문제는 회사 부담.
+구매는 라츠 웹사이트 샵(https://latz.co.kr/shop/)에서 할 수 있습니다. 결제 확인 후 1~3영업일 안에 우체국택배로 출고합니다. 반품: 받은 날부터 7일 이내 단순 변심 가능(왕복 배송비 고객 부담), 상품 문제는 회사 부담.
 
 ## 주요 페이지
 
 - [샵](https://latz.co.kr/shop/): 구성별 가격
 - [제품 정보](https://latz.co.kr/product): 원료, 맛, 영양 정보
-- [대체알코올이란](https://latz.co.kr/alternative-alcohol)
-- [무알콜/논알콜 차이](https://latz.co.kr/non-alcoholic-vs-alcohol-free)
-- [술 대신 마실 음료](https://latz.co.kr/instead-of-alcohol)
+- [대체알코올이란](https://latz.co.kr/alternative-alcohol): 대체알코올의 뜻, 논알콜 맥주와 다른 점. 아래 주제 글의 허브
+- [무알콜 논알콜 차이](https://latz.co.kr/non-alcoholic-vs-alcohol-free): 무알코올은 알코올이 없는 음료, 비알코올(논알콜)은 1% 미만. 식품 표시기준과 주세법 근거
+- [논알콜 맥주 추천과 비교](https://latz.co.kr/non-alcoholic-beer-recommendation): 국내 논알콜/무알코올 맥주의 알코올 표시, 용량, 열량을 출처와 함께 비교
+- [논알콜 맥주 칼로리](https://latz.co.kr/non-alcoholic-beer-calories): 제품별 한 캔 열량과 100ml 기준 비교, 라츠 영양성분
+- [논알콜 맥주 마시고 운전](https://latz.co.kr/non-alcoholic-beer-driving): 라츠는 괜찮다고 말할 수 없음, 알코올 1% 미만 함유, 법과 본인 판단
+- [술 대신 마실 음료](https://latz.co.kr/instead-of-alcohol): 탄산수, 차, 무알코올 음료, 논알콜 맥주를 상황별로
+- [회식 때 술 대신](https://latz.co.kr/work-dinner): 회식에서 술 대신 마실 것, 말하는 법, 준비하는 사람의 체크리스트
+- [운동 후 맥주 대신](https://latz.co.kr/after-workout): 운동 뒤 물을 먼저, 맥주 맛이 생각날 때 고르는 법
 - [선물/대량 주문](https://latz.co.kr/bulk)
 - [자주 묻는 질문](https://latz.co.kr/faq)
 - [배송/교환/환불](https://latz.co.kr/shipping)

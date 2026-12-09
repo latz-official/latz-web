@@ -60,9 +60,9 @@ HEAD = """<!doctype html>
     <nav class="hd-left" aria-label="주요 메뉴">
       <a href="/shop/">Shop</a>
       <a href="/press">Press</a>
+      <a href="/alternative-alcohol">Guide</a>
     </nav>
     <a class="logo hd-logo" href="/" aria-label="LATZ 홈"><img src="/assets/logo/latz-black.svg" alt="LATZ" width="72" height="46"></a>
-    <!-- 261205 서브 페이지: 오른쪽 위는 Login/Cart 대신 구매하기 버튼 하나. 스마트스토어가 아니라 샵으로 보냄 -->
     <div class="hd-right"><a href="#">Login</a><a href="/shop/">Cart</a></div>
   </div>
 </header>
@@ -132,12 +132,27 @@ FAQ_DRINK = [
     ("누구나 마실 수 있나요?", "라츠는 성인용 음료입니다. 미성년자는 마실 수 없습니다. 임신 중이거나 알코올을 피해야 하는 분은 드시기 전에 알코올이 1% 미만 들어 있다는 점을 꼭 확인해 주세요."),
     ("어떻게 보관하나요?", "직사광선을 피해 서늘한 곳에 보관하고, 마시기 전에 차갑게 해 주세요."),
 ]
+FAQ_CHOOSE = [
+    ("라츠는 무알콜 맥주인가요?", "아닙니다. 라츠에는 알코올이 1% 미만 들어 있어 무알콜(무알코올)이 아니라 논알콜(비알코올) 음료입니다. 캔에도 비알코올(알코올 1% 미만 함유, 성인용)이라고 적혀 있습니다. 차이는 <a href=\"/non-alcoholic-vs-alcohol-free\">무알콜 논알콜 차이</a>에 정리했습니다."),
+    ("일반 논알콜 맥주와 무엇이 다른가요?", "알코올을 1% 미만으로 낮춘 데서 멈추지 않고, 그 자리에 원료를 더해 맛과 바디감을 채웠다는 점이 다릅니다. 다른 제품과의 비교는 <a href=\"/non-alcoholic-beer-recommendation\">논알콜 맥주 추천과 비교</a>에 있습니다."),
+    ("다른 논알콜 맥주보다 칼로리가 높나요, 낮나요?", "제품마다 다릅니다. 공개된 자료로 확인한 값은 한 캔 10kcal대부터 60kcal대까지였고, 라츠는 355ml 한 캔에 32kcal입니다. 제품별 값과 출처는 <a href=\"/non-alcoholic-beer-calories\">논알콜 맥주 칼로리</a>에 있습니다."),
+    ("라츠와 라거앤칠은 같은 맥주인가요?", "같은 회사가 만드는 같은 맥주입니다. 와디즈에서 라거앤칠이라는 이름으로 처음 선보였고, 지금은 라츠(LATZ)라는 이름으로 판매합니다. 자세한 내용은 <a href=\"/lagerchill\">라거앤칠</a>에 있습니다."),
+    ("회식 자리에서 마시기에 어떤가요?", "맥주잔에 따르면 맑은 황금빛과 거품이 올라와 건배하는 자리에 잘 어울립니다. 술 대신 함께하는 방법은 <a href=\"/work-dinner\">회식 때 술 대신</a>에 정리했습니다."),
+]
+
+
 FAQ_ORDER = [
-    ("어디서 살 수 있나요?", "라츠 웹사이트의 <a href=\"/shop/\">샵</a>과 네이버 스마트스토어에서 구매할 수 있습니다. 판매처가 늘어나면 이곳에 알려 드립니다."),
+    ("어디서 살 수 있나요?", "라츠 웹사이트의 <a href=\"/shop/\">샵</a>에서 6캔, 12캔, 24캔 구성으로 구매할 수 있습니다. 판매처가 늘어나면 이곳에 알려 드립니다."),
     ("배송비는 얼마인가요?", "6캔은 배송비 3,000원, 12캔과 24캔은 무료배송입니다. 자세한 내용은 <a href=\"/shipping\">배송/교환/환불</a>에 있습니다."),
     ("선물이나 대량 주문도 되나요?", "됩니다. <a href=\"/bulk\">선물/대량 주문</a>에서 문의 방법을 확인해 주세요."),
     ("문의는 어디로 하나요?", "<a href=\"https://pf.kakao.com/_VCIxnX/chat\" rel=\"noopener\">카카오톡 채널 1:1 채팅</a>이나 이메일 <a href=\"mailto:contact@lagerchill.com\">contact@lagerchill.com</a>으로 보내 주세요."),
+    ("배송은 얼마나 걸리나요?", "결제가 확인된 날부터 1~3영업일(주말/공휴일 제외) 안에 우체국택배로 출고하며, 출고 후 보통 1~2일 안에 받으실 수 있습니다. 제주/도서산간 지역은 1~2일 더 걸릴 수 있습니다."),
+    ("교환이나 환불은 어떻게 하나요?", "단순 변심은 받은 날부터 7일 이내(마시는 등 사용한 상품 제외), 상품 문제나 오배송은 회사 부담으로 처리합니다. 자세한 기준과 접수 방법은 <a href=\"/shipping\">배송/교환/환불</a>에 있습니다."),
+    ("주문한 상품은 어디서 확인하나요?", "<a href=\"/order/lookup/\">주문 조회</a> 화면에서 주문 내역과 배송 상황(택배사/운송장 번호)을 확인할 수 있고, 배송 준비 전이라면 바로 취소할 수 있습니다."),
 ]
+
+
+from seo_pages import SEO_PAGES, CLUSTER, link as seo_link, TODAY, PUBLISHED_OLD  # noqa: E402
 
 
 def faq_ld(items):
@@ -210,91 +225,6 @@ PAGES = [
 """,
     },
     {
-        "slug": "alternative-alcohol", "crumb": "대체알코올이란", "kicker": "Alternative alcohol",
-        "h1": "대체알코올이란",
-        "title": "대체알코올이란? 논알콜 맥주와 무엇이 다른가 | 라츠 LATZ",
-        "desc": "대체알코올은 알코올을 1% 미만으로 줄이고 그 자리에 다른 원료를 더해 맛과 마시는 즐거움을 채운 음료입니다. 논알콜 맥주와 다른 점, 라츠가 만든 방법을 정리했습니다.",
-        "lead": "대체알코올은 알코올을 1% 미만으로 줄이고, 그 자리에 다른 원료를 더해 맛과 마시는 즐거움을 채운 음료를 부르는 이름입니다.",
-        "body": """
-<h2>왜 생겼나요</h2>
-<p>설탕 대신 대체당을 쓴 음료가 흔해졌듯, 술자리에서도 알코올은 줄이고 싶지만 맥주 마시는 시간은 지키고 싶다는 사람이 늘고 있습니다. 해외에서는 이런 음료를 따로 부르는 시장이 먼저 열렸고, 국내에서도 대체알코올이라는 이름으로 소개되기 시작했습니다.</p>
-<h2>논알콜 맥주와 무엇이 다른가요</h2>
-<p>대부분의 논알콜/무알콜 맥주는 알코올을 빼는 데서 끝납니다. 그래서 맛이 밍밍하고, 마셔도 맥주를 마시는 느낌이 들지 않는다는 이야기를 자주 듣습니다. 대체알코올 맥주는 알코올이 빠진 자리를 그냥 비워 두지 않고, 원료를 더해 맛과 바디감을 채운다는 점이 다릅니다.</p>
-<div class="tbl"><table>
-<thead><tr><th>구분</th><th>알코올</th><th>특징</th></tr></thead>
-<tbody>
-<tr><th>일반 맥주</th><td>보통 4~5%</td><td>주류</td></tr>
-<tr><th>논알콜 맥주</th><td>1% 미만</td><td>알코올을 낮춘 맥주. 비알코올 음료</td></tr>
-<tr><th>대체알코올 맥주</th><td>1% 미만</td><td>알코올을 낮추고 원료를 더해 맛과 바디감을 채운 맥주</td></tr>
-</tbody></table></div>
-<h2>라츠는 어떻게 만들었나요</h2>
-<p>라츠는 주식회사 프로그레스가 포항공대 연구진과 함께 개발해 특허를 출원했고, 양조는 세븐브로이가 맡았습니다. 맥주 원료에 유산균 발효 추출물, 유단백가수분해물, 녹차에서 온 원료, 과라나, 레몬밤을 더했습니다. 원료와 영양정보는 <a href="/product">제품 정보</a>에 있습니다.</p>
-<h2>마시기 전에 알아 두세요</h2>
-<ul>
-<li>라츠는 알코올이 1% 미만 들어 있는 성인용 음료입니다.</li>
-<li>우유가 들어 있습니다.</li>
-<li>운전과 관련된 내용은 <a href="/faq">자주 묻는 질문</a>을 확인해 주세요.</li>
-</ul>
-""",
-        "ld": lambda url: {"@type": "Article", "headline": "대체알코올이란", "inLanguage": "ko", "url": url,
-                           "publisher": {"@type": "Organization", "name": "주식회사 프로그레스"}},
-    },
-    {
-        "slug": "non-alcoholic-vs-alcohol-free", "crumb": "무알콜/논알콜 차이", "kicker": "Know the difference",
-        "h1": "무알콜, 논알콜, 대체알코올 차이",
-        "title": "무알콜 논알콜 차이, 대체알코올까지 한 번에 정리 | 라츠 LATZ",
-        "desc": "무알콜(무알코올)은 알코올이 없는 음료, 논알콜(비알코올)은 알코올이 1% 미만 들어 있는 음료입니다. 대체알코올과 함께 차이를 표로 정리했습니다.",
-        "lead": "무알콜은 알코올이 들어 있지 않은 음료, 논알콜은 알코올이 1% 미만 들어 있는 음료입니다. 대체알코올은 논알콜 맥주에 원료를 더해 맛과 마시는 즐거움을 채운 음료입니다.",
-        "body": """
-<h2>한 번에 비교하기</h2>
-<div class="tbl"><table>
-<thead><tr><th>구분</th><th>다른 이름</th><th>알코올</th><th>캔에 적힌 표시</th></tr></thead>
-<tbody>
-<tr><th>무알콜</th><td>무알코올, 0.0</td><td>없음</td><td>무알코올</td></tr>
-<tr><th>논알콜</th><td>비알코올</td><td>1% 미만</td><td>비알코올(알코올 1% 미만 함유)</td></tr>
-<tr><th>대체알코올</th><td>-</td><td>1% 미만</td><td>비알코올(알코올 1% 미만 함유)</td></tr>
-</tbody></table></div>
-<p class="note">정확한 기준은 제품마다 캔의 표시사항을 확인해 주세요.</p>
-<h2>무알콜과 논알콜, 무엇을 골라야 하나요</h2>
-<p>알코올을 전혀 마시면 안 되는 상황이라면 무알콜 음료를 고르세요. 알코올이 아주 조금 들어 있어도 괜찮고 맥주다운 맛이 더 중요하다면 논알콜 맥주가 선택지가 됩니다.</p>
-<h2>대체알코올은 어디에 속하나요</h2>
-<p>대체알코올 맥주는 표시로는 논알콜(비알코올)에 속합니다. 다른 점은 알코올을 줄인 자리에 원료를 더해, 밍밍하다는 아쉬움을 채우려 했다는 것입니다. 자세한 설명은 <a href="/alternative-alcohol">대체알코올이란</a>에 있습니다.</p>
-<h2>라츠는 무엇인가요</h2>
-<p>라츠는 알코올이 1% 미만 들어 있는 논알콜(비알코올) 대체알코올 맥주입니다. 알코올이 들어 있으므로 무알콜이라고 부르지 않습니다.</p>
-""",
-        "ld": lambda url: {"@type": "Article", "headline": "무알콜, 논알콜, 대체알코올 차이", "inLanguage": "ko", "url": url,
-                           "publisher": {"@type": "Organization", "name": "주식회사 프로그레스"}},
-    },
-    {
-        "slug": "instead-of-alcohol", "crumb": "술 대신 마실 음료", "kicker": "For every moment",
-        "h1": "술 대신 마실 음료, 상황별로",
-        "title": "술 대신 마실 음료 추천, 상황별 정리 | 라츠 LATZ",
-        "desc": "퇴근 후, 운동 후, 회식과 모임, 다음 날 일정이 있는 날. 술 대신 마실 음료를 상황별로 정리했습니다.",
-        "lead": "술은 줄이고 싶지만 한 잔 하는 시간은 그대로 두고 싶을 때가 있습니다. 상황별로 무엇을 고르면 좋을지 정리했습니다.",
-        "body": f"""
-<h2>퇴근 후 집에서 한 잔</h2>
-<p>하루를 마무리하는 한 캔은 맛이 가장 중요합니다. 차갑게 둔 논알콜 맥주를 잔에 따라 저녁 식사와 함께 마셔 보세요. 라츠는 한 캔에 32kcal입니다.</p>
-<h2>운동을 마친 뒤</h2>
-<p>러닝이나 등산, 골프를 마치고 시원한 맥주 한 잔이 생각날 때가 있습니다. 이럴 때는 물로 먼저 목을 축인 뒤, 가볍게 마실 수 있는 논알콜 맥주를 고르는 사람이 많습니다.</p>
-<h2>회식과 모임에서</h2>
-<p>술을 마시지 않아도 같은 잔을 들고 건배하면 자리가 어색하지 않습니다. 탄산수나 음료도 좋지만, 맥주와 비슷한 맛과 거품을 원한다면 논알콜 맥주가 잘 어울립니다. 모임 규모가 크다면 <a href="/bulk">선물/대량 주문</a>으로 미리 준비할 수 있습니다.</p>
-<h2>다음 날 일정이 있는 날</h2>
-<p>이른 아침 일정이나 중요한 약속이 있어 술을 줄이고 싶은 날에도 맥주 맛은 즐길 수 있습니다. 라츠는 알코올이 1% 미만 들어 있는 비알코올 음료입니다.</p>
-<h2>운전해야 할 때</h2>
-<p>{DRIVE[1]}</p>
-<h2>한눈에 보기</h2>
-{table([
-    ["퇴근 후", "차갑게 둔 논알콜 맥주를 잔에 따라 식사와 함께"],
-    ["운동 후", "물을 먼저 마신 뒤 가볍게 한 캔"],
-    ["회식/모임", "같은 잔으로 건배할 수 있는 논알콜 맥주"],
-    ["다음 날 일정", "알코올 1% 미만 음료로 맥주 맛만"],
-    ["운전", "괜찮다고 말할 수 없음. 법과 본인 판단에 따라"],
-], ["상황", "고르는 법"])}
-""",
-        "ld": lambda url: {"@type": "Article", "headline": "술 대신 마실 음료, 상황별로", "inLanguage": "ko", "url": url,
-                           "publisher": {"@type": "Organization", "name": "주식회사 프로그레스"}},
-    },
-    {
         "slug": "about", "crumb": "회사 소개", "kicker": "About us",
         "h1": "맛으로 마시는 맥주를 만듭니다",
         "title": "회사 소개 | 주식회사 프로그레스, 라츠 LATZ",
@@ -329,17 +259,28 @@ PAGES = [
         "slug": "faq", "crumb": "자주 묻는 질문", "kicker": "FAQ",
         "h1": "자주 묻는 질문",
         "title": "자주 묻는 질문 | 라츠 LATZ 논알콜 맥주",
-        "desc": "라츠의 알코올, 칼로리와 당류, 원료, 운전, 배송과 구매에 대해 자주 묻는 질문을 모았습니다.",
-        "lead": "제품, 마시기, 구매와 배송으로 나눠 정리했습니다. 찾는 답이 없다면 카카오톡 채널로 물어봐 주세요.",
+        "desc": "라츠는 알코올이 1% 미만 들어 있는 논알콜(비알코올) 대체알코올 맥주입니다. 알코올, 칼로리와 당류, 원료, 운전, 구매와 배송에 대해 자주 묻는 질문을 모았습니다.",
+        "lead": "라츠는 알코올이 1% 미만 들어 있는 논알콜(비알코올) 대체알코올 맥주이고, 355ml 한 캔에 32kcal입니다. 자주 묻는 질문을 제품, 마시기, 고르기, 구매와 배송으로 나눠 정리했습니다.",
+        "published": PUBLISHED_OLD, "modified": TODAY,
         "body": f"""
-<h2>제품</h2>
+<h2>라츠는 어떤 제품인가요?</h2>
 {faq_block(FAQ_PRODUCT)}
-<h2>마시기</h2>
+<h2>언제, 어떻게 마시나요?</h2>
 {faq_block(FAQ_DRINK)}
-<h2>구매와 배송</h2>
+<h2>다른 논알콜 맥주와 어떻게 다른가요?</h2>
+{faq_block(FAQ_CHOOSE)}
+<h2>어디서 사고, 어떻게 받나요?</h2>
 {faq_block(FAQ_ORDER)}
+<h2>더 자세히 알고 싶다면</h2>
+<ul>
+<li>{seo_link("alternative-alcohol", "대체알코올이란")}: 대체알코올의 뜻과 논알콜 맥주와의 차이</li>
+<li>{seo_link("non-alcoholic-vs-alcohol-free")}: 표시와 알코올 함량으로 본 차이</li>
+<li>{seo_link("non-alcoholic-beer-calories")}: 제품별 한 캔 열량</li>
+<li>{seo_link("non-alcoholic-beer-driving")}: 운전에 대해 라츠가 말할 수 있는 것</li>
+</ul>
+<p>제품이 궁금하다면 <a href="/shop/?from=faq">라츠 샵</a>에서 구성과 가격을 볼 수 있습니다.</p>
 """,
-        "ld": lambda url: faq_ld(FAQ_PRODUCT + FAQ_DRINK + FAQ_ORDER),
+        "ld": lambda url: faq_ld(FAQ_PRODUCT + FAQ_DRINK + FAQ_CHOOSE + FAQ_ORDER),
     },
     {
         "slug": "shipping", "crumb": "배송/교환/환불", "kicker": "Shipping & returns",
@@ -358,11 +299,11 @@ PAGES = [
 <h2>배송 기간</h2>
 <!-- 261206 PG(KG이니시스) 사전심사 필수: 상품 상세/안내에 배송기간 기재. 숫자는 대표 확인 후 바꿀 수 있음 (이용약관 제6조 출고일과 같게) -->
 <p>결제가 확인된 날부터 <b>1~3영업일(주말/공휴일 제외) 안에 우체국택배로 출고</b>하며, 출고 후 보통 1~2일 안에 받으실 수 있습니다. 제주/도서산간 지역은 1~2일 더 걸릴 수 있습니다.</p>
-<p>라츠 웹사이트에서 주문한 상품은 주문 조회 화면에서 배송 상황(택배사/운송장 번호)을 확인할 수 있습니다. <a href="/go/buy/?from=sub_text">네이버 스마트스토어</a>에서 주문한 상품은 출고일과 도착 예정일이 상품 페이지에 표시되며, 네이버페이 주문 내역에서 배송 상황을 확인할 수 있습니다.</p>
+<p>라츠 웹사이트에서 주문한 상품은 주문 조회 화면에서 배송 상황(택배사/운송장 번호)을 확인할 수 있습니다.</p>
 <h2>주문 취소</h2>
 <p>배송 준비가 시작되기 전에는 <a href="/order/lookup/">주문 조회</a> 화면에서 바로 취소할 수 있고, 결제한 금액은 결제 수단으로 바로 환불을 진행합니다(카드는 카드사 사정에 따라 3~5영업일). 그 뒤에는 카카오톡 채널로 요청해 주시면 아래 반품 절차로 처리합니다. 무통장입금(가상계좌)으로 결제한 주문은 환불받을 계좌가 필요해 카카오톡 채널로 취소를 요청해 주세요.</p>
 <h2>교환과 환불</h2>
-<p>「전자상거래 등에서의 소비자보호에 관한 법률」에 따라 다음과 같이 처리합니다. 접수는 카카오톡 채널로 해 주세요(스마트스토어 주문은 네이버페이 주문 내역의 반품/교환 요청도 됩니다).</p>
+<p>「전자상거래 등에서의 소비자보호에 관한 법률」에 따라 다음과 같이 처리합니다. 접수는 카카오톡 채널로 해 주세요.</p>
 <div class="tbl"><table>
 <thead><tr><th>구분</th><th>기간</th><th>배송비</th></tr></thead>
 <tbody>
@@ -371,7 +312,6 @@ PAGES = [
 </tbody></table></div>
 <p>마시는 등 사용해 상품 가치가 뚜렷이 줄어든 상품, 고객 책임으로 훼손된 상품은 단순 변심으로 반품할 수 없습니다(내용을 확인하려고 겉포장을 뜯은 경우는 반품할 수 있습니다). 자세한 기준은 <a href="/terms">이용약관</a> 제5조의7을 따릅니다.</p>
 <p>반품 상품이 회사에 도착한 날부터 3영업일 안에 환불합니다. 교환은 같은 구성의 새 상품으로 보내 드리며, 기간과 배송비 기준은 반품과 같습니다.</p>
-<p class="note">네이버 스마트스토어에서 주문한 상품은 스마트스토어 상품 페이지의 반품/교환 안내를 따릅니다.</p>
 <p>캔이 찌그러지거나 새는 등 받은 상품에 문제가 있다면, 받은 날 사진과 함께 <a href="https://pf.kakao.com/_VCIxnX/chat" rel="noopener">카카오톡 채널 1:1 채팅</a>으로 알려 주세요.</p>
 <h2>문의</h2>
 <p>카카오톡 채널 1:1 채팅이나 이메일 <a href="mailto:contact@lagerchill.com">contact@lagerchill.com</a>으로 보내 주세요.</p>
@@ -510,7 +450,7 @@ PAGES = [
 <p>① 이용자는 사이트에서 다음 순서로 구매를 신청합니다. 상품과 수량 선택, 주문하는 분과 받는 분 정보 입력, 할인 확인, 결제 수단 선택, 주문 내용과 청약철회 안내 확인 및 구매 조건 동의, 만 19세 이상 본인인증(제6조), 결제.</p>
 <p>② 회사는 결제 전에 상품명, 수량, 가격, 할인액, 배송비, 결제할 금액, 청약철회의 기한/방법을 화면에 보여 드리고, 이용자가 확인하고 동의한 뒤에만 결제를 진행합니다.</p>
 <p>③ 결제 금액은 회사가 상품 가격, 할인, 배송비를 다시 계산해 정합니다. 그 사이 금액이 바뀌면 결제 전에 다시 알립니다.</p>
-<p>④ 네이버 스마트스토어 등 회사가 연결한 다른 판매처에서 구매하는 경우에는 그 판매처의 이용약관과 회사가 그곳에 게시한 판매 정책, 그리고 「전자상거래 등에서의 소비자보호에 관한 법률」이 적용됩니다.</p>
+<p>④ 회사가 연결한 다른 판매처에서 구매하는 경우에는 그 판매처의 이용약관과 회사가 그곳에 게시한 판매 정책, 그리고 「전자상거래 등에서의 소비자보호에 관한 법률」이 적용됩니다.</p>
 <h2>제5조의2 (계약의 성립)</h2>
 <p>① 구매 계약은 결제가 완료되고 회사가 주문 완료 화면이나 주문 확인 안내로 주문을 확인한 때 성립합니다.</p>
 <p>② 주문서를 작성한 뒤 30분 안에 결제를 마치지 않은 주문은 자동으로 닫힙니다.</p>
@@ -678,6 +618,36 @@ PAGES = [
 ]
 
 
+ORG = {"@type": "Organization", "name": "주식회사 프로그레스", "url": BASE + "/"}
+
+
+def article_ld(p, url):
+    """Article: 날짜와 작성자는 페이지 상단 meta_line 에 보이는 값과 같다."""
+    return {"@type": "Article", "headline": p["h1"], "description": p["desc"], "inLanguage": "ko",
+            "url": url, "mainEntityOfPage": url,
+            "datePublished": p["published"] + "T09:00:00+09:00", "dateModified": p["modified"] + "T09:00:00+09:00",
+            "author": ORG, "publisher": {**ORG, "logo": {"@type": "ImageObject", "url": BASE + "/assets/logo/latz-black.svg"}}}
+
+
+def kdate(d):
+    y, m, dd = d.split("-")
+    return f"{y}. {m}. {dd}"
+
+
+def meta_line(p):
+    if not p.get("published"):
+        return ""
+    mod = f" / 고친 날 <time datetime=\"{p['modified']}\">{kdate(p['modified'])}</time>" if p["modified"] != p["published"] else ""
+    return (f'\n      <p class="page-meta">글 주식회사 프로그레스 / 처음 쓴 날 '
+            f'<time datetime="{p['published']}">{kdate(p['published'])}</time>{mod}</p>')
+
+
+def faq_section(p):
+    if not p.get("faq"):
+        return ""
+    return "\n<h2>자주 묻는 질문</h2>\n" + faq_block(p["faq"])
+
+
 def build(p):
     url = f"{BASE}/{p['slug']}"
     graph = [{"@type": "BreadcrumbList", "itemListElement": [
@@ -685,6 +655,10 @@ def build(p):
         {"@type": "ListItem", "position": 2, "name": p["crumb"], "item": url}]}]
     if p.get("ld"):
         graph.append(p["ld"](url))
+    if p.get("published") and p["slug"] != "faq":
+        graph.append(article_ld(p, url))
+    if p.get("faq"):
+        graph.append(faq_ld(p["faq"]))
     jsonld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1)
     page = HEAD.format(title=html.escape(p["title"]), desc=html.escape(p["desc"]), url=url, jsonld=jsonld, band=band)
     if p["slug"] in LEGAL:
@@ -695,12 +669,12 @@ def build(p):
       <nav class="crumbs" aria-label="현재 위치"><a href="/">홈</a> <span aria-hidden="true">/</span> <span>{p['crumb']}</span></nav>
       <p class="kicker" lang="en">{p['kicker']}</p>
       <h1 class="page-title">{p['h1']}</h1>
-      <p class="page-lead">{p['lead']}</p>
+      <p class="page-lead">{p['lead']}</p>{meta_line(p)}
     </div>
   </section>
   <section class="page-body">
     <div class="wrap narrow prose">
-{p['body'].strip()}
+{p['body'].strip()}{faq_section(p)}
     </div>
   </section>
 """
@@ -762,6 +736,8 @@ def build_legal(p, page):
     out.write_text(page)
     return out
 
+
+PAGES = PAGES[:2] + SEO_PAGES + PAGES[2:]
 
 if __name__ == "__main__":
     for p in PAGES:
