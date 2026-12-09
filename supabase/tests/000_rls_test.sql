@@ -59,7 +59,8 @@ insert into public.admin_roles (user_id, role) values ('bbbbbbbb-bbbb-bbbb-bbbb-
 insert into public.admin_audit_log (actor_user_id, action) values ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 'test');
 insert into public.cs_notes (channel, summary, created_by) values ('kakao', 'x', 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb');
 
-select is((select count(*)::int from public.coupons where is_active), 0, '시연 쿠폰은 꺼져 있음');
+select is((select count(*)::int from public.coupons where is_active and code in ('SIGNUP','FIRST_ORDER')), 0, '시연 쿠폰·첫 주문 할인은 꺼져 있음');
+select is((select count(*)::int from public.coupons where is_active and trigger = 'signup'), 3, '가입 쿠폰 3종 켜짐 (270)');
 select is((select count(*)::int from public.products where is_active), 3, '48캔은 판매 안 함');
 select is((select count(*)::int from public.products p where exists (select 1 from public.product_price_history h
    where h.sku = p.sku and h.price = p.price and h.list_price = p.list_price)),
@@ -103,7 +104,7 @@ select is((select count(*)::int from public.adult_verifications), 1, 'A: 내 성
 select is((select count(*)::int from public.cart_items), 1, 'A: 내 장바구니');
 select is((select count(*)::int from public.addresses), 1, 'A: 내 배송지');
 select is((select count(*)::int from public.coupon_issues), 1, 'A: 내 쿠폰');
-select is((select count(*)::int from public.coupons), 1, 'A: 꺼진 쿠폰은 발급받은 것만 보임');
+select is((select count(*)::int from public.coupons where not is_active), 1, 'A: 꺼진 쿠폰은 발급받은 것만 보임');
 select throws_ok($$select guest_access_token_hash from public.orders$$, '42501', null, 'A: 비회원 조회 토큰 칸 못 읽음');
 select throws_ok($$select idempotency_key from public.orders$$, '42501', null, 'A: 멱등 키 칸 못 읽음');
 select lives_ok($$select id, total, status from public.orders$$, 'A: 주문 일반 칸은 읽음');
@@ -163,7 +164,7 @@ select is((select count(*)::int from public.addresses), 0, 'B: A 배송지 안 �
 select is((select count(*)::int from public.cart_items), 0, 'B: A 장바구니 안 보임');
 select is((select count(*)::int from public.adult_verifications), 0, 'B: A 성인 인증 안 보임');
 select is((select count(*)::int from public.coupon_issues), 0, 'B: A 쿠폰 안 보임');
-select is((select count(*)::int from public.coupons), 0, 'B: 꺼진 쿠폰 안 보임');
+select is((select count(*)::int from public.coupons where not is_active), 0, 'B: 꺼진 쿠폰 안 보임');
 select is((select count(*)::int from public.payment_cancellations), 1, 'B: 내 취소 내역만');
 select is((select count(*)::int from public.consents), 1, 'B: 내 동의만');
 select throws_ok($$select 1 from public.admin_roles$$, '42501', null, 'B: owner 역할이 있어도 브라우저로는 admin_roles 못 읽음');

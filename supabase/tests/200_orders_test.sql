@@ -13,11 +13,21 @@ insert into public.adult_verifications (user_id, verified_at, valid_until, metho
 values ('e1111111-1111-1111-1111-111111111111', now(), now() + interval '1 year', 'portone', 'iv-m1');
 -- 캔 100개 입고 (6캔 16세트 가능). 다른 시험이 남긴 예약이 있어도 0에서 시작 (끝나면 rollback)
 update public.inventory_items set on_hand = 100, reserved = 0 where code = 'latz-can';
+-- 금액 규칙 시험용 고정 값 (끝나면 rollback). 실제 판매가(280)와 달라도 계산 규칙은 같다
+--   6캔 33,000 / 12캔 59,800 / 24캔 99,000, 배송비 3,000원(12캔부터 무료) — 아래 기대 금액이 이 값 기준
+update public.products set price = 33000 where sku = 'latz-6';
+update public.products set price = 59800 where sku = 'latz-12';
+update public.products set price = 99000 where sku = 'latz-24';
+update public.shipping_policy set base_fee = 3000, free_min_cans = 12 where id = 1;
 -- 비회원 본인인증 (30분 안, 만 19세 이상)
 insert into public.identity_requests (id, guest_key_hash, verified_at, adult_ok) values
   ('iv-guest-0001', 'gk-hash-1', now(), true),
   ('iv-guest-0002', 'gk-hash-2', now() - interval '2 hours', true),
   ('iv-guest-0003', 'gk-hash-3', now(), false);
+
+-- 첫 주문 10% 할인: 270(261210)부터 꺼짐 → 할인 없음. 이 파일은 다시 켰을 때의 규칙을 시험하므로 켜고 시작 (끝나면 rollback)
+select is(public._first_order_discount('ci-off', 66000), '{"rate":0,"eligible":false,"discount":0,"active":false}'::jsonb, '첫 주문 할인 꺼져 있으면 대상 아님');
+update public.coupons set is_active = true where code = 'FIRST_ORDER';
 
 create temp table t (k text primary key, v jsonb);
 grant all on t to service_role, anon, authenticated;

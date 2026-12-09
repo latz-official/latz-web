@@ -87,10 +87,11 @@
     }
     Array.prototype.forEach.call(root.querySelectorAll('[data-row="discount"]'), function (e) { e.hidden = !q.discount; });
     var dl = root.querySelector('dt[data-row="discount"]');
-    if (dl) dl.textContent = q.discountKind === 'first_order' ? '첫 주문 할인 (10%)' : '쿠폰 할인';
-    // 첫 주문 10% 할인 안내: 인증 전(모름)·대상·이미 받음
+    if (dl) dl.textContent = q.discountKind === 'first_order' ? '첫 주문 할인 (' + q.firstOrder.rate + '%)' : '쿠폰 할인';
+    // 첫 주문 할인 안내: 인증 전(모름)·대상·이미 받음. 261210부터 꺼져 있음(active:false) → 안내 숨김 (혜택은 가입 쿠폰)
     var fo = root.querySelector('[data-fo-hint]'), f = q.firstOrder;
-    if (fo && f) {
+    if (fo) fo.hidden = true;
+    if (fo && f && f.active !== false) {
       fo.hidden = false;
       fo.textContent = f.eligible === null ? '첫 주문이면 결제 직전 본인인증 뒤 상품 금액의 ' + f.rate + '%를 할인해 드립니다.'
         : f.eligible && q.discountKind === 'first_order' ? '첫 주문 ' + f.rate + '% 할인이 적용되었습니다.'

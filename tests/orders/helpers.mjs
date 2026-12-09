@@ -144,3 +144,17 @@ export async function guestOrder(items, { birth = '1990-01-01', extra = {}, ci =
     idem: secret(), ip });
   return { guestKey, accessToken, ivId: s.body.identityVerificationId, confirm: c, order: o, ip };
 }
+
+/** 금액 시험용 고정 가격·배송비 (시험의 기대 금액이 이 값 기준). 실제 판매가는 마이그레이션 280.
+ *  pinFixturePrices() 가 원래 값을 기억했다가 돌려주는 restore 를 반환 → after() 에서 부른다 */
+const FIXTURE = { 'latz-6': 33000, 'latz-12': 59800, 'latz-24': 99000 };
+export async function pinFixturePrices() {
+  const { data: prods } = await sb.from('products').select('sku, price').in('sku', Object.keys(FIXTURE));
+  const { data: pol } = await sb.from('shipping_policy').select('base_fee, free_min_cans').eq('id', 1).single();
+  for (const [sku, price] of Object.entries(FIXTURE)) await sb.from('products').update({ price }).eq('sku', sku);
+  await sb.from('shipping_policy').update({ base_fee: 3000, free_min_cans: 12 }).eq('id', 1);
+  return async () => {
+    for (const p of prods || []) await sb.from('products').update({ price: p.price }).eq('sku', p.sku);
+    if (pol) await sb.from('shipping_policy').update(pol).eq('id', 1);
+  };
+}

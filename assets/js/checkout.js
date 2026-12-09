@@ -132,7 +132,7 @@
           form.querySelector('[data-coupon-card]').hidden = false;
         }
         if (q.coupon && !q.coupon.ok) { f.coupon.value = ''; U.msg('이 쿠폰은 지금 주문에 쓸 수 없습니다.', 'error'); return refreshQuote(); }
-        if (q.coupon && q.coupon.ok && !q.coupon.applied) U.msg('첫 주문 할인(10%)이 쿠폰보다 커서 첫 주문 할인을 적용합니다. 쿠폰은 그대로 남아 있어요.', 'ok');
+        if (q.coupon && q.coupon.ok && !q.coupon.applied) U.msg('첫 주문 할인이 쿠폰보다 커서 첫 주문 할인을 적용합니다. 쿠폰은 그대로 남아 있어요.', 'ok');
         var blocked = q.lines.some(function (l) { return l.soldOut || l.short; });
         payBtn.disabled = blocked;
         if (blocked) U.msg('재고가 부족한 상품이 있습니다. 장바구니에서 수량을 바꿔 주세요.', 'error');
@@ -340,12 +340,12 @@
       var guestToken = (pending && pending.draft && pending.guestToken) || (member ? null : secret());
       var shown = quote ? quote.total : null;
       verifyAdult().then(function (iv) {
-        // 본인인증 뒤 금액 다시 계산 (첫 주문 10% 할인). 보여 준 금액과 다르면 멈추고 새 금액을 확인받음
+        // 본인인증 뒤 금액 다시 계산 (첫 주문 할인이 켜져 있을 때). 보여 준 금액과 다르면 멈추고 새 금액을 확인받음
         return refreshQuote().then(function (q) {
           if (!q) throw Object.assign(new Error('주문 금액을 다시 확인하지 못했습니다. 다시 결제하기를 눌러 주세요.'), { code: 'requote_failed' });
           if (q.total !== shown) {
             throw Object.assign(new Error(q.discountKind === 'first_order'
-              ? '첫 주문 10% 할인이 적용되었습니다. 최종 금액 ' + U.won(q.total) + '을 확인하고 결제하기를 다시 눌러 주세요.'
+              ? '첫 주문 할인이 적용되었습니다. 최종 금액 ' + U.won(q.total) + '을 확인하고 결제하기를 다시 눌러 주세요.'
               : '결제 금액이 ' + U.won(q.total) + '으로 바뀌었습니다. 확인하고 결제하기를 다시 눌러 주세요.'), { code: 'amount_changed', soft: true });
           }
           return iv;

@@ -1,8 +1,12 @@
 // 가상계좌(무통장입금) 시험: 계좌 발급 → 입금 기한까지 주문·재고 유지 → 입금(웹훅)으로 확정 / 입금 전 취소 / 기한 지나면 만료
 // 가상계좌 결제는 환불에 고객 계좌가 필요해 버튼 취소 대신 문의로 보낸다
-import { test, before, beforeEach } from 'node:test';
+import { test, before, after, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { sb, fake, resetFake, fakePaid, call, signWebhook, setStock, stock, closeAllPending, guestOrder } from './helpers.mjs';
+import { pinFixturePrices } from './helpers.mjs';
+let restorePrices;
+before(async () => { restorePrices = await pinFixturePrices(); });
+after(async () => { if (restorePrices) await restorePrices(); });
 
 before(async () => { await closeAllPending(); await sb.from('rate_limit_hits').delete().neq('key', ''); });
 beforeEach(async () => { resetFake(); await closeAllPending(); await setStock(240); process.env.CRON_SECRET = 'cron-test-secret'; });

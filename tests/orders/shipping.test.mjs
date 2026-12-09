@@ -1,7 +1,11 @@
 // 출고 처리 흐름 시험 (로컬 Supabase 전용): 결제 → 관리자 목록 → 준비 중 → 운송장 입력 → 고객 조회에 운송장 → 배송 완료
-import { test, beforeEach } from 'node:test';
+import { test, before, after, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { sb, resetFake, fakePaid, call, setStock, closeAllPending, makeMember, guestOrder } from './helpers.mjs';
+import { pinFixturePrices } from './helpers.mjs';
+let restorePrices;
+before(async () => { restorePrices = await pinFixturePrices(); });
+after(async () => { if (restorePrices) await restorePrices(); });
 import { listShippingOrders, setShipping } from '../../api/_orders/shipping.js';
 
 beforeEach(async () => { resetFake(); await closeAllPending(); await setStock(240); });

@@ -1,10 +1,14 @@
 // 주문 흐름 시험: 본인인증 → 주문 생성 → 결제 확인(완료 화면·웹훅) → 조회 → 취소·환불, 만료, 자동 취소, 시험용 우회 잠금
-import { test, before, beforeEach } from 'node:test';
+import { test, before, after, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   sb, fake, resetFake, fakePaid, fakeIdentity, call, secret, newIp, signWebhook, setStock, stock, closeAllPending,
   makeMember, orderBody, guestOrder,
 } from './helpers.mjs';
+import { pinFixturePrices } from './helpers.mjs';
+let restorePrices;
+before(async () => { restorePrices = await pinFixturePrices(); });
+after(async () => { if (restorePrices) await restorePrices(); });
 import { refundOrder } from '../../api/_orders/refund.js';
 
 before(async () => { await closeAllPending(); await sb.from('rate_limit_hits').delete().neq('key', ''); }); // 다시 돌려도 이전 실행의 호출 제한(전화번호·본인인증 시간당 5회)에 걸리지 않게 (로컬 시험 DB)
@@ -15,12 +19,12 @@ test('비회원: 인증 → 주문 → 결제 확인 → 조회 → 고객 취�
   assert.equal(g.confirm.body.verified, true);
   assert.equal(g.order.status, 200, JSON.stringify(g.order.body));
   const o = g.order.body;
-  assert.equal(o.amounts.total, 129000, '서버 계산 금액');
+  assert.equal(o.amounts.total, 132000, '서버 계산 금액');
   assert.match(o.paymentId, /^pay-/);
   assert.deepEqual(await stock(), { on_hand: 240, reserved: 30 }, '주문 생성: 30캔 예약');
 
   // 결제창에서 결제 완료 → 완료 화면이 확인 요청
-  fakePaid(o.paymentId, 129000);
+  fakePaid(o.paymentId, 132000);
   const done = await call('payments/complete', { body: { paymentId: o.paymentId, guestToken: g.accessToken } });
   assert.equal(done.status, 200, JSON.stringify(done.body));
   assert.equal(done.body.status, 'paid');
@@ -60,9 +64,9 @@ test('비회원: 인증 → 주문 → 결제 확인 → 조회 → 고객 취�
   assert.equal(cx.status, 200, JSON.stringify(cx.body));
   assert.equal(cx.body.result, 'succeeded');
   assert.equal(cx.body.order.status, 'cancelled');
-  assert.equal(cx.body.order.amounts.refunded, 129000);
+  assert.equal(cx.body.order.amounts.refunded, 132000);
   assert.equal(fake.cancelCalls.length, 1);
-  assert.equal(fake.cancelCalls[0].currentCancellableAmount, 129000, '이중 취소 방지 값 전달');
+  assert.equal(fake.cancelCalls[0].currentCancellableAmount, 132000, '이중 취소 방지 값 전달');
   assert.equal(fake.cancelCalls[0].requester, 'CUSTOMER');
   assert.deepEqual(await stock(), { on_hand: 240, reserved: 0 }, '취소: 재고 복구');
   const { data: n } = await sb.from('notifications').select('kind').eq('order_id', o.orderId);
@@ -301,7 +305,53 @@ test('주문 생성 입력 검사: 금액·상태 같은 칸은 받지 않음, �
   assert.equal(cross.status, 403, '다른 사이트에서 온 요청 거부');
 });
 
-test('첫 주문 10% 할인: 본인인증 CI 로 1인 1회 (비회원 여러 번·회원 가입 후에도 한 번), 부분 환불은 할인 안분', async () => {
+// 첫 주문 10% 할인은 261210부터 꺼져 있음 (coupons FIRST_ORDER 스위치). 다시 켤 때를 위해 규칙 시험은 켜고 돌린다
+const firstOrderSwitch = (on) => sb.from('coupons').update({ is_active: on }).eq('code', 'FIRST_ORDER');
+
+test('첫 주문 10% 할인 꺼짐(261210): 미리보기·주문에 할인 없음, 할인 예약도 안 만듦', async () => {
+  await firstOrderSwitch(false);
+  const pre = await call('orders/quote', { body: { items: [{ sku: 'latz-6', qty: 2 }] } });
+  assert.deepEqual(pre.body.firstOrder, { rate: 0, eligible: false, discount: 0, active: false });
+  const g = await guestOrder([{ sku: 'latz-6', qty: 2 }], { ci: 'CI-off-' + secret().slice(0, 12) });
+  assert.equal(g.order.status, 200, JSON.stringify(g.order.body));
+  assert.equal(g.order.body.amounts.discount, 0, '본인인증을 해도 할인 없음');
+  assert.equal(g.order.body.amounts.discountKind, null);
+  const { count } = await sb.from('first_order_claims').select('id', { count: 'exact', head: true }).eq('order_id', g.order.body.orderId);
+  assert.equal(count, 0, '할인 예약 줄 없음');
+});
+
+test('가입 쿠폰 3장(261210): 3천/3만·5천/5만·1만/10만, 첫 주문만, 주문당 1장, 30일', async () => {
+  await firstOrderSwitch(false);
+  const m = await makeMember({ adult: true });
+  const { data: issues } = await sb.from('coupon_issues').select('id, expires_at, status, coupons(code, value, min_subtotal, first_order_only)').eq('user_id', m.userId);
+  assert.deepEqual(issues.map((i) => i.coupons.code).sort(), ['SIGNUP_10000', 'SIGNUP_3000', 'SIGNUP_5000']);
+  for (const i of issues) {
+    const days = (new Date(i.expires_at) - Date.now()) / 864e5;
+    assert.ok(days > 29.9 && days <= 30, '가입 후 30일');
+  }
+  const id = (code) => issues.find((i) => i.coupons.code === code).id;
+  // 6캔 2개 = 66,000 (로컬 DB 가격): 3천·5천은 됨, 1만은 최소 금액 미달
+  const q = await call('orders/quote', { body: { items: [{ sku: 'latz-6', qty: 2 }] }, token: m.token });
+  const usable = Object.fromEntries(q.body.coupons.map((c) => [c.id, [c.usable, c.discount, c.reason]]));
+  assert.deepEqual(usable[id('SIGNUP_3000')], [true, 3000, null]);
+  assert.deepEqual(usable[id('SIGNUP_5000')], [true, 5000, null]);
+  assert.deepEqual(usable[id('SIGNUP_10000')], [false, 0, 'coupon_min_subtotal']);
+  // 5천 쿠폰으로 주문·결제
+  const o = await call('orders/create', { body: { ...orderBody([{ sku: 'latz-6', qty: 2 }]), couponIssueId: id('SIGNUP_5000') }, idem: secret(), token: m.token });
+  assert.equal(o.status, 200, JSON.stringify(o.body));
+  assert.deepEqual(o.body.amounts, { subtotal: 66000, discount: 5000, discountKind: 'coupon', shippingFee: 0, total: 61000 });
+  fakePaid(o.body.paymentId, 61000);
+  assert.equal((await call('payments/complete', { body: { paymentId: o.body.paymentId }, token: m.token })).body.status, 'paid');
+  // 첫 주문이 끝났으므로 남은 두 장은 못 씀
+  const q2 = await call('orders/quote', { body: { items: [{ sku: 'latz-24', qty: 2 }] }, token: m.token });   // 최소 금액은 모두 넘게
+  const left = q2.body.coupons.filter((c) => c.id !== id('SIGNUP_5000'));
+  assert.equal(left.length, 2);
+  for (const c of left) assert.deepEqual([c.usable, c.reason], [false, 'coupon_first_order_only'], '두 번째 주문부터 못 씀');
+});
+
+test('첫 주문 10% 할인(다시 켰을 때): 본인인증 CI 로 1인 1회 (비회원 여러 번·회원 가입 후에도 한 번), 부분 환불은 할인 안분', async (t) => {
+  await firstOrderSwitch(true);
+  t.after(() => firstOrderSwitch(false));
   const ci = 'CI-' + secret().slice(0, 20);
   // 인증 전 미리보기: 할인 여부 모름 / 인증 후 미리보기: 10%
   const pre = await call('orders/quote', { body: { items: [{ sku: 'latz-6', qty: 2 }] } });
@@ -331,7 +381,7 @@ test('첫 주문 10% 할인: 본인인증 CI 로 1인 1회 (비회원 여러 번
   assert.equal(mq.body.firstOrder.eligible, false, '회원이 돼도 같은 CI 면 이미 받은 것');
   // 다른 사람은 받음
   const g3 = await guestOrder([{ sku: 'latz-24', qty: 1 }], { ci: ci + 'x' });
-  assert.equal(g3.order.body.amounts.discount, 9600);
+  assert.equal(g3.order.body.amounts.discount, 9900);   // 24캔 99,000 × 10%
 
   // 관리자 상품별 부분 환불: 6캔 1개 = 33,000 − 할인 몫 3,300 = 29,700
   const admin = (await makeMember()).userId;

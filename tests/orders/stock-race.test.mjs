@@ -1,9 +1,13 @@
 // 재고 동시성 시험: 여러 주문·결제·취소가 진짜로 동시에 들어와도 재고가 음수가 되거나 더 팔리지 않는지
 // (DB 함수 안 행 잠금 확인. Supabase REST 를 거쳐 서로 다른 DB 연결로 동시에 보낸다)
-import { test, beforeEach } from 'node:test';
+import { test, before, after, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { sb, resetFake, fakePaid, call, secret, setStock, stock, closeAllPending, makeMember, orderBody } from './helpers.mjs';
+import { pinFixturePrices } from './helpers.mjs';
+let restorePrices;
+before(async () => { restorePrices = await pinFixturePrices(); });
+after(async () => { if (restorePrices) await restorePrices(); });
 import { refundOrder } from '../../api/_orders/refund.js';
 import { fake } from './helpers.mjs';
 
@@ -85,7 +89,7 @@ test('같은 주문에 고객 취소·관리자 환불이 동시에 → 포트�
   const m = await makeMember({ adult: true });
   const r = await call('orders/create', { body: orderBody([{ sku: 'latz-24', qty: 1 }]), token: m.token, idem: secret() });
   assert.equal(r.status, 200, JSON.stringify(r.body));
-  fakePaid(r.body.paymentId, 96000);
+  fakePaid(r.body.paymentId, 99000);
   await call('payments/complete', { body: { paymentId: r.body.paymentId }, token: m.token });
   assert.deepEqual(await stock(), { on_hand: 24, reserved: 0 });
   const admin = (await makeMember()).userId;
@@ -107,7 +111,7 @@ test('같은 주문에 고객 취소·관리자 환불이 동시에 → 포트�
   fake.cancelBehavior = orig;
   assert.equal(fake.cancelCalls.length, 1, '포트원 취소 호출 1번');
   const { data: o } = await sb.from('orders').select('status, refunded_amount').eq('id', r.body.orderId).single();
-  assert.deepEqual(o, { status: 'cancelled', refunded_amount: 96000 });
+  assert.deepEqual(o, { status: 'cancelled', refunded_amount: 99000 });
   assert.deepEqual(await stock(), { on_hand: 48, reserved: 0 }, '재고는 한 번만 되돌림');
   const losers = results.filter((x) => (x.status === 'fulfilled' && x.value.status === 409) || x.status === 'rejected');
   assert.equal(losers.length, 2, '나머지 두 요청은 진행 중·이미 처리로 거부');
