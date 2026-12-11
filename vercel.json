@@ -233,6 +233,116 @@
           "value": "www.latz.co.kr"
         }
       ]
+    },
+    {
+      "source": "/shop/",
+      "destination": "/coming-soon/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "latz.co.kr"
+        }
+      ]
+    },
+    {
+      "source": "/shop/",
+      "destination": "/coming-soon/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "www.latz.co.kr"
+        }
+      ]
+    },
+    {
+      "source": "/shop/latz/",
+      "destination": "/coming-soon/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "latz.co.kr"
+        }
+      ]
+    },
+    {
+      "source": "/shop/latz/",
+      "destination": "/coming-soon/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "www.latz.co.kr"
+        }
+      ]
+    },
+    {
+      "source": "/cart/",
+      "destination": "/coming-soon/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "latz.co.kr"
+        }
+      ]
+    },
+    {
+      "source": "/cart/",
+      "destination": "/coming-soon/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "www.latz.co.kr"
+        }
+      ]
+    },
+    {
+      "source": "/checkout/",
+      "destination": "/coming-soon/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "latz.co.kr"
+        }
+      ]
+    },
+    {
+      "source": "/checkout/",
+      "destination": "/coming-soon/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "www.latz.co.kr"
+        }
+      ]
+    },
+    {
+      "source": "/go/buy/",
+      "destination": "/coming-soon/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "latz.co.kr"
+        }
+      ]
+    },
+    {
+      "source": "/go/buy/",
+      "destination": "/coming-soon/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "www.latz.co.kr"
+        }
+      ]
     }
   ]
 }
