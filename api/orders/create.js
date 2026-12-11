@@ -31,6 +31,9 @@ export const POST = createHandler({
   idempotency: true,
   rateLimit: [{ name: 'orders.create', by: 'user', limit: 10, windowSec: 60 }],
   async handler({ user, body, idempotencyKey }) {
+    // 261211 운영 스토어 닫음(Coming soon). 운영(production)에서만 막고 dev·미리보기·로컬은 그대로 연다.
+    // 운영을 다시 열 때: Vercel Production 환경변수 STORE_OPEN=1 (또는 이 줄 삭제)
+    if (process.env.VERCEL_ENV === 'production' && process.env.STORE_OPEN !== '1') throw new ApiError(503, 'store_closed', '지금은 주문을 받지 않습니다.');
     if (body.purchaseTerms.version !== POLICY_VERSIONS.terms) {
       throw new ApiError(409, 'policy_version_outdated', '약관이 바뀌었습니다. 새로고침 후 다시 확인해 주세요.');
     }
