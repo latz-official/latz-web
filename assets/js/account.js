@@ -93,6 +93,18 @@
     var body = { consents: consents, versions: { terms: C.POLICY_VERSIONS.terms, privacy: C.POLICY_VERSIONS.privacy, marketing: C.POLICY_VERSIONS.marketing } };
     if (extra && extra.naver_token) body.naver_token = extra.naver_token;
     if (extra && extra.contact_email) body.contact_email = extra.contact_email;
+    // 261211 가입 경로: ga.js 가 첫 방문 때 적어 둔 값 (없거나 못 읽으면 생략)
+    try {
+      var at = JSON.parse(localStorage.getItem('latz_attr') || 'null');
+      if (at && typeof at === 'object') {
+        var att = {};
+        ['landing', 'ref_host', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'ref', 'from'].forEach(function (k) {
+          if (typeof at[k] === 'string' && at[k]) att[k] = at[k].slice(0, 100);
+        });
+        if (typeof at.at === 'number') att.at = String(at.at);
+        if (Object.keys(att).length) body.attribution = att;
+      }
+    } catch (e) { /* 무시 */ }
     return A.api('/account/complete-signup', { auth: 'required', body: body });
   }
 

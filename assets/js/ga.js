@@ -22,3 +22,27 @@
     gtag('event', href.indexOf('/go/buy') >= 0 || href.indexOf('add=') >= 0 ? 'click_buy' : 'click_shop', { from: m ? m[1] : 'etc', page: location.pathname, transport_type: 'beacon' });
   });
 })();
+
+/* 261211 가입 경로 기록용: 이 브라우저의 "첫 방문" 값을 localStorage(latz_attr)에 30일 동안 적어 둔다.
+   가입을 마칠 때 account.js 가 이 값을 서버로 보내 signup_attribution 에 남긴다. 이미 적어 둔 값은 덮어쓰지 않는다(첫 방문 기준).
+   개인정보는 없다: 첫 페이지 경로, 들어온 사이트 주소(host 만), UTM, ref, from 꼬리표 */
+(function () {
+  try {
+    var KEY = 'latz_attr', TTL = 30 * 864e5;
+    var cur = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (cur && cur.at && Date.now() - cur.at < TTL) return;
+    var q = new URLSearchParams(location.search);
+    var pick = function (n, max) { var v = (q.get(n) || '').trim(); return v ? v.slice(0, max || 100) : undefined; };
+    var host;
+    try { host = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : ''; } catch (e) { host = ''; }
+    // 우리 사이트 안에서 온 이동은 유입 사이트로 치지 않는다
+    if (/(^|\.)latz\.co\.kr$/.test(host) || host === location.hostname) host = '';
+    var v = {
+      landing: location.pathname.slice(0, 200), ref_host: host ? host.slice(0, 100) : undefined,
+      utm_source: pick('utm_source'), utm_medium: pick('utm_medium'), utm_campaign: pick('utm_campaign'),
+      utm_content: pick('utm_content'), utm_term: pick('utm_term'), ref: pick('ref', 50), from: pick('from', 50), at: Date.now()
+    };
+    Object.keys(v).forEach(function (k) { if (v[k] === undefined) delete v[k]; });
+    localStorage.setItem(KEY, JSON.stringify(v));
+  } catch (e) { /* 저장소를 못 쓰는 브라우저는 그냥 넘어간다 */ }
+})();
