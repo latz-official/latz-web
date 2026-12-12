@@ -30,7 +30,7 @@
     });
     document.body.appendChild(sw);
     var want = new URLSearchParams(location.search).get('d');
-    show(want && detail.querySelector('.dt-set[data-set="' + want + '"]') ? want : 'a');
+    show(want && detail.querySelector('.dt-set[data-set="' + want + '"]') ? want : 'd');
   }
 
   var bar = $('dt-bar'), buy = $('pd-buy');

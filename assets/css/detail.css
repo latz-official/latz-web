@@ -20,3 +20,11 @@
   .dt-bar .btn { min-height: 48px; padding: 0 28px; border-radius: 4px; flex: 0 0 auto; }
 }
 @media (prefers-reduced-motion: reduce) { .dt-bar { transition: none; } }
+
+/* 261212 시안 D(홈페이지 톤): 이미지 뒤에 이어지는 자주 묻는 질문(글자) */
+.dt-faq { padding: 64px 64px 80px; background: #fff; }
+.dt-faq .kicker { margin: 0 0 22px; }
+.dt-q { border-top: 1px solid rgba(17, 17, 17, .14); padding: 22px 0; }
+.dt-q h3 { margin: 0 0 8px; font-size: 18px; font-weight: 600; color: #111111; letter-spacing: -.02em; }
+.dt-q p { margin: 0; font-size: 16px; line-height: 1.75; color: #444444; }
+@media (max-width: 860px) { .dt-faq { padding: 48px 20px 56px; } }
