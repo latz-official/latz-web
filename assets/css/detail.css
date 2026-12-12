@@ -28,3 +28,10 @@
 .dt-q h3 { margin: 0 0 8px; font-size: 18px; font-weight: 600; color: #111111; letter-spacing: -.02em; }
 .dt-q p { margin: 0; font-size: 16px; line-height: 1.75; color: #444444; }
 @media (max-width: 860px) { .dt-faq { padding: 48px 20px 56px; } }
+
+/* 261213 상품정보제공고시: 상세 이미지 바로 뒤라 연두 바탕(상세 v6 톤)으로 이어 붙임 */
+#info.pd-sec { background: #EEF1E8; padding: 64px 64px 72px; }
+#info .pd-table th, #info .pd-table td { border-bottom-color: rgba(31, 36, 26, .12); }
+@media (max-width: 860px) {
+  #info.pd-sec { width: 100vw; max-width: none; margin-left: calc(50% - 50vw); padding: 48px 20px 56px; box-sizing: border-box; }
+}
