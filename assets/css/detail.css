@@ -34,6 +34,14 @@
 #info .pd-table th, #info .pd-table td { border-bottom-color: rgba(31, 36, 26, .12); }
 /* 261213 대표: 배송 안내도 상품정보제공고시와 같은 좌우 여백(PC 64px, 휴대폰 20px). 바탕은 흰색 그대로 */
 #ship.pd-sec { padding: 64px 64px 72px; box-sizing: border-box; }
+/* 261213 대표: 배송 안내 바탕을 특허 섹션과 같은 진한 초록으로 */
+#ship.pd-sec { background: #1F241A; color: #fff; }
+#ship .kicker { color: #B9C2A6; }
+#ship .pd-sub { color: #fff; }
+#ship .pd-table th { color: #B9C2A6; }
+#ship .pd-table td { color: rgba(255, 255, 255, .88); }
+#ship .pd-table th, #ship .pd-table td { border-bottom-color: rgba(255, 255, 255, .14); }
+#ship .pd-table a { color: #fff; }
 @media (max-width: 860px) {
   #info.pd-sec, #ship.pd-sec { width: 100vw; max-width: none; margin-left: calc(50% - 50vw); padding: 48px 20px 56px; box-sizing: border-box; }
 }
