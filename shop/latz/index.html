@@ -472,31 +472,33 @@
 <script>
 (function () {
   var q = new URLSearchParams(location.search);
-  var cur = LATZ_PACKS.filter(function (p) { return p.n === +q.get('n'); })[0] || LATZ_PACKS[2];
+  var cur = LATZ_PACKS.filter(function (p) { return p.n === +q.get('n'); })[0] || LATZ_PACKS[0];
   var qty = 1;
   var $ = function (id) { return document.getElementById(id); };
   var opts = $('pd-opts');
   opts.innerHTML = LATZ_PACKS.map(function (p) {
-    return '<button type="button" role="radio" data-n="' + p.n + '"><b>' + p.n + '캔</b>' +
+    return '<button type="button" role="radio" data-n="' + p.n + '"><b>' + packLabel(p) + '</b>' +
       '<span>' + won(p.price) + '</span>' +
-      (p.gift ? '<i>+ ' + p.gift + '</i>' : '') + '</button>';
+      (p.tag && p.tag !== 'BEST' ? '<i>' + p.tag + '</i>' : '') + '</button>';
   }).join('');
   function render() {
     var off = pct(cur);
-    $('pd-n').textContent = cur.n + '캔';
+    $('pd-n').textContent = packLabel(cur);
     $('pd-list').textContent = off > 0 ? won(cur.list) : '';
     $('pd-off').textContent = off > 0 ? off + '%' : '';
     $('pd-basis').textContent = off > 0 ? '할인율은 ' + basis(cur) + ' (' + won(cur.list) + ' 기준)' : '';
     $('pd-price').textContent = won(cur.price);
-    $('pd-unit').textContent = '';
+    $('pd-unit').textContent = cur.coupon
+      ? '회원 쿠폰 ' + won(cur.coupon) + ' 적용가 ' + won(cur.price - cur.coupon) + ' (캔당 ' + won(Math.round((cur.price - cur.coupon) / cur.n)) + ')'
+      : '캔당 ' + won(perCan(cur)) + (cur.deal ? ' / ' + cur.deal : '');
     $('pd-img').src = '/assets/img/gen/' + cur.img + '-1200.webp';
-    $('pd-img').alt = '라츠 ' + cur.n + '캔';
-    $('pd-badge').textContent = cur.n + '캔' + (cur.ship ? '' : ' / 무료배송') + (cur.tag === 'BEST' || cur.tag === 'SET' ? ' / ' + cur.tag : '');
+    $('pd-img').alt = '라츠 ' + packLabel(cur);
+    $('pd-badge').textContent = packLabel(cur) + (cur.ship ? '' : ' / 무료배송') + (cur.tag ? ' / ' + cur.tag : '');
     $('pd-track').scrollLeft = 0;
     $('pd-gift').hidden = !cur.gift;
     $('pd-gift').textContent = cur.gift ? '세트 구성: 라츠 48캔 + ' + cur.gift : '';
-    // 261209 대표: 전 상품 무료배송 (LATZ_PACKS ship 이 모두 0). ship 값이 생기면 그대로 더한다
-    var ship = cur.ship || 0;
+    // 261213 대표: 1박스만 배송비 3,000원, 12캔 이상 무료 (DB shipping_policy). 같은 상품 여러 개면 12캔 넘는 순간 무료
+    var ship = cur.ship && cur.n * qty < 12 ? cur.ship : 0;
     $('pd-ship').textContent = ship ? '배송비 ' + won(ship) : '무료배송';
     $('pd-qty').textContent = qty;
     $('pd-total').textContent = won(cur.price * qty + ship);

@@ -324,10 +324,11 @@ test('가입 쿠폰 3장(261210): 3천/3만·5천/5만·1만/10만, 첫 주문�
   await firstOrderSwitch(false);
   const m = await makeMember({ adult: true });
   const { data: issues } = await sb.from('coupon_issues').select('id, expires_at, status, coupons(code, value, min_subtotal, first_order_only)').eq('user_id', m.userId);
-  assert.deepEqual(issues.map((i) => i.coupons.code).sort(), ['SIGNUP_10000', 'SIGNUP_3000', 'SIGNUP_5000']);
+  assert.deepEqual(issues.map((i) => i.coupons.code).sort(), ['BOX62_20000', 'SIGNUP_10000', 'SIGNUP_3000', 'SIGNUP_5000']);
   for (const i of issues) {
     const days = (new Date(i.expires_at) - Date.now()) / 864e5;
-    assert.ok(days > 29.9 && days <= 30, '가입 후 30일');
+    const want = i.coupons.code === 'BOX62_20000' ? 365 : 30;   // 300: 6+2박스 쿠폰은 365일
+    assert.ok(days > want - 0.1 && days <= want, `가입 후 ${want}일 (${i.coupons.code})`);
   }
   const id = (code) => issues.find((i) => i.coupons.code === code).id;
   // 6캔 2개 = 66,000 (로컬 DB 가격): 3천·5천은 됨, 1만은 최소 금액 미달
@@ -344,8 +345,11 @@ test('가입 쿠폰 3장(261210): 3천/3만·5천/5만·1만/10만, 첫 주문�
   assert.equal((await call('payments/complete', { body: { paymentId: o.body.paymentId }, token: m.token })).body.status, 'paid');
   // 첫 주문이 끝났으므로 남은 두 장은 못 씀
   const q2 = await call('orders/quote', { body: { items: [{ sku: 'latz-24', qty: 2 }] }, token: m.token });   // 최소 금액은 모두 넘게
-  const left = q2.body.coupons.filter((c) => c.id !== id('SIGNUP_5000'));
+  const left = q2.body.coupons.filter((c) => c.id !== id('SIGNUP_5000') && c.id !== id('BOX62_20000'));
   assert.equal(left.length, 2);
+  // 300: 6+2박스 쿠폰은 첫 주문 제한이 없지만 6+2박스(latz-48)에만 할인
+  const box = q2.body.coupons.find((c) => c.id === id('BOX62_20000'));
+  assert.deepEqual([box.usable, box.reason], [false, 'coupon_not_applicable'], '6+2 쿠폰은 3+1박스에 못 씀');
   for (const c of left) assert.deepEqual([c.usable, c.reason], [false, 'coupon_first_order_only'], '두 번째 주문부터 못 씀');
 });
 
