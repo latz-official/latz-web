@@ -24,7 +24,7 @@ create function pg_temp.inp(p_key text, p_items jsonb, p_extra jsonb default '{}
 grant execute on function pg_temp.inp(text, jsonb, jsonb) to public;
 
 select is((select string_agg(sku || ':' || price || ':' || list_price, ',' order by sort) from public.products where is_active),
-  'latz-24:108000:156000,latz-48:204000:312000,latz-6:35400:39000,latz-12:70800:78000',
+  'latz-24:106000:156000,latz-48:192800:312000,latz-6:35400:39000,latz-12:70800:78000',
   '판매 상품·가격·정상가·순서 (이벤트 3+1 / 6+2 → 1박스 / 2박스)');
 select is((select count(*)::int from public.products where sku = 'latz-36' and is_active), 0, '4+2박스는 팔지 않음');
 
@@ -32,7 +32,7 @@ set local role service_role;
 select is((public.quote_order(null, '[{"sku":"latz-6","qty":1}]'))->>'total', '38400', '1박스: 35,400 + 배송비 3,000');
 select is((public.quote_order(null, '[{"sku":"latz-6","qty":2}]'))->>'shippingFee', '0', '1박스 2개 = 12캔 → 무료배송');
 select is((public.quote_order(null, '[{"sku":"latz-12","qty":1}]'))->>'shippingFee', '0', '2박스 무료배송');
-select is((public.quote_order(null, '[{"sku":"latz-48","qty":1}]'))->>'total', '204000', '6+2박스 비회원: 204,000');
+select is((public.quote_order(null, '[{"sku":"latz-48","qty":1}]'))->>'total', '192800', '6+2박스 비회원: 192,800');
 select is(((public.quote_order(null, '[{"sku":"latz-48","qty":1}]'))->'lines'->0->>'available')::int, 10, '6+2박스 이번 달 10개 남음');
 select is((public.quote_order(null, '[{"sku":"latz-48","qty":11}]'))->'shortage', '["latz-48"]'::jsonb, '한 번에 11개는 월 한정 초과');
 
@@ -42,8 +42,8 @@ grant all on t to public;
 insert into t select 'q', public.quote_order('f3333333-3333-3333-3333-333333333333', '[{"sku":"latz-48","qty":1}]',
   (select ci.id from public.coupon_issues ci join public.coupons c on c.id = ci.coupon_id
     where ci.user_id = 'f3333333-3333-3333-3333-333333333333' and c.code = 'BOX62_20000'));
-select is((select v->>'total' from t where k = 'q'), '184000', '6+2박스 + 전용 쿠폰 = 184,000');
-select is((select round((v->>'total')::numeric / 48)::int from t where k = 'q'), 3833, '캔당 3,833원');
+select is((select v->>'total' from t where k = 'q'), '172800', '6+2박스 + 전용 쿠폰 = 172,800');
+select is((select round((v->>'total')::numeric / 48)::int from t where k = 'q'), 3600, '캔당 3,600원');
 insert into t select 'q2', public.quote_order('f3333333-3333-3333-3333-333333333333', '[{"sku":"latz-24","qty":1}]',
   (select ci.id from public.coupon_issues ci join public.coupons c on c.id = ci.coupon_id
     where ci.user_id = 'f3333333-3333-3333-3333-333333333333' and c.code = 'BOX62_20000'));
