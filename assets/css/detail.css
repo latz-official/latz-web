@@ -32,6 +32,8 @@
 /* 261213 상품정보제공고시: 상세 이미지 바로 뒤라 연두 바탕(상세 v6 톤)으로 이어 붙임 */
 #info.pd-sec { background: #EEF1E8; padding: 64px 64px 72px; }
 #info .pd-table th, #info .pd-table td { border-bottom-color: rgba(31, 36, 26, .12); }
+/* 261213 대표: 배송 안내도 상품정보제공고시와 같은 좌우 여백(PC 64px, 휴대폰 20px). 바탕은 흰색 그대로 */
+#ship.pd-sec { padding: 64px 64px 72px; box-sizing: border-box; }
 @media (max-width: 860px) {
-  #info.pd-sec { width: 100vw; max-width: none; margin-left: calc(50% - 50vw); padding: 48px 20px 56px; box-sizing: border-box; }
+  #info.pd-sec, #ship.pd-sec { width: 100vw; max-width: none; margin-left: calc(50% - 50vw); padding: 48px 20px 56px; box-sizing: border-box; }
 }
