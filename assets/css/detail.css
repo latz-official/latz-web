@@ -45,3 +45,10 @@
 @media (max-width: 860px) {
   #info.pd-sec, #ship.pd-sec { width: 100vw; max-width: none; margin-left: calc(50% - 50vw); padding: 48px 20px 56px; box-sizing: border-box; }
 }
+
+/* 261214 시안 E: 휴대폰에서는 이미지 대신 모바일 v2(iframe), PC에서는 이미지 그대로 */
+.dt-m { display: none; width: 100%; border: 0; }
+@media (max-width: 860px) {
+  .dt-set[data-set="e"] .dt-m { display: block; }
+  .dt-set[data-set="e"] > img { display: none; }
+}

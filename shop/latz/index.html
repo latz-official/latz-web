@@ -250,7 +250,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
 <link rel="stylesheet" href="/assets/css/site.css">
 <link rel="stylesheet" href="/assets/css/tone.css">
-<link rel="stylesheet" href="/assets/css/detail.css">
+<link rel="stylesheet" href="/assets/css/detail.css?v=0fa0cdc6">
 <script src="/assets/js/ga.js" defer></script>
 <script src="/assets/js/band.js" defer></script>
 <script src="/assets/js/header-account.js" defer></script>
@@ -387,6 +387,8 @@
       </div>
       <!-- 261212 시안 E(상세 v6): 8개 섹션 이미지(261213 제품 정보 섹션은 아래 상품정보제공고시와 겹쳐 뺌). 원본은 드라이브 스토어/claude/temp/261212 자사몰 상세 v6 -->
       <div class="dt-set" data-set="e" data-name="E 상세 v6" hidden>
+        <!-- 261214 휴대폰(860px 이하)에서는 아래 이미지 대신 모바일 v2(/mobile/)를 띄움. 높이는 detail.js 가 맞춤 -->
+        <iframe class="dt-m" src="/mobile/" title="상세정보 모바일" loading="lazy" scrolling="no"></iframe>
         <img src="/assets/img/detail/e/01.webp?v=07978b5a" width="860" height="1688" loading="eager" decoding="async" alt="Same taste, Same feeling. 맥주를 사랑하는 사람이, 그 즐거움을 포기하지 않도록. 포항공대 연구진 개발, 국내 유일 대체알코올 맥주. 건강하게, 알코올 대신 대체알코올. 부담없이, 제로슈거 앤 저칼로리. 맥주 맛 그대로, 곰표 양조장 비밀 레시피.">
         <img src="/assets/img/detail/e/02.webp?v=e6a76b5a" width="860" height="2312" loading="lazy" decoding="async" alt="Perfect alternative. 설탕 대신 대체당, 알코올 대신 대체알코올. 대체알코올 맥주 라츠, 이런 분들께 추천합니다. Health, 건강 걱정으로 술을 멀리하시던 분들. Taste, 밍밍한 논알콜 맥주가 아쉬우셨던 분들. Alcohol, 알코올이 맞지 않아 같이 즐기지 못하던 분들. Calorie, 칼로리가 신경 쓰여 맥주를 줄이신 분들. 이제는 걱정 없이 부담 없이 편안하게 즐기세요.">
         <img src="/assets/img/detail/e/03.webp?v=85f956d7" width="860" height="1496" loading="lazy" decoding="async" alt="Point 1. 알코올 대신 대체알코올. 건강한 천연 원료를 사용해 알코올과 유사한 효과를 구현. 포항공대 연구진이 식약처가 인증한 안전한 원료들로만 만들었습니다. 테아닌, 락티움, 과라나, 유산균, 레몬밤.">
@@ -469,7 +471,7 @@
 </main>
 
 <script src="/assets/js/shop.js"></script>
-<script src="/assets/js/detail.js" defer></script>
+<script src="/assets/js/detail.js?v=e72766a1" defer></script>
 <script>
 (function () {
   var q = new URLSearchParams(location.search);
