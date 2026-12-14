@@ -19,6 +19,8 @@ update public.products set price = 33000 where sku = 'latz-6';
 update public.products set price = 59800 where sku = 'latz-12';
 update public.products set price = 99000 where sku = 'latz-24';
 update public.shipping_policy set base_fee = 3000, free_min_cans = 12 where id = 1;
+-- 판매 중지 상품 시험용: 48캔(6+2박스)을 이 시험 안에서만 끔 (300 부터 판매 중, 끝나면 rollback)
+update public.products set is_active = false where sku = 'latz-48';
 -- 비회원 본인인증 (30분 안, 만 19세 이상)
 insert into public.identity_requests (id, guest_key_hash, verified_at, adult_ok) values
   ('iv-guest-0001', 'gk-hash-1', now(), true),
@@ -100,7 +102,7 @@ insert into t select 'o1', public.place_order('e1111111-1111-1111-1111-111111111
               '{"consents":{"marketing_use":false,"ad_email":true},"saveAddress":true}'));
 select is((select v->>'ok' from t where k = 'o1'), 'true', '회원 주문 생성');
 select is((select v#>>'{amounts,total}' from t where k = 'o1'), '132000', '금액: 99,000 + 33,000, 30캔 무료배송');
-select is((select v->>'orderName' from t where k = 'o1'), '라츠 24캔 외 1건', '주문 이름: 금액 큰 상품 + 외 N건');
+select is((select v->>'orderName' from t where k = 'o1'), '라츠 3+1박스 (24캔) 외 1건', '주문 이름: 금액 큰 상품 + 외 N건');
 select is((select (on_hand, reserved)::text from public.inventory_items where code = 'latz-can'), '(100,30)', '주문 생성: 30캔 예약, 창고 수량 그대로');
 select is((select stock_state from public.orders where id = (select (v->>'orderId')::uuid from t where k = 'o1')), 'reserved', '주문 재고 상태 reserved');
 select is((select count(*)::int from public.inventory_movements where kind = 'reserve'

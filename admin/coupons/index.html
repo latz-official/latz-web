@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>쿠폰 관리 | 라츠 관리자</title>
+<link rel="icon" href="/assets/logo/latz-plum.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/account.css">
+<style>
+  /* 261211 쿠폰 관리자 화면 전용 */
+
+  
+  .adm { max-width: 1120px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 40px) 64px; }
+  .adm h1 { font-size: 24px; margin: 0 0 6px; color: var(--a-ink); }
+  .adm .lead { color: var(--a-muted); font-size: 14px; margin: 0 0 18px; }
+  .adm-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
+  .adm-bar .sp { flex: 1; }
+  .adm-link { background: none; border: 0; color: var(--a-muted); font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; min-height: 40px; }
+  .adm-msg { padding: 10px 14px; border-radius: 10px; background: var(--a-soft); font-size: 14px; margin: 0 0 14px; }
+  .adm-msg.err { background: #FBECEE; color: var(--a-err); }
+  .adm-msg.ok { background: #EAF5EE; color: var(--a-ok); }
+  .adm-gate { max-width: 420px; margin: 40px auto; border: 1px solid var(--a-line); border-radius: var(--a-r); padding: 24px; display: grid; gap: 12px; }
+  .adm-gate h2 { margin: 0; font-size: 18px; }
+  .adm-gate p { margin: 0; font-size: 14px; color: var(--a-text); line-height: 1.6; }
+  .adm-gate img { width: 200px; height: 200px; justify-self: center; }
+  .adm-gate code { font-size: 13px; word-break: break-all; background: var(--a-soft); padding: 6px 8px; border-radius: 6px; }
+  .adm-gate input { font: inherit; font-size: 20px; letter-spacing: .3em; text-align: center; border: 1px solid var(--a-line); border-radius: 8px; padding: 10px; }
+  .adm-gate button { font: inherit; border-radius: 8px; min-height: 44px; border: 0; background: var(--a-ink); color: #fff; cursor: pointer; }
+  
+  .adm-search { display: flex; gap: 8px; margin: 0 0 16px; }
+  .adm-search input { flex: 1; min-width: 0; font: inherit; font-size: 16px; border: 1px solid var(--a-line); border-radius: 8px; padding: 10px 12px; min-height: 44px; background: #fff; }
+  .adm-btn { font: inherit; font-size: 14px; border-radius: 8px; min-height: 44px; padding: 0 16px; cursor: pointer; border: 1px solid var(--a-ink); background: var(--a-ink); color: #fff; }
+  .adm-btn.ghost { background: #fff; color: var(--a-ink); border-color: var(--a-line); }
+  .adm-btn.sm { min-height: 36px; padding: 0 12px; font-size: 13px; }
+  .adm-btn:disabled { opacity: .5; cursor: default; }
+  .mem-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .mem { border: 1px solid var(--a-line); border-radius: var(--a-r); background: #fff; padding: 16px; display: grid; gap: 14px; }
+  .mem h2 { margin: 0; font-size: 17px; color: var(--a-ink); }
+  .mem .sub { margin: 2px 0 0; font-size: 14px; color: var(--a-muted); overflow-wrap: anywhere; }
+  .mem .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .mem h3 { font-size: 12px; font-weight: 600; color: var(--a-muted); margin: 0 0 4px; letter-spacing: .02em; }
+  .mem p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--a-text); overflow-wrap: anywhere; }
+  .mem .none { color: var(--a-muted); }
+  .cp-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .cp { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; border: 1px solid var(--a-line); border-radius: 10px; padding: 10px 12px; }
+  .cp b { font-size: 14px; color: var(--a-ink); }
+  .cp small { display: block; color: var(--a-muted); font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+  .cp .stt { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--a-soft); margin-left: 6px; }
+  .cp .stt.available { background: #EAF5EE; }
+  .cp .stt.used { background: #E8F0FF; }
+  .cp .stt.revoked, .cp .stt.expired { background: #F0F0F0; color: var(--a-muted); }
+  .cp .stt.reserved { background: #FFF4D6; }
+  .gr { border-top: 1px dashed var(--a-line); padding-top: 12px; display: grid; gap: 10px; }
+  .gr summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--a-ink); min-height: 36px; display: flex; align-items: center; }
+  .gr form { display: grid; gap: 10px; }
+  .gr .presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  .gr .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .gr label { display: grid; gap: 4px; font-size: 12px; color: var(--a-muted); }
+  .gr label.wide { grid-column: 1 / -1; }
+  .gr input, .gr select { font: inherit; font-size: 16px; border: 1px solid var(--a-line); border-radius: 8px; padding: 9px 10px; min-height: 42px; width: 100%; box-sizing: border-box; background: #fff; color: var(--a-text); }
+  .adm-empty { padding: 32px; text-align: center; color: var(--a-muted); border: 1px dashed var(--a-line); border-radius: var(--a-r); }
+  @media (max-width: 520px) {
+    .mem .grid, .gr .fields { grid-template-columns: 1fr; }
+    .cp { grid-template-columns: 1fr; }
+  }
+</style>
+<script src="/assets/js/config.js" defer></script>
+<script src="/assets/js/latz-auth.js" defer></script>
+<script src="/assets/js/admin-coupons.js" defer></script>
+</head>
+<body class="acct acct-auth">
+<header class="auth-hd">
+  <span></span>
+  <a class="logo" href="/admin/coupons/" aria-label="라츠 관리자"><img src="/assets/logo/latz-black.svg" alt="LATZ" width="64" height="40"></a>
+  <span></span>
+</header>
+
+<main class="adm">
+  <h1>쿠폰 관리</h1>
+  <p class="lead">회원을 찾아 가입 경로와 쿠폰을 보고, 쿠폰을 발급하거나 안 쓴 쿠폰을 회수합니다. 발급과 회수는 대표(owner) 계정만 할 수 있습니다.</p>
+  <p class="adm-msg" data-msg role="status" aria-live="polite" hidden></p>
+
+  <section data-gate hidden></section>
+
+  <section data-main hidden>
+    <form class="adm-search" data-search role="search">
+      <input type="search" name="q" maxlength="80" autocomplete="off" placeholder="이메일, 이름, 전화번호, 주문번호" aria-label="회원 검색">
+      <button type="submit" class="adm-btn">찾기</button>
+    </form>
+    <div class="adm-bar">
+      <span class="lead" style="margin:0" data-count></span>
+      <span class="sp"></span>
+      <a class="adm-link" href="/admin/orders/">출고 처리</a>
+      <button type="button" class="adm-link" data-signout>로그아웃</button>
+    </div>
+    <ul class="mem-list" data-list aria-busy="true"><li class="adm-empty">불러오는 중입니다</li></ul>
+  </section>
+</main>
+</body>
+</html>

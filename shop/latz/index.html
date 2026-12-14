@@ -250,7 +250,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
 <link rel="stylesheet" href="/assets/css/site.css">
 <link rel="stylesheet" href="/assets/css/tone.css">
-<link rel="stylesheet" href="/assets/css/detail.css">
+<link rel="stylesheet" href="/assets/css/detail.css?v=0fa0cdc6">
 <script src="/assets/js/ga.js" defer></script>
 <script src="/assets/js/band.js" defer></script>
 <script src="/assets/js/header-account.js" defer></script>
@@ -313,7 +313,7 @@
           <div class="pp-row pp-list"><span>정상가</span><s id="pd-list"></s></div>
           <div class="pp-row pp-sale"><span>판매가</span><p class="pd-price"><b id="pd-price"></b> <em id="pd-off"></em></p></div>
           <div class="pp-row pp-unit"><span></span><p><span class="pd-unit" id="pd-unit"></span><span class="pd-basis" id="pd-basis"></span></p></div>
-          <div class="pp-row pp-ship"><span>배송비</span><p>전 상품 무료배송</p></div>
+          <div class="pp-row pp-ship"><span>배송비</span><p>1박스 3,000원 / 12캔 이상 무료배송</p></div>
         </div>
         <p class="pd-benefit"><b>회원가입 시 쿠폰 지급</b></p>
         <!-- 261207 대표: 옵션 칸 뺌. 6/12/24/48캔은 샵 목록에서 각각 들어오는 상품 하나씩 (주소 ?n= 으로 구분) -->
@@ -346,7 +346,7 @@
          시험 주소(dev)에서만 오른쪽 아래 A/B/C 단추로 바꿔 볼 수 있음(detail.js). 실제 배포 때는 고른 시안 하나만 남길 것.
          문구는 261120 카피 기준, 각 이미지 alt 에 이미지 속 문구를 적어 둠. 원본 860px JPG는 드라이브 스토어/261208 상세 이미지 시안 -->
     <section id="detail" class="dt-img" aria-label="상세정보">
-      <div class="dt-set" data-set="a" data-name="A 에디토리얼">
+      <div class="dt-set" data-set="a" data-name="A 에디토리얼" hidden>
         <img src="/assets/img/detail/a/01.webp" width="860" height="1788" loading="eager" decoding="async" alt="Brewed like beer. 맥주를 좋아하는 사람을 위해, 맥주처럼 빚었습니다. 양조장에서 맥아와 홉, 효모로 맥주를 빚는 방식 그대로 만들고, 포항공대 연구진과 원료 배합을 연구한 대체알코올 맥주 라츠.">
         <img src="/assets/img/detail/a/02.webp" width="860" height="1278" loading="lazy" decoding="async" alt="논알콜 맥주, 마셔 보고 아쉬웠던 적 있나요? 고객의 말: 논알콜 맥주들의 맛이 좋아졌다고는 하지만 무언가 부족함이 있었어요. 처음에는 대체알코올이라는 워딩을 보고 이게 말이 되나 싶었거든요. 라츠는 이 아쉬움에서 시작했습니다.">
         <img src="/assets/img/detail/a/03.webp" width="860" height="1804" loading="lazy" decoding="async" alt="만드는 곳과 만드는 사람. 양조: 곰표 밀맥주를 만들었던 수제맥주 양조장 세븐브로이. 연구: 포항공대 연구진과 원료 배합 연구, 포항공과대학교 산학협력단 특허 출원(2026년 10월). 기준: 펍에서 마시는 수제맥주.">
@@ -385,6 +385,44 @@
         <img src="/assets/img/detail/c/09.webp" width="860" height="1231" loading="lazy" decoding="async" alt="Q8 어떻게 마시면 더 맛있나요? 차갑게, 통째로 열고, 잔에 따라서.">
         <img src="/assets/img/detail/c/10.webp" width="860" height="658" loading="lazy" decoding="async" alt="꼭 확인해 주세요. 알코올 1% 미만 함유 성인용 음료. 운전 전, 임신 또는 수유 중, 알코올을 피해야 하는 분은 드시지 마세요. 우유와 대두 함유. 제조일로부터 12개월. 침전물이 생길 수 있으나 품질에는 이상 없음.">
       </div>
+      <!-- 261212 시안 E(상세 v6): 8개 섹션 이미지(261213 제품 정보 섹션은 아래 상품정보제공고시와 겹쳐 뺌). 원본은 드라이브 스토어/claude/temp/261212 자사몰 상세 v6 -->
+      <div class="dt-set" data-set="e" data-name="E 상세 v6">
+        <!-- 261214 휴대폰(860px 이하)에서는 아래 이미지 대신 모바일 v2(/mobile/)를 띄움. 높이는 detail.js 가 맞춤 -->
+        <iframe class="dt-m" src="/mobile/" title="상세정보 모바일" loading="lazy" scrolling="no"></iframe>
+        <img src="/assets/img/detail/e/01.webp?v=07978b5a" width="860" height="1688" loading="eager" decoding="async" alt="Same taste, Same feeling. 맥주를 사랑하는 사람이, 그 즐거움을 포기하지 않도록. 포항공대 연구진 개발, 국내 유일 대체알코올 맥주. 건강하게, 알코올 대신 대체알코올. 부담없이, 제로슈거 앤 저칼로리. 맥주 맛 그대로, 곰표 양조장 비밀 레시피.">
+        <img src="/assets/img/detail/e/02.webp?v=e6a76b5a" width="860" height="2312" loading="lazy" decoding="async" alt="Perfect alternative. 설탕 대신 대체당, 알코올 대신 대체알코올. 대체알코올 맥주 라츠, 이런 분들께 추천합니다. Health, 건강 걱정으로 술을 멀리하시던 분들. Taste, 밍밍한 논알콜 맥주가 아쉬우셨던 분들. Alcohol, 알코올이 맞지 않아 같이 즐기지 못하던 분들. Calorie, 칼로리가 신경 쓰여 맥주를 줄이신 분들. 이제는 걱정 없이 부담 없이 편안하게 즐기세요.">
+        <img src="/assets/img/detail/e/03.webp?v=85f956d7" width="860" height="1496" loading="lazy" decoding="async" alt="Point 1. 알코올 대신 대체알코올. 건강한 천연 원료를 사용해 알코올과 유사한 효과를 구현. 포항공대 연구진이 식약처가 인증한 안전한 원료들로만 만들었습니다. 테아닌, 락티움, 과라나, 유산균, 레몬밤.">
+        <img src="/assets/img/detail/e/03b.webp?v=a88a3822" width="860" height="4367" loading="lazy" decoding="async" alt="특허 출원한 대체알코올 맥주. 포항공과대학교 산학협력단과 대체알코올 맥주에 대한 특허를 출원했습니다. 출원번호 10-2026-0196371, 출원일 2026.10.13, 발명의 명칭 감마-아미노부티르산을 함유하는 맥주맛 음료 및 그 향미와 저장 안정성 개선 방법. 대체알코올 원료를 소개합니다. 라츠에 포함된 원료들, 논문과 함께 하나씩 설명드릴게요. 1. 유산균발효추출분말: Yamatsu 외, Food Science and Biotechnology 2016. L-테아닌: Hidese 외, Nutrients 2019. 락티움: Kim 외, Nutrients 2019. 과라나추출분말: Haskell 외, Journal of Psychopharmacology 2007. 레몬밤추출분말: Scholey 외, Nutrients 2014. 이는 제품이 아닌 원료에 대한 설명이며, 논문의 내용은 각 원료에 대한 연구 결과로 제품의 효능이나 효과를 뜻하지 않습니다.">
+        <img src="/assets/img/detail/e/04.webp?v=c0c04640" width="860" height="2590" loading="lazy" decoding="async" alt="Point 2. 맥주 맛 완벽 구현. 밍밍한 무알콜 맥주가 아닙니다. 맥주 맛 그대로, 대체알코올 맥주. 맥주와 동일한 공정으로 만들어 맛과 풍미를 극대화. #1 담금과 여과, 맥아의 단맛을 천천히 우려냅니다. 02 홉 투입, 맥주 특유의 풍미를 위해 홉을 첨가합니다. 03 발효와 숙성, 진짜 맥주 방식대로 발효하고 숙성합니다. 04 알코올 제거, 몸에 나쁜 알코올을 제거합니다. 05 대체알코올 투입, 대체알코올 원료를 넣어 안정화합니다. Malt 맥아, Hop 홉, Yeast 효모. 맥주 맛을 그대로 내기 위해 곰표 양조장의 비밀 레시피를 사용했습니다.">
+        <img src="/assets/img/detail/e/05.webp?v=4d2ba4df" width="860" height="3500" loading="lazy" decoding="async" alt="Point 3. 제로슈거 앤 저칼로리. 다이어트 중이라 참았던 맥주, 이제 가볍게 한 캔 하세요. Zero sugar. 건강을 생각해 당류를 모두 제거했습니다. 그리고 Low Calorie. 10캔을 마셔도 일반 맥주 1캔 칼로리. 일반 맥주, 라츠 32kcal. 355ml 한 캔 기준. 이제는 살 찔 걱정 없이 안심하고 즐기세요.">
+        <img src="/assets/img/detail/e/06.webp?v=ed52142b" width="860" height="2214" loading="lazy" decoding="async" alt="이런 분들께 라츠를 추천합니다. 2:30 pm, 주말 오후, 러닝 뒤. 시원하게 라츠 한 잔. 7:40 pm, 퇴근 후 고단한 저녁. 시원하게 한 잔. 10:30 pm, 육퇴 후 한숨 돌린 밤. 조용하게 분위기 내며 한 잔.">
+        <img src="/assets/img/detail/e/07.webp?v=e4292c2f" width="860" height="1427" loading="lazy" decoding="async" alt="Brewed on Research. 맥주 맛, 맥주 느낌 그대로 대체알코올 맥주 라츠. 우리의 즐거운 일상에 함께하는 맥주, 이제는 걱정 없이 편안히 즐기세요.">
+        <img src="/assets/img/detail/e/08.webp?v=036bfc48" width="860" height="2144" loading="lazy" decoding="async" alt="FAQ. 자주 묻는 질문. Q1 라츠는 알코올이 아예 없나요? 0.5% 미만의 미량의 알코올이 함유되어 있습니다. 진짜 맥주 공정을 따라하기 때문에 미량의 알코올이 발생합니다. 이는 식빵, 김치 등 발효식품에도 자연히 포함되어있는 양으로 인체에 큰 부담을 주지 않는 정도입니다. Q2 맛은 어떤가요? 맥주를 만드는 것과 동일한 공정으로 만들어, 밍밍한 무알콜 음료와 달리 맥주의 맛과 풍미를 그대로 살렸습니다. 게다가 곰표 밀맥주를 만들었던 양조장과 함께 특별 레시피를 독자적으로 개발하여, 완성도 높은 맛있는 맥주 맛을 구현했습니다. Q3 무알콜과 논알콜, 뭐가 다른가요? 무알콜 맥주는 발효 없이 맥주 향을 첨가해 맛을 흉내낸 음료이며, &#x27;탄산음료&#x27;로 분류됩니다. 논알콜 맥주는 맥주 양조 과정을 그대로 거친 뒤 알코올만 제거한 음료이며, &#x27;기타발효음료&#x27;로 분류됩니다. 라츠는 맥주 양조 과정을 그대로 거쳐 논알콜 맥주에 해당하며, 알코올의 역할을 대신하기 위해 대체알코올 원료까지 더한 음료입니다. Q4 대체알코올이 뭔가요? 대체알코올은 알코올 대신 다른 원료로써 알코올의 역할을 대신한 것을 뜻합니다. 라츠에는 포항공대 연구진이 2년간 연구개발 및 특허출원한 대체알코올 원료 5가지가 들어갑니다. 다만, 알코올의 효과도 개인별로 차이가 있듯이 대체알코올의 효과도 개인별 차이가 있는 점을 고려해주세요. Q5 다음 날 숙취는 없나요? 숙취의 주요 원인은 알코올이 몸에서 분해되며 생기는 아세트알데히드입니다. 라츠는 알코올이 매우 적어 숙취 유발 물질이 거의 발생하지 않아 숙취가 없습니다. Q6 임산부도 마실 수 있나요? 임신 중에는 안전하다고 확인된 알코올 섭취량이 없어, 괜찮다고 말씀드리기 어렵습니다. 임신 또는 수유 중에는 섭취를 권장하지 않습니다. Q7 마시고 운전해도 되나요? 라츠는 대체알코올 원료가 포함되어있어 이완 효과를 느낄 수 있습니다. 또한 미량의 알코올이 포함되어있어 영향을 줄 수도 있습니다. 섭취 후 운전을 권장하지는 않으나, 본인의 판단에 따라주시길 부탁드립니다.">
+      </div>
+      <div class="dt-set" data-set="d" data-name="D 홈페이지 톤" hidden>
+        <img src="/assets/img/detail/d/01.webp" width="860" height="1513" loading="eager" decoding="async" alt="Brewed like beer. 라츠. 곰표 밀맥주를 만든 세븐브로이가 양조하고, 포항공대 연구진과 개발한 대체알코올 맥주.">
+        <img src="/assets/img/detail/d/02.webp" width="860" height="1105" loading="lazy" decoding="async" alt="논알콜 마셔 봤는데 왠지 아쉬웠다면, 알코올만 빼고 끝냈기 때문이에요. 라츠는 빠진 자리를 원료로 채워 맛과 바디감을 살렸어요.">
+        <img src="/assets/img/detail/d/03.webp" width="860" height="1371" loading="lazy" decoding="async" alt="맥주와 뭐가 같고, 뭐가 다를까요? 같은 점: 맥아 홉 효모로 양조, 맑은 황금빛, 깔끔하고 청량한 끝맛. 라츠만의 점: 알코올 1% 미만, 원료로 채운 맛과 바디감, 355ml 한 캔 32kcal 당류 1g. 퇴근 후의 건배, 러닝 뒤의 한 잔, 친구들과의 늦은 밤 수다.">
+        <img src="/assets/img/detail/d/04.webp" width="860" height="1686" loading="lazy" decoding="async" alt="마셔 본 분들은 이렇게 말했어요. 와디즈 체험리뷰 네 개. 와디즈 서포터 1,770명.">
+        <img src="/assets/img/detail/d/05.webp" width="860" height="2013" loading="lazy" decoding="async" alt="Point 01. 알코올을 뺀 자리, 연구부터 다시 했어요. 테아닌, 유단백가수분해물, 5. 레몬밤추출분말, 4. 과라나추출분말, 유산균발효추출분말. 포항공과대학교 산학협력단이 특허를 출원했습니다. 양조는 곰표 밀맥주를 만든 세븐브로이가 맡았습니다.">
+        <img src="/assets/img/detail/d/06.webp" width="860" height="1962" loading="lazy" decoding="async" alt="Point 02. 밍밍하지 않아요, 진짜 맥주 맛. Open 따는 순간 홉 향. Foam 고운 거품. Body 가볍지 않은 무게. Finish 깔끔하고 청량하게. 사진은 이해를 돕기 위한 연출입니다.">
+        <img src="/assets/img/detail/d/07.webp" width="860" height="1386" loading="lazy" decoding="async" alt="Point 03. 맛은 그대로, 가볍게 즐기세요. 355ml 한 캔 32kcal, 당류 1g. 사진은 이해를 돕기 위한 연출입니다.">
+        <img src="/assets/img/detail/d/08.webp" width="860" height="1321" loading="lazy" decoding="async" alt="이런 분들께 추천드려요. 맥주는 당기는데 내일 일정이 마음에 걸리는 분, 운동 끝나고 시원한 맥주 맛이 당기는 분, 아이 재우고 조용히 한 잔 하고 싶은 부모님, 술자리에서 잔은 같이 들고 싶은 분, 맥주 맛은 좋은데 알코올은 부담스러운 분.">
+        <img src="/assets/img/detail/d/09.webp" width="860" height="1765" loading="lazy" decoding="async" alt="차갑게 식혀서, 잔에 따라 드세요. 차갑게, 통째로 열고, 잔에 따라서. 캔을 따는 순간의 즐거움도 놓치지 않게. 사진은 이해를 돕기 위한 연출입니다.">
+        <img src="/assets/img/detail/d/10.webp" width="860" height="1267" loading="lazy" decoding="async" alt="처음이라면 6캔, 넉넉히 두려면 12캔과 24캔. 6캔은 처음 마셔 보는 분, 12캔은 부담 없이 시작하고 싶은 분, 24캔은 이미 마셔 봤고 넉넉히 두고 싶은 분. 48캔 세트는 카카오톡으로 문의해 주세요. 사진은 이해를 돕기 위한 연출입니다.">
+        <img src="/assets/img/detail/d/11.webp" width="860" height="1401" loading="lazy" decoding="async" alt="오늘 밤은 라츠로. 좋은 맥주가 꼭 주말 밤에만 있을 필요는 없으니까요. 사진은 이해를 돕기 위한 연출입니다.">
+        <section class="dt-faq" aria-label="자주 묻는 질문">
+          <p class="kicker">FAQ</p>
+        <div class="dt-q"><h3>라츠의 알코올은 얼마나 되나요?</h3><p>1% 미만이며, 법적으로는 비알코올 음료로 분류됩니다.</p></div>
+        <div class="dt-q"><h3>왜 알코올이 0%가 아닌가요?</h3><p>알코올이 전혀 없으면 맥주 특유의 향과 바디도 함께 사라져, 1% 미만으로 낮췄습니다.</p></div>
+        <div class="dt-q"><h3>마시고 운전해도 되나요?</h3><p>괜찮다고 말씀드릴 수 없습니다. 라츠에는 알코올이 1% 미만 들어 있습니다. 운전은 법과 본인의 판단에 따라 주세요.</p></div>
+        <div class="dt-q"><h3>임신, 수유 중에도 마셔도 되나요?</h3><p>권하지 않습니다.</p></div>
+        <div class="dt-q"><h3>미성년자도 구매할 수 있나요?</h3><p>성인용 음료입니다.</p></div>
+        <div class="dt-q"><h3>결제할 때 왜 본인인증을 하나요?</h3><p>성인용 음료라 만 19세 이상인지 확인합니다.</p></div>
+        <div class="dt-q"><h3>얼마나 두고 마실 수 있나요?</h3><p>제조일(캔 밑면 표기)로부터 12개월입니다.</p></div>
+        <div class="dt-q"><h3>캔 바닥에 가라앉은 것이 있어요.</h3><p>효모나 원료로 침전물이 생길 수 있으나 품질에는 이상이 없습니다.</p></div>
+        </section>
+      </div>
     </section>
 
     <!-- 261208 휴대폰 아래 고정 구매 바: 구매 상자가 화면 밖일 때만 보임. 누르면 위의 구매하기(#pd-buy)를 그대로 누름 -->
@@ -405,7 +443,7 @@
         <tr><th>제조원</th><td>세븐브로이맥주㈜ / 전북특별자치도 익산시 왕궁면 국가식품로4길 21</td></tr>
         <tr><th>유통전문판매원</th><td>㈜프로그레스 / 경상북도 포항시 남구 중앙로 154, 16층 월드비즈타운 1607-16호</td></tr>
         <tr><th>제조연월일/소비기한</th><td>제조일(캔 밑면 표기)로부터 12개월</td></tr>
-        <tr><th>용량/수량</th><td>355ml(32kcal) 캔 × 6캔 / 12캔 / 24캔</td></tr>
+        <tr><th>용량/수량</th><td>355ml(32kcal) 캔 × 6캔 / 12캔 / 24캔 / 48캔</td></tr>
         <tr><th>원재료명</th><td>정제수, 맥아[외국산(독일, 네덜란드, 호주 등)], 알룰로스, 효모, 유산균발효추출분말, 호프펠렛(독일, 미국), 테아닌, 유단백가수분해물(프랑스), 레몬밤추출분말, 두류가공품, 과라나추출분말, 구연산삼나트륨, 효모추출물, 효소제, 향료 4종, 이산화탄소</td></tr>
         <tr><th>영양성분</th><td>355ml 한 캔: 열량 32kcal, 나트륨 66mg(3%), 탄수화물 9g(3%), 당류 1g(1%), 지방 0g(0%), 트랜스지방 0g, 포화지방 0g(0%), 콜레스테롤 0mg(0%), 단백질 2g(4%) <small>(괄호는 1일 영양성분 기준치에 대한 비율)</small></td></tr>
         <tr><th>알레르기 유발물질</th><td>우유, 대두 함유 / 밀, 복숭아, 아황산류, 토마토를 사용한 제품과 같은 시설에서 제조</td></tr>
@@ -418,8 +456,9 @@
 
     <section id="ship" class="pd-sec">
       <h2 class="kicker">Shipping</h2>
+      <h3 class="pd-sub">배송 안내</h3>
       <table class="pd-table"><tbody>
-        <tr><th>배송비</th><td>전 상품 무료배송</td></tr>
+        <tr><th>배송비</th><td>5만원 이상 구매 시 무료배송</td></tr>
         <tr><th>배송 기간</th><td>결제 확인 후 1~3영업일(주말/공휴일 제외) 안에 우체국택배로 출고, 출고 후 보통 1~2일 안에 도착 (제주/도서산간 1~2일 추가)</td></tr>
         <tr><th>결제/주문</th><td id="pd-payvia">네이버 스마트스토어</td></tr>
         <tr><th>주문 취소</th><td>배송 준비가 시작되기 전에는 바로 취소 (회원은 <a href="/account/orders/">주문 내역</a>이나 <a href="/order/lookup/">주문 조회</a>에서, 비회원은 주문을 마친 화면에서), 결제 수단으로 즉시 환불 진행 (카드는 카드사 사정에 따라 3~5영업일). 그 뒤에는 카카오톡 채널로 요청해 주시면 반품으로 처리</td></tr>
@@ -432,35 +471,37 @@
 </main>
 
 <script src="/assets/js/shop.js"></script>
-<script src="/assets/js/detail.js" defer></script>
+<script src="/assets/js/detail.js?v=e72766a1" defer></script>
 <script>
 (function () {
   var q = new URLSearchParams(location.search);
-  var cur = LATZ_PACKS.filter(function (p) { return p.n === +q.get('n'); })[0] || LATZ_PACKS[2];
+  var cur = LATZ_PACKS.filter(function (p) { return p.n === +q.get('n'); })[0] || LATZ_PACKS[0];
   var qty = 1;
   var $ = function (id) { return document.getElementById(id); };
   var opts = $('pd-opts');
   opts.innerHTML = LATZ_PACKS.map(function (p) {
-    return '<button type="button" role="radio" data-n="' + p.n + '"><b>' + p.n + '캔</b>' +
+    return '<button type="button" role="radio" data-n="' + p.n + '"><b>' + packLabel(p) + '</b>' +
       '<span>' + won(p.price) + '</span>' +
-      (p.gift ? '<i>+ ' + p.gift + '</i>' : '') + '</button>';
+      (p.tag && p.tag !== 'BEST' ? '<i>' + p.tag + '</i>' : '') + '</button>';
   }).join('');
   function render() {
     var off = pct(cur);
-    $('pd-n').textContent = cur.n + '캔';
+    $('pd-n').textContent = packLabel(cur);
     $('pd-list').textContent = off > 0 ? won(cur.list) : '';
     $('pd-off').textContent = off > 0 ? off + '%' : '';
     $('pd-basis').textContent = off > 0 ? '할인율은 ' + basis(cur) + ' (' + won(cur.list) + ' 기준)' : '';
     $('pd-price').textContent = won(cur.price);
-    $('pd-unit').textContent = '';
+    $('pd-unit').textContent = cur.coupon
+      ? '회원 쿠폰 ' + won(cur.coupon) + ' 적용가 ' + won(cur.price - cur.coupon) + ' (캔당 ' + won(Math.round((cur.price - cur.coupon) / cur.n)) + ')'
+      : '캔당 ' + won(perCan(cur)) + (cur.deal ? ' / ' + cur.deal : '');
     $('pd-img').src = '/assets/img/gen/' + cur.img + '-1200.webp';
-    $('pd-img').alt = '라츠 ' + cur.n + '캔';
-    $('pd-badge').textContent = cur.n + '캔' + (cur.ship ? '' : ' / 무료배송') + (cur.tag === 'BEST' || cur.tag === 'SET' ? ' / ' + cur.tag : '');
+    $('pd-img').alt = '라츠 ' + packLabel(cur);
+    $('pd-badge').textContent = packLabel(cur) + (cur.ship ? '' : ' / 무료배송') + (cur.tag ? ' / ' + cur.tag : '');
     $('pd-track').scrollLeft = 0;
     $('pd-gift').hidden = !cur.gift;
     $('pd-gift').textContent = cur.gift ? '세트 구성: 라츠 48캔 + ' + cur.gift : '';
-    // 261209 대표: 전 상품 무료배송 (LATZ_PACKS ship 이 모두 0). ship 값이 생기면 그대로 더한다
-    var ship = cur.ship || 0;
+    // 261213 대표: 1박스만 배송비 3,000원, 12캔 이상 무료 (DB shipping_policy). 같은 상품 여러 개면 12캔 넘는 순간 무료
+    var ship = cur.ship && cur.n * qty < 12 ? cur.ship : 0;
     $('pd-ship').textContent = ship ? '배송비 ' + won(ship) : '무료배송';
     $('pd-qty').textContent = qty;
     $('pd-total').textContent = won(cur.price * qty + ship);

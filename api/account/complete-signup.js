@@ -27,6 +27,13 @@ const Body = z.object({
   naver_token: z.string().min(1).max(2000).optional(),
   // 로그인 이메일이 없는 회원이 직접 적은 연락 이메일 (주문·배송 안내용)
   contact_email: z.string().trim().toLowerCase().max(254).regex(/^[^\s@]+@[^\s@]+\.[^\s@]+$/).optional(),
+  // 가입 경로 (ga.js 가 첫 방문 때 적어 둔 값). 모두 짧은 글자, 모르는 칸은 거부
+  attribution: z.object({
+    landing: z.string().max(100).optional(), ref_host: z.string().max(100).optional(),
+    utm_source: z.string().max(100).optional(), utm_medium: z.string().max(100).optional(), utm_campaign: z.string().max(100).optional(),
+    utm_content: z.string().max(100).optional(), utm_term: z.string().max(100).optional(),
+    ref: z.string().max(100).optional(), from: z.string().max(100).optional(), at: z.string().max(20).optional(),
+  }).strict().optional(),
 }).strict();
 
 /** 로그인 이메일이 없는 회원의 회원정보 빈칸 채우기. 채운 뒤에도 이메일이 없으면 true */
@@ -68,6 +75,13 @@ export const POST = createHandler({
       console.error(JSON.stringify({ level: 'error', code: 'complete_signup_failed', pgCode: error.code }));
       if (error.code === '23514') throw new ApiError(400, 'required_consents_missing', '필수 항목에 동의해 주세요.');
       throw new ApiError(500, 'internal_error');
+    }
+    // 가입 경로 기록도 가입을 막지 않는다 (첫 기록만 남고, 실패해도 가입은 성공)
+    if (body.attribution && !(data && data.already)) {
+      try {
+        const { error: ae } = await getServiceClient().rpc('record_signup_attribution', { p_user_id: user.userId, p_input: body.attribution });
+        if (ae) console.error(JSON.stringify({ level: 'error', code: 'attribution_failed', pgCode: ae.code }));
+      } catch { /* 무시 */ }
     }
     // 연락처 채우기는 가입을 막지 않는다 (실패하면 needsEmail 로 알려 마이페이지에서 입력받음)
     let needsEmail = false;

@@ -30,7 +30,21 @@
     });
     document.body.appendChild(sw);
     var want = new URLSearchParams(location.search).get('d');
-    show(want && detail.querySelector('.dt-set[data-set="' + want + '"]') ? want : 'a');
+    show(want && detail.querySelector('.dt-set[data-set="' + want + '"]') ? want : 'e');
+  }
+
+  // 261214 모바일 v2 iframe 높이를 안의 내용에 맞춤 (같은 사이트라 안을 읽을 수 있음)
+  var fr = document.querySelector('.dt-m');
+  if (fr) {
+    var fit = function () {
+      try { var d = fr.contentDocument; if (d && d.body) fr.style.height = d.documentElement.scrollHeight + 'px'; } catch (e) {}
+    };
+    fr.addEventListener('load', function () {
+      fit();
+      try { new ResizeObserver(fit).observe(fr.contentDocument.body); } catch (e) {}
+      try { fr.contentWindow.addEventListener('resize', fit); } catch (e) {}
+    });
+    window.addEventListener('resize', fit);
   }
 
   var bar = $('dt-bar'), buy = $('pd-buy');

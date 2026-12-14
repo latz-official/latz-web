@@ -1,19 +1,23 @@
 /* 261205 샵 시연본 상품 데이터.
-   261209 대표 확정 가격: 6캔 38,400 / 12캔 64,800 / 24캔 109,000 / 48캔 208,000원, 전 상품 무료배송.
+   261213 대표 확정 (Unit economics.gsheet Store 탭 대표 입력값):
+   EVENT 3+1박스 106,000 / 6+2박스 192,800 (월 10개 한정, 전용 쿠폰 2만원 → 172,800 = 캔당 3,600 가장 쌈). 310_box_prices_261213b.sql
+   BASIC 1박스 35,400 + 배송비 3,000 / 2박스 70,800. 12캔 이상 무료배송.
+   이 배열 순서가 샵·상세 옵션의 순서다 (이벤트 먼저, 그다음 기본).
    정상가 = 캔당 6,500원 × 캔 수 (261207 대표 결정). 값을 바꿀 땐 이 표만 고친다.
-   결제 금액은 DB products·shipping_policy 로 계산되므로 DB 도 같은 값으로 맞춰야 한다. */
+   결제 금액은 DB products·shipping_policy 로 계산되므로 DB 도 같은 값으로 맞춰야 한다 (300_box_lineup_261213.sql). */
 var LATZ_PACKS = [
-  { n: 6,  price: 38400,  list: 39000,  ship: 0,    img: 'shop2-p6', tag: '' },
-  { n: 12, price: 64800,  list: 78000,  ship: 0,    img: 'shop2-p12', tag: '무료배송' },
-  { n: 24, price: 109000, list: 156000, ship: 0,    img: 'shop2-p24', tag: 'BEST' },
-  // 48캔 세트(맥주잔 + 맥주 가방) 208,000원 (261209 대표 확정).
-  // ask: true = 아직 DB 판매 중지라 구매 버튼 대신 카카오톡 구매 문의. 판매 열 때 ask 를 지운다
-  // 실제로 팔려면 DB products 의 latz-48 가격·is_active 를 이 값과 맞춰야 장바구니·결제가 됨
-  { n: 48, price: 208000, list: 312000, ship: 0,    img: 'shop2-p48', tag: 'SET', gift: '맥주잔 + 맥주 가방', ask: true }
+  // 106,000원 < 1박스 3개 값(106,200원)이라 "3박스 값에 4박스"가 사실. 1박스 가격을 내리면 문구도 다시 볼 것
+  { n: 24, name: '3+1박스', deal: '3박스 값에 4박스', group: 'event', price: 106000, list: 156000, ship: 0, img: 'shop2-p24', tag: 'BEST' },
+  // 6+2박스: 판매가 192,800원 + 회원 전용 쿠폰 20,000원(DB coupons BOX62_20000) = 172,800원, 캔당 3,600원.
+  // DB products.monthly_limit = 10 (한국 시간 매달 1일 초기화). coupon 값은 표시용, 실제 할인은 DB 쿠폰
+  { n: 48, name: '6+2박스', deal: '6박스 값보다 싸게 8박스 + 전용 쿠폰 2만원', group: 'event', price: 192800, list: 312000, ship: 0, img: 'shop2-p48', tag: '월 10개 한정', limit: 10, coupon: 20000 },
+  { n: 6,  name: '1박스', deal: '', group: 'basic', price: 35400, list: 39000, ship: 3000, img: 'shop2-p6', tag: '' },
+  { n: 12, name: '2박스', deal: '', group: 'basic', price: 70800, list: 78000, ship: 0, img: 'shop2-p12', tag: '' }
 ];
 function won(v) { return v.toLocaleString('ko-KR') + '원'; }
 function pct(p) { return Math.round((1 - p.price / p.list) * 100); }
 // 할인 비교 기준을 꼭 같이 보인다: list 는 캔당 6,500원 × 캔 수 (261207 대표). 표시광고법상 이 값에 판 실적 근거가 있어야 함
 var LATZ_LIST_PER_CAN = 6500;
 function basis(p) { return '캔당 6,500원 정상가 대비'; }
+function packLabel(p) { return p.name + ' (' + p.n + '캔)'; }
 function perCan(p) { return Math.round(p.price / p.n); }

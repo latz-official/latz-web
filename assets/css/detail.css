@@ -20,3 +20,35 @@
   .dt-bar .btn { min-height: 48px; padding: 0 28px; border-radius: 4px; flex: 0 0 auto; }
 }
 @media (prefers-reduced-motion: reduce) { .dt-bar { transition: none; } }
+
+/* 261212 시안 D(홈페이지 톤): 이미지 뒤에 이어지는 자주 묻는 질문(글자) */
+.dt-faq { padding: 64px 64px 80px; background: #fff; }
+.dt-faq .kicker { margin: 0 0 22px; }
+.dt-q { border-top: 1px solid rgba(17, 17, 17, .14); padding: 22px 0; }
+.dt-q h3 { margin: 0 0 8px; font-size: 18px; font-weight: 600; color: #111111; letter-spacing: -.02em; }
+.dt-q p { margin: 0; font-size: 16px; line-height: 1.75; color: #444444; }
+@media (max-width: 860px) { .dt-faq { padding: 48px 20px 56px; } }
+
+/* 261213 상품정보제공고시: 상세 이미지 바로 뒤라 연두 바탕(상세 v6 톤)으로 이어 붙임 */
+#info.pd-sec { background: #EEF1E8; padding: 64px 64px 72px; }
+#info .pd-table th, #info .pd-table td { border-bottom-color: rgba(31, 36, 26, .12); }
+/* 261213 대표: 배송 안내도 상품정보제공고시와 같은 좌우 여백(PC 64px, 휴대폰 20px). 바탕은 흰색 그대로 */
+#ship.pd-sec { padding: 64px 64px 72px; box-sizing: border-box; }
+/* 261213 대표: 배송 안내 바탕을 특허 섹션과 같은 진한 초록으로 */
+#ship.pd-sec { background: #1F241A; color: #fff; }
+#ship .kicker { color: #B9C2A6; }
+#ship .pd-sub { color: #fff; }
+#ship .pd-table th { color: #B9C2A6; }
+#ship .pd-table td { color: rgba(255, 255, 255, .88); }
+#ship .pd-table th, #ship .pd-table td { border-bottom-color: rgba(255, 255, 255, .14); }
+#ship .pd-table a { color: #fff; }
+@media (max-width: 860px) {
+  #info.pd-sec, #ship.pd-sec { width: 100vw; max-width: none; margin-left: calc(50% - 50vw); padding: 48px 20px 56px; box-sizing: border-box; }
+}
+
+/* 261214 시안 E: 휴대폰에서는 이미지 대신 모바일 v2(iframe), PC에서는 이미지 그대로 */
+.dt-m { display: none; width: 100%; border: 0; }
+@media (max-width: 860px) {
+  .dt-set[data-set="e"] .dt-m { display: block; }
+  .dt-set[data-set="e"] > img { display: none; }
+}

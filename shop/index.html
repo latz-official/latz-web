@@ -45,12 +45,15 @@
       <h1 class="kicker">Shop</h1>
       <p class="sp-head-sub">라츠 전체 보기</p>
     </div>
-    <nav class="sp-tabs" aria-label="분류">
-      <button type="button" data-f="all" aria-pressed="true">ALL</button>
-      <button type="button" data-f="daily" aria-pressed="false">데일리</button>
-      <button type="button" data-f="big" aria-pressed="false">대용량/선물</button>
-    </nav>
-    <ul class="sp-grid" id="grid"></ul>
+    <!-- 261213 대표: 이벤트(3+1 / 6+2)를 먼저, 그 밑에 기본(1박스 / 2박스) -->
+    <section class="sp-sec" aria-labelledby="sp-ev">
+      <h2 class="sp-sec-h" id="sp-ev">EVENT <small>묶음 할인</small></h2>
+      <ul class="sp-grid" id="grid-event"></ul>
+    </section>
+    <section class="sp-sec" aria-labelledby="sp-basic">
+      <h2 class="sp-sec-h" id="sp-basic">BASIC <small>기본 구성</small></h2>
+      <ul class="sp-grid" id="grid-basic"></ul>
+    </section>
 
   </div>
 
@@ -59,27 +62,21 @@
 <script src="/assets/js/shop.js"></script>
 <script>
 (function () {
-  var grid = document.getElementById('grid');
-  grid.innerHTML = LATZ_PACKS.map(function (p) {
-    var group = p.n >= 24 ? 'big' : 'daily';
+  function card(p) {
     var off = pct(p);
-    return '<li data-g="' + group + '"><a class="sp-card" href="/shop/latz/?n=' + p.n + '">' +
-      '<div class="sp-img">' + '<span class="sp-badge">' + p.n + '캔' + (p.ship ? '' : ' / 무료배송') + (p.tag === 'BEST' || p.tag === 'SET' ? ' / ' + p.tag : '') + '</span>' +
-      '<img src="/assets/img/gen/' + p.img + '-720.webp" alt="라츠 ' + p.n + '캔" width="720" height="720" loading="lazy">' +
+    var badge = packLabel(p) + (p.ship ? '' : ' / 무료배송') + (p.tag ? ' / ' + p.tag : '');
+    return '<li><a class="sp-card" href="/shop/latz/?n=' + p.n + '">' +
+      '<div class="sp-img">' + '<span class="sp-badge">' + badge + '</span>' +
+      '<img src="/assets/img/gen/' + p.img + '-720.webp" alt="라츠 ' + packLabel(p) + '" width="720" height="720" loading="lazy">' +
       '</div>' +
       '<p class="sp-en">LATZ ALTERNATIVE BEER [' + p.n + ' CANS]</p>' +
-      '<p class="sp-ko">라츠 355ml ' + p.n + '캔' + (p.gift ? ' 세트 (' + p.gift + ')' : '') + '</p>' +
-      '<p class="sp-price">' + (off > 0 ? '<s aria-label="' + basis(p) + ' ' + won(p.list) + '">' + won(p.list) + '</s> <small class="sp-basis" style="font-size:11px;opacity:.7">' + basis(p) + '</small><br><em>' + off + '%</em> ' : '') + '<b>' + won(p.price) + '</b></p>' +
-      '<p class="sp-meta">' + (p.ship ? '배송비 ' + won(p.ship) : '무료배송') + (p.ask ? ' / 카카오톡 구매 문의' : '') + '</p>' +
+      '<p class="sp-ko">라츠 ' + packLabel(p) + (p.deal ? ' <span class="sp-deal">' + p.deal + '</span>' : '') + '</p>' +
+      '<p class="sp-price">' + (off > 0 ? '<s aria-label="' + basis(p) + ' ' + won(p.list) + '">' + won(p.list) + '</s> <small class="sp-basis" style="font-size:11px;opacity:.7">' + basis(p) + '</small><br><em>' + off + '%</em> ' : '') + '<b>' + won(p.price) + '</b>' + (p.coupon ? '<br><span class="sp-cp">쿠폰 적용가 <b>' + won(p.price - p.coupon) + '</b> (회원 쿠폰 ' + won(p.coupon) + ')</span>' : '') + '</p>' +
+      '<p class="sp-meta">캔당 ' + won(Math.round((p.price - (p.coupon || 0)) / p.n)) + (p.coupon ? '(쿠폰 적용)' : '') + ' / ' + (p.ship ? '배송비 ' + won(p.ship) + ' (가입 쿠폰으로 상쇄)' : '무료배송') + (p.limit ? ' / 이번 달 ' + p.limit + '개 한정' : '') + '</p>' +
       '</a></li>';
-  }).join('');
-  var tabs = document.querySelectorAll('.sp-tabs button');
-  tabs.forEach(function (b) {
-    b.addEventListener('click', function () {
-      tabs.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
-      var f = b.dataset.f;
-      grid.querySelectorAll('li').forEach(function (li) { li.hidden = f !== 'all' && li.dataset.g !== f; });
-    });
+  }
+  ['event', 'basic'].forEach(function (g) {
+    document.getElementById('grid-' + g).innerHTML = LATZ_PACKS.filter(function (p) { return p.group === g; }).map(card).join('');
   });
 })();
 </script>
