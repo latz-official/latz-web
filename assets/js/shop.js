@@ -1,7 +1,7 @@
 /* 261205 샵 시연본 상품 데이터.
    261213 대표 확정 (Unit economics.gsheet Store 탭 대표 입력값):
    EVENT 3+1박스 106,000 / 6+2박스 192,800 (월 10개 한정, 전용 쿠폰 2만원 → 172,800 = 캔당 3,600 가장 쌈). 310_box_prices_261213b.sql
-   BASIC 1박스 35,400 + 배송비 3,000 / 2박스 70,800. 12캔 이상 무료배송.
+   BASIC 1박스 35,400 + 배송비 3,000 / 2박스 69,800 (261214 대표 70,800 → 69,800). 12캔 이상 무료배송.
    이 배열 순서가 샵·상세 옵션의 순서다 (이벤트 먼저, 그다음 기본).
    정상가 = 캔당 6,500원 × 캔 수 (261207 대표 결정). 값을 바꿀 땐 이 표만 고친다.
    결제 금액은 DB products·shipping_policy 로 계산되므로 DB 도 같은 값으로 맞춰야 한다 (300_box_lineup_261213.sql). */
@@ -12,7 +12,7 @@ var LATZ_PACKS = [
   // DB products.monthly_limit = 10 (한국 시간 매달 1일 초기화). coupon 값은 표시용, 실제 할인은 DB 쿠폰
   { n: 48, name: '6+2박스', deal: '6박스 값보다 싸게 8박스 + 전용 쿠폰 2만원', group: 'event', price: 192800, list: 312000, ship: 0, img: 'shop2-p48', tag: '월 10개 한정', limit: 10, coupon: 20000 },
   { n: 6,  name: '1박스', deal: '', group: 'basic', price: 35400, list: 39000, ship: 3000, img: 'shop2-p6', tag: '' },
-  { n: 12, name: '2박스', deal: '', group: 'basic', price: 70800, list: 78000, ship: 0, img: 'shop2-p12', tag: '' }
+  { n: 12, name: '2박스', deal: '', group: 'basic', price: 69800, list: 78000, ship: 0, img: 'shop2-p12', tag: '' }
 ];
 function won(v) { return v.toLocaleString('ko-KR') + '원'; }
 function pct(p) { return Math.round((1 - p.price / p.list) * 100); }
