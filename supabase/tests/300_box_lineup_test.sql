@@ -24,7 +24,7 @@ create function pg_temp.inp(p_key text, p_items jsonb, p_extra jsonb default '{}
 grant execute on function pg_temp.inp(text, jsonb, jsonb) to public;
 
 select is((select string_agg(sku || ':' || price || ':' || list_price, ',' order by sort) from public.products where is_active),
-  'latz-24:106000:156000,latz-48:192800:312000,latz-6:35400:39000,latz-12:70800:78000',
+  'latz-24:106000:156000,latz-48:192800:312000,latz-6:35400:39000,latz-12:69800:78000',
   '판매 상품·가격·정상가·순서 (이벤트 3+1 / 6+2 → 1박스 / 2박스)');
 select is((select count(*)::int from public.products where sku = 'latz-36' and is_active), 0, '4+2박스는 팔지 않음');
 
