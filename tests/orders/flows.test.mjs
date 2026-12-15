@@ -320,11 +320,11 @@ test('첫 주문 10% 할인 꺼짐(261210): 미리보기·주문에 할인 없�
   assert.equal(count, 0, '할인 예약 줄 없음');
 });
 
-test('가입 쿠폰 3장(261210): 3천/3만·5천/5만·1만/10만, 첫 주문만, 주문당 1장, 30일', async () => {
+test('가입 쿠폰 4장(261210, 261215): 3천/3만·5천/5만·1만/10만 첫 주문만 + 2천 상시, 주문당 1장, 30일', async () => {
   await firstOrderSwitch(false);
   const m = await makeMember({ adult: true });
   const { data: issues } = await sb.from('coupon_issues').select('id, expires_at, status, coupons(code, value, min_subtotal, first_order_only)').eq('user_id', m.userId);
-  assert.deepEqual(issues.map((i) => i.coupons.code).sort(), ['BOX62_20000', 'SIGNUP_10000', 'SIGNUP_3000', 'SIGNUP_5000']);
+  assert.deepEqual(issues.map((i) => i.coupons.code).sort(), ['BOX62_20000', 'SIGNUP_10000', 'SIGNUP_2000', 'SIGNUP_3000', 'SIGNUP_5000']);
   for (const i of issues) {
     const days = (new Date(i.expires_at) - Date.now()) / 864e5;
     const want = i.coupons.code === 'BOX62_20000' ? 365 : 30;   // 300: 6+2박스 쿠폰은 365일
@@ -334,6 +334,7 @@ test('가입 쿠폰 3장(261210): 3천/3만·5천/5만·1만/10만, 첫 주문�
   // 6캔 2개 = 66,000 (로컬 DB 가격): 3천·5천은 됨, 1만은 최소 금액 미달
   const q = await call('orders/quote', { body: { items: [{ sku: 'latz-6', qty: 2 }] }, token: m.token });
   const usable = Object.fromEntries(q.body.coupons.map((c) => [c.id, [c.usable, c.discount, c.reason]]));
+  assert.deepEqual(usable[id('SIGNUP_2000')], [true, 2000, null]);
   assert.deepEqual(usable[id('SIGNUP_3000')], [true, 3000, null]);
   assert.deepEqual(usable[id('SIGNUP_5000')], [true, 5000, null]);
   assert.deepEqual(usable[id('SIGNUP_10000')], [false, 0, 'coupon_min_subtotal']);
@@ -345,12 +346,15 @@ test('가입 쿠폰 3장(261210): 3천/3만·5천/5만·1만/10만, 첫 주문�
   assert.equal((await call('payments/complete', { body: { paymentId: o.body.paymentId }, token: m.token })).body.status, 'paid');
   // 첫 주문이 끝났으므로 남은 두 장은 못 씀
   const q2 = await call('orders/quote', { body: { items: [{ sku: 'latz-24', qty: 2 }] }, token: m.token });   // 최소 금액은 모두 넘게
-  const left = q2.body.coupons.filter((c) => c.id !== id('SIGNUP_5000') && c.id !== id('BOX62_20000'));
+  const left = q2.body.coupons.filter((c) => c.id !== id('SIGNUP_5000') && c.id !== id('BOX62_20000') && c.id !== id('SIGNUP_2000'));
   assert.equal(left.length, 2);
   // 300: 6+2박스 쿠폰은 첫 주문 제한이 없지만 6+2박스(latz-48)에만 할인
   const box = q2.body.coupons.find((c) => c.id === id('BOX62_20000'));
   assert.deepEqual([box.usable, box.reason], [false, 'coupon_not_applicable'], '6+2 쿠폰은 3+1박스에 못 씀');
   for (const c of left) assert.deepEqual([c.usable, c.reason], [false, 'coupon_first_order_only'], '두 번째 주문부터 못 씀');
+  // 330: 2천 쿠폰은 첫 주문 제한이 없어 두 번째 주문에도 씀
+  const s2 = q2.body.coupons.find((c) => c.id === id('SIGNUP_2000'));
+  assert.deepEqual([s2.usable, s2.discount], [true, 2000], '2천 쿠폰은 두 번째 주문에도 씀');
 });
 
 test('첫 주문 10% 할인(다시 켰을 때): 본인인증 CI 로 1인 1회 (비회원 여러 번·회원 가입 후에도 한 번), 부분 환불은 할인 안분', async (t) => {

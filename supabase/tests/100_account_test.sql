@@ -23,12 +23,12 @@ select is((public.complete_signup('cccccccc-cccc-cccc-cccc-cccccccccccc',
 select is((select count(*)::int from public.consents where user_id = 'cccccccc-cccc-cccc-cccc-cccccccccccc'), 6, '동의 6줄 (필수 3 + 선택 3, 미동의도 기록)');
 select is((select agreed from public.consents where user_id = 'cccccccc-cccc-cccc-cccc-cccccccccccc' and item = 'ad_kakao'), false, '카카오톡 광고 미동의 기록');
 select isnt((select signup_completed_at from public.profiles where user_id = 'cccccccc-cccc-cccc-cccc-cccccccccccc'), null, '가입 완료 시각 기록');
--- 가입 쿠폰 3장 (270, 261210 대표 결정): 3천/3만·5천/5만·1만/10만, 첫 주문만, 가입 후 30일. 멱등 호출로 더 늘지 않음
+-- 가입 쿠폰 4장 (270, 330): 3천/3만·5천/5만·1만/10만 첫 주문만 + 2천 금액 제한 없음(상시), 가입 후 30일. 멱등 호출로 더 늘지 않음
 select is((select array_agg(c.code || ':' || c.value || ':' || c.min_subtotal || ':' || c.first_order_only order by c.value)
              from public.coupon_issues ci join public.coupons c on c.id = ci.coupon_id
             where ci.user_id = 'cccccccc-cccc-cccc-cccc-cccccccccccc'),
-  array['SIGNUP_3000:3000:30000:true','SIGNUP_5000:5000:50000:true','SIGNUP_10000:10000:100000:true','BOX62_20000:20000:0:false'],
-  '가입 쿠폰 3장 + 6+2박스 쿠폰 1장 발급 (300)');
+  array['SIGNUP_2000:2000:0:false','SIGNUP_3000:3000:30000:true','SIGNUP_5000:5000:50000:true','SIGNUP_10000:10000:100000:true','BOX62_20000:20000:0:false'],
+  '가입 쿠폰 4장 + 6+2박스 쿠폰 1장 발급 (300, 330)');
 select ok((select bool_and(ci.expires_at between now() + interval '30 days' - interval '1 minute' and now() + interval '30 days')
              from public.coupon_issues ci join public.coupons c on c.id = ci.coupon_id
             where ci.user_id = 'cccccccc-cccc-cccc-cccc-cccccccccccc' and c.code like 'SIGNUP%'), '가입 쿠폰은 가입 후 30일 유효');
