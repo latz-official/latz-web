@@ -332,7 +332,7 @@ main .kicker, main .tagline, body .kicker { letter-spacing: .01em; text-transfor
 .ab-pack { background: none; padding: 8px 0 4px; margin: 40px 0 10px; }
 .ab-pack .ab-kick { font-size: 17px; font-weight: 600; color: #111111; }
 .ab-pack .ab-big { margin-top: 2px !important; font-size: clamp(34px, 4.2vw, 40px); font-weight: 800; letter-spacing: -.03em; line-height: 1.15; }
-.ab-art { display: block; width: min(300px, 86%); height: auto; margin: 18px auto 6px; font-family: var(--sans); }
+.ab-art { display: block; width: min(300px, 82%); height: auto; margin: 10px auto 0; mix-blend-mode: multiply; }
 .ab-pack .ab-note { margin-top: 6px !important; line-height: 1.6; color: #8A9180; }
 
 
@@ -568,3 +568,5 @@ body .acct-title, .card > h2, .ord main .acct-title, .ord main .card > h2 { font
 /* 261215 대표: 모바일 쿠폰팩 제목은 아누아처럼 "오직 공식몰에서만 드리는 / 신규 회원 혜택" */
 .ab-pack .mo { display: none; }
 @media (max-width: 899px) { .ab-pack .pc { display: none; } .ab-pack .mo { display: inline; } }
+/* 261215 대표: 맨 위 띠(홈·쇼핑 promo-band, 로그인·가입 promo-bar)를 눈에 띄는 라임으로. 쿠폰 그림 색과 맞춤 */
+.promo-band, .subpage .promo-band, .promo-bar { background: #C6E35A; color: #22300A; }
