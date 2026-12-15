@@ -570,3 +570,4 @@ body .acct-title, .card > h2, .ord main .acct-title, .ord main .card > h2 { font
 @media (max-width: 899px) { .ab-pack .pc { display: none; } .ab-pack .mo { display: inline; } }
 /* 261215 대표: 맨 위 띠(홈·쇼핑 promo-band, 로그인·가입 promo-bar)를 눈에 띄는 라임으로. 쿠폰 그림 색과 맞춤 */
 .promo-band, .subpage .promo-band, .promo-bar { background: #C6E35A; color: #22300A; }
+.promo-band .pb-msg { font-weight: 400; } .promo-band .pb-msg b { font-weight: 800; }
