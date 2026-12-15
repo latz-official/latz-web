@@ -30,8 +30,10 @@ select is((select kind || ':' || value || ':' || min_subtotal || ':' || first_or
 select is((select signup_sources from public.coupons where code = 'WADIZ_20000'), array['wadiz'], '와디즈 경로 전용');
 select is((select signup_until from public.coupons where code = 'WADIZ_20000'), '2026-12-26 00:00:00+09'::timestamptz, '12/25 가입분까지');
 select is((select ends_at from public.coupons where code = 'WADIZ_20000'), null, '쓰는 기간(ends_at)은 막지 않음 (가입 마감과 별개)');
-select is((select count(*)::int from public.coupons where trigger = 'signup' and is_active and signup_sources is not null and code <> 'WADIZ_20000'), 0,
-  '다른 가입 쿠폰은 경로 제한 없음 (모든 가입자)');
+select is((select string_agg(code, ',' order by code) from public.coupons where trigger = 'signup' and is_active and signup_sources is not null), 'BOX62_20000,WADIZ_20000',
+  '와디즈 전용 가입 쿠폰은 6+2박스(350)와 와디즈(340) 둘뿐, 나머지는 모든 가입자');
+select is((select signup_sources from public.coupons where code = 'BOX62_20000'), array['wadiz'], '6+2박스 쿠폰: 와디즈 경로 전용 (350)');
+select is((select signup_until from public.coupons where code = 'BOX62_20000'), '2026-12-26 00:00:00+09'::timestamptz, '6+2박스 쿠폰도 12/25 가입분까지 (350)');
 
 -- 브라우저는 실행 불가 (새 6개짜리 함수)
 set local role authenticated;
@@ -43,13 +45,13 @@ set local role service_role;
 -- 1. 일반 가입: 일반 쿠폰만
 insert into t select 'plain', public.complete_signup('a3400000-0000-0000-0000-000000000001', '{"age_19":true,"terms":true,"privacy_notice":true}', 't', 'p', 'm');
 select is(pg_temp.codes('a3400000-0000-0000-0000-000000000001'),
-  'SIGNUP_2000,SIGNUP_3000,SIGNUP_5000,SIGNUP_10000,BOX62_20000', '일반 가입: 와디즈 쿠폰 없음');
+  'SIGNUP_2000,SIGNUP_3000,SIGNUP_5000,SIGNUP_10000', '일반 가입: 와디즈 쿠폰 없음');
 select is((select v->>'source' from t where k = 'plain'), null, '일반 가입: 경로 없음');
 
 -- 2. 와디즈 가입: 일반 + 와디즈
 insert into t select 'wadiz', public.complete_signup('a3400000-0000-0000-0000-000000000002', '{"age_19":true,"terms":true,"privacy_notice":true}', 't', 'p', 'm');
 select is(pg_temp.codes('a3400000-0000-0000-0000-000000000002'),
-  'SIGNUP_2000,SIGNUP_3000,SIGNUP_5000,SIGNUP_10000,BOX62_20000,WADIZ_20000', '와디즈 가입: 일반 쿠폰 + 와디즈 2만원');
+  'SIGNUP_2000,SIGNUP_3000,SIGNUP_5000,SIGNUP_10000,BOX62_20000,WADIZ_20000', '와디즈 가입: 일반 쿠폰 + 6+2박스 2만원 + 와디즈 2만원');
 select is((select v->>'source' from t where k = 'wadiz'), 'wadiz', '와디즈 가입: 경로 wadiz');
 select ok((select jsonb_path_exists(v, '$.coupons[*] ? (@.code == "WADIZ_20000")') from t where k = 'wadiz'), '응답 쿠폰 목록에 와디즈 쿠폰');
 select ok((select ci.expires_at between now() + interval '59 days 23 hours' and now() + interval '60 days 1 hour'
@@ -58,12 +60,12 @@ select ok((select ci.expires_at between now() + interval '59 days 23 hours' and 
 -- 멱등: 다시 불러도 더 늘지 않음
 select is((public.complete_signup('a3400000-0000-0000-0000-000000000002', '{"age_19":true,"terms":true,"privacy_notice":true}', 't', 'p', 'm', 'wadiz'))->>'already',
   'true', '두 번째 가입 완료는 already');
-select is((select count(*)::int from public.coupon_issues where user_id = 'a3400000-0000-0000-0000-000000000002'), 6, '쿠폰 6장 그대로');
+select is((select count(*)::int from public.coupon_issues where user_id = 'a3400000-0000-0000-0000-000000000002'), 6, '쿠폰 6장 그대로 (일반 4 + 6+2박스 + 와디즈)');
 
 -- 3. 팜플렛(box) 가입: 일반 쿠폰만
 select lives_ok($$select public.complete_signup('a3400000-0000-0000-0000-000000000003', '{"age_19":true,"terms":true,"privacy_notice":true}', 't', 'p', 'm')$$, 'box 가입');
 select is(pg_temp.codes('a3400000-0000-0000-0000-000000000003'),
-  'SIGNUP_2000,SIGNUP_3000,SIGNUP_5000,SIGNUP_10000,BOX62_20000', '팜플렛 QR 가입: 와디즈 쿠폰 없음');
+  'SIGNUP_2000,SIGNUP_3000,SIGNUP_5000,SIGNUP_10000', '팜플렛 QR 가입: 와디즈 쿠폰 없음');
 
 -- 4. 회원 정보에 경로를 못 적었을 때: 요청 값(p_source)으로 받고 회원 정보에도 적음
 insert into t select 'fb', public.complete_signup('a3400000-0000-0000-0000-000000000004', '{"age_19":true,"terms":true,"privacy_notice":true}', 't', 'p', 'm', 'wadiz');
@@ -78,11 +80,11 @@ select ok(pg_temp.codes('a3400000-0000-0000-0000-000000000005') not like '%WADIZ
 
 -- 6. 12/25 가입 마감이 지나면 와디즈로 와도 일반 쿠폰만 (마감 시각을 과거로 바꿔 시험, 끝나면 rollback)
 reset role;
-update public.coupons set signup_until = now() - interval '1 second' where code = 'WADIZ_20000';
+update public.coupons set signup_until = now() - interval '1 second' where code in ('WADIZ_20000', 'BOX62_20000');
 set local role service_role;
 select lives_ok($$select public.complete_signup('a3400000-0000-0000-0000-000000000006', '{"age_19":true,"terms":true,"privacy_notice":true}', 't', 'p', 'm')$$, '마감 뒤 와디즈 가입');
 select is(pg_temp.codes('a3400000-0000-0000-0000-000000000006'),
-  'SIGNUP_2000,SIGNUP_3000,SIGNUP_5000,SIGNUP_10000,BOX62_20000', '마감 뒤: 와디즈 쿠폰 없음');
+  'SIGNUP_2000,SIGNUP_3000,SIGNUP_5000,SIGNUP_10000', '마감 뒤: 와디즈 쿠폰, 6+2박스 쿠폰 없음');
 -- 이미 받은 사람은 마감 뒤에도 그대로 쓸 수 있음 (아래 7)
 
 -- 7. 쓰기: 상품 10만원 이상에서만, 첫 주문이 아니어도 됨
@@ -95,6 +97,10 @@ insert into t select 'q24', public.quote_order('a3400000-0000-0000-0000-00000000
     where ci.user_id = 'a3400000-0000-0000-0000-000000000002' and c.code = 'WADIZ_20000'));
 select is((select (v->>'discount')::int from t where k = 'q24'), 20000, '3+1박스(106,000원): 20,000원 할인 (마감 시각이 지나도 사용 가능)');
 select is((select (v->>'total')::int from t where k = 'q24'), 86000, '3+1박스 와디즈 쿠폰 적용 86,000원');
+insert into t select 'q48', public.quote_order('a3400000-0000-0000-0000-000000000002', '[{"sku":"latz-48","qty":1}]',
+  (select ci.id from public.coupon_issues ci join public.coupons c on c.id = ci.coupon_id
+    where ci.user_id = 'a3400000-0000-0000-0000-000000000002' and c.code = 'BOX62_20000'));
+select is((select (v->>'discount')::int from t where k = 'q48'), 20000, '와디즈 가입자: 6+2박스에 6+2박스 쿠폰 20,000원');
 -- 결제한 주문이 있어도 사용 가능 (첫 주문 제한 없음)
 set local role service_role;
 create function pg_temp.inp(p_key text, p_items jsonb, p_extra jsonb default '{}') returns jsonb language sql as $$
