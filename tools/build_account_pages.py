@@ -41,7 +41,7 @@ HEAD_TOP = """<!doctype html>
 """
 
 # 로그인·가입·비밀번호 찾기: 사이트 메뉴 없이 가운데 카드 하나 (머리는 로고, 꼬리는 약관 링크만)
-AUTH = HEAD_TOP + """<body class="acct acct-auth" data-page="{page}">
+AUTH = HEAD_TOP + """<body class="acct acct-auth" data-page="{page}"{body_attrs}>
 <header class="auth-hd">
   <a class="back" href="/shop/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>쇼핑 계속하기</span></a>
   <a class="logo" href="/" aria-label="LATZ 홈"><img src="/assets/logo/latz-black.svg" alt="LATZ" width="64" height="41"></a>
@@ -168,6 +168,16 @@ PAGES = [
     {
         # 261207 대표: 가입 첫 화면은 간편가입 버튼만, 이메일 가입은 다음 화면으로 (아누아 회원가입 구성)
         "path": "signup", "page": "signup", "title": "회원가입", "h1": "회원가입", "layout": "auth",
+        "lead": '<p class="acct-lead">아이디와 비밀번호 입력하기 번거로우시죠?<br>1초 회원가입으로 입력 없이 간편하게 가입하세요.</p>',
+        "body": SOCIAL_TOP + BENEFIT + OR + """
+      <a class="btn-sub" href="/signup/email/" data-keep-next>이메일/비밀번호로 가입하기</a>
+      <p class="acct-links">이미 회원이신가요? <a href="/login/" data-keep-next>로그인</a></p>
+      <p class="acct-foot">첫 구매가 빨라지는 <b>1초 회원가입</b><br>저장한 배송지로 다음 주문은 더 간단하게</p>""",
+    },
+    {
+        "path": "signup/box", "page": "signup", "title": "회원가입", "h1": "회원가입", "layout": "auth",
+        # 261215 대표: 택배 동봉물(팜플렛) QR 도착 화면. /signup/ 과 완전히 같은 화면이고, 가입 경로만 signup_source='box' 로 남긴다 (account.js)
+        "body_attrs": ' data-signup-source="box"',
         "lead": '<p class="acct-lead">아이디와 비밀번호 입력하기 번거로우시죠?<br>1초 회원가입으로 입력 없이 간편하게 가입하세요.</p>',
         "body": SOCIAL_TOP + BENEFIT + OR + """
       <a class="btn-sub" href="/signup/email/" data-keep-next>이메일/비밀번호로 가입하기</a>
@@ -304,7 +314,7 @@ PAGES = [
 def build(p):
     tpl = AUTH if p.get("layout") == "auth" else SITE
     page = tpl.format(title=p["title"], page=p["page"], h1=p["h1"], lead=p["lead"], body=p["body"],
-                      footer=footer, card_cls=p.get("card") or (" acct-card-wide" if p.get("wide") else ""))
+                      footer=footer, body_attrs=p.get("body_attrs", ""), card_cls=p.get("card") or (" acct-card-wide" if p.get("wide") else ""))
     out = ROOT / p["path"] / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page)
