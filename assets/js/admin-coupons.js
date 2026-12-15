@@ -146,9 +146,33 @@
       if (a.first_seen_at) parts.push('첫 방문 ' + fmtDate(a.first_seen_at, true));
       if (!parts.length) parts.push('직접 들어옴 (UTM, 들어온 사이트 없음)');
     }
-    if (m.signupSource) parts.push('가입 화면 출처 ' + m.signupSource);
+    if (m.signupSource) parts.push('가입 화면 출처 ' + (SOURCE[m.signupSource] ? SOURCE[m.signupSource] + ' (' + m.signupSource + ')' : m.signupSource));
     if (!parts.length) return '<span class="none">기록 없음 (가입 경로 기록을 넣기 전에 가입했거나 값이 없음)</span>';
-    return parts.map(esc).join('<br>');
+    return parts.map(esc).join('<br>') + journeyHtml(a && a.journey);
+  }
+
+  // 261215 가입 전 방문 기록: 방문마다 [날짜, 들어온 곳] + 본 페이지 순서. 오래된 방문부터
+  var SOURCE = { wadiz: '와디즈 동봉물 QR', box: '팜플렛 QR' };
+  function visitFrom(v) {
+    var utm = [v.utm_source, v.utm_medium, v.utm_campaign].filter(Boolean).join(' / ');
+    var t = [];
+    if (utm) t.push('UTM ' + utm + (v.utm_content ? ' (' + v.utm_content + ')' : '') + (v.utm_term ? ' 검색어 ' + v.utm_term : ''));
+    if (v.ref_host) t.push(v.ref_host);
+    if (v.ref) t.push('ref ' + v.ref);
+    if (v.from) t.push('from ' + v.from);
+    return t.length ? t.join(', ') : '직접 / 다시 방문';
+  }
+  function journeyHtml(j) {
+    if (!Array.isArray(j) || !j.length) return '';
+    var pages = j.reduce(function (n, v) { return n + ((v && v.pages) || []).length; }, 0);
+    var h = '<details class="jr"><summary>가입 전 방문 ' + j.length + '번, 페이지 ' + pages + '개 보기</summary><ol>';
+    j.forEach(function (v, i) {
+      if (!v) return;
+      var ps = (v.pages || []).map(function (p) { return esc(p.p); }).join(' → ');
+      h += '<li><b>' + (i + 1) + '. ' + esc(fmtDate(v.at, true)) + '</b> ' + esc(visitFrom(v))
+        + (ps ? '<br><small>' + ps + '</small>' : '') + '</li>';
+    });
+    return h + '</ol></details>';
   }
 
   function couponRow(c) {

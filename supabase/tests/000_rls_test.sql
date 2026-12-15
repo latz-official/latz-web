@@ -60,7 +60,10 @@ insert into public.admin_audit_log (actor_user_id, action) values ('bbbbbbbb-bbb
 insert into public.cs_notes (channel, summary, created_by) values ('kakao', 'x', 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb');
 
 select is((select count(*)::int from public.coupons where is_active and code in ('SIGNUP','FIRST_ORDER')), 0, '시연 쿠폰·첫 주문 할인은 꺼져 있음');
-select is((select count(*)::int from public.coupons where is_active and trigger = 'signup'), 5, '가입 쿠폰 4종 + 6+2박스 쿠폰 켜짐 (270, 300, 330)');
+select is((select count(*)::int from public.coupons where is_active and trigger = 'signup' and signup_sources is null), 4, '모든 가입자용: 가입 쿠폰 4종 켜짐 (270, 330)');
+select is((select string_agg(code || ':' || array_to_string(signup_sources, '|'), ',' order by code) from public.coupons where is_active and trigger = 'signup' and signup_sources is not null),
+  'WADIZ_20000:wadiz', '경로 전용 가입 쿠폰: 와디즈 2만원 (340)');
+select is((select is_active from public.coupons where code = 'BOX62_20000'), false, '6+2박스 쿠폰은 가입 때 발급 안 함 (350)');
 select is((select count(*)::int from public.products where is_active), 4, '박스 4종 판매 (300)');
 select is((select count(*)::int from public.products p where exists (select 1 from public.product_price_history h
    where h.sku = p.sku and h.price = p.price and h.list_price = p.list_price)),

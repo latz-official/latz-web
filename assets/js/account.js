@@ -9,7 +9,7 @@
   // 메일 확인을 7일 안에 안 끝낸 가입 대기값(이메일 포함)은 공용 PC 에 남지 않게 지운다
   try { var _p = JSON.parse(localStorage.getItem(PENDING_KEY) || 'null'); if (_p && !(Date.now() - _p.at < 7 * 864e5)) localStorage.removeItem(PENDING_KEY); } catch (e) { try { localStorage.removeItem(PENDING_KEY); } catch (e2) {} }
   // 261209 가입 경로 표시 (예: /signup/wadiz/ = 와디즈 동봉물 QR). 그 화면에서 시작한 가입을 소셜 로그인·이메일 확인 뒤에도 알아볼 수 있게
-  // 이 브라우저에 7일 두었다가, 가입을 마치기 전 회원의 user_metadata.signup_source 에 옮겨 적는다. 쿠폰 지급은 이 값 + 서버 시각(auth.users.created_at)으로 따로 한다
+  // 이 브라우저에 7일 두었다가, 가입을 마치기 전 회원의 user_metadata.signup_source 에 옮겨 적는다. 261215부터 가입 완료(complete_signup, 340)가 이 값을 보고 경로 전용 가입 쿠폰(예: 와디즈 2만원)을 자동 발급한다
   var SOURCE_KEY = 'latz_signup_source';
   function readSource() {
     try { var v = JSON.parse(localStorage.getItem(SOURCE_KEY) || 'null'); if (v && /^[a-z0-9_-]{1,20}$/.test(v.src) && Date.now() - v.at < 7 * 864e5) return v; localStorage.removeItem(SOURCE_KEY); } catch (e) { try { localStorage.removeItem(SOURCE_KEY); } catch (e2) {} }
@@ -105,7 +105,33 @@
         if (Object.keys(att).length) body.attribution = att;
       }
     } catch (e) { /* 무시 */ }
-    return A.api('/account/complete-signup', { auth: 'required', body: body });
+    // 261215 가입 화면 출처: 보통은 tagSource 가 회원 정보에 적어 두지만, 그게 실패했을 때를 위해 같이 보낸다 (경로별 가입 쿠폰)
+    var src = readSource();
+    if (src) body.source = src.src;
+    // 261215 가입 전 방문 기록 (ga.js 의 latz_journey). 서버가 받는 모양으로만 골라 보낸다
+    var journey = readJourney();
+    if (journey) body.journey = journey;
+    return A.api('/account/complete-signup', { auth: 'required', body: body }).then(function (r) {
+      if (r && !r.already) { clearSource(); try { localStorage.removeItem('latz_journey'); } catch (e) {} }
+      return r;
+    });
+  }
+  function readJourney() {
+    try {
+      var j = JSON.parse(localStorage.getItem('latz_journey') || 'null');
+      if (!j || !Array.isArray(j.s)) return null;
+      var keys = ['ref_host', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'ref', 'from'];
+      var out = j.s.slice(-30).map(function (v) {
+        if (!v || typeof v.at !== 'number' || !Array.isArray(v.pages)) return null;
+        var o = { at: Math.floor(v.at), pages: [] };
+        keys.forEach(function (k) { if (typeof v[k] === 'string' && v[k]) o[k] = v[k].slice(0, k === 'ref' || k === 'from' ? 50 : 100); });
+        o.pages = v.pages.filter(function (pg) { return pg && typeof pg.p === 'string' && pg.p && typeof pg.t === 'number'; })
+          .slice(0, 40).map(function (pg) { return { p: pg.p.slice(0, 200), t: Math.floor(pg.t) }; });
+        return o;
+      }).filter(Boolean);
+      while (out.length > 1 && JSON.stringify(out).length > 40000) out.shift();
+      return out.length ? out : null;
+    } catch (e) { return null; }
   }
 
   function getProfile(client, userId) {

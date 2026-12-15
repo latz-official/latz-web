@@ -46,3 +46,51 @@
     localStorage.setItem(KEY, JSON.stringify(v));
   } catch (e) { /* 저장소를 못 쓰는 브라우저는 그냥 넘어간다 */ }
 })();
+
+/* 261215 가입 전 유입 경로 전체 기록 (latz_journey). 위 latz_attr 는 "첫 방문" 한 번만, 이것은 방문할 때마다 쌓는다.
+   - 방문(세션) 하나 = 들어온 곳(다른 사이트 주소는 host 만, UTM 5종, ref, from) + 그 방문에서 본 페이지 순서(경로와 시각)
+   - 새 방문으로 치는 때: 30분 넘게 아무 페이지도 안 봤거나, 다른 사이트·UTM·ref·from 꼬리표를 달고 들어왔을 때
+   - 이 브라우저에만 두고(마지막 방문부터 90일), 회원가입을 마칠 때 account.js 가 서버로 보내 signup_attribution.journey 에 남긴 뒤 지운다
+   - 개인정보는 없다: 이름·이메일·검색어 입력값은 적지 않고, 페이지 주소는 경로만(쿼리는 상품 묶음 n 만) 적는다
+   - 최대 30번 방문(오래된 것부터 버림), 방문마다 40페이지(처음 10개 + 최근 30개), 전체 40KB */
+(function () {
+  try {
+    var KEY = 'latz_journey', IDLE = 30 * 6e4, TTL = 90 * 864e5, MAX_VISITS = 30, MAX_PAGES = 40, KEEP_HEAD = 10, MAX_BYTES = 40000;
+    var path = location.pathname;
+    if (/^\/(admin|auth)\//.test(path)) return; // 관리자, 로그인 처리 화면은 적지 않는다
+    var q = new URLSearchParams(location.search);
+    var n = q.get('n');
+    var page = (path + (n && /^[0-9]{1,3}$/.test(n) ? '?n=' + n : '')).slice(0, 200);
+    var now = Date.now();
+    var j = null;
+    try { j = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { j = null; }
+    if (!j || j.v !== 1 || !Array.isArray(j.s) || !(now - (j.last || 0) < TTL)) j = { v: 1, s: [], last: 0 };
+
+    var host;
+    try { host = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : ''; } catch (e) { host = ''; }
+    if (/(^|\.)latz\.co\.kr$/.test(host) || host === location.hostname) host = '';
+    var src = {};
+    if (host) src.ref_host = host.slice(0, 100);
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) {
+      var v = (q.get(k) || '').trim(); if (v) src[k] = v.slice(0, 100);
+    });
+    ['ref', 'from'].forEach(function (k) { var v = (q.get(k) || '').trim(); if (v) src[k] = v.slice(0, 50); });
+    // 사이트 안 링크에 붙은 from 꼬리표(예: /shop/?from=hero)는 새 방문으로 치지 않는다
+    var external = host || Object.keys(src).some(function (k) { return k !== 'from'; });
+
+    var cur = j.s[j.s.length - 1];
+    if (!cur || now - (j.last || 0) > IDLE || external) {
+      cur = { at: now, pages: [] };
+      Object.keys(src).forEach(function (k) { cur[k] = src[k]; });
+      j.s.push(cur);
+    }
+    var lastP = cur.pages[cur.pages.length - 1];
+    if (!(lastP && lastP.p === page && now - lastP.t < 1e4)) cur.pages.push({ p: page, t: now }); // 새로고침은 한 번만
+    if (cur.pages.length > MAX_PAGES) cur.pages.splice(KEEP_HEAD, cur.pages.length - MAX_PAGES);
+    j.last = now;
+    while (j.s.length > MAX_VISITS) j.s.shift();
+    var out = JSON.stringify(j);
+    while (out.length > MAX_BYTES && j.s.length > 1) { j.s.shift(); out = JSON.stringify(j); }
+    localStorage.setItem(KEY, out);
+  } catch (e) { /* 저장소를 못 쓰는 브라우저는 그냥 넘어간다 */ }
+})();
