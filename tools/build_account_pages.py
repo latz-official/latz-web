@@ -146,11 +146,11 @@ SOCIAL = """
 # 261207 대표: 아누아 로그인 구성(간편가입 -> 혜택 -> 또는 -> 이메일). SOCIAL 을 버튼 묶음과 '또는' 줄로 나눠 씀
 SOCIAL_TOP, _or_rest = SOCIAL.split('      <p class="or" data-or hidden>')
 OR = '\n      <p class="or" data-or hidden>' + _or_rest + '\n'
-# 261215 대표: 아누아 로그인 화면처럼 큰 제목 + 3D 쿠폰팩 그림(힉스필드 생성, 시안 v3-1: 캔 라벨은 해 질 녘 도시 스카이라인). 문구 "신규회원 누구나 / 2만원 쿠폰팩" 대표 확정
+# 261215 대표: 아누아 로그인 화면처럼 큰 제목 + 3D 쿠폰팩 그림(힉스필드 생성, 시안 v1-1, 대표가 최종 선택). 문구 "신규회원 누구나 / 2만원 쿠폰팩" 대표 확정
 # 261215 대표: 아누아처럼 맨 위에 계속 떠 있는 띠 (쿠폰팩이 보이는 로그인·가입 화면만)
 PROMO = '\n<div class="promo-bar">회원가입 즉시 <b>2만원 쿠폰팩</b> 증정</div>'
 BENEFIT = """
-      <div class="acct-benefit ab-pack"><p class="ab-kick"><span class="pc">신규회원 누구나</span><span class="mo">오직 공식몰에서만 드리는</span></p><p class="ab-big"><span class="pc">2만원 쿠폰팩</span><span class="mo">신규 회원 혜택</span></p><img class="ab-art" src="/assets/img/gen/coupon-pack-480.webp?v=2" srcset="/assets/img/gen/coupon-pack-480.webp?v=2 480w, /assets/img/gen/coupon-pack-720.webp?v=2 720w" sizes="300px" width="480" height="480" alt="라츠 회원가입 쿠폰팩" loading="lazy"></div>
+      <div class="acct-benefit ab-pack"><p class="ab-kick"><span class="pc">신규회원 누구나</span><span class="mo">오직 공식몰에서만 드리는</span></p><p class="ab-big"><span class="pc">2만원 쿠폰팩</span><span class="mo">신규 회원 혜택</span></p><img class="ab-art" src="/assets/img/gen/coupon-pack-480.webp?v=3" srcset="/assets/img/gen/coupon-pack-480.webp?v=3 480w, /assets/img/gen/coupon-pack-720.webp?v=3 720w" sizes="300px" width="480" height="480" alt="라츠 회원가입 쿠폰팩" loading="lazy"></div>
 """
 
 PAGES = [
