@@ -342,4 +342,7 @@ def build(p):
 
 if __name__ == "__main__":
     for p in PAGES:
+        # 261215: order/lookup 은 a0e2064(261207)에서 HTML을 직접 고쳐 로그인 화면 톤으로 바꿈. 여기서 다시 만들면 예전 화면으로 돌아가므로 건너뜀
+        if p["path"] == "order/lookup":
+            continue
         print(build(p).relative_to(ROOT))
