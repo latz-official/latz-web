@@ -51,6 +51,8 @@ const Body = z.object({
   // 261215 가입 전 방문 기록 (ga.js 의 latz_journey). 오래된 것부터 최대 30번, 방문마다 본 페이지 최대 40개
   //   모양이 틀리면 기록만 버리고 가입은 계속한다 (아래 Journey.safeParse)
   journey: z.unknown().optional(),
+  // 261215 방문자 번호 (ga.js 의 latz_vid). 방문 기록(site_pageviews)과 이 회원을 잇는다
+  visitorId: z.unknown().optional(),
 }).strict();
 
 /** 로그인 이메일이 없는 회원의 회원정보 빈칸 채우기. 채운 뒤에도 이메일이 없으면 true */
@@ -103,6 +105,13 @@ export const POST = createHandler({
         const input = { ...(body.attribution || {}), ...(journey && journey.success ? { journey: journey.data } : {}) };
         const { error: ae } = await getServiceClient().rpc('record_signup_attribution', { p_user_id: user.userId, p_input: input });
         if (ae) console.error(JSON.stringify({ level: 'error', code: 'attribution_failed', pgCode: ae.code }));
+      } catch { /* 무시 */ }
+    }
+    // 261215 방문자 번호 ↔ 회원 (방문 → 가입 추적). 이미 가입한 회원이 다시 불러도 같은 짝은 한 번만 남는다
+    if (typeof body.visitorId === 'string' && /^[0-9a-f-]{36}$/i.test(body.visitorId)) {
+      try {
+        const { error: le } = await getServiceClient().rpc('link_visitor_signup', { p_user_id: user.userId, p_visitor_id: body.visitorId });
+        if (le) console.error(JSON.stringify({ level: 'error', code: 'visitor_link_failed', pgCode: le.code }));
       } catch { /* 무시 */ }
     }
     // 연락처 채우기는 가입을 막지 않는다 (실패하면 needsEmail 로 알려 마이페이지에서 입력받음)

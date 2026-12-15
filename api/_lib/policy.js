@@ -5,6 +5,6 @@
 // 시행일이 정해지면 'terms-2027-01-01' 처럼 시행일로 바꾼다 (지금은 초안).
 export const POLICY_VERSIONS = Object.freeze({
   terms: 'terms-2026-12-14',
-  privacy: 'privacy-2026-12-15', // 261215: 가입 전 방문 기록(가입 경로 분석) 추가
+  privacy: 'privacy-2026-12-16', // 261215: 가입 전 방문 기록 / 261216(운영 배포일로 맞출 것): 전체 방문 기록·비회원 주문 연결
   marketing: 'marketing-draft-261206b',
 });

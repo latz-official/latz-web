@@ -3,7 +3,7 @@
 //   listShippingOrders({ statuses, limit, admin, request })
 //     → [{ orderId, orderNo, status, createdAt, paidAt, shippedAt, deliveredAt, total, refunded, buyerType,
 //          orderer:{name,phone}, recipient:{name,phone,postcode,address1,address2,memo}, items:[{name,qty,gift}],
-//          courier, trackingNo, cancellationPending }]
+//          courier, trackingNo, cancellationPending, source:{landing,refHost,utm…,visits,trail}|null }]
 //     받는 분 정보를 그대로 돌려주므로 작업 기록 'order.list' 를 남긴다 (몇 건 봤는지만, 개인정보 원문은 안 남김)
 //   setShipping({ orderId, action, courier, trackingNo, admin, request })
 //     action: 'preparing' | 'shipping' | 'delivered'  → DB 함수 admin_set_shipping (supabase/migrations/260_shipping.sql)
@@ -30,7 +30,8 @@ export async function listShippingOrders({ statuses, limit = 100, admin, request
   const { data, error } = await sb.from('orders')
     .select('id, order_no, buyer_type, status, total, refunded_amount, orderer_name, orderer_phone, recipient_name, recipient_phone, '
       + 'postcode, address1, address2, delivery_memo, courier, tracking_no, paid_at, shipped_at, delivered_at, created_at, '
-      + 'order_items(name, qty, gift), payments(payment_id, payment_cancellations(status))')
+      + 'order_items(name, qty, gift), payments(payment_id, payment_cancellations(status)), '
+      + 'order_attribution(landing_path, referrer_host, utm_source, utm_medium, utm_campaign, from_tag, first_seen_at, journey)')
     .in('status', list)
     // 결제 순서대로 (먼저 결제한 주문부터 출고). 배송 완료는 최근 것부터
     .order(list.length === 1 && list[0] === 'delivered' ? 'delivered_at' : 'paid_at', { ascending: !(list.length === 1 && list[0] === 'delivered'), nullsFirst: false })
@@ -50,7 +51,21 @@ export async function listShippingOrders({ statuses, limit = 100, admin, request
     items: (o.order_items || []).map((i) => ({ name: i.name, qty: i.qty, gift: i.gift })),
     courier: o.courier, trackingNo: o.tracking_no,
     cancellationPending: (o.payments || []).some((p) => (p.payment_cancellations || []).some((c) => c.status === 'requested')),
+    source: sourceOf(o.order_attribution),
   }));
+}
+
+/** 261215 주문 유입 경로 요약 (관리자 화면용). 기록이 없으면 null */
+function sourceOf(a) {
+  const r = Array.isArray(a) ? a[0] : a;
+  if (!r) return null;
+  const visits = Array.isArray(r.journey) ? r.journey : [];
+  return {
+    landing: r.landing_path, refHost: r.referrer_host, utmSource: r.utm_source, utmMedium: r.utm_medium, utmCampaign: r.utm_campaign,
+    from: r.from_tag, firstSeenAt: r.first_seen_at, visits: visits.length,
+    // 방문마다 들어온 곳과 본 페이지 수만 (페이지 목록 전체는 DB 에서 본다)
+    trail: visits.map((v) => ({ at: v.at, from: v.utm_source || v.ref_host || v.from || null, pages: Array.isArray(v.pages) ? v.pages.length : 0 })),
+  };
 }
 
 export async function setShipping({ orderId, action, courier, trackingNo, admin, request }) {

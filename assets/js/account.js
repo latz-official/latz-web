@@ -111,6 +111,8 @@
     // 261215 가입 전 방문 기록 (ga.js 의 latz_journey). 서버가 받는 모양으로만 골라 보낸다
     var journey = readJourney();
     if (journey) body.journey = journey;
+    // 261215 방문자 번호: 방문 기록(site_pageviews)과 이 회원을 잇는다
+    try { var tv = A.tracking ? A.tracking().visitorId : null; if (tv) body.visitorId = tv; } catch (e) { /* 무시 */ }
     return A.api('/account/complete-signup', { auth: 'required', body: body }).then(function (r) {
       if (r && !r.already) { clearSource(); try { localStorage.removeItem('latz_journey'); } catch (e) {} }
       return r;

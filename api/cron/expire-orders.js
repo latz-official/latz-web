@@ -27,6 +27,9 @@ export const GET = createHandler({
         console.error(JSON.stringify({ level: 'error', code: 'expire_order_failed', orderId: row.order_id, err: e && e.code }));
       }
     }
-    return { ok: true, checked: (due || []).length, expired, paid, errors };
+    // 261215 13개월 지난 방문 기록 파기 (개인정보처리방침 2번). 5분마다 돌지만 지울 것이 없으면 바로 끝난다
+    let purged = 0;
+    try { purged = (await callRpc('purge_old_pageviews', {})) || 0; } catch { /* 로그는 callRpc 가 남김 */ }
+    return { ok: true, checked: (due || []).length, expired, paid, errors, purged };
   },
 });

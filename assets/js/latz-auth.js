@@ -138,7 +138,45 @@
   }
   window.addEventListener('storage', function (e) { if (e.key === GUEST_CART_KEY) setCartCount(memberCartCount); });
 
+  /* 261215 유입 경로 (ga.js 가 이 브라우저에 모아 둔 값). 가입·주문 요청에 붙여 보낸다. 못 읽으면 빈 객체 */
+  function tracking() {
+    var out = {};
+    try {
+      var v = JSON.parse(localStorage.getItem('latz_vid') || 'null');
+      if (v && /^[0-9a-f-]{36}$/.test(v.id)) out.visitorId = v.id;
+    } catch (e) { /* 무시 */ }
+    try {
+      var at = JSON.parse(localStorage.getItem('latz_attr') || 'null');
+      if (at && typeof at === 'object') {
+        var att = {};
+        ['landing', 'ref_host', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'ref', 'from'].forEach(function (k) {
+          if (typeof at[k] === 'string' && at[k]) att[k] = at[k].slice(0, 100);
+        });
+        if (typeof at.at === 'number') att.at = String(at.at);
+        if (Object.keys(att).length) out.attribution = att;
+      }
+    } catch (e) { /* 무시 */ }
+    try {
+      var j = JSON.parse(localStorage.getItem('latz_journey') || 'null');
+      if (j && Array.isArray(j.s)) {
+        var keys = ['ref_host', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'ref', 'from'];
+        var js = j.s.slice(-30).map(function (v) {
+          if (!v || typeof v.at !== 'number' || !Array.isArray(v.pages)) return null;
+          var o = { at: Math.floor(v.at), pages: [] };
+          keys.forEach(function (k) { if (typeof v[k] === 'string' && v[k]) o[k] = v[k].slice(0, k === 'ref' || k === 'from' ? 50 : 100); });
+          o.pages = v.pages.filter(function (pg) { return pg && typeof pg.p === 'string' && pg.p && typeof pg.t === 'number'; })
+            .slice(0, 40).map(function (pg) { return { p: pg.p.slice(0, 200), t: Math.floor(pg.t) }; });
+          return o;
+        }).filter(Boolean);
+        while (js.length > 1 && JSON.stringify(js).length > 40000) js.shift();
+        if (js.length) out.journey = js;
+      }
+    } catch (e) { /* 무시 */ }
+    return out;
+  }
+
   window.LatzAuth = {
+    tracking: tracking,
     ready: ready,
     getClient: getClient,
     getSession: getSession,

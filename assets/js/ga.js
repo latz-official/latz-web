@@ -79,11 +79,14 @@
     var external = host || Object.keys(src).some(function (k) { return k !== 'from'; });
 
     var cur = j.s[j.s.length - 1];
+    var fresh = false;
     if (!cur || now - (j.last || 0) > IDLE || external) {
       cur = { at: now, pages: [] };
       Object.keys(src).forEach(function (k) { cur[k] = src[k]; });
       j.s.push(cur);
+      fresh = true;
     }
+    if (!cur.sid) cur.sid = uuid(); // 261215 방문(세션) 번호: 서버 방문 기록(site_pageviews)에서 같은 방문을 묶는다
     var lastP = cur.pages[cur.pages.length - 1];
     if (!(lastP && lastP.p === page && now - lastP.t < 1e4)) cur.pages.push({ p: page, t: now }); // 새로고침은 한 번만
     if (cur.pages.length > MAX_PAGES) cur.pages.splice(KEEP_HEAD, cur.pages.length - MAX_PAGES);
@@ -92,5 +95,31 @@
     var out = JSON.stringify(j);
     while (out.length > MAX_BYTES && j.s.length > 1) { j.s.shift(); out = JSON.stringify(j); }
     localStorage.setItem(KEY, out);
+
+    /* 261215 서버 방문 기록: 페이지를 열 때마다 /api/track 에 한 줄 (방문자 번호, 방문 번호, 페이지, 들어온 곳은 방문 첫 페이지에만)
+       방문자 번호(latz_vid)는 이 브라우저에 만든 무작위 값. 마지막 방문부터 13개월 뒤 새로 만든다. 이름/연락처는 보내지 않는다 */
+    var vid = null;
+    try {
+      var vv = JSON.parse(localStorage.getItem('latz_vid') || 'null');
+      if (vv && /^[0-9a-f-]{36}$/.test(vv.id) && now - (vv.last || 0) < 395 * 864e5) vid = vv.id;
+    } catch (e) { vid = null; }
+    if (!vid) vid = uuid();
+    localStorage.setItem('latz_vid', JSON.stringify({ id: vid, last: now }));
+    var ua = navigator.userAgent || '';
+    var device = /iPad|Tablet/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'tablet' : /Mobi|Android|iPhone/i.test(ua) ? 'mobile' : 'desktop';
+    var t = { vid: vid, sid: cur.sid, path: page, device: device };
+    if (fresh) Object.keys(src).forEach(function (k) { t[k] = src[k]; });
+    if (window.fetch) {
+      fetch('/api/track', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(t), keepalive: true, credentials: 'same-origin' })
+        .catch(function () { /* 기록 실패는 화면에 영향 없음 */ });
+    }
   } catch (e) { /* 저장소를 못 쓰는 브라우저는 그냥 넘어간다 */ }
+
+  function uuid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    var b = new Uint8Array(16); crypto.getRandomValues(b);
+    b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
+    var h = Array.prototype.map.call(b, function (x) { return (x + 256).toString(16).slice(1); }).join('');
+    return h.slice(0, 8) + '-' + h.slice(8, 12) + '-' + h.slice(12, 16) + '-' + h.slice(16, 20) + '-' + h.slice(20);
+  }
 })();
