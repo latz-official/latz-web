@@ -139,6 +139,7 @@ CONSENTS = """
 # 261207 대표: 카카오 간편 로그인 버튼 뺌 / 261215 대표: 구글도 뺌(네이버만)
 SOCIAL = """
       <div class="social" data-social>
+        <button type="button" class="sbtn sbtn-kakao" data-provider="kakao" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#000" d="M12 3.2c-5.3 0-9.6 3.4-9.6 7.6 0 2.7 1.8 5.1 4.5 6.4l-.9 3.4c-.1.3.3.6.5.4l4-2.6c.5.1 1 .1 1.5.1 5.3 0 9.6-3.4 9.6-7.7S17.3 3.2 12 3.2z"/></svg>카카오 1초 로그인/회원가입</button>
         <button type="button" class="sbtn sbtn-naver" data-provider="naver" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M15.3 12.6 8.5 3H3v18h5.7v-9.6L15.5 21H21V3h-5.7z"/></svg>네이버 1초 로그인/회원가입</button>
       </div>
       <p class="or" data-or hidden><span>또는</span></p>"""

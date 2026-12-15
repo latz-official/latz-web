@@ -22,7 +22,7 @@
     ACCOUNTS_ENABLED: true,           // 261206 대표 "로그인 켜기": 운영에도 로그인·가입 공개 (이메일 가입 확인 메일은 Supabase SMTP 연결 뒤 손님에게 감)
     // 로그인 방법별 켜기 (설계 5-1, D28). 'auto' = Supabase 대시보드에서 그 공급자를 켜면 버튼이 저절로 보임
     // 네이버는 커스텀 OIDC 공급자 식별자 NAVER_PROVIDER_ID 와 같은 이름으로 대시보드에 만든다
-    AUTH_PROVIDERS: { email: true, kakao: false, naver: true, google: false }, // 261215 대표: 카카오·구글 로그인 안 씀(네이버만). 네이버는 커스텀 공급자라 /auth/v1/settings 에 안 나와서 true 로 고정
+    AUTH_PROVIDERS: { email: true, kakao: 'auto', naver: true, google: false }, // 261215 대표: 카카오·네이버만 (구글 안 씀). 카카오는 Supabase 에서 켜져 있을 때만 보임, 네이버는 커스텀 공급자라 true 고정
     NAVER_PROVIDER_ID: 'custom:naver',
 
     SUPABASE_URL: 'https://grffukkiktmidxyqcbwn.supabase.co',          // 서울 ap-northeast-2
