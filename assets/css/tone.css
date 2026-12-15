@@ -328,6 +328,13 @@ main .kicker, main .tagline, body .kicker { letter-spacing: .01em; text-transfor
 .ab-wadiz .ab-note { margin-top: 14px !important; line-height: 1.65; color: #6F7468; }
 .ab-wadiz .ab-note b { font-weight: 600; color: #111111; }
 .acct-benefit[hidden] { display: none; }
+/* 261215 대표: 가입 쿠폰팩 (아누아식 큰 제목 + 쿠폰 그림, 상자 배경 없음) */
+.ab-pack { background: none; padding: 8px 0 4px; margin: 40px 0 10px; }
+.ab-pack .ab-kick { font-size: 17px; font-weight: 600; color: #111111; }
+.ab-pack .ab-big { margin-top: 2px !important; font-size: clamp(34px, 4.2vw, 40px); font-weight: 800; letter-spacing: -.03em; line-height: 1.15; }
+.ab-art { display: block; width: min(300px, 86%); height: auto; margin: 18px auto 6px; font-family: var(--sans); }
+.ab-pack .ab-note { margin-top: 6px !important; line-height: 1.6; color: #8A9180; }
+
 
 /* 261207 세로 길이 줄이기(결정 45): How we brew 제목을 사진 오른쪽 위로, 사진 정사각, 간격 축소 */
 .hc-brew { padding: 0; }
