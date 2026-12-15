@@ -148,7 +148,7 @@ SOCIAL = """
 SOCIAL_TOP, _or_rest = SOCIAL.split('      <p class="or" data-or hidden>')
 OR = '\n      <p class="or" data-or hidden>' + _or_rest + '\n'
 BENEFIT = """
-      <div class="acct-benefit"><p class="ab-kick">회원가입하면</p><p class="ab-big">첫 주문 쿠폰 3장</p><p class="ab-note">3만원 이상 구매 시 3,000원<br>5만원 이상 구매 시 5,000원<br>10만원 이상 구매 시 10,000원<br>가입 후 30일 동안, 첫 주문에 1장 사용</p></div>
+      <div class="acct-benefit"><p class="ab-kick">회원가입하면</p><p class="ab-big">가입 쿠폰 4장</p><p class="ab-note">3만원 이상 첫 주문 시 3,000원<br>5만원 이상 첫 주문 시 5,000원<br>10만원 이상 첫 주문 시 10,000원<br>금액 상관없이 2,000원<br>가입 후 30일 동안, 주문당 1장 사용</p></div>
 """
 
 PAGES = [
