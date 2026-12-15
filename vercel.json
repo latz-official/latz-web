@@ -45,12 +45,12 @@
       "permanent": false
     },
     {
-      "source": "/ncv",
+      "source": "/clv",
       "destination": "/?utm_source=naver_clip&utm_medium=viral&utm_campaign=bio",
       "permanent": false
     },
     {
-      "source": "/ncv/",
+      "source": "/clv/",
       "destination": "/?utm_source=naver_clip&utm_medium=viral&utm_campaign=bio",
       "permanent": false
     }
