@@ -72,9 +72,9 @@
           if (out && out.parentNode) out.parentNode.removeChild(out);
         }
       }
-      // 261215 대표: 맨 위 혜택 띠는 헤더 Login 과 같은 곳으로 (로그인 전 로그인·가입 화면, 로그인 뒤 마이페이지)
+      // 261215 대표: 맨 위 혜택 띠를 누르면 로그인 전엔 회원가입, 로그인 뒤엔 마이페이지
       var band = document.querySelector('a.promo-band');
-      if (band) band.setAttribute('href', signedIn ? '/account/' : (C.ACCOUNTS_ENABLED ? C.loginHref() : '/login/'));
+      if (band) band.setAttribute('href', signedIn ? '/account/' : '/signup/');
       if (l.cart && A) {
         var n = A.cartCount();
         if (n > 0) l.cart.setAttribute('data-count', String(n)); else l.cart.removeAttribute('data-count');
