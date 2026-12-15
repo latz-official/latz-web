@@ -23,14 +23,8 @@ test('와디즈 경로(회원 정보에 적힌 값): 일반 가입 쿠폰 + 와�
   const r = await call('account/complete-signup', { token: m.token, body: { consents, versions: versions(), attribution: { landing: '/', utm_source: 'instagram' }, journey } });
   assert.equal(r.status, 200, JSON.stringify(r.body));
   assert.ok(r.body.coupons.some((c) => c.code === 'WADIZ_20000'), '응답에 와디즈 쿠폰');
-  assert.deepEqual(await codes(m.userId), ['BOX62_20000', 'SIGNUP_10000', 'SIGNUP_2000', 'SIGNUP_3000', 'SIGNUP_5000', 'WADIZ_20000']);
-  // 350: 6+2박스 쿠폰은 와디즈 가입자만. 365일, 6+2박스에만 할인
-  const { data: box } = await sb.from('coupon_issues').select('id, expires_at, coupons!inner(code)').eq('user_id', m.userId).eq('coupons.code', 'BOX62_20000').single();
-  const days = (new Date(box.expires_at) - Date.now()) / 864e5;
-  assert.ok(days > 364.9 && days <= 365, '6+2박스 쿠폰 365일');
-  const q = await call('orders/quote', { body: { items: [{ sku: 'latz-24', qty: 1 }] }, token: m.token });
-  const c = q.body.coupons.find((x) => x.id === box.id);
-  assert.deepEqual([c.usable, c.reason], [false, 'coupon_not_applicable'], '6+2 쿠폰은 3+1박스에 못 씀');
+  // 350: 6+2박스 쿠폰은 와디즈 가입자도 받지 않음
+  assert.deepEqual(await codes(m.userId), ['SIGNUP_10000', 'SIGNUP_2000', 'SIGNUP_3000', 'SIGNUP_5000', 'WADIZ_20000']);
   const { data } = await sb.from('signup_attribution').select('journey,utm_source').eq('user_id', m.userId).single();
   assert.equal(data.utm_source, 'instagram');
   assert.equal(data.journey.length, 3);
@@ -56,7 +50,7 @@ test('일반·팜플렛 경로: 와디즈 쿠폰 없음 (일반 가입 쿠폰은
   assert.equal(r1.status, 200); assert.equal(r2.status, 200);
   const a = await codes(plain.userId), b = await codes(box.userId);
   assert.ok(!a.includes('WADIZ_20000') && !b.includes('WADIZ_20000'));
-  assert.ok(!a.includes('BOX62_20000') && !b.includes('BOX62_20000'), '6+2박스 쿠폰도 없음 (350)');
+  assert.ok(!a.includes('BOX62_20000') && !b.includes('BOX62_20000'), '6+2박스 쿠폰 없음 (350)');
   assert.deepEqual(a, b);
   assert.ok(a.includes('SIGNUP_2000') && a.includes('SIGNUP_10000'));
 });

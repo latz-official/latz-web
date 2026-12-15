@@ -324,7 +324,7 @@ test('가입 쿠폰 4장(261210, 261215): 3천/3만·5천/5만·1만/10만 첫 �
   await firstOrderSwitch(false);
   const m = await makeMember({ adult: true });
   const { data: issues } = await sb.from('coupon_issues').select('id, expires_at, status, coupons(code, value, min_subtotal, first_order_only)').eq('user_id', m.userId);
-  // 350(261215): 6+2박스 쿠폰은 와디즈 QR 가입자만 받는다 (일반 가입자에겐 없음, signup-source.test.mjs 에서 시험)
+  // 350(261215): 6+2박스 쿠폰은 가입 때 아무에게도 주지 않는다
   assert.deepEqual(issues.map((i) => i.coupons.code).sort(), ['SIGNUP_10000', 'SIGNUP_2000', 'SIGNUP_3000', 'SIGNUP_5000']);
   for (const i of issues) {
     const days = (new Date(i.expires_at) - Date.now()) / 864e5;

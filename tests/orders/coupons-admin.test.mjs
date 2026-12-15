@@ -86,5 +86,5 @@ test('관리자 API: 로그인 없이는 401, 일반 회원은 2단계 인증 �
   const g = await call('admin/coupons/grant', { token: m.token, body: { userId: m.userId, count: 1, kind: 'percent', value: 10, validDays: 30, name: 'x' } });
   assert.ok([401, 403].includes(g.status), '일반 회원은 발급 못 함: ' + g.status);
   const { count } = await sb.from('coupon_issues').select('id', { count: 'exact', head: true }).eq('user_id', m.userId).eq('status', 'available');
-  assert.equal(count, 4, '일반 회원 호출로는 쿠폰이 늘지 않음 (가입 쿠폰 4장 그대로, 6+2박스 쿠폰은 와디즈 가입자만 (350))');
+  assert.equal(count, 4, '일반 회원 호출로는 쿠폰이 늘지 않음 (가입 쿠폰 4장 그대로, 6+2박스 쿠폰은 가입 때 안 줌 (350))');
 });

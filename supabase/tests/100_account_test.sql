@@ -28,12 +28,12 @@ select is((select array_agg(c.code || ':' || c.value || ':' || c.min_subtotal ||
              from public.coupon_issues ci join public.coupons c on c.id = ci.coupon_id
             where ci.user_id = 'cccccccc-cccc-cccc-cccc-cccccccccccc'),
   array['SIGNUP_2000:2000:0:false','SIGNUP_3000:3000:30000:true','SIGNUP_5000:5000:50000:true','SIGNUP_10000:10000:100000:true'],
-  '가입 쿠폰 4장 발급 (330). 6+2박스 쿠폰은 일반 가입자에게 안 줌 (350)');
+  '가입 쿠폰 4장 발급 (330). 6+2박스 쿠폰은 가입 때 안 줌 (350)');
 select ok((select bool_and(ci.expires_at between now() + interval '30 days' - interval '1 minute' and now() + interval '30 days')
              from public.coupon_issues ci join public.coupons c on c.id = ci.coupon_id
             where ci.user_id = 'cccccccc-cccc-cccc-cccc-cccccccccccc' and c.code like 'SIGNUP%'), '가입 쿠폰은 가입 후 30일 유효');
 select is((select count(*)::int from public.coupon_issues ci join public.coupons c on c.id = ci.coupon_id
-            where ci.user_id = 'cccccccc-cccc-cccc-cccc-cccccccccccc' and c.code = 'BOX62_20000'), 0, '일반 가입자: 6+2박스 쿠폰 없음 (350)');
+            where ci.user_id = 'cccccccc-cccc-cccc-cccc-cccccccccccc' and c.code = 'BOX62_20000'), 0, '가입해도 6+2박스 쿠폰 없음 (350)');
 reset role;
 
 -- 가입 쿠폰을 모두 끄면 발급 안 함, 시연용 SIGNUP 줄은 꺼진 채 (D 회원)
