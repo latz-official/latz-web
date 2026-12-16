@@ -290,7 +290,7 @@
           <div class="pd-rv-head">
             <span class="pd-stars" role="img" aria-label="별점 5점 만점에 4.7점">★★★★★<i style="width:94%">★★★★★</i></span>
             <b class="pd-rv-score">4.7</b>
-            <span class="pd-rv-src">와디즈 서포터 1,770명</span>
+            <span class="pd-rv-src">와디즈 서포터 1,120명 구매</span><!-- 261216 대표: 실 구매자 수. 1차 결제 완료 314명(Workspace 400. Online Sales/INFO.md, 참여자 엑셀) + 2차 806명(와디즈 2차 페이지 '806명 참여', 261216 확인). 두 번 다 산 분은 겹쳐 셈 -->
           </div>
           <div class="pd-rv-list">
             <figure class="rv"><blockquote>생각보다 훨씬 맥주에 가까운 맛이라, 맥주가 생각날 때 충분히 대체할 수 있겠다는 생각이 들었어요.</blockquote><figcaption>새콤** / 와디즈 체험리뷰</figcaption></figure>
@@ -306,7 +306,7 @@
           <div class="pp-row pp-list"><span>정상가</span><s id="pd-list"></s></div>
           <div class="pp-row pp-sale"><span>판매가</span><p class="pd-price"><b id="pd-price"></b> <em id="pd-off"></em></p></div>
           <div class="pp-row pp-unit"><span></span><p><span class="pd-unit" id="pd-unit"></span></p></div>
-          <div class="pp-row pp-ship"><span>배송비</span><p>1박스 3,000원 / 12캔 이상 무료배송</p></div>
+          <div class="pp-row pp-ship"><span>배송비</span><p>3,000원 (50,000원 이상 구매 시 무료)</p></div>
         </div>
         <!-- 261216 대표: 영문 줄과 설명 문단 뺌, 혜택 띠는 아누아처럼 '1초 가입하고 ○○ 받기' + 가입으로 가는 링크 -->
         <a class="pd-benefit" href="/signup/">네이버 1초 가입하고 <b>2만원 할인 쿠폰팩</b> 받기</a>
@@ -545,7 +545,7 @@
     var C = window.LATZ_CONFIG;
     if (!C) { if (tries < 50) setTimeout(function () { payText(tries + 1); }, 100); return; }
     if (C.CHECKOUT_MODE !== 'own') return;
-    $('pd-note').textContent = '신용카드/계좌이체 등으로 바로 결제할 수 있습니다. 비회원도 주문할 수 있습니다.';
+    $('pd-note').hidden = true;   // 261216 대표: 자사 결제 안내 문장 뺌
     $('pd-payvia').textContent = '라츠 웹사이트 (신용카드/계좌이체 등, 비회원 주문 가능)';
   })(0);
   $('pd-buy').addEventListener('click', function (e) {
