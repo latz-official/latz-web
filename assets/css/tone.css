@@ -706,3 +706,4 @@ body .acct-title, .card > h2, .ord main .acct-title, .ord main .card > h2 { font
 .pd-nudge .pd-up-t { display: grid; gap: 2px; }
 .pd-nudge .pd-up-t small { font-size: 13px; color: #555555; }
 .pd-nudge .pd-up { width: 100%; padding: 10px 12px; font-size: 13.5px; }
+.pd-nudge .pd-up-t b { justify-self: start; }
