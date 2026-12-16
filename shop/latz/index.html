@@ -565,7 +565,7 @@
     nb.click(); nb.focus();
   });
   document.querySelectorAll('.pd-row .qty button').forEach(function (b) {
-    b.addEventListener('click', function () { qty = Math.max(1, Math.min(20, qty + +b.dataset.d)); render(); });
+    b.addEventListener('click', function () { qty = Math.max(1, Math.min(left[cur.n] || 20, qty + +b.dataset.d)); render(); /* 월 한정 박스는 남은 수까지만 */ });
   });
   // 자사 결제(config.js CHECKOUT_MODE 'own')일 때만 장바구니로. 지금(smartstore)은 위 /go/buy/ 그대로
   // config.js 는 header-account.js 가 나중에 불러오므로 준비될 때까지 잠깐 기다렸다가 결제 안내 문구를 바꾼다
