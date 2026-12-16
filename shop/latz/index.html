@@ -497,8 +497,7 @@
     var tag = OPT_TAG[p.n];
     return '<button type="button" role="radio" data-n="' + p.n + '"><b>' +
       (tag ? '<em class="opt-tag' + (tag === '추천' ? ' is-pick' : '') + '">' + tag + '</em>' : '') + packLabel(p) + '</b>' +
-      /* 261216 대표(와디즈 2+1 장치): 줄마다 캔당 가격, 3+1박스에는 '1박스 무료' (1박스 3개 값 106,200원보다 쌈) */
-      '<small class="opt-per">캔당 ' + won(perCan(p)) + (p.n === 24 ? ' <em>1박스 무료</em>' : '') + '</small>' +
+      /* 261216 대표: 옵션 줄의 캔당 가격과 '1박스 무료'는 뺌 */
       // 한정 표시는 가격 칸 안에 넣는다 (따로 두면 넓은 화면에서 가격이 가운데로 떠서 세 칸이 됨)
       // 261216 대표: 월 한정 박스는 실제 '잔여 N개' (아래 checkLimit 이 /api/orders/stock 으로 채움). 받기 전/실패 때는 글자 없음 ('한정' 표시는 이름 왼쪽에 있음)
       '<span>' + (!p.limit && p.tag && p.tag !== 'BEST' ? '<i>' + p.tag + '</i>' : '') + won(p.price) + '</span></button>';
