@@ -17,6 +17,8 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+# 261217 가격/배송 문구는 shop.js(LATZ_PACKS) 하나에서 가져온다. 아래 표와 문장에 숫자를 직접 쓰지 않는다
+from seo_pages import price_rows, PACK_NAMES, SHIP_RULE, PACKS, won  # noqa: E402
 BASE = "https://latz.co.kr"  # 261206 공식 도메인 연결 (그 전 latz-web.vercel.app)
 
 index = (ROOT / "index.html").read_text()
@@ -75,7 +77,7 @@ TAIL = """
   <section class="page-cta">
     <div class="wrap narrow center">
       <h2 class="page-cta-title">맥주 맛, 맥주 느낌<br>대체알코올로 즐기세요</h2>
-      <p>355ml 한 캔 32kcal, 알코올 1% 미만. 전 상품 무료배송입니다.</p>
+      <p>355ml 한 캔 32kcal, 알코올 1% 미만. """ + SHIP_RULE + """입니다.</p>
       <a class="btn btn-buy" href="/shop/?from=sub_cta">구매하기</a>
     </div>
   </section>
@@ -109,12 +111,7 @@ def faq_block(items):
 DRIVE = ("마시고 운전해도 되나요?",
          "괜찮다고 말씀드릴 수 없습니다. 라츠에는 알코올이 1% 미만 들어 있습니다. 운전은 법과 본인의 판단에 따라 주세요.")
 
-PRICES = table([
-    ["6캔", "38,400원", "캔당 6,400원", "무료배송"],
-    ["12캔", "64,800원", "캔당 5,400원", "무료배송"],
-    ["24캔", "109,000원", "캔당 약 4,542원", "무료배송"],
-    ["48캔 세트", "208,000원", "캔당 약 4,333원", "무료배송, 맥주잔 + 맥주 가방 (카카오톡 구매 문의)"],
-], ["구성", "가격", "캔당", "배송"])
+PRICES = table(price_rows(), ["구성", "가격", "캔당", "배송비와 혜택"])
 
 FAQ_PRODUCT = [
     ("논알콜 맥주는 무엇인가요?", "맥주와 같은 방식으로 양조한 뒤 알코올을 1% 미만으로 낮춘 음료입니다. 법적으로는 주류가 아닌 비알코올 음료로 분류됩니다."),
@@ -142,8 +139,8 @@ FAQ_CHOOSE = [
 
 
 FAQ_ORDER = [
-    ("어디서 살 수 있나요?", "라츠 웹사이트의 <a href=\"/shop/\">샵</a>에서 6캔, 12캔, 24캔 구성으로 구매할 수 있습니다. 판매처가 늘어나면 이곳에 알려 드립니다."),
-    ("배송비는 얼마인가요?", "모든 상품이 무료배송입니다. 자세한 내용은 <a href=\"/shipping\">배송/교환/환불</a>에 있습니다."),
+    ("어디서 살 수 있나요?", "라츠 웹사이트의 <a href=\"/shop/\">샵</a>에서 " + PACK_NAMES + " 구성으로 구매할 수 있습니다. 판매처가 늘어나면 이곳에 알려 드립니다."),
+    ("배송비는 얼마인가요?", SHIP_RULE + "입니다. 자세한 내용은 <a href=\"/shipping\">배송/교환/환불</a>에 있습니다."),
     ("선물이나 대량 주문도 되나요?", "됩니다. <a href=\"/bulk\">선물/대량 주문</a>에서 문의 방법을 확인해 주세요."),
     ("문의는 어디로 하나요?", "<a href=\"https://pf.kakao.com/_VCIxnX/chat\" rel=\"noopener\">카카오톡 채널 1:1 채팅</a>이나 이메일 <a href=\"mailto:contact@lagerchill.com\">contact@lagerchill.com</a>으로 보내 주세요."),
     ("배송은 얼마나 걸리나요?", "결제가 확인된 날부터 1~3영업일(주말/공휴일 제외) 안에 우체국택배로 출고하며, 출고 후 보통 1~2일 안에 받으실 수 있습니다. 제주/도서산간 지역은 1~2일 더 걸릴 수 있습니다."),
@@ -286,16 +283,12 @@ PAGES = [
         "slug": "shipping", "crumb": "배송/교환/환불", "kicker": "Shipping & returns",
         "h1": "배송/교환/환불",
         "title": "배송/교환/환불 안내 | 라츠 LATZ",
-        "desc": "라츠는 전 상품 무료배송입니다. 배송 기간과 교환/환불 방법을 안내합니다.",
+        "desc": "라츠는 " + SHIP_RULE + "입니다. 배송 기간과 교환/환불 방법을 안내합니다.",
         "lead": "배송비와 배송 기간, 교환과 환불 방법을 안내합니다. 궁금한 점은 카카오톡 채널로 물어봐 주세요.",
         "body": f"""
 <h2>배송비</h2>
-{table([
-    ["6캔", "무료"],
-    ["12캔", "무료"],
-    ["24캔", "무료"],
-], ["구성", "배송비"])}
-<p>모든 상품이 무료배송이며, 제주/도서산간 지역도 추가 배송비가 없습니다.</p>
+{table([[r[0], "무료" if PACKS[i]["ship"] == 0 else won(PACKS[i]["ship"])] for i, r in enumerate(price_rows())], ["구성", "배송비"])}
+<p>{SHIP_RULE}이며, 제주/도서산간 지역도 추가 배송비가 없습니다.</p>
 <h2>배송 기간</h2>
 <!-- 261206 PG(KG이니시스) 사전심사 필수: 상품 상세/안내에 배송기간 기재. 숫자는 대표 확인 후 바꿀 수 있음 (이용약관 제6조 출고일과 같게) -->
 <p>결제가 확인된 날부터 <b>1~3영업일(주말/공휴일 제외) 안에 우체국택배로 출고</b>하며, 출고 후 보통 1~2일 안에 받으실 수 있습니다. 제주/도서산간 지역은 1~2일 더 걸릴 수 있습니다.</p>
@@ -744,3 +737,5 @@ PAGES = PAGES[:2] + SEO_PAGES + PAGES[2:]
 if __name__ == "__main__":
     for p in PAGES:
         print(build(p).relative_to(ROOT))
+    import build_llms  # 261217 llms.txt, llms-full.txt, 샵 가격표 (생성된 페이지 본문을 읽으므로 마지막에)
+    build_llms.main()

@@ -8,10 +8,10 @@
 <title>라츠 355ml | 라츠 LATZ 샵</title>
 <link rel="canonical" href="https://latz.co.kr/shop/latz/">
 <!-- product-data: tools/build_product_data.py 가 만든다. 직접 고치지 말 것 -->
-<meta name="description" content="라츠 355ml 논알콜 맥주. 6캔 38,400원부터, 전 상품 무료배송. 알코올 1% 미만, 한 캔 32kcal.">
+<meta name="description" content="라츠 355ml 대체알코올 맥주. 1박스(6캔) 35,400원부터, 12캔 이상은 무료배송, 그보다 적으면 배송비 3,000원. 알코올 1% 미만, 한 캔 32kcal, 당류 1g.">
 <meta property="og:type" content="product">
 <meta property="og:title" content="라츠 355ml | 라츠 LATZ 샵">
-<meta property="og:description" content="라츠 355ml 논알콜 맥주. 6캔 38,400원부터, 전 상품 무료배송. 알코올 1% 미만, 한 캔 32kcal.">
+<meta property="og:description" content="라츠 355ml 대체알코올 맥주. 1박스(6캔) 35,400원부터, 12캔 이상은 무료배송, 그보다 적으면 배송비 3,000원. 알코올 1% 미만, 한 캔 32kcal, 당류 1g.">
 <meta property="og:url" content="https://latz.co.kr/shop/latz/">
 <meta property="og:image" content="https://latz.co.kr/assets/img/gen/shop2-p24-1200.webp">
 <script type="application/ld+json">
@@ -308,7 +308,7 @@
           <div class="pp-row pp-sale"><span>판매가</span><p class="pd-price"><b id="pd-price"></b> <em id="pd-off"></em></p></div>
           <!-- 261216 대표: 캔당 가격과 첫 구매 쿠폰 적용 시 캔당 가격을 두 칸으로. '3박스 값에 4박스' 같은 문구는 뺌 -->
           <div class="pp-row pp-unit"><span></span><p class="pd-per">첫 구매 쿠폰 적용 시 <span id="pd-cpu"></span><span id="pd-unit" hidden></span></p></div>
-          <div class="pp-row pp-ship"><span>배송비</span><p>3,000원 (50,000원 이상 구매 시 무료)</p></div>
+          <div class="pp-row pp-ship"><span>배송비</span><p>3,000원 (12캔 이상 무료)</p></div>
         </div>
         <!-- 261216 대표: 영문 줄과 설명 문단 뺌, 혜택 띠는 아누아처럼 '1초 가입하고 ○○ 받기' + 가입으로 가는 링크 -->
         <a class="pd-benefit" href="/signup/">네이버 1초 가입하고 <b>2만원 할인 쿠폰팩</b> 받기</a>
@@ -333,7 +333,7 @@
         <p class="pd-total"><span>총 상품금액</span> <b id="pd-total"></b></p>
         <a class="btn btn-buy btn-block" id="pd-buy" href="/go/buy/?from=shop-detail">구매하기</a>
         </div>
-        <p class="pd-note" id="pd-note">결제는 네이버 스마트스토어에서 진행됩니다.</p>
+        <p class="pd-note" id="pd-note" hidden></p>
       </div>
     </div>
 
@@ -455,13 +455,30 @@
       </tbody></table>
     </section>
 
+<!-- prices:start (tools/build_llms.py 가 shop.js 값으로 채움. 손으로 고치지 말 것) -->
+<!-- 261217 대표: 사람 눈에는 안 보이게. 흰 글씨 대신 화면 읽기 프로그램용 숨김 방식(검색엔진 숨김 글자 문제 피함). 화면에 JS로 보이는 가격과 같은 값이라 속이는 글자가 아님 -->
+<section class="plain-prices" id="prices" aria-labelledby="prices-h" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">
+  <div class="wrap">
+    <h2 class="kicker" id="prices-h">Price</h2>
+    <p>라츠 355ml 구성별 가격 (부가세 포함). 12캔 이상은 무료배송, 그보다 적으면 배송비 3,000원입니다. 쿠폰을 쓰면 결제 금액이 더 낮아질 수 있습니다.</p>
+    <div class="tbl"><table>
+<thead><tr><th>구성</th><th>가격</th><th>캔당</th><th>배송비와 혜택</th></tr></thead>
+<tbody>
+<tr><th>1박스(6캔)</th><td>35,400원</td><td>캔당 5,900원</td><td>배송비 3,000원</td></tr>
+<tr><th>2박스(12캔)</th><td>69,800원</td><td>캔당 약 5,817원</td><td>무료배송</td></tr>
+<tr><th>3+1박스(24캔)</th><td>106,000원</td><td>캔당 약 4,417원</td><td>무료배송, 3박스 값에 4박스</td></tr>
+<tr><th>6+2박스(48캔)</th><td>192,800원</td><td>캔당 약 4,017원</td><td>무료배송, 6박스 값보다 싸게 8박스, 한 달 10개 한정</td></tr>
+</tbody></table></div>
+  </div>
+</section>
+<!-- prices:end -->
     <section id="ship" class="pd-sec">
       <h2 class="kicker">Shipping</h2>
       <h3 class="pd-sub">배송 안내</h3>
       <table class="pd-table"><tbody>
-        <tr><th>배송비</th><td>5만원 이상 구매 시 무료배송</td></tr>
+        <tr><th>배송비</th><td>12캔 이상은 무료배송, 그보다 적으면 배송비 3,000원</td></tr>
         <tr><th>배송 기간</th><td>결제 확인 후 1~3영업일(주말/공휴일 제외) 안에 우체국택배로 출고, 출고 후 보통 1~2일 안에 도착 (제주/도서산간 1~2일 추가)</td></tr>
-        <tr><th>결제/주문</th><td id="pd-payvia">네이버 스마트스토어</td></tr>
+        <tr><th>결제/주문</th><td id="pd-payvia">라츠 웹사이트 (신용카드/계좌이체 등, 비회원 주문 가능)</td></tr>
         <tr><th>주문 취소</th><td>배송 준비가 시작되기 전에는 바로 취소 (회원은 <a href="/account/orders/">주문 내역</a>이나 <a href="/order/lookup/">주문 조회</a>에서, 비회원은 주문을 마친 화면에서), 결제 수단으로 즉시 환불 진행 (카드는 카드사 사정에 따라 3~5영업일). 그 뒤에는 카카오톡 채널로 요청해 주시면 반품으로 처리</td></tr>
         <tr><th>교환/반품</th><td>단순 변심: 받은 날부터 7일 이내, 왕복 배송비 고객 부담 (마시는 등 사용한 상품 제외)<br>상품 문제/오배송: 받은 날부터 3개월 이내 또는 문제를 안 날부터 30일 이내, 배송비 회사 부담<br>교환은 같은 구성의 새 상품으로 보내 드리며, 기간과 배송비 기준은 반품과 같습니다</td></tr>
         <tr><th>환불</th><td>반품 상품이 도착한 날부터 3영업일 안에 결제 수단으로 환불</td></tr>
