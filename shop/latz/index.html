@@ -249,7 +249,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
 <link rel="stylesheet" href="/assets/css/site.css">
-<link rel="stylesheet" href="/assets/css/tone.css?v=261216t">
+<link rel="stylesheet" href="/assets/css/tone.css?v=261216u">
 <link rel="stylesheet" href="/assets/css/detail.css?v=0fa0cdc6">
 <script src="/assets/js/ga.js" defer></script>
 <script src="/assets/js/band.js" defer></script>
@@ -479,7 +479,8 @@
   var qty = 1;
   // 261216 대표: 휴대폰 구매 창은 '[필수] 옵션을 선택해 주세요'로 시작. 고르기 전에 구매하기를 누르면 옵션 목록을 연다
   var needPick = false;
-  var closed = {};   // 이번 달 마감된 박스 (n: true). 아래 checkLimit 이 서버 견적으로 채움
+  var closed = {};   // 이번 달 마감된 박스 (n: true). 아래 checkLimit 이 서버 재고로 채움
+  var left = {};     // 월 한정 박스의 이번 달 남은 수 (n: 개수). 아래 checkLimit 이 채움
   var $ = function (id) { return document.getElementById(id); };
   var opts = $('pd-opts');
   var OPT_TAG = { 24: '추천', 48: '한정' };
@@ -493,7 +494,8 @@
     return '<button type="button" role="radio" data-n="' + p.n + '"><b>' +
       (tag ? '<em class="opt-tag' + (tag === '추천' ? ' is-pick' : '') + '">' + tag + '</em>' : '') + packLabel(p) + '</b>' +
       // 한정 표시는 가격 칸 안에 넣는다 (따로 두면 넓은 화면에서 가격이 가운데로 떠서 세 칸이 됨)
-      '<span>' + (p.limit ? '<i>잔여 ' + p.limit + '개</i>' : (p.tag && p.tag !== 'BEST' ? '<i>' + p.tag + '</i>' : '')) + won(p.price) + '</span></button>';   // 261216 대표: 월 한정 박스는 '잔여 N개' 한 줄 (고정 문구, 360px 폭에서도 한 줄)
+      // 261216 대표: 월 한정 박스는 실제 '잔여 N개' (아래 checkLimit 이 /api/orders/stock 으로 채움). 받기 전/실패 때는 글자 없음 ('한정' 표시는 이름 왼쪽에 있음)
+      '<span>' + (!p.limit && p.tag && p.tag !== 'BEST' ? '<i>' + p.tag + '</i>' : '') + won(p.price) + '</span></button>';
   }).join('');
   function render() {
     var off = pct(cur);
@@ -530,6 +532,9 @@
         b.disabled = true; b.setAttribute('aria-disabled', 'true'); b.style.opacity = '.45'; b.style.cursor = 'default';
         var i = b.querySelector('i') || b.querySelector('span').insertBefore(document.createElement('i'), b.querySelector('span').firstChild);
         i.textContent = '이번 달 마감';
+      } else if (left[n] != null) {
+        var li = b.querySelector('i') || b.querySelector('span').insertBefore(document.createElement('i'), b.querySelector('span').firstChild);
+        li.textContent = '잔여 ' + left[n] + '개';
       }
     });
     // 아래쪽 구매 막대(detail.js)는 화면을 넘길 때만 값을 다시 읽으므로, 박스/개수를 바꾸면 여기서도 맞춘다
@@ -610,21 +615,25 @@
   $('pd-mbar-btn').addEventListener('click', openSheet);
   sheet.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) closeSheet(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sheet.hidden) closeSheet(); });
-  // 월 한정 박스(LATZ_PACKS limit)가 이번 달 다 팔렸는지: 자사 결제일 때만, 장바구니와 같은 견적 API(/api/orders/quote)로 1개를 물어본다.
-  // short 는 월 한정 초과(DB _monthly_remaining)나 재고 부족일 때 true. 실패하면 아무것도 바꾸지 않는다 (결제 때 서버가 다시 막음)
+  // 261216 대표: 월 한정 박스(LATZ_PACKS limit)의 실제 남은 수. 공개 재고 API(/api/orders/stock, DB product_availability)는
+  // 월 한정(_monthly_remaining: 이번 달 결제 대기/완료/배송 주문 수를 뺀 값)과 창고 재고 중 작은 값을 주되, 10개 이상이면 숫자 없이 null.
+  // 월 한정이 10개라 null 은 '10개 다 남음'. soldOut 이면 '이번 달 마감'. 자사 결제일 때만, 실패하면 글자 없이 둠 (결제 때 서버가 다시 막음)
   (function checkLimit(tries) {
     var C = window.LATZ_CONFIG;
     if (!C) { if (tries < 50) setTimeout(function () { checkLimit(tries + 1); }, 100); return; }
     if (C.CHECKOUT_MODE !== 'own' || !window.fetch) return;
-    LATZ_PACKS.filter(function (p) { return p.limit; }).forEach(function (p) {
-      fetch('/api/orders/quote', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ items: [{ sku: 'latz-' + p.n, qty: 1 }] }) })
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (q) {
-          var l = q && q.lines && q.lines[0];
-          if (l && (l.short || l.soldOut)) { closed[p.n] = true; render(); }
-        }).catch(function () {});
-    });
+    var packs = LATZ_PACKS.filter(function (p) { return p.limit; }); if (!packs.length) return;
+    fetch('/api/orders/stock', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.products) return;
+        packs.forEach(function (p) {
+          var row = d.products.filter(function (x) { return x.sku === 'latz-' + p.n; })[0]; if (!row) return;
+          if (row.soldOut) closed[p.n] = true;
+          else left[p.n] = row.available == null ? p.limit : Math.min(row.available, p.limit);
+        });
+        render();
+      }).catch(function () {});
   })(0);
   // 사진 칸: 넘긴 위치에 맞춰 아래 막대 표시
   var track = $('pd-track'), dots = $('pd-dots').children;
