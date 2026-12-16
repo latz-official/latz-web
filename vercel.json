@@ -55,6 +55,12 @@
       "permanent": false
     }
   ],
+  "rewrites": [
+    {
+      "source": "/products.json",
+      "destination": "/api/catalog"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

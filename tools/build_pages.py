@@ -310,6 +310,44 @@ PAGES = [
 <p>카카오톡 채널 1:1 채팅이나 이메일 <a href="mailto:contact@lagerchill.com">contact@lagerchill.com</a>으로 보내 주세요.</p>
 """,
     },
+    # 261217 에이전트 커머스: AI 비서(에이전트)에게 주문을 맡길 때 사람이 알아 둘 것. llms.txt 의 같은 절과 내용이 같아야 함
+    {
+        "slug": "ai-shopping", "crumb": "AI 비서로 주문하기", "kicker": "Shopping with AI",
+        "h1": "AI 비서로 라츠 주문하기",
+        "title": "AI 비서로 라츠 주문하기 | 라츠 LATZ",
+        "desc": "ChatGPT, Claude 같은 AI 비서에게 라츠 주문을 맡길 때 AI가 할 수 있는 일과 본인이 직접 할 일을 안내합니다.",
+        "lead": "AI 비서(에이전트)에게 \"라츠 12캔 담아 줘\"처럼 맡길 수 있습니다. 상품 고르기와 장바구니 담기는 AI가 하고, 본인인증과 결제는 본인이 직접 합니다.",
+        "cta": False,
+        "body": f"""
+<h2>AI가 할 수 있는 일</h2>
+<ul>
+<li>구성별 가격, 캔당 가격, 배송비 비교</li>
+<li>원하는 구성을 장바구니에 담기</li>
+<li>주문서에 받는 분 이름, 연락처, 주소 입력</li>
+<li>주문 조회 화면 안내</li>
+</ul>
+<h2>본인이 직접 해야 하는 일</h2>
+<ul>
+<li>로그인 또는 회원가입과 약관 동의</li>
+<li>휴대폰 본인인증: 성인용 음료라 만 19세 이상인지 확인합니다. 회원은 1년에 한 번, 비회원은 주문할 때마다 합니다.</li>
+<li>결제창에서 결제 승인</li>
+</ul>
+<p>AI에게는 결제창이 뜨기 직전까지만 맡기고, 카드 번호나 인증 정보는 직접 입력해 주세요.</p>
+<h2>장바구니 바로가기 주소</h2>
+<p>아래 주소를 열면 장바구니가 그 구성으로 바뀝니다. 같은 주소를 두 번 열어도 수량이 늘지 않습니다.</p>
+{table([[f"{x['name']}({x['n']}캔)", won(x['price']), f"/cart/?items=latz-{x['n']}:1"] for x in sorted(PACKS, key=lambda x: x['n'])], ["구성", "가격", "장바구니 주소"])}
+<p>여러 구성을 한 번에 담으려면 쉼표로 잇습니다. 예: <code>/cart/?items=latz-24:1,latz-6:1</code></p>
+<h2>지난 주문 그대로 다시 주문하기</h2>
+<p>로그인한 상태에서 <a href="/cart/?reorder=last">/cart/?reorder=last</a>를 열면 가장 최근에 결제한 주문과 같은 구성이 장바구니에 담깁니다. <a href="/account/orders/">주문 내역</a>의 '같은 구성 다시 담기'도 같습니다. 가격은 그때가 아니라 지금 가격으로 다시 계산됩니다.</p>
+<h2>AI 비서와 개발자를 위한 정보</h2>
+<ul>
+<li>상품 목록: <a href="/products.json">/products.json</a> (구성, 가격, 재고 상태, 장바구니 주소, 배송/반품 기준)</li>
+<li>사이트 안내: <a href="/llms.txt">/llms.txt</a></li>
+<li>주문용 공개 API나 MCP 서버는 아직 없습니다. 주문은 웹사이트 화면에서만 받습니다.</li>
+</ul>
+<p>배송비와 교환/환불 기준은 <a href="/shipping">배송/교환/환불</a>에 있습니다.</p>
+""",
+    },
     {
         "slug": "press", "crumb": "언론 보도", "kicker": "Press",
         "h1": "언론 보도",
@@ -739,3 +777,5 @@ if __name__ == "__main__":
         print(build(p).relative_to(ROOT))
     import build_llms  # 261217 llms.txt, llms-full.txt, 샵 가격표 (생성된 페이지 본문을 읽으므로 마지막에)
     build_llms.main()
+    import build_product_data  # 261217 상품 JSON-LD, Merchant 피드, /products.json 고정 부분
+    build_product_data.main()

@@ -3,7 +3,10 @@
      .items()               [{ sku, qty }]  이 브라우저에 담긴 상품 (회원·비회원 같음, localStorage)
      .add(sku, qty) / .set(sku, qty) / .remove(sku) / .clear() / .removeSkus([sku…])
    - 가격·배송비·재고는 여기서 계산하지 않는다. 화면 표시용 금액도 서버 /api/orders/quote 가 DB 기준으로 계산
-   - /cart/?add=latz-24&qty=1 로 들어오면 담고 주소를 정리한다 (config.js checkoutHref 가 만드는 주소) */
+   - /cart/?add=latz-24&qty=1 로 들어오면 담고 주소를 정리한다 (config.js checkoutHref 가 만드는 주소)
+   - 261217 에이전트/바로가기용 (products.json 의 cartUrl):
+       /cart/?items=latz-12:1,latz-6:2  장바구니를 이 구성으로 바꿔 담는다 (같은 주소를 두 번 열어도 수량이 늘지 않음)
+       /cart/?reorder=last              로그인 회원: 가장 최근 결제한 주문과 같은 구성으로 바꿔 담는다 (마이페이지 '다시 담기') */
 (function () {
   var KEY = 'latz_cart_v1';
   var SKU = /^[a-z0-9-]{1,40}$/;
@@ -125,12 +128,58 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paybar); else paybar();
 
   // ------------------------------------------------------------ /cart/ 화면
+  /** 'latz-12:1,latz-6:2' → [{sku, qty}] (틀린 칸은 버림, 같은 상품은 합침, 최대 10종) */
+  function parseItems(v) {
+    var out = [];
+    String(v || '').split(',').forEach(function (part) {
+      var m = /^([a-z0-9-]{1,40})(?::(\d{1,2}))?$/.exec(part.trim());
+      if (!m) return;
+      var qty = Math.min(20, Math.max(1, parseInt(m[2], 10) || 1));
+      var hit = out.filter(function (i) { return i.sku === m[1]; })[0];
+      if (hit) hit.qty = Math.min(20, hit.qty + qty); else if (out.length < 10) out.push({ sku: m[1], qty: qty });
+    });
+    return out;
+  }
+  window.LatzCart.parseItems = parseItems;
+
+  /** 로그인 회원의 가장 최근 결제 주문 구성 (RLS: 본인 주문만). 없으면 [] */
+  function lastOrderItems() {
+    var A = window.LatzAuth;
+    if (!A) return Promise.resolve(null);
+    return A.getSession().then(function (s) {
+      if (!s) return null;
+      return A.getClient().then(function (client) {
+        return client.from('orders').select('order_no,paid_at,order_items(sku,qty)')
+          .not('paid_at', 'is', null).order('created_at', { ascending: false }).limit(1);
+      }).then(function (r) {
+        if (r.error) throw r.error;
+        var o = r.data && r.data[0];
+        return o ? { orderNo: o.order_no, items: (o.order_items || []).filter(function (i) { return SKU.test(i.sku) && i.qty >= 1; })
+          .map(function (i) { return { sku: i.sku, qty: Math.min(20, i.qty) }; }) } : { orderNo: null, items: [] };
+      });
+    });
+  }
+
   function cartPage() {
     var root = document.querySelector('[data-cart]');
     if (!root) return;
     var params = new URLSearchParams(location.search);
     var add = params.get('add');
-    if (add && SKU.test(add)) {
+    var pre = Promise.resolve();
+    if (params.has('items')) {
+      var list = parseItems(params.get('items'));
+      if (list.length) { write(list); pre = Promise.resolve({ ok: '장바구니를 ' + list.length + '가지 구성으로 담았습니다.' }); }
+      else pre = Promise.resolve({ err: '주소의 상품 구성이 올바르지 않습니다. 예: /cart/?items=latz-12:1' });
+      history.replaceState(null, '', '/cart/');
+    } else if (params.get('reorder') === 'last') {
+      history.replaceState(null, '', '/cart/');
+      pre = lastOrderItems().then(function (r) {
+        if (r === null) { location.replace((window.LATZ_CONFIG && window.LATZ_CONFIG.loginHref ? window.LATZ_CONFIG.loginHref('/cart/?reorder=last') : '/login/?next=' + encodeURIComponent('/cart/?reorder=last'))); return new Promise(function () {}); }
+        if (!r.items.length) return { err: '다시 담을 지난 주문이 없습니다. 결제를 마친 주문만 다시 담을 수 있습니다.' };
+        write(r.items);
+        return { ok: '지난 주문(' + r.orderNo + ')과 같은 구성으로 담았습니다. 가격은 지금 가격으로 다시 계산됩니다.' };
+      }, function () { return { err: '지난 주문을 불러오지 못했습니다. 마이페이지 주문 내역에서 다시 시도해 주세요.' }; });
+    } else if (add && SKU.test(add)) {
       api.add(add, Math.min(20, Math.max(1, parseInt(params.get('qty'), 10) || 1)));
       history.replaceState(null, '', '/cart/');
     }
@@ -140,6 +189,7 @@
 
     function render() {
       var items = read();
+      if (notice && notice.err) { msg(notice.err, 'error'); notice = null; }
       emptyEl.hidden = items.length > 0;
       root.querySelector('[data-summary]').hidden = !items.length;
       root.classList.toggle('is-empty', !items.length);   // 빈 장바구니: 오른쪽 결제 상자 숨기고 가운데로
@@ -147,7 +197,8 @@
       var my = ++seq;
       window.LatzAuth.api('/orders/quote', { body: { items: items } }).then(function (q) {
         if (my !== seq) return;
-        msg('');
+        msg(notice && notice.ok ? notice.ok : '', notice && notice.ok ? 'ok' : undefined);
+        notice = null;
         linesEl.innerHTML = q.lines.map(function (l) { return lineHtml(l, true); }).join('');
         fillSummary(q);
         var blocked = q.lines.some(function (l) { return l.soldOut || l.short; }) || (q.shortage && q.shortage.length);
@@ -172,7 +223,8 @@
       if (go.getAttribute('aria-disabled') === 'true') { e.preventDefault(); msg('재고가 부족한 상품이 있습니다. 수량을 줄이거나 삭제한 뒤 주문해 주세요.', 'error'); }
     });
     window.addEventListener('storage', function (e) { if (e.key === KEY) render(); });
-    render();
+    var notice = null;
+    pre.then(function (r) { notice = r || null; render(); });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', cartPage); else cartPage();

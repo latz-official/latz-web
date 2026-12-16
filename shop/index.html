@@ -83,7 +83,9 @@
   function card(p) {
     var off = pct(p);
     var badge = packLabel(p) + (p.ship ? '' : ' / 무료배송') + (p.tag ? ' / ' + p.tag : '');
-    return '<li><a class="sp-card" href="/shop/latz/?n=' + p.n + '">' +
+    // 261217 카드 링크 이름을 짧게 (화면 읽기 프로그램과 AI 에이전트가 '어떤 구성, 얼마'로 바로 알아듣게)
+    var name = '라츠 ' + packLabel(p) + ', ' + won(p.price) + ', ' + (p.ship ? '배송비 ' + won(p.ship) : '무료배송') + (p.limit ? ', 이번 달 ' + p.limit + '개 한정' : '');
+    return '<li><a class="sp-card" href="/shop/latz/?n=' + p.n + '" aria-label="' + name + '">' +
       '<div class="sp-img">' + '<span class="sp-badge">' + badge + '</span>' +
       '<img src="/assets/img/gen/' + p.img + '-720.webp" alt="라츠 ' + packLabel(p) + '" width="720" height="720" loading="lazy">' +
       '</div>' +

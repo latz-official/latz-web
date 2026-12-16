@@ -457,10 +457,18 @@
       if (!o.courier || /우체국/.test(o.courier)) return 'https://service.epost.go.kr/trace.RetrieveDomRigiTraceList.comm?sid1=' + encodeURIComponent(no);
       return '';
     }
+    // 261217 같은 구성 다시 담기: /cart/?items=sku:qty,… (장바구니를 이 구성으로 바꿈, 가격은 지금 가격으로 다시 계산)
+    function again(o) {
+      var list = (o.order_items || []).filter(function (i) { return /^[a-z0-9-]{1,40}$/.test(i.sku || '') && i.qty >= 1; })
+        .map(function (i) { return i.sku + ':' + Math.min(20, i.qty); });
+      if (!list.length) return '';
+      return '<p class="ord-track"><a style="margin-left:0" href="/cart/?items=' + encodeURIComponent(list.join(',')) + '&amp;from=reorder"'
+        + ' aria-label="주문 ' + esc(o.order_no) + '과 같은 구성 장바구니에 다시 담기">같은 구성 다시 담기</a></p>';
+    }
     requireMember().then(function (m) {
       return A.getClient().then(function (client) {
         return client.from('orders')
-          .select('id,order_no,status,total,courier,tracking_no,created_at,order_items(name,qty,gift)')
+          .select('id,order_no,status,total,courier,tracking_no,created_at,order_items(sku,name,qty,gift)')
           .eq('user_id', m.session.user.id).neq('status', 'expired')
           .order('created_at', { ascending: false }).limit(50);
       });
@@ -482,7 +490,7 @@
         return '<li class="ord"><a class="ord-main" href="/order/lookup/?no=' + encodeURIComponent(o.order_no) + '">'
           + '<span class="ord-top"><b>' + esc(o.order_no) + '</b><span class="badge' + (off ? ' is-off' : o.status === 'pending_payment' ? '' : ' is-ok') + '">' + esc(LABEL[o.status] || o.status) + '</span></span>'
           + '<span class="ord-items">' + items + '</span>'
-          + '<span class="ord-meta">' + day(o.created_at) + ' / ' + won(o.total) + '</span></a>' + track + '</li>';
+          + '<span class="ord-meta">' + day(o.created_at) + ' / ' + won(o.total) + '</span></a>' + track + again(o) + '</li>';
       }).join('');
     }).catch(function () {
       box.removeAttribute('aria-busy');

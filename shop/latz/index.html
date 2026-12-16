@@ -14,13 +14,14 @@
 <meta property="og:description" content="라츠 355ml 대체알코올 맥주. 1박스(6캔) 35,400원부터, 12캔 이상은 무료배송, 그보다 적으면 배송비 3,000원. 알코올 1% 미만, 한 캔 32kcal, 당류 1g.">
 <meta property="og:url" content="https://latz.co.kr/shop/latz/">
 <meta property="og:image" content="https://latz.co.kr/assets/img/gen/shop2-p24-1200.webp">
+<link rel="alternate" type="application/json" href="https://latz.co.kr/products.json" title="라츠 상품 목록 (가격, 재고, 장바구니 주소)">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
  "@type": "Product",
  "@id": "https://latz.co.kr/shop/latz/#product",
- "name": "라츠(LATZ) 논알콜 맥주 355ml",
- "description": "세븐브로이가 양조하고 포항공대 연구진과 함께 개발한 대체알코올 맥주. 맥주의 맛과 바디감은 살리고 알코올은 1% 미만으로 낮췄습니다. 355ml 캔, 한 캔 32kcal, 당류 1g.",
+ "name": "라츠(LATZ) 대체알코올 맥주 355ml",
+ "description": "세븐브로이가 양조하고 포항공대 연구진과 함께 개발한 대체알코올 맥주. 맥주의 맛과 바디감은 살리고 알코올은 1% 미만으로 낮췄습니다. 355ml 캔, 한 캔 32kcal, 당류 1g. 만 19세 이상 성인용.",
  "brand": {
   "@type": "Brand",
   "name": "LATZ"
@@ -33,7 +34,8 @@
  "image": [
   "https://latz.co.kr/assets/img/gen/shop2-p6-1200.webp",
   "https://latz.co.kr/assets/img/gen/shop2-p12-1200.webp",
-  "https://latz.co.kr/assets/img/gen/shop2-p24-1200.webp"
+  "https://latz.co.kr/assets/img/gen/shop2-p24-1200.webp",
+  "https://latz.co.kr/assets/img/gen/shop2-p48-1200.webp"
  ],
  "url": "https://latz.co.kr/shop/latz/",
  "audience": {
@@ -64,17 +66,22 @@
   {
    "@type": "PropertyValue",
    "name": "배송비",
-   "value": "전 상품 무료배송"
+   "value": "12캔 이상은 무료배송, 그보다 적으면 배송비 3,000원"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "구매 조건",
+   "value": "만 19세 이상, 결제 전 휴대폰 본인인증"
   }
  ],
  "offers": [
   {
    "@type": "Offer",
-   "name": "6캔",
-   "sku": "LATZ-355-6",
+   "name": "1박스 (6캔)",
+   "sku": "latz-6",
    "url": "https://latz.co.kr/shop/latz/?n=6",
    "image": "https://latz.co.kr/assets/img/gen/shop2-p6-1200.webp",
-   "price": "38400",
+   "price": "35400",
    "priceCurrency": "KRW",
    "availability": "https://schema.org/InStock",
    "itemCondition": "https://schema.org/NewCondition",
@@ -92,7 +99,7 @@
     "@type": "OfferShippingDetails",
     "shippingRate": {
      "@type": "MonetaryAmount",
-     "value": "0",
+     "value": "3000",
      "currency": "KRW"
     },
     "shippingDestination": {
@@ -127,11 +134,11 @@
   },
   {
    "@type": "Offer",
-   "name": "12캔",
-   "sku": "LATZ-355-12",
+   "name": "2박스 (12캔)",
+   "sku": "latz-12",
    "url": "https://latz.co.kr/shop/latz/?n=12",
    "image": "https://latz.co.kr/assets/img/gen/shop2-p12-1200.webp",
-   "price": "64800",
+   "price": "69800",
    "priceCurrency": "KRW",
    "availability": "https://schema.org/InStock",
    "itemCondition": "https://schema.org/NewCondition",
@@ -184,17 +191,74 @@
   },
   {
    "@type": "Offer",
-   "name": "24캔",
-   "sku": "LATZ-355-24",
+   "name": "3+1박스 (24캔)",
+   "sku": "latz-24",
    "url": "https://latz.co.kr/shop/latz/?n=24",
    "image": "https://latz.co.kr/assets/img/gen/shop2-p24-1200.webp",
-   "price": "109000",
+   "price": "106000",
    "priceCurrency": "KRW",
    "availability": "https://schema.org/InStock",
    "itemCondition": "https://schema.org/NewCondition",
    "eligibleQuantity": {
     "@type": "QuantitativeValue",
     "value": 24,
+    "unitText": "캔"
+   },
+   "seller": {
+    "@type": "Organization",
+    "name": "주식회사 프로그레스",
+    "url": "https://latz.co.kr/"
+   },
+   "shippingDetails": {
+    "@type": "OfferShippingDetails",
+    "shippingRate": {
+     "@type": "MonetaryAmount",
+     "value": "0",
+     "currency": "KRW"
+    },
+    "shippingDestination": {
+     "@type": "DefinedRegion",
+     "addressCountry": "KR"
+    },
+    "deliveryTime": {
+     "@type": "ShippingDeliveryTime",
+     "handlingTime": {
+      "@type": "QuantitativeValue",
+      "minValue": 1,
+      "maxValue": 3,
+      "unitCode": "DAY"
+     },
+     "transitTime": {
+      "@type": "QuantitativeValue",
+      "minValue": 1,
+      "maxValue": 2,
+      "unitCode": "DAY"
+     }
+    }
+   },
+   "hasMerchantReturnPolicy": {
+    "@type": "MerchantReturnPolicy",
+    "applicableCountry": "KR",
+    "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+    "merchantReturnDays": 7,
+    "returnMethod": "https://schema.org/ReturnByMail",
+    "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+    "merchantReturnLink": "https://latz.co.kr/shipping"
+   }
+  },
+  {
+   "@type": "Offer",
+   "name": "6+2박스 (48캔)",
+   "sku": "latz-48",
+   "url": "https://latz.co.kr/shop/latz/?n=48",
+   "image": "https://latz.co.kr/assets/img/gen/shop2-p48-1200.webp",
+   "price": "192800",
+   "priceCurrency": "KRW",
+   "availability": "https://schema.org/LimitedAvailability",
+   "itemCondition": "https://schema.org/NewCondition",
+   "eligibleQuantity": {
+    "@type": "QuantitativeValue",
+    "value": 48,
     "unitText": "캔"
    },
    "seller": {
@@ -308,7 +372,7 @@
           <div class="pp-row pp-sale"><span>판매가</span><p class="pd-price"><b id="pd-price"></b> <em id="pd-off"></em></p></div>
           <!-- 261216 대표: 캔당 가격과 첫 구매 쿠폰 적용 시 캔당 가격을 두 칸으로. '3박스 값에 4박스' 같은 문구는 뺌 -->
           <div class="pp-row pp-unit"><span></span><p class="pd-per">첫 구매 쿠폰 적용 시 <span id="pd-cpu"></span><span id="pd-unit" hidden></span></p></div>
-          <div class="pp-row pp-ship"><span>배송비</span><p>3,000원 (12캔 이상 무료)</p></div>
+          <div class="pp-row pp-ship"><span>배송비</span><p id="pd-ship-rule">3,000원 (12캔 이상 무료)</p></div>
         </div>
         <!-- 261216 대표: 영문 줄과 설명 문단 뺌, 혜택 띠는 아누아처럼 '1초 가입하고 ○○ 받기' + 가입으로 가는 링크 -->
         <a class="pd-benefit" href="/signup/">네이버 1초 가입하고 <b>2만원 할인 쿠폰팩</b> 받기</a>
@@ -331,7 +395,7 @@
           <p class="pd-ship" id="pd-ship"></p>
         </div>
         <p class="pd-total"><span>총 상품금액</span> <b id="pd-total"></b></p>
-        <a class="btn btn-buy btn-block" id="pd-buy" href="/go/buy/?from=shop-detail">구매하기</a>
+        <a class="btn btn-buy btn-block" id="pd-buy" href="/cart/?from=shop-detail">구매하기</a>
         </div>
         <p class="pd-note" id="pd-note" hidden></p>
       </div>
@@ -539,6 +603,13 @@
     var b = e.target.closest('.pd-up'); if (!b) return;
     var o = opts.querySelector('button[data-n="' + b.dataset.to + '"]'); if (o && !o.disabled) o.click();
   });
+  // 261217 자사 결제면 링크 주소 자체를 장바구니 주소로 (누르기 전에 주소를 읽는 AI 에이전트/새 탭 열기도 같은 곳으로)
+  function buyHref() {
+    var CC = window.LATZ_CONFIG;
+    return cur.ask ? 'https://pf.kakao.com/_VCIxnX/chat'
+      : CC && CC.CHECKOUT_MODE === 'own' ? CC.checkoutHref({ sku: 'latz-' + cur.n, qty: qty, from: 'shop-detail-' + cur.n })
+      : '/go/buy/?from=shop-detail-' + cur.n;
+  }
   function render() {
     var off = pct(cur);
     /* 261216 대표: 안 골랐을 때도 객단가를 위해 추천 구성(3+1) 가격을 기준으로 보여 줌. 제목은 상품명만, 가격 위에 '기준' 표시 */
@@ -561,11 +632,13 @@
     // 261213 대표: 1박스만 배송비 3,000원, 12캔 이상 무료 (DB shipping_policy). 같은 상품 여러 개면 12캔 넘는 순간 무료
     var ship = cur.ship && cur.n * qty < 12 ? cur.ship : 0;
     $('pd-ship').textContent = ship ? '배송비 ' + won(ship) : '무료배송';
+    // 261217 고른 구성이 무료배송이면 위 배송비 칸도 '무료'로 (12캔을 골랐는데 '3,000원'이 먼저 읽히던 문제)
+    $('pd-ship-rule').textContent = !needPick && !ship ? '무료' : '3,000원 (12캔 이상 무료)';
     /* 261216 대표: 구매 창 안 출고 안내 칸 뺌 */
     nudge();
     $('pd-qty').textContent = qty;
     $('pd-total').textContent = needPick ? '0원' : won(cur.price * qty + ship);
-    $('pd-buy').href = cur.ask ? 'https://pf.kakao.com/_VCIxnX/chat' : '/go/buy/?from=shop-detail-' + cur.n;
+    $('pd-buy').href = buyHref();
     $('pd-buy').textContent = cur.ask ? '카카오톡으로 구매 문의' : closed[cur.n] ? '이번 달 마감' : '구매하기';
     $('pd-buy').setAttribute('aria-disabled', closed[cur.n] ? 'true' : 'false');
     opts.querySelectorAll('button').forEach(function (b) {
@@ -622,6 +695,7 @@
     if (C.CHECKOUT_MODE !== 'own') return;
     $('pd-note').hidden = true;   // 261216 대표: 자사 결제 안내 문장 뺌
     $('pd-payvia').textContent = '라츠 웹사이트 (신용카드/계좌이체 등, 비회원 주문 가능)';
+    $('pd-buy').href = buyHref();   // 261217 구매하기 링크 주소를 장바구니 주소로
   })(0);
   $('pd-buy').addEventListener('click', function (e) {
     if (needPick) {
