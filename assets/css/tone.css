@@ -571,3 +571,12 @@ body .acct-title, .card > h2, .ord main .acct-title, .ord main .card > h2 { font
 /* 261215 대표: 맨 위 띠(홈·쇼핑 promo-band, 로그인·가입 promo-bar)를 눈에 띄는 라임으로. 쿠폰 그림 색과 맞춤 */
 .promo-band, .subpage .promo-band, .promo-bar { background: #C6E35A; color: #22300A; }
 .promo-band .pb-msg { font-weight: 400; } .promo-band .pb-msg b { font-weight: 800; }
+/* 261216 대표: 상품 상세 박스 선택.
+   - 고른 줄이 위쪽 선만 까맣게 되던 것(줄마다 윗선만 있어서) → 고른 줄 네 변을 모두 검정으로. 바깥 틀은 옅게 해서 고른 줄이 드러나게
+   - 3+1박스 '추천'(키컬러 바탕), 6+2박스 '한정'(키컬러 테두리)을 이름 왼쪽에 붙여 묶음 상품으로 눈이 가게 */
+.pd-opts { border-color: #E0E0E0; }
+.pd-opts button[aria-checked="true"] { border-color: #E5E5E5; box-shadow: inset 0 0 0 2px #111111; }
+.pd-opts button b { display: inline-flex; align-items: center; }
+.pd-opts button b em.opt-tag { display: inline-block; margin-right: 8px; padding: 3px 7px 2px; border: 1px solid #B0124A; border-radius: 4px; font-style: normal; font-size: 12px; font-weight: 700; line-height: 1.3; letter-spacing: 0; color: #B0124A; background: #fff; }
+.pd-opts button b em.opt-tag.is-pick { color: #fff; background: #B0124A; }
+.pd-opts button[aria-checked="true"] b::before { order: -1; }

@@ -469,8 +469,12 @@
   var closed = {};   // 이번 달 마감된 박스 (n: true). 아래 checkLimit 이 서버 견적으로 채움
   var $ = function (id) { return document.getElementById(id); };
   var opts = $('pd-opts');
+  var OPT_TAG = { 24: '추천', 48: '한정' };
   opts.innerHTML = LATZ_PACKS.map(function (p) {
-    return '<button type="button" role="radio" data-n="' + p.n + '"><b>' + packLabel(p) + '</b>' +
+    // 261216 대표: 3+1박스는 '추천', 6+2박스는 '한정'을 이름 왼쪽에 (묶음 상품으로 눈이 가게)
+    var tag = OPT_TAG[p.n];
+    return '<button type="button" role="radio" data-n="' + p.n + '"><b>' +
+      (tag ? '<em class="opt-tag' + (tag === '추천' ? ' is-pick' : '') + '">' + tag + '</em>' : '') + packLabel(p) + '</b>' +
       // 한정 표시는 가격 칸 안에 넣는다 (따로 두면 넓은 화면에서 가격이 가운데로 떠서 세 칸이 됨)
       '<span>' + (p.tag && p.tag !== 'BEST' ? '<i>' + p.tag + '</i>' : '') + won(p.price) + '</span></button>';
   }).join('');
