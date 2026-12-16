@@ -684,3 +684,12 @@ body .acct-title, .card > h2, .ord main .acct-title, .ord main .card > h2 { font
 .pd-buyarea .pd-pick-msg:not([hidden]) { margin: 8px 0 0; }
 /* 261216 대표: 옵션 안 골랐을 때 가격 위 '추천 구성 3+1박스 (24캔) 기준' */
 .pd-basis:not([hidden]) { display: inline-block; margin: 0 0 10px; padding: 3px 8px; border-radius: 4px; background: #F5F7F1; color: #3E8E2C; font-size: 12.5px; font-weight: 700; }
+/* 261216 대표(와디즈 2+1 장치): 옵션 줄 이름 아래 캔당 가격 + 3+1 '1박스 무료', 고른 뒤 한 줄(아끼는 금액 / 3+1로 올려 사기) */
+.pd-opts button { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; row-gap: 4px; align-items: center; text-align: left; }
+.pd-opts button > b { grid-column: 1; grid-row: 1; justify-self: start; }
+.pd-opts button > small.opt-per { grid-column: 1; grid-row: 2; display: block; font-size: 12.5px; font-weight: 400; color: #777777; white-space: nowrap; }
+.pd-opts button > small.opt-per em { margin-left: 6px; font-style: normal; font-weight: 700; color: #3E8E2C; }
+.pd-opts button > span { grid-column: 2; grid-row: 1 / 3; justify-self: end; }
+.pd-nudge:not([hidden]) { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 10px 0 0; padding: 12px 14px; background: #F5F7F1; border-radius: 4px; font-size: 13.5px; line-height: 1.45; color: #333333; }
+.pd-nudge b { color: #1F241A; font-weight: 700; background: linear-gradient(transparent 58%, #D8F26A 58%, #D8F26A 92%, transparent 92%); }
+.pd-nudge .pd-up { flex: none; padding: 8px 11px; border: 1px solid #1F241A; border-radius: 4px; background: #fff; font: inherit; font-size: 12.5px; font-weight: 700; color: #1F241A; cursor: pointer; white-space: nowrap; }

@@ -249,7 +249,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
 <link rel="stylesheet" href="/assets/css/site.css">
-<link rel="stylesheet" href="/assets/css/tone.css?v=261216y">
+<link rel="stylesheet" href="/assets/css/tone.css?v=261216z">
 <link rel="stylesheet" href="/assets/css/detail.css?v=0fa0cdc6">
 <script src="/assets/js/ga.js" defer></script>
 <script src="/assets/js/band.js" defer></script>
@@ -319,6 +319,7 @@
         <button type="button" class="pd-pick" id="pd-pick" aria-expanded="false" aria-controls="pd-opts"><span>[필수] 옵션을 선택해 주세요</span></button>
         <p class="pd-pick-msg" id="pd-pick-msg" role="alert" hidden>옵션을 선택해 주세요</p>
         <div class="pd-opts" id="pd-opts" role="radiogroup" aria-label="구성 선택"></div>
+        <p class="pd-nudge" id="pd-nudge" hidden></p>
         <p class="pd-gift" id="pd-gift" hidden></p>
 
         <div class="pd-row">
@@ -496,10 +497,33 @@
     var tag = OPT_TAG[p.n];
     return '<button type="button" role="radio" data-n="' + p.n + '"><b>' +
       (tag ? '<em class="opt-tag' + (tag === '추천' ? ' is-pick' : '') + '">' + tag + '</em>' : '') + packLabel(p) + '</b>' +
+      /* 261216 대표(와디즈 2+1 장치): 줄마다 캔당 가격, 3+1박스에는 '1박스 무료' (1박스 3개 값 106,200원보다 쌈) */
+      '<small class="opt-per">캔당 ' + won(perCan(p)) + (p.n === 24 ? ' <em>1박스 무료</em>' : '') + '</small>' +
       // 한정 표시는 가격 칸 안에 넣는다 (따로 두면 넓은 화면에서 가격이 가운데로 떠서 세 칸이 됨)
       // 261216 대표: 월 한정 박스는 실제 '잔여 N개' (아래 checkLimit 이 /api/orders/stock 으로 채움). 받기 전/실패 때는 글자 없음 ('한정' 표시는 이름 왼쪽에 있음)
       '<span>' + (!p.limit && p.tag && p.tag !== 'BEST' ? '<i>' + p.tag + '</i>' : '') + won(p.price) + '</span></button>';
   }).join('');
+  /* 261216 대표(와디즈 장치): 고른 박스 아래 한 줄. 값은 모두 LATZ_PACKS 실제 가격으로 계산 (지어낸 숫자 없음)
+     - 묶음(3+1, 6+2): 1박스를 같은 수만큼 따로 사는 값과의 차이
+     - 1박스, 2박스: 3+1박스로 올리면 얼마 더 내고 몇 캔 더 받는지 + 바꾸기 버튼 */
+  function nudge() {
+    var el = $('pd-nudge'), one = LATZ_PACKS.filter(function (p) { return p.n === 6; })[0],
+        up = LATZ_PACKS.filter(function (p) { return p.n === 24; })[0], html = '';
+    if (!needPick && one && up) {
+      var boxes = cur.n / one.n, save = one.price * boxes - cur.price;
+      if (cur.n >= 24 && save > 0) {
+        html = '<span>1박스씩 ' + boxes + '번 사는 것보다 <b>' + won(save) + ' 아껴요</b></span>';
+      } else if (cur.n < 24) {
+        html = '<span><b>' + won(up.price - cur.price) + ' 더 내면 ' + (up.n - cur.n) + '캔 더</b><br>3+1박스 캔당 ' + won(perCan(up)) + '</span>' +
+          '<button type="button" class="pd-up" data-to="' + up.n + '">3+1박스로 바꾸기</button>';
+      }
+    }
+    el.innerHTML = html; el.hidden = !html;
+  }
+  $('pd-nudge').addEventListener('click', function (e) {
+    var b = e.target.closest('.pd-up'); if (!b) return;
+    var o = opts.querySelector('button[data-n="' + b.dataset.to + '"]'); if (o && !o.disabled) o.click();
+  });
   function render() {
     var off = pct(cur);
     /* 261216 대표: 안 골랐을 때도 객단가를 위해 추천 구성(3+1) 가격을 기준으로 보여 줌. 제목은 상품명만, 가격 위에 '기준' 표시 */
@@ -525,6 +549,7 @@
     // 구매 창 안에만 보이는 배송 안내 (아누아 '○○원 더 담으면 무료배송')
     $('pd-shipnote').innerHTML = '<b>결제 확인 후 1~3영업일 안에 출고</b><span>' +
       (ship ? '1박스 더 담으면 <em>무료배송</em>' : '<em>무료배송</em>으로 보내드려요') + ' / 우체국택배, 주말/공휴일 제외</span>';
+    nudge();
     $('pd-qty').textContent = qty;
     $('pd-total').textContent = needPick ? '0원' : won(cur.price * qty + ship);
     $('pd-buy').href = cur.ask ? 'https://pf.kakao.com/_VCIxnX/chat' : '/go/buy/?from=shop-detail-' + cur.n;
