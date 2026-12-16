@@ -605,7 +605,7 @@ body .acct-title, .card > h2, .ord main .acct-title, .ord main .card > h2 { font
 .pd-opts button b em.opt-tag.is-pick { color: #fff; background: #3E8E2C; }
 .pd-opts button span i { color: #3E8E2C; }
 /* 캔당 / 첫 구매 쿠폰 적용 시 캔당: 판매가 아래 두 칸 */
-.pp-unit { margin-top: 2px; }
+.pp-unit { margin-top: -2px; }
 .pd-per { display: grid; grid-template-columns: 1fr 1fr; background: #F5F7F1; border-radius: 4px; }
 .pd-per p { margin: 0; padding: 9px 12px; display: grid; gap: 2px; }
 .pd-per p + p { border-left: 1px solid #E2E6DA; }
@@ -639,3 +639,5 @@ body .acct-title, .card > h2, .ord main .acct-title, .ord main .card > h2 { font
   html.pd-sheet-open, html.pd-sheet-open body { overflow: hidden; }
 }
 .pd-sheet-box:focus { outline: none; }
+/* 261216 대표: 캔당 칸을 상자 대신 배송비 아래 줄처럼 글자 한 줄로 */
+.pp-unit .pd-per { display: block; margin: 0; padding: 0; background: none; border-radius: 0; font-size: 12.5px; color: #888888; }
