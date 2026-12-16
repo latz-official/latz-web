@@ -644,3 +644,19 @@ body .acct-title, .card > h2, .ord main .acct-title, .ord main .card > h2 { font
 #pd-badge { display: none !important; }
 /* 261216 대표: 휴대폰은 맨 아래 구매하기 막대가 있으니 총 상품금액 밑 버튼은 숨김 (구매 창 안에서는 보임) */
 @media (max-width: 860px) { .pd-info #pd-buy { display: none; } .pd-info .pd-total { margin-bottom: 0; } }
+/* 261216 대표: 구매 창은 '[필수] 옵션을 선택해 주세요' 칸으로 시작 (아누아 바로구매). 창 밖에서는 안 보임 */
+.pd-pick, .pd-pick-msg { display: none; }
+.pd-sheet .pd-label { display: none; }
+.pd-sheet .pd-pick { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 50px; padding: 0 14px; border: 1px solid #1F241A; border-radius: 0; background: #fff; font: inherit; font-size: 15px; color: #111111; text-align: left; cursor: pointer; }
+.pd-sheet .pd-pick::after { content: ""; width: 8px; height: 8px; margin: -4px 2px 0 12px; border-right: 1.5px solid #111; border-bottom: 1.5px solid #111; transform: rotate(45deg); }
+.pd-sheet .pick-open .pd-pick::after { margin-top: 4px; transform: rotate(-135deg); }
+.pd-sheet .need-pick .pd-pick span { color: #666666; }
+.pd-sheet .pd-pick-msg:not([hidden]) { display: block; margin: 8px 0 0; font-size: 13px; font-weight: 700; color: #B0124A; }
+.pd-sheet .pd-buyarea:not(.pick-open) .pd-opts { display: none; }
+.pd-sheet .pd-opts { margin-top: -1px; }
+.pd-sheet .need-pick .pd-opts button[aria-checked="true"] { background: #fff; box-shadow: none; }
+.pd-sheet .need-pick .pd-opts button[aria-checked="true"] b::before { content: none; }
+.pd-sheet .need-pick .pd-row, .pd-sheet .need-pick .pd-shipnote, .pd-sheet .need-pick .pd-gift { display: none; }
+
+.pd-opts button b, .pd-opts button span i { white-space: nowrap; }
+@media (max-width: 480px) { .pd-opts button span { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; } .pd-opts button span i { margin: 0; font-size: 12px; } }

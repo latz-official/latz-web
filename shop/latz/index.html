@@ -315,6 +315,8 @@
              pd-buyarea 는 휴대폰에서 '구매하기'를 누르면 아래 구매 창(pd-sheet) 안으로 통째로 옮겨 감 (아누아 바로구매 창) -->
         <div class="pd-buyarea" id="pd-buyarea">
         <p class="pd-label">옵션 <small>구성을 골라 주세요</small></p>
+        <button type="button" class="pd-pick" id="pd-pick" aria-expanded="false" aria-controls="pd-opts"><span>[필수] 옵션을 선택해 주세요</span></button>
+        <p class="pd-pick-msg" id="pd-pick-msg" role="alert" hidden>옵션을 선택해 주세요</p>
         <div class="pd-opts" id="pd-opts" role="radiogroup" aria-label="구성 선택"></div>
         <p class="pd-gift" id="pd-gift" hidden></p>
 
@@ -475,6 +477,8 @@
   var q = new URLSearchParams(location.search);
   var cur = LATZ_PACKS.filter(function (p) { return p.n === +q.get('n'); })[0] || LATZ_PACKS[0];
   var qty = 1;
+  // 261216 대표: 휴대폰 구매 창은 '[필수] 옵션을 선택해 주세요'로 시작. 고르기 전에 구매하기를 누르면 옵션 목록을 연다
+  var needPick = false;
   var closed = {};   // 이번 달 마감된 박스 (n: true). 아래 checkLimit 이 서버 견적으로 채움
   var $ = function (id) { return document.getElementById(id); };
   var opts = $('pd-opts');
@@ -539,10 +543,12 @@
     history.replaceState(null, '', '?' + sp.toString());
   }
   opts.addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (!b || b.disabled || +b.dataset.n === cur.n) return;
+    var b = e.target.closest('button'); if (!b || b.disabled) return;
+    if (needPick) { needPick = false; setPick(false); }
+    if (+b.dataset.n === cur.n) { pickDone(); return; }
     cur = LATZ_PACKS.filter(function (p) { return p.n === +b.dataset.n; })[0];
     qty = 1;   // 261216 대표 확정: 박스를 바꾸면 개수는 1로
-    render();
+    render(); pickDone();
   });
   // 라디오 묶음 키보드: 화살표로 앞뒤 박스 고르기 (마감 박스는 건너뜀)
   opts.addEventListener('keydown', function (e) {
@@ -566,6 +572,7 @@
     $('pd-payvia').textContent = '라츠 웹사이트 (신용카드/계좌이체 등, 비회원 주문 가능)';
   })(0);
   $('pd-buy').addEventListener('click', function (e) {
+    if (needPick) { e.preventDefault(); setPick(true, true); return; }
     var C = window.LATZ_CONFIG;
     if (closed[cur.n]) { e.preventDefault(); return; }
     if (cur.ask) return;
@@ -575,11 +582,28 @@
   // 휴대폰 구매 창: 구매 영역(pd-buyarea)을 창 안으로 옮겼다가 닫으면 제자리로. 상태와 이벤트는 그대로 하나
   var sheet = $('pd-sheet'), area = $('pd-buyarea'), home = document.createComment('pd-buyarea');
   area.parentNode.insertBefore(home, area);
+  // 구매 창 위 '옵션 선택' 칸: 고르기 전에는 안내 글자, 고른 뒤에는 고른 박스. 누르면 옵션 목록을 열고 닫음
+  var pick = $('pd-pick');
+  function pickText() {
+    pick.querySelector('span').textContent = needPick ? '[필수] 옵션을 선택해 주세요' : packLabel(cur) + ' / ' + won(cur.price);
+  }
+  function setPick(open, warn) {
+    area.classList.toggle('need-pick', needPick);
+    area.classList.toggle('pick-open', !!open);
+    pick.setAttribute('aria-expanded', open ? 'true' : 'false');
+    $('pd-pick-msg').hidden = !warn;
+    pickText();
+    if (needPick) $('pd-total').textContent = '0원'; else render();
+  }
+  function pickDone() { if (!sheet.hidden) setPick(false); else pickText(); }
+  pick.addEventListener('click', function () { setPick(!area.classList.contains('pick-open')); });
   function openSheet() {
+    needPick = true; setPick(true);
     $('pd-sheet-body').appendChild(area); sheet.hidden = false; document.documentElement.classList.add('pd-sheet-open');
     sheet.querySelector('.pd-sheet-box').focus();   // 창으로 초점 (옵션에 바로 두면 파란 테두리가 떠 보임)
   }
   function closeSheet() {
+    needPick = false; setPick(false); area.classList.remove('pick-open');
     home.parentNode.insertBefore(area, home.nextSibling); sheet.hidden = true; document.documentElement.classList.remove('pd-sheet-open');
     $('pd-mbar-btn').focus();
   }
