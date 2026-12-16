@@ -100,6 +100,24 @@ for (const p of packs) {
 }
 if (items.length !== packs.length) fail(`피드 구성 수 ${items.length}`);
 
+// 4b) 배송비 안내 기준(5만 원 이상 무료, 쿠폰 할인 전 상품 금액)과 DB 계산 기준(12캔 이상 무료)이 모든 장바구니에서 같은지 (261217 대표)
+{
+  const minAmt = CATALOG.shipping.freeShippingMinSubtotal, minCans = CATALOG.shipping.freeShippingMinCans;
+  if (minAmt !== 50000) fail(`안내 기준 금액 ${minAmt} ≠ 50000`);
+  const small = [[0, 0]], seen = new Set();
+  let bad2 = 0;
+  while (small.length) {
+    const [c0, a0] = small.pop();
+    for (const p of packs) {
+      const c = c0 + p.cans, a = a0 + p.price, k = c + ':' + a;
+      if (c < minCans) { if (a >= minAmt) bad2++; if (!seen.has(k)) { seen.add(k); small.push([c, a]); } }
+      else if (a < minAmt) bad2++;
+    }
+  }
+  if (bad2) fail(`배송비 기준 불일치: 12캔 기준과 5만 원 기준이 다른 장바구니 ${bad2}개. DB 계산을 금액 기준으로 바꿔야 함`);
+  else console.log('배송비 기준 (5만 원 = 12캔, 모든 조합)');
+}
+
 // 5) DB products + shipping_policy
 if (!process.argv.includes('--no-db')) {
   const cfg = read('assets/js/config.js');

@@ -71,6 +71,7 @@
         : editable && l.available != null ? '<p class="line-low">' + l.available + '개 남았어요</p>' : '') +
       '</li>';
   }
+  var FREE_MIN_AMOUNT = 50000;
   function fillSummary(q) {
     var root = document.querySelector('[data-summary]');
     if (!root) return;
@@ -80,13 +81,14 @@
     set('discount', '−' + won(q.discount || 0));
     set('total', won(q.total));
     var pt = document.querySelector('[data-paybar-total]'); if (pt) pt.textContent = won(q.total);
-    // 무료배송까지 남은 캔 (장바구니)
+    // 무료배송까지 남은 금액 (장바구니). 261217 대표: 안내 기준은 '5만 원 이상 주문하면 무료배송'(이용약관 제5조의6, 쿠폰 할인 전 상품 금액).
+    // 실제 배송비는 DB(quote)가 12캔 기준으로 정하고, 지금 구성에서는 결과가 같다 (scripts/check-catalog.mjs 가 확인)
     var sb = document.querySelector('[data-ship-bar]');
     if (sb && q.freeMinCans) {
-      var left = Math.max(0, q.freeMinCans - q.cans);
+      var left = q.shippingFee ? Math.max(0, FREE_MIN_AMOUNT - q.subtotal) : 0;
       sb.hidden = false;
-      sb.querySelector('[data-ship-bar-text]').innerHTML = left ? '<b>' + left + '캔</b> 더 담으면 무료배송이에요' : '무료배송 조건을 채웠어요';
-      sb.querySelector('[data-ship-bar-fill]').style.width = Math.min(100, Math.round(q.cans / q.freeMinCans * 100)) + '%';
+      sb.querySelector('[data-ship-bar-text]').innerHTML = left ? '<b>' + won(left) + '</b> 더 담으면 무료배송이에요' : '무료배송 조건을 채웠어요';
+      sb.querySelector('[data-ship-bar-fill]').style.width = (q.shippingFee ? Math.min(100, Math.round(q.subtotal / FREE_MIN_AMOUNT * 100)) : 100) + '%';
     }
     Array.prototype.forEach.call(root.querySelectorAll('[data-row="discount"]'), function (e) { e.hidden = !q.discount; });
     var dl = root.querySelector('dt[data-row="discount"]');
@@ -102,7 +104,7 @@
         : '첫 주문 할인은 이미 받으셨습니다.';
     }
     var hint = root.querySelector('[data-ship-hint]');
-    if (hint) hint.textContent = q.shippingFee ? '총 ' + q.freeMinCans + '캔부터 무료배송 (지금 ' + q.cans + '캔)' : '무료배송';
+    if (hint) hint.textContent = q.shippingFee ? '5만 원 이상 주문하면 무료배송 (지금 ' + won(q.subtotal) + ')' : '무료배송';
   }
   window.LatzOrderUi = { won: won, esc: esc, msg: msg, lineHtml: lineHtml, fillSummary: fillSummary };
 

@@ -82,6 +82,7 @@ export const CATALOG = {
  ],
  "shipping": {
   "country": "KR",
+  "freeShippingMinSubtotal": 50000,
   "freeShippingMinCans": 12,
   "baseFee": 3000,
   "remoteAreaFee": 0,
@@ -94,7 +95,7 @@ export const CATALOG = {
    2
   ],
   "carrier": "우체국택배",
-  "text": "12캔 이상은 무료배송, 그보다 적으면 배송비 3,000원. 제주/도서산간 추가 배송비 없음. 결제 확인 후 1~3영업일(주말/공휴일 제외) 안에 우체국택배로 출고, 출고 후 보통 1~2일 안에 도착.",
+  "text": "5만 원 이상 주문하면 무료배송, 그보다 적으면 배송비 3,000원. 제주/도서산간 추가 배송비 없음. 결제 확인 후 1~3영업일(주말/공휴일 제외) 안에 우체국택배로 출고, 출고 후 보통 1~2일 안에 도착.",
   "url": "https://latz.co.kr/shipping"
  },
  "returns": {

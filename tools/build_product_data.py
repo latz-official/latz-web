@@ -21,7 +21,7 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from seo_pages import PACKS, SHIP_RULE, FREE_MIN, BASE_FEE, UPDATED, pack_label, won  # noqa: E402
+from seo_pages import PACKS, SHIP_RULE, FREE_MIN, FREE_MIN_AMOUNT, BASE_FEE, UPDATED, pack_label, won  # noqa: E402
 import site_ld  # noqa: E402
 from site_ld import ORG, ORG_REF, WEBSITE, PRODUCT_ID, OG_IMAGE, OG_IMAGE_SHOP, breadcrumb, og_tags  # noqa: E402
 
@@ -233,7 +233,8 @@ def catalog():
         } for x in sorted(PACKS, key=lambda x: x["n"])],
         "shipping": {
             "country": "KR",
-            "freeShippingMinCans": FREE_MIN,
+            "freeShippingMinSubtotal": FREE_MIN_AMOUNT,  # 고객 안내 기준 (쿠폰 할인 전 상품 금액)
+            "freeShippingMinCans": FREE_MIN,  # DB 계산 기준. 지금 구성에서는 결과가 같음
             "baseFee": BASE_FEE,
             "remoteAreaFee": 0,
             "handlingDays": list(HANDLING_DAYS),

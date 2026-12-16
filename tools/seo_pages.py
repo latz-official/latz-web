@@ -25,7 +25,9 @@ UPDATED = "2026-12-17"  # 261217 가격/배송 문구를 shop.js 기준으로, �
 
 # ---------------------------------------------------------------- 가격 (261217)
 # 가격과 배송비는 assets/js/shop.js 의 LATZ_PACKS 하나만 본다. DB products 값과 같다 (300/310/320 migration, 261217 확인).
-# 배송비 규칙은 DB shipping_policy: 12캔 이상 무료, 그보다 적으면 3,000원 (300 migration).
+# 배송비: 고객에게 알리는 기준은 "5만 원 이상 주문하면 무료, 그보다 적으면 3,000원" (261217 대표, 이용약관 제5조의6).
+# 실제 계산은 DB shipping_policy(12캔 이상 무료, 300 migration)가 한다. 지금 구성에서는 두 기준의 결과가 같아야 하고,
+# 아래 _ship_rules_agree() 와 scripts/check-catalog.mjs 가 이를 확인한다. 구성/가격이 바뀌어 어긋나면 DB 계산을 금액 기준으로 바꿀 것.
 def _load_packs():
     js = (Path(__file__).resolve().parent.parent / "assets/js/shop.js").read_text()
     block = re.search(r"var LATZ_PACKS = \[(.*?)\n\];", js, re.S).group(1)
@@ -59,7 +61,27 @@ def pack_label(x):
     return f"{x['name']}({x['n']}캔)"
 
 
-SHIP_RULE = f"{FREE_MIN}캔 이상은 무료배송, 그보다 적으면 배송비 {won(BASE_FEE)}"
+FREE_MIN_AMOUNT = 50000  # 쿠폰 할인 전 상품 금액
+
+
+def _ship_rules_agree():
+    """12캔 미만 장바구니는 모두 5만 원 미만, 12캔 이상은 모두 5만 원 이상인지 (구성 조합 전부)."""
+    small, frontier = [(0, 0)], set()
+    seen = set()
+    while small:
+        cans, amt = small.pop()
+        for x in PACKS:
+            c, a = cans + x["n"], amt + x["price"]
+            if c < FREE_MIN:
+                if (c, a) not in seen:
+                    seen.add((c, a)); small.append((c, a))
+            else:
+                frontier.add((c, a))
+    return all(a < FREE_MIN_AMOUNT for _, a in seen) and all(a >= FREE_MIN_AMOUNT for _, a in frontier)
+
+
+assert _ship_rules_agree(), "배송비: 5만 원 기준과 DB 12캔 기준의 결과가 다릅니다. DB 계산을 금액 기준으로 바꾸세요"
+SHIP_RULE = f"5만 원 이상 주문하면 무료배송, 그보다 적으면 배송비 {won(BASE_FEE)}"
 PACK_NAMES = ", ".join(pack_label(x) for x in PACKS)
 
 
