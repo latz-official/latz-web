@@ -505,12 +505,13 @@
       return { ci: ci, c: c, end: end, state: state };
     }
     function benefit(c) {
-      if (c.kind === 'percent') return c.value + '% 할인' + (c.max_discount ? ' (최대 ' + won(c.max_discount) + ')' : '');
+      if (c.kind === 'percent') return c.value + '% 할인';
       return won(c.value) + ' 할인';
     }
     function terms(c) {
       var t = [];
       t.push(c.min_subtotal > 0 ? won(c.min_subtotal) + ' 이상 주문 시' : '금액 조건 없음');
+      if (c.kind === 'percent' && c.max_discount) t.push('최대 ' + won(c.max_discount) + ' 할인');
       if (c.first_order_only) t.push('첫 주문에만');
       if (c.applies_to_skus && c.applies_to_skus.length) t.push('일부 상품에만');
       return t.join(' / ');

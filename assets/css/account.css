@@ -238,4 +238,4 @@
 .cpn.is-used .cpn-amt, .cpn.is-expired .cpn-amt { background: #F1F1F1; color: #9A9A9A; border-right-color: #DDDDDD; }
 .cpn.is-used .cpn-top b, .cpn.is-expired .cpn-top b, .cpn.is-used .cpn-terms, .cpn.is-expired .cpn-terms { color: #9A9A9A; }
 .cpn-list .ord-empty { border: 0; padding: 22px 0; }
-@media (max-width: 420px) { .cpn { grid-template-columns: 104px minmax(0, 1fr); } .cpn-amt { font-size: 15.5px; } }
+@media (max-width: 420px) { .cpn { grid-template-columns: 92px minmax(0, 1fr); } .cpn-amt { font-size: 15px; padding: 14px 8px; } .cpn-body { padding: 12px 14px; } }
