@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://latz.co.kr"
 
 NAME = "라츠(LATZ) 대체알코올 맥주 355ml"
-# 사실 표기는 docs/facts-261217.md: 알코올은 '1% 미만 함유'만, 효과 표현 없음
+# 사실 표기는 docs/facts-261217.md: 알코올은 법적 표시 '1% 미만 함유' (측정값 0.35%는 세븐브로이 측정, 같이 쓸 수 있음. 다른 숫자 금지), 효과 표현 없음
 DESC = ("세븐브로이가 양조하고 포항공대 연구진과 원료 배합을 연구한 대체알코올 맥주. "
         "알코올 1% 미만 함유, 355ml 캔, 한 캔 32kcal, 당류 1g. 만 19세 이상 성인용.")
 SELLER = ORG_REF   # 회사 정보는 site_ld.ORG (@id https://latz.co.kr/#organization) 하나
@@ -40,7 +40,7 @@ TRANSIT_DAYS = (1, 2)    # 출고 후 보통 1~2일
 RETURN_DAYS = 7          # 단순 변심: 받은 날부터 7일 이내, 왕복 배송비 고객 부담
 SHIPPING_TEXT = (f"{SHIP_RULE}. 제주/도서산간 추가 배송비 없음. 결제 확인 후 {HANDLING_DAYS[0]}~{HANDLING_DAYS[1]}영업일"
                  f"(주말/공휴일 제외) 안에 우체국택배로 출고, 출고 후 보통 {TRANSIT_DAYS[0]}~{TRANSIT_DAYS[1]}일 안에 도착.")
-RETURN_TEXT = ("단순 변심은 받은 날부터 7일 이내(마시는 등 사용한 상품 제외, 왕복 배송비 고객 부담). "
+RETURN_TEXT = ("단순 변심은 받은 날부터 7일 이내(마시는 등 사용한 상품 제외, 왕복 배송비 6,000원 고객 부담). "
                "상품 문제/오배송은 받은 날부터 3개월 이내 또는 문제를 안 날부터 30일 이내, 배송비 회사 부담.")
 RETURN_POLICY = {
     "@type": "MerchantReturnPolicy",
@@ -114,7 +114,7 @@ def product_ld():
                       "proteinContent": "2 g", "carbohydrateContent": "9 g", "fatContent": "0 g", "sodiumContent": "66 mg"},
         "additionalProperty": [
             {"@type": "PropertyValue", "name": "용량", "value": "355ml 캔"},
-            {"@type": "PropertyValue", "name": "알코올", "value": "1% 미만 함유 (비알코올, 성인용)"},
+            {"@type": "PropertyValue", "name": "알코올", "value": "1% 미만 함유 (비알코올, 성인용). 세븐브로이 측정값 0.35%"},
             {"@type": "PropertyValue", "name": "열량", "value": "32kcal (1캔)"},
             {"@type": "PropertyValue", "name": "당류", "value": "1g (1캔)"},
             {"@type": "PropertyValue", "name": "배송비", "value": SHIP_RULE},
@@ -213,7 +213,7 @@ def catalog():
             "name": NAME,
             "url": BASE + "/shop/latz/",
             "description": DESC,
-            "volumeMl": 355, "alcohol": "1% 미만 (비알코올, 성인용)", "kcalPerCan": 32, "sugarGPerCan": 1,
+            "volumeMl": 355, "alcohol": "1% 미만 함유 (비알코올, 성인용)", "alcoholMeasured": "0.35% (세븐브로이 측정값)", "kcalPerCan": 32, "sugarGPerCan": 1,
             "minAge": 19,
             "info": BASE + "/product",
         },

@@ -15,7 +15,8 @@ export const CATALOG = {
   "url": "https://latz.co.kr/shop/latz/",
   "description": "세븐브로이가 양조하고 포항공대 연구진과 원료 배합을 연구한 대체알코올 맥주. 알코올 1% 미만 함유, 355ml 캔, 한 캔 32kcal, 당류 1g. 만 19세 이상 성인용.",
   "volumeMl": 355,
-  "alcohol": "1% 미만 (비알코올, 성인용)",
+  "alcohol": "1% 미만 함유 (비알코올, 성인용)",
+  "alcoholMeasured": "0.35% (세븐브로이 측정값)",
   "kcalPerCan": 32,
   "sugarGPerCan": 1,
   "minAge": 19,
@@ -98,7 +99,7 @@ export const CATALOG = {
  },
  "returns": {
   "days": 7,
-  "text": "단순 변심은 받은 날부터 7일 이내(마시는 등 사용한 상품 제외, 왕복 배송비 고객 부담). 상품 문제/오배송은 받은 날부터 3개월 이내 또는 문제를 안 날부터 30일 이내, 배송비 회사 부담.",
+  "text": "단순 변심은 받은 날부터 7일 이내(마시는 등 사용한 상품 제외, 왕복 배송비 6,000원 고객 부담). 상품 문제/오배송은 받은 날부터 3개월 이내 또는 문제를 안 날부터 30일 이내, 배송비 회사 부담.",
   "url": "https://latz.co.kr/shipping"
  },
  "ordering": {
