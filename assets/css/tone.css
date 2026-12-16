@@ -699,3 +699,5 @@ body .acct-title, .card > h2, .ord main .acct-title, .ord main .card > h2 { font
 .pd-info .pd-name { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .pd-name .pd-name-t { flex: 1 1 auto; min-width: 0; }
 .pd-name .pd-basis:not([hidden]) { flex: 0 0 auto; max-width: 128px; margin: 0; top: 0; white-space: normal; text-align: center; word-break: keep-all; padding: 5px 8px; }
+/* 261216 대표: 기준 표시는 캔 수 빼고 한 줄 ('추천 구성 3+1박스 기준') */
+.pd-name .pd-basis:not([hidden]) { max-width: none; white-space: nowrap; }
