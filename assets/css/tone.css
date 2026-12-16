@@ -593,3 +593,5 @@ body .acct-title, .card > h2, .ord main .acct-title, .ord main .card > h2 { font
 /* 261216 대표: 옵션의 '월 10개 한정'도 키컬러 글자. 마우스로 누를 때 생기는 파란 포커스 테두리는 숨김 (키보드 이동 때는 보임) */
 .pd-opts button span i { color: #B0124A; font-weight: 700; }
 .pd-opts button:focus:not(:focus-visible) { outline: none; }
+/* 261216 대표: 헤더 Cart 옆 점도 없앰 (숫자/점 모두 안 보임) */
+.hd-right a .hd-cart-n { display: none; }
