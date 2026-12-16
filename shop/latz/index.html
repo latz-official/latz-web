@@ -471,8 +471,8 @@
   var opts = $('pd-opts');
   opts.innerHTML = LATZ_PACKS.map(function (p) {
     return '<button type="button" role="radio" data-n="' + p.n + '"><b>' + packLabel(p) + '</b>' +
-      '<span>' + won(p.price) + '</span>' +
-      (p.tag && p.tag !== 'BEST' ? '<i>' + p.tag + '</i>' : '') + '</button>';
+      // 한정 표시는 가격 칸 안에 넣는다 (따로 두면 넓은 화면에서 가격이 가운데로 떠서 세 칸이 됨)
+      '<span>' + (p.tag && p.tag !== 'BEST' ? '<i>' + p.tag + '</i>' : '') + won(p.price) + '</span></button>';
   }).join('');
   function render() {
     var off = pct(cur);
@@ -504,7 +504,7 @@
       b.tabIndex = n === cur.n ? 0 : -1;
       if (closed[n]) {
         b.disabled = true; b.setAttribute('aria-disabled', 'true'); b.style.opacity = '.45'; b.style.cursor = 'default';
-        var i = b.querySelector('i') || b.appendChild(document.createElement('i'));
+        var i = b.querySelector('i') || b.querySelector('span').insertBefore(document.createElement('i'), b.querySelector('span').firstChild);
         i.textContent = '이번 달 마감';
       }
     });
