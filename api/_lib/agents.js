@@ -9,9 +9,11 @@ const RULES = [
   ['chatgpt-user', /ChatGPT-User/i],          // ChatGPT 가 사용자 요청으로 페이지를 읽을 때
   ['chatgpt-agent', /ChatGPT[- ]Agent/i],
   ['oai-searchbot', /OAI-SearchBot/i],         // ChatGPT 검색 색인
+  ['oai-adsbot', /OAI-AdsBot/i],
   ['gptbot', /GPTBot/i],                       // OpenAI 학습용 수집
   ['claude-user', /Claude-User/i],             // Claude 가 사용자 요청으로 읽을 때
   ['claude-searchbot', /Claude-SearchBot/i],
+  ['claude-agent', /Claude-Agent/i],             // Claude 가 사용자 대신 화면을 조작할 때
   ['claudebot', /ClaudeBot|anthropic-ai/i],
   ['perplexity-user', /Perplexity-User/i],
   ['perplexitybot', /PerplexityBot/i],

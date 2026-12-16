@@ -24,7 +24,7 @@ test('에이전트 구분: 서명 헤더(Signature-Agent)가 있으면 그 호�
 });
 
 test('에이전트 이름은 DB check 형식(소문자/숫자/하이픈 40자)에 맞다', () => {
-  const uas = ['ChatGPT-User', 'ChatGPT Agent', 'OAI-SearchBot', 'GPTBot', 'Claude-User', 'Claude-SearchBot', 'ClaudeBot', 'Perplexity-User',
+  const uas = ['ChatGPT-User', 'ChatGPT Agent', 'OAI-SearchBot', 'GPTBot', 'Claude-User', 'Claude-SearchBot', 'Claude-Agent', 'OAI-AdsBot', 'ClaudeBot', 'Perplexity-User',
     'PerplexityBot', 'Google-Agent', 'Gemini-Deep-Research', 'meta-externalagent', 'Copilot', 'NaverBot-AI', 'MistralAI-User', 'DuckAssistBot', 'Amazonbot', 'Bytespider'];
   for (const ua of uas) {
     const a = agentOf(req({ 'user-agent': `Mozilla/5.0 (compatible; ${ua}/1.0)` }));
