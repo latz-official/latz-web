@@ -249,13 +249,13 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
 <link rel="stylesheet" href="/assets/css/site.css">
-<link rel="stylesheet" href="/assets/css/tone.css?v=261216u">
+<link rel="stylesheet" href="/assets/css/tone.css?v=261216v">
 <link rel="stylesheet" href="/assets/css/detail.css?v=0fa0cdc6">
 <script src="/assets/js/ga.js" defer></script>
 <script src="/assets/js/band.js" defer></script>
 <script src="/assets/js/header-account.js" defer></script>
 </head>
-<body class="sp-page">
+<body class="sp-page has-mbar">
 
 <header class="site-header hd2">
   <div class="wrap hd-row">
@@ -613,6 +613,12 @@
     $('pd-mbar-btn').focus();
   }
   $('pd-mbar-btn').addEventListener('click', openSheet);
+  // 창이 열린 채 화면이 넓어지면(태블릿 가로 돌림) 창은 CSS로 사라지므로, 구매 영역을 제자리로 돌려놓는다
+  if (window.matchMedia) {
+    var wide = window.matchMedia('(min-width: 861px)');
+    var onWide = function () { if (wide.matches && !sheet.hidden) closeSheet(); };
+    if (wide.addEventListener) wide.addEventListener('change', onWide); else if (wide.addListener) wide.addListener(onWide);
+  }
   sheet.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) closeSheet(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sheet.hidden) closeSheet(); });
   // 261216 대표: 월 한정 박스(LATZ_PACKS limit)의 실제 남은 수. 공개 재고 API(/api/orders/stock, DB product_availability)는

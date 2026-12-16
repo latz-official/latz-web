@@ -626,7 +626,7 @@ body .acct-title, .card > h2, .ord main .acct-title, .ord main .card > h2 { font
 .pd-mbar, .pd-sheet { display: none; }
 @media (max-width: 860px) {
   .dt-bar { display: none !important; }
-  body { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+  body.has-mbar { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }   /* 상품 상세에만 (tone.css 는 모든 페이지 공용) */
   .pd-mbar { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); background: #fff; border-top: 1px solid #E5E5E5; }
   .pd-mbar .btn { display: block; width: 100%; min-height: 52px; font-size: 17px; }
   .pd-sheet:not([hidden]) { display: block; position: fixed; inset: 0; z-index: 60; }
