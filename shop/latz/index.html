@@ -646,7 +646,7 @@
     $('pd-track').scrollLeft = 0;
     $('pd-gift').hidden = !cur.gift;
     $('pd-gift').textContent = cur.gift ? '세트 구성: 라츠 48캔 + ' + cur.gift : '';
-    // 261213 대표: 1박스만 배송비 3,000원, 12캔 이상 무료 (DB shipping_policy). 같은 상품 여러 개면 12캔 넘는 순간 무료. 261217: 고객 안내는 '5만 원 이상 무료', 지금 구성에서는 결과가 같음
+    // 배송비 안내는 '5만 원 이상 주문하면 무료, 그보다 적으면 3,000원'(쿠폰 할인 전 상품 금액, 261217 대표). 아래 계산은 DB와 같은 캔 수 기준이고, 지금 구성에서는 결과가 같다(npm run check 4b)
     var ship = cur.ship && cur.n * qty < 12 ? cur.ship : 0;
     $('pd-ship').textContent = ship ? '배송비 ' + won(ship) : '무료배송';
     // 261217 고른 구성이 무료배송이면 위 배송비 칸도 '무료'로 (12캔을 골랐는데 '3,000원'이 먼저 읽히던 문제)
