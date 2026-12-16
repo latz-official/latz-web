@@ -8,8 +8,109 @@
 <!-- 골격 단계: 공개 전까지 검색 노출 차단 -->
 <title>라츠 LATZ | 논알콜 맥주</title>
 <link rel="canonical" href="https://latz.co.kr/">
-<meta name="description" content="세븐브로이가 양조하고 포항공대 연구진과 함께 개발한 대체알코올 맥주 라츠. 355ml 한 캔 32kcal, 당류 1g, 알코올 1% 미만. 맥주 맛과 바디감은 그대로 살렸습니다.">
-<meta property="og:description" content="세븐브로이가 양조하고 포항공대 연구진과 함께 개발한 대체알코올 맥주 라츠. 355ml 한 캔 32kcal, 당류 1g, 알코올 1% 미만. 맥주 맛과 바디감은 그대로 살렸습니다.">
+<!-- site-data: tools/build_product_data.py 가 만든다. 직접 고치지 말 것 -->
+<meta name="description" content="세븐브로이가 양조하고 포항공대 연구진과 원료 배합을 연구한 대체알코올 맥주 라츠. 355ml 캔, 알코올 1% 미만 함유, 한 캔 32kcal, 당류 1g.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="라츠 LATZ">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="라츠 LATZ | 논알콜 맥주">
+<meta property="og:description" content="세븐브로이가 양조하고 포항공대 연구진과 원료 배합을 연구한 대체알코올 맥주 라츠. 355ml 캔, 알코올 1% 미만 함유, 한 캔 32kcal, 당류 1g.">
+<meta property="og:url" content="https://latz.co.kr/">
+<meta property="og:image" content="https://latz.co.kr/assets/img/og/og-latz-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="라츠 LATZ 대체알코올 맥주 355ml 캔과 맥주잔">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/json" href="https://latz.co.kr/products.json" title="라츠 상품 목록 (가격, 재고, 장바구니 주소)">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://latz.co.kr/#organization",
+   "name": "주식회사 프로그레스",
+   "alternateName": [
+    "LATZ",
+    "라츠",
+    "Progress Inc."
+   ],
+   "url": "https://latz.co.kr/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://latz.co.kr/assets/logo/latz-black.svg"
+   },
+   "email": "contact@lagerchill.com",
+   "telephone": "+82-70-8098-1664",
+   "foundingDate": "2026-06-17",
+   "brand": {
+    "@type": "Brand",
+    "name": "LATZ"
+   },
+   "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "KR",
+    "addressRegion": "경상북도",
+    "addressLocality": "포항시 남구",
+    "streetAddress": "중앙로 154, 16층 월드비즈타운 1607-16호"
+   },
+   "contactPoint": [
+    {
+     "@type": "ContactPoint",
+     "contactType": "customer service",
+     "email": "contact@lagerchill.com",
+     "telephone": "+82-70-8098-1664",
+     "availableLanguage": "ko",
+     "url": "https://pf.kakao.com/_VCIxnX/chat"
+    }
+   ],
+   "sameAs": [
+    "https://www.instagram.com/latz_official/",
+    "https://pf.kakao.com/_VCIxnX",
+    "https://smartstore.naver.com/lagerchill",
+    "https://www.wadiz.io/funding/424470"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://latz.co.kr/#website",
+   "name": "라츠 LATZ",
+   "url": "https://latz.co.kr/",
+   "inLanguage": "ko",
+   "publisher": {
+    "@id": "https://latz.co.kr/#organization"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://latz.co.kr/#webpage",
+   "url": "https://latz.co.kr/",
+   "name": "라츠 LATZ | 논알콜 맥주",
+   "inLanguage": "ko",
+   "isPartOf": {
+    "@id": "https://latz.co.kr/#website"
+   },
+   "about": {
+    "@id": "https://latz.co.kr/shop/latz/#product"
+   },
+   "publisher": {
+    "@id": "https://latz.co.kr/#organization"
+   }
+  },
+  {
+   "@type": "Product",
+   "@id": "https://latz.co.kr/shop/latz/#product",
+   "name": "라츠(LATZ) 대체알코올 맥주 355ml",
+   "url": "https://latz.co.kr/shop/latz/",
+   "brand": {
+    "@type": "Brand",
+    "name": "LATZ"
+   }
+  }
+ ]
+}
+</script>
+<!-- /site-data -->
 <link rel="icon" href="assets/logo/latz-plum.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,16 +123,6 @@
 <script src="/assets/js/band.js" defer></script>
 <script src="/assets/js/header-account.js" defer></script>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {"@type": "Organization", "name": "주식회사 프로그레스", "alternateName": ["LATZ", "라츠"], "url": "https://latz.co.kr/", "logo": "https://latz.co.kr/assets/logo/latz-black.svg", "sameAs": ["https://www.instagram.com/latz_official/", "https://pf.kakao.com/_VCIxnX"], "email": "contact@lagerchill.com", "foundingDate": "2026-06-17", "address": {"@type": "PostalAddress", "addressCountry": "KR", "addressRegion": "경상북도", "addressLocality": "포항시 남구", "streetAddress": "중앙로 154, 16층 월드비즈타운 1607-16호"}, "brand": {"@type": "Brand", "name": "LATZ"}},
-    {"@type": "WebSite", "name": "LATZ 라츠", "url": "https://latz.co.kr/", "inLanguage": "ko"},
-    {"@type": "Product", "name": "라츠(LATZ) 논알콜 맥주 355ml", "brand": {"@type": "Brand", "name": "LATZ"}, "image": "https://latz.co.kr/assets/img/gen/hero-ivory-1920.webp", "offers": {"@type": "AggregateOffer", "priceCurrency": "KRW", "lowPrice": "38400", "highPrice": "109000", "offerCount": "3"}}
-  ]
-}
-</script>
 </head>
 <body class="home-c">
 

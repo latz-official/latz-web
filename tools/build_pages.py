@@ -19,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 # 261217 가격/배송 문구는 shop.js(LATZ_PACKS) 하나에서 가져온다. 아래 표와 문장에 숫자를 직접 쓰지 않는다
 from seo_pages import price_rows, PACK_NAMES, SHIP_RULE, PACKS, won  # noqa: E402
+from site_ld import ORG, ORG_REF, og_tags, breadcrumb  # noqa: E402  261217 회사/미리보기 정보는 한 곳에서
 BASE = "https://latz.co.kr"  # 261206 공식 도메인 연결 (그 전 latz-web.vercel.app)
 
 index = (ROOT / "index.html").read_text()
@@ -37,10 +38,7 @@ HEAD = """<!doctype html>
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
-<meta property="og:title" content="{title}">
-<meta property="og:description" content="{desc}">
-<meta property="og:type" content="website">
-<meta property="og:url" content="{url}">
+{og}
 <link rel="icon" href="/assets/logo/latz-plum.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -189,10 +187,8 @@ PAGES = [
 <h2>보관과 마시는 법</h2>
 <p>직사광선을 피해 서늘한 곳에 보관하고, 마시기 전에 차갑게 해 주세요. 잔에 따르면 맑은 황금빛과 거품을 함께 즐길 수 있습니다.</p>
 """,
-        "ld": lambda url: {"@type": "Product", "name": "라츠(LATZ) 논알콜 맥주 355ml", "brand": {"@type": "Brand", "name": "LATZ"},
-                           "description": "알코올 1% 미만 대체알코올 맥주. 355ml 32kcal, 당류 1g.", "url": url,
-                           "nutrition": {"@type": "NutritionInformation", "servingSize": "355ml", "calories": "32 kcal", "sugarContent": "1 g", "proteinContent": "2 g", "carbohydrateContent": "9 g", "fatContent": "0 g", "sodiumContent": "66 mg"},
-                           "offers": {"@type": "AggregateOffer", "priceCurrency": "KRW", "lowPrice": "38400", "highPrice": "109000", "offerCount": "3"}},
+        # 261217 상품 정보는 /shop/latz/ 와 같은 것 하나 (@id https://latz.co.kr/shop/latz/#product, build_product_data.product_ld)
+        "ld": lambda url: __import__("build_product_data").product_ld(),
     },
     {
         "slug": "bulk", "crumb": "선물/대량 주문", "kicker": "Gifts & bulk",
@@ -248,9 +244,8 @@ PAGES = [
     ["이메일", "<a href=\"mailto:contact@lagerchill.com\">contact@lagerchill.com</a>"],
 ])}
 """,
-        "ld": lambda url: {"@type": "Organization", "name": "주식회사 프로그레스", "url": BASE + "/", "email": "contact@lagerchill.com",
-                           "foundingDate": "2026-06-17", "brand": {"@type": "Brand", "name": "LATZ"},
-                           "address": {"@type": "PostalAddress", "addressCountry": "KR", "addressRegion": "경상북도", "addressLocality": "포항시 남구", "streetAddress": "중앙로 154, 16층 월드비즈타운 1607-16호"}},
+        # 261217 회사 정보는 site_ld.ORG 하나 (모든 페이지 @graph 에 들어간다). 여기서는 이 페이지가 회사 소개라는 것만
+        "ld": lambda url: {"@type": "AboutPage", "url": url, "name": "회사 소개", "mainEntity": ORG_REF},
     },
     {
         "slug": "faq", "crumb": "자주 묻는 질문", "kicker": "FAQ",
@@ -651,15 +646,12 @@ PAGES = [
 ]
 
 
-ORG = {"@type": "Organization", "name": "주식회사 프로그레스", "url": BASE + "/"}
-
-
 def article_ld(p, url):
     """Article: 날짜와 작성자는 페이지 상단 meta_line 에 보이는 값과 같다."""
     return {"@type": "Article", "headline": p["h1"], "description": p["desc"], "inLanguage": "ko",
             "url": url, "mainEntityOfPage": url,
             "datePublished": p["published"] + "T09:00:00+09:00", "dateModified": p["modified"] + "T09:00:00+09:00",
-            "author": ORG, "publisher": {**ORG, "logo": {"@type": "ImageObject", "url": BASE + "/assets/logo/latz-black.svg"}}}
+            "author": ORG_REF, "publisher": ORG_REF}
 
 
 def kdate(d):
@@ -683,9 +675,7 @@ def faq_section(p):
 
 def build(p):
     url = f"{BASE}/{p['slug']}"
-    graph = [{"@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "홈", "item": BASE + "/"},
-        {"@type": "ListItem", "position": 2, "name": p["crumb"], "item": url}]}]
+    graph = [ORG, breadcrumb([(p["crumb"], url)])]
     if p.get("ld"):
         graph.append(p["ld"](url))
     if p.get("published") and p["slug"] != "faq":
@@ -693,7 +683,8 @@ def build(p):
     if p.get("faq"):
         graph.append(faq_ld(p["faq"]))
     jsonld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1)
-    page = HEAD.format(title=html.escape(p["title"]), desc=html.escape(p["desc"]), url=url, jsonld=jsonld, band=band)
+    og = og_tags(p["title"], p["desc"], url, kind="article" if p.get("published") else "website")
+    page = HEAD.format(title=html.escape(p["title"]), desc=html.escape(p["desc"]), url=url, jsonld=jsonld, band=band, og=og)
     if p["slug"] in LEGAL:
         return build_legal(p, page)
     page += f"""
@@ -770,11 +761,44 @@ def build_legal(p, page):
     return out
 
 
+def build_404():
+    """261217 없는 주소: 검색 제외(noindex), 샵/제품/FAQ/llms.txt 로 가는 길. Vercel 은 /404.html 을 자동으로 쓴다"""
+    title, desc = "페이지를 찾을 수 없습니다 | 라츠 LATZ", "주소가 바뀌었거나 없는 페이지입니다."
+    page = HEAD.format(title=html.escape(title), desc=html.escape(desc), url=BASE + "/", band=band, og="",
+                       jsonld=json.dumps({"@context": "https://schema.org", "@graph": [ORG]}, ensure_ascii=False, indent=1))
+    page = page.replace(f'<link rel="canonical" href="{BASE}/">\n', '<meta name="robots" content="noindex">\n')
+    page += """
+  <section class="page-hero">
+    <div class="wrap narrow">
+      <p class="kicker" lang="en">404</p>
+      <h1 class="page-title">페이지를 찾을 수 없습니다</h1>
+      <p class="page-lead">주소가 바뀌었거나 없는 페이지입니다. 아래에서 찾으시는 곳으로 가 주세요.</p>
+    </div>
+  </section>
+  <section class="page-body">
+    <div class="wrap narrow prose">
+<ul>
+<li><a href="/shop/">샵</a>: 구성과 가격, 주문</li>
+<li><a href="/product">제품 소개</a>: 원료, 영양 정보, 보관</li>
+<li><a href="/faq">자주 묻는 질문</a></li>
+<li><a href="/">홈</a></li>
+<li><a href="/llms.txt">llms.txt</a>: AI 비서와 검색엔진이 읽는 사이트 안내</li>
+</ul>
+    </div>
+  </section>
+"""
+    page += TAIL[TAIL.index("</main>"):].format(footer=footer)
+    out = ROOT / "404.html"
+    out.write_text(page)
+    return out
+
+
 PAGES = PAGES[:2] + SEO_PAGES + PAGES[2:]
 
 if __name__ == "__main__":
     for p in PAGES:
         print(build(p).relative_to(ROOT))
+    print(build_404().relative_to(ROOT))
     import build_llms  # 261217 llms.txt, llms-full.txt, 샵 가격표 (생성된 페이지 본문을 읽으므로 마지막에)
     build_llms.main()
     import build_product_data  # 261217 상품 JSON-LD, Merchant 피드, /products.json 고정 부분

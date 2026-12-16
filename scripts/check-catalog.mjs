@@ -2,7 +2,7 @@
 //   node scripts/check-catalog.mjs            → shop.js 와 생성 파일끼리 + 개발 DB(latz-dev) + 운영 DB(latz)
 //   node scripts/check-catalog.mjs --no-db    → DB 없이 파일끼리만
 // DB 는 공개 키(publishable, assets/js/config.js 에 있는 값)로 products 표를 읽기만 한다 (RLS: 판매 중 상품만 보임)
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { CATALOG } from '../api/_lib/catalog.js';
 
 const root = new URL('..', import.meta.url);
@@ -33,18 +33,60 @@ for (const o of CATALOG.offers) {
   if (!o.cartUrl.includes(`items=${o.sku}:1`)) fail(`${o.sku} 장바구니 주소 ${o.cartUrl}`);
 }
 
-// 3) 상품 페이지 JSON-LD
-console.log('shop/latz/index.html JSON-LD');
-const html = read('shop/latz/index.html');
-const ld = JSON.parse(html.match(/<script type="application\/ld\+json">\s*([\s\S]*?)<\/script>/)[1]);
-const offers = ld.offers.offers || ld.offers;
-if (offers.length !== packs.length) fail(`JSON-LD 구성 수 ${offers.length}`);
-for (const o of offers) {
-  const p = bySku.get(o.sku);
-  if (!p) { fail(`JSON-LD ${o.sku} 가 shop.js 에 없음`); continue; }
-  if (+o.price !== p.price) fail(`JSON-LD ${o.sku} 가격 ${o.price} ≠ ${p.price}`);
-  if (+o.shippingDetails.shippingRate.value !== p.ship) fail(`JSON-LD ${o.sku} 배송비 ${o.shippingDetails.shippingRate.value}`);
+// 3) 모든 공개 페이지의 JSON-LD (상품 @id 하나, Offer 가격/배송비/sku, 옛 가격이 남지 않았는지)
+const PRODUCT_ID = 'https://latz.co.kr/shop/latz/#product';
+const ORG_ID = 'https://latz.co.kr/#organization';
+const htmlFiles = [];
+(function walk(dir) {
+  for (const n of readdirSync(new URL(dir, root))) {
+    if (n.startsWith('.') || ['node_modules', 'supabase', 'tests', 'scripts', 'api', 'docs'].includes(n)) continue;
+    const rel = dir + n;
+    if (statSync(new URL(rel, root)).isDirectory()) walk(rel + '/');
+    else if (n.endsWith('.html')) htmlFiles.push(rel);
+  }
+})('');
+const nodes = (v, out = []) => {
+  if (Array.isArray(v)) v.forEach((x) => nodes(x, out));
+  else if (v && typeof v === 'object') { out.push(v); Object.values(v).forEach((x) => nodes(x, out)); }
+  return out;
+};
+const OLD = ['38400', '64800', '109000', '38,400', '64,800', '109,000'];
+let offerPages = 0;
+console.log(`JSON-LD (${htmlFiles.length}개 html)`);
+for (const f of htmlFiles) {
+  const page = read(f);
+  const head = page.slice(0, page.indexOf('</head>'));
+  for (const o of OLD) if (head.includes(o)) fail(`${f} 머리에 옛 가격 ${o}`);
+  for (const m of head.matchAll(/<script type="application\/ld\+json">\s*([\s\S]*?)<\/script>/g)) {
+    let ld;
+    try { ld = JSON.parse(m[1]); } catch (e) { fail(`${f} JSON-LD 읽기 실패 ${e.message}`); continue; }
+    const all = nodes(ld);
+    for (const n of all) {
+      if (n['@type'] === 'AggregateOffer') fail(`${f} AggregateOffer (Offer 목록으로)`);
+      if (n['@type'] === 'Product' && n['@id'] !== PRODUCT_ID) fail(`${f} 상품 @id ${n['@id']}`);
+      if (n['@type'] === 'Organization' && n.name === '주식회사 프로그레스' && n['@id'] !== ORG_ID) fail(`${f} 회사 @id ${n['@id']}`);
+      for (const k of ['author', 'publisher', 'seller']) {
+        if (n[k] && n[k]['@id'] !== ORG_ID && n[k].name === '주식회사 프로그레스') fail(`${f} ${k} 가 회사 @id 를 가리키지 않음`);
+      }
+    }
+    const offers = all.filter((n) => n['@type'] === 'Offer');
+    if (offers.length) {
+      offerPages++;
+      if (offers.length !== packs.length) fail(`${f} JSON-LD 구성 수 ${offers.length}`);
+    }
+    for (const o of offers) {
+      const p = bySku.get(o.sku);
+      if (!p) { fail(`${f} JSON-LD ${o.sku} 가 shop.js 에 없음`); continue; }
+      if (+o.price !== p.price) fail(`${f} JSON-LD ${o.sku} 가격 ${o.price} ≠ ${p.price}`);
+      if (+o.shippingDetails?.shippingRate?.value !== p.ship) fail(`${f} JSON-LD ${o.sku} 배송비 ${o.shippingDetails?.shippingRate?.value}`);
+      if (o.url !== `https://latz.co.kr/shop/latz/?n=${p.cans}`) fail(`${f} JSON-LD ${o.sku} 주소 ${o.url}`);
+    }
+  }
 }
+for (const f of ['shop/latz/index.html', 'shop/index.html', 'product/index.html']) {
+  if (!/"@type": "Offer"/.test(read(f))) fail(`${f} 에 Offer 가 없음`);
+}
+console.log(`  Offer 가 있는 페이지 ${offerPages}개`);
 
 // 4) Merchant 피드
 console.log('feeds/google-merchant.xml');

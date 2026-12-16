@@ -2,7 +2,9 @@
 """상품 정보를 기계가 읽는 형태로 만든다 (261206 처음, 261217 에이전트 커머스로 다시 씀).
 
 AI 에이전트/검색엔진/Google Merchant Center 가 같은 값을 읽도록 한 곳에서 만든다.
-- shop/latz/index.html      : <!-- product-data --> 사이에 설명/OG 태그와 Product JSON-LD
+- shop/latz/index.html      : <!-- product-data --> 사이에 설명/OG 태그와 Product JSON-LD (상품 @id 하나)
+- index.html (홈)           : <!-- site-data --> 사이에 설명/OG 태그와 회사/사이트/상품 참조 JSON-LD
+- shop/index.html (샵 목록)  : <!-- site-data --> 사이에 설명/OG 태그와 구성 4개 목록(OfferCatalog), 위치(BreadcrumbList)
 - feeds/google-merchant.xml : Merchant Center 상품 피드 (RSS 2.0)
 - api/_lib/catalog.js       : /products.json (= /api/catalog) 이 내주는 상품 목록의 고정 부분. 재고는 API 가 DB 에서 붙인다
 llms.txt 는 tools/build_llms.py 가 만든다 (261217부터). 여기서는 쓰지 않는다.
@@ -19,15 +21,18 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from seo_pages import PACKS, SHIP_RULE, FREE_MIN, BASE_FEE, UPDATED  # noqa: E402
+from seo_pages import PACKS, SHIP_RULE, FREE_MIN, BASE_FEE, UPDATED, pack_label, won  # noqa: E402
+import site_ld  # noqa: E402
+from site_ld import ORG, ORG_REF, WEBSITE, PRODUCT_ID, OG_IMAGE, OG_IMAGE_SHOP, breadcrumb, og_tags  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://latz.co.kr"
 
 NAME = "라츠(LATZ) 대체알코올 맥주 355ml"
-DESC = ("세븐브로이가 양조하고 포항공대 연구진과 함께 개발한 대체알코올 맥주. "
-        "맥주의 맛과 바디감은 살리고 알코올은 1% 미만으로 낮췄습니다. 355ml 캔, 한 캔 32kcal, 당류 1g. 만 19세 이상 성인용.")
-SELLER = {"@type": "Organization", "name": "주식회사 프로그레스", "url": BASE + "/"}
+# 사실 표기는 docs/facts-261217.md: 알코올은 '1% 미만 함유'만, 효과 표현 없음
+DESC = ("세븐브로이가 양조하고 포항공대 연구진과 원료 배합을 연구한 대체알코올 맥주. "
+        "알코올 1% 미만 함유, 355ml 캔, 한 캔 32kcal, 당류 1g. 만 19세 이상 성인용.")
+SELLER = ORG_REF   # 회사 정보는 site_ld.ORG (@id https://latz.co.kr/#organization) 하나
 
 # /shipping 과 같은 기준 (바뀌면 /shipping, build_llms.py 와 같이 고칠 것)
 HANDLING_DAYS = (1, 3)   # 결제 확인 후 1~3영업일 안에 우체국택배 출고
@@ -94,9 +99,8 @@ def offer(x):
 
 def product_ld():
     return {
-        "@context": "https://schema.org",
         "@type": "Product",
-        "@id": BASE + "/shop/latz/#product",
+        "@id": PRODUCT_ID,
         "name": NAME,
         "description": DESC,
         "brand": {"@type": "Brand", "name": "LATZ"},
@@ -105,9 +109,12 @@ def product_ld():
         "image": [img(x) for x in PACKS],
         "url": BASE + "/shop/latz/",
         "audience": {"@type": "PeopleAudience", "suggestedMinAge": 19},
+        # 2차 라벨 영양성분 (한 캔 355ml 기준, docs/facts-261217.md 1번)
+        "nutrition": {"@type": "NutritionInformation", "servingSize": "355ml", "calories": "32 kcal", "sugarContent": "1 g",
+                      "proteinContent": "2 g", "carbohydrateContent": "9 g", "fatContent": "0 g", "sodiumContent": "66 mg"},
         "additionalProperty": [
             {"@type": "PropertyValue", "name": "용량", "value": "355ml 캔"},
-            {"@type": "PropertyValue", "name": "알코올", "value": "1% 미만"},
+            {"@type": "PropertyValue", "name": "알코올", "value": "1% 미만 함유 (비알코올, 성인용)"},
             {"@type": "PropertyValue", "name": "열량", "value": "32kcal (1캔)"},
             {"@type": "PropertyValue", "name": "당류", "value": "1g (1캔)"},
             {"@type": "PropertyValue", "name": "배송비", "value": SHIP_RULE},
@@ -118,15 +125,17 @@ def product_ld():
     }
 
 
+def ld_json(graph):
+    return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1)
+
+
 def head_block(desc):
-    ld = json.dumps(product_ld(), ensure_ascii=False, indent=1)
+    ld = ld_json([ORG, breadcrumb([("샵", BASE + "/shop/"), ("라츠 355ml", BASE + "/shop/latz/")]), product_ld()])
+    og = og_tags("라츠 355ml | 라츠 LATZ 샵", desc, BASE + "/shop/latz/", image=OG_IMAGE_SHOP, kind="product",
+                 alt="라츠 LATZ 355ml 캔 3+1박스 구성")
     return f"""<!-- product-data: tools/build_product_data.py 가 만든다. 직접 고치지 말 것 -->
 <meta name="description" content="{desc}">
-<meta property="og:type" content="product">
-<meta property="og:title" content="라츠 355ml | 라츠 LATZ 샵">
-<meta property="og:description" content="{desc}">
-<meta property="og:url" content="{BASE}/shop/latz/">
-<meta property="og:image" content="{BASE}/assets/img/gen/shop2-p24-1200.webp">
+{og}
 <link rel="alternate" type="application/json" href="{BASE}/products.json" title="라츠 상품 목록 (가격, 재고, 장바구니 주소)">
 <script type="application/ld+json">
 {ld}
@@ -134,18 +143,63 @@ def head_block(desc):
 <!-- /product-data -->"""
 
 
-def patch_product_page():
-    p = ROOT / "shop/latz/index.html"
+# 페이지 설명 (meta description = og:description). 가격 문장은 shop.js 값으로 만든다
+HOME_TITLE = "라츠 LATZ | 논알콜 맥주"
+HOME_DESC = ("세븐브로이가 양조하고 포항공대 연구진과 원료 배합을 연구한 대체알코올 맥주 라츠. "
+             "355ml 캔, 알코올 1% 미만 함유, 한 캔 32kcal, 당류 1g.")
+SHOP_TITLE = "샵 | 라츠 LATZ"
+SHOP_DESC = ("라츠 대체알코올 맥주 355ml 구성별 가격. "
+             + ", ".join(f"{pack_label(x)} {won(x['price'])}" for x in PACKS) + f". {SHIP_RULE}.")
+PRODUCT_DESC = (f"라츠 355ml 대체알코올 맥주. {pack_label(PACKS[0])} {won(PACKS[0]['price'])}부터, {SHIP_RULE}. "
+                "알코올 1% 미만 함유, 한 캔 32kcal, 당류 1g.")
+
+
+def esc(t):
+    return t.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def home_block():
+    """홈: 회사, 사이트, 상품은 @id 참조만 (가격과 구성은 /shop/latz/ 의 상품 정보 하나에)"""
+    page = {"@type": "WebPage", "@id": BASE + "/#webpage", "url": BASE + "/", "name": HOME_TITLE, "inLanguage": "ko",
+            "isPartOf": {"@id": site_ld.SITE_ID}, "about": {"@id": PRODUCT_ID}, "publisher": ORG_REF}
+    ref = {"@type": "Product", "@id": PRODUCT_ID, "name": NAME, "url": BASE + "/shop/latz/", "brand": {"@type": "Brand", "name": "LATZ"}}
+    return (f'<meta name="description" content="{esc(HOME_DESC)}">\n'
+            + og_tags(HOME_TITLE, HOME_DESC, BASE + "/", image=OG_IMAGE) + "\n"
+            + f'<link rel="alternate" type="application/json" href="{BASE}/products.json" title="라츠 상품 목록 (가격, 재고, 장바구니 주소)">\n'
+            + f'<script type="application/ld+json">\n{ld_json([ORG, WEBSITE, page, ref])}\n</script>')
+
+
+def shop_block():
+    """샵 목록: 구성 4개를 OfferCatalog 로. 각 Offer 는 같은 상품(@id)의 구성"""
+    cat = {"@type": "OfferCatalog", "@id": BASE + "/shop/#catalog", "name": "라츠 LATZ 샵", "url": BASE + "/shop/",
+           "numberOfItems": len(PACKS),
+           "itemListElement": [{**offer(x), "itemOffered": {"@id": PRODUCT_ID}, "position": i + 1}
+                               for i, x in enumerate(sorted(PACKS, key=lambda x: x["n"]))]}
+    page = {"@type": "CollectionPage", "@id": BASE + "/shop/#webpage", "url": BASE + "/shop/", "name": SHOP_TITLE,
+            "inLanguage": "ko", "isPartOf": {"@id": site_ld.SITE_ID}, "mainEntity": {"@id": BASE + "/shop/#catalog"}}
+    ref = {"@type": "Product", "@id": PRODUCT_ID, "name": NAME, "url": BASE + "/shop/latz/"}
+    return (f'<meta name="description" content="{esc(SHOP_DESC)}">\n'
+            + og_tags(SHOP_TITLE, SHOP_DESC, BASE + "/shop/", image=OG_IMAGE_SHOP, alt="라츠 LATZ 355ml 캔 3+1박스 구성") + "\n"
+            + f'<link rel="alternate" type="application/json" href="{BASE}/products.json" title="라츠 상품 목록 (가격, 재고, 장바구니 주소)">\n'
+            + f'<script type="application/ld+json">\n{ld_json([ORG, breadcrumb([("샵", BASE + "/shop/")]), page, cat, ref])}\n</script>')
+
+
+def put_block(path, tag, block):
+    p = ROOT / path
     s = p.read_text()
-    # 설명 문장은 build_llms.shop_descs() 가 정한다 (같은 shop.js 값). 여기서는 있는 것을 그대로 둔다
-    m = re.search(r'<meta name="description" content="([^"]*)"', s)
-    if not m:
-        raise SystemExit("shop/latz/index.html 에 meta description 이 없습니다")
-    block = head_block(m.group(1))
-    s, n = re.subn(r"<!-- product-data:.*?<!-- /product-data -->", lambda _: block, s, flags=re.S)
+    full = f"<!-- {tag}: tools/build_product_data.py 가 만든다. 직접 고치지 말 것 -->\n{block}\n<!-- /{tag} -->"
+    if tag == "product-data":
+        full = block
+    s, n = re.subn(rf"<!-- {tag}:.*?<!-- /{tag} -->", lambda _: full, s, flags=re.S)
     if n != 1:
-        raise SystemExit("shop/latz/index.html 에 product-data 자리가 없습니다")
+        raise SystemExit(f"{path} 에 {tag} 자리가 없습니다")
     p.write_text(s)
+
+
+def patch_product_page():
+    put_block("shop/latz/index.html", "product-data", head_block(esc(PRODUCT_DESC)))
+    put_block("index.html", "site-data", home_block())
+    put_block("shop/index.html", "site-data", shop_block())
 
 
 def catalog():

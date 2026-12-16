@@ -7,8 +7,355 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- 골격 단계: 공개 전까지 검색 노출 차단 -->
 <title>샵 | 라츠 LATZ</title>
-<meta name="description" content="라츠 대체알코올 맥주 355ml 구성별 가격. 1박스(6캔) 35,400원, 2박스(12캔) 69,800원, 3+1박스(24캔) 106,000원, 6+2박스(48캔) 192,800원. 12캔 이상은 무료배송, 그보다 적으면 배송비 3,000원.">
 <link rel="canonical" href="https://latz.co.kr/shop/">
+<!-- site-data: tools/build_product_data.py 가 만든다. 직접 고치지 말 것 -->
+<meta name="description" content="라츠 대체알코올 맥주 355ml 구성별 가격. 1박스(6캔) 35,400원, 2박스(12캔) 69,800원, 3+1박스(24캔) 106,000원, 6+2박스(48캔) 192,800원. 12캔 이상은 무료배송, 그보다 적으면 배송비 3,000원.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="라츠 LATZ">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="샵 | 라츠 LATZ">
+<meta property="og:description" content="라츠 대체알코올 맥주 355ml 구성별 가격. 1박스(6캔) 35,400원, 2박스(12캔) 69,800원, 3+1박스(24캔) 106,000원, 6+2박스(48캔) 192,800원. 12캔 이상은 무료배송, 그보다 적으면 배송비 3,000원.">
+<meta property="og:url" content="https://latz.co.kr/shop/">
+<meta property="og:image" content="https://latz.co.kr/assets/img/og/og-shop-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="라츠 LATZ 355ml 캔 3+1박스 구성">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/json" href="https://latz.co.kr/products.json" title="라츠 상품 목록 (가격, 재고, 장바구니 주소)">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://latz.co.kr/#organization",
+   "name": "주식회사 프로그레스",
+   "alternateName": [
+    "LATZ",
+    "라츠",
+    "Progress Inc."
+   ],
+   "url": "https://latz.co.kr/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://latz.co.kr/assets/logo/latz-black.svg"
+   },
+   "email": "contact@lagerchill.com",
+   "telephone": "+82-70-8098-1664",
+   "foundingDate": "2026-06-17",
+   "brand": {
+    "@type": "Brand",
+    "name": "LATZ"
+   },
+   "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "KR",
+    "addressRegion": "경상북도",
+    "addressLocality": "포항시 남구",
+    "streetAddress": "중앙로 154, 16층 월드비즈타운 1607-16호"
+   },
+   "contactPoint": [
+    {
+     "@type": "ContactPoint",
+     "contactType": "customer service",
+     "email": "contact@lagerchill.com",
+     "telephone": "+82-70-8098-1664",
+     "availableLanguage": "ko",
+     "url": "https://pf.kakao.com/_VCIxnX/chat"
+    }
+   ],
+   "sameAs": [
+    "https://www.instagram.com/latz_official/",
+    "https://pf.kakao.com/_VCIxnX",
+    "https://smartstore.naver.com/lagerchill",
+    "https://www.wadiz.io/funding/424470"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "홈",
+     "item": "https://latz.co.kr/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "샵",
+     "item": "https://latz.co.kr/shop/"
+    }
+   ]
+  },
+  {
+   "@type": "CollectionPage",
+   "@id": "https://latz.co.kr/shop/#webpage",
+   "url": "https://latz.co.kr/shop/",
+   "name": "샵 | 라츠 LATZ",
+   "inLanguage": "ko",
+   "isPartOf": {
+    "@id": "https://latz.co.kr/#website"
+   },
+   "mainEntity": {
+    "@id": "https://latz.co.kr/shop/#catalog"
+   }
+  },
+  {
+   "@type": "OfferCatalog",
+   "@id": "https://latz.co.kr/shop/#catalog",
+   "name": "라츠 LATZ 샵",
+   "url": "https://latz.co.kr/shop/",
+   "numberOfItems": 4,
+   "itemListElement": [
+    {
+     "@type": "Offer",
+     "name": "1박스 (6캔)",
+     "sku": "latz-6",
+     "url": "https://latz.co.kr/shop/latz/?n=6",
+     "image": "https://latz.co.kr/assets/img/gen/shop2-p6-1200.webp",
+     "price": "35400",
+     "priceCurrency": "KRW",
+     "availability": "https://schema.org/InStock",
+     "itemCondition": "https://schema.org/NewCondition",
+     "eligibleQuantity": {
+      "@type": "QuantitativeValue",
+      "value": 6,
+      "unitText": "캔"
+     },
+     "seller": {
+      "@id": "https://latz.co.kr/#organization"
+     },
+     "shippingDetails": {
+      "@type": "OfferShippingDetails",
+      "shippingRate": {
+       "@type": "MonetaryAmount",
+       "value": "3000",
+       "currency": "KRW"
+      },
+      "shippingDestination": {
+       "@type": "DefinedRegion",
+       "addressCountry": "KR"
+      },
+      "deliveryTime": {
+       "@type": "ShippingDeliveryTime",
+       "handlingTime": {
+        "@type": "QuantitativeValue",
+        "minValue": 1,
+        "maxValue": 3,
+        "unitCode": "DAY"
+       },
+       "transitTime": {
+        "@type": "QuantitativeValue",
+        "minValue": 1,
+        "maxValue": 2,
+        "unitCode": "DAY"
+       }
+      }
+     },
+     "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": "KR",
+      "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+      "merchantReturnDays": 7,
+      "returnMethod": "https://schema.org/ReturnByMail",
+      "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+      "merchantReturnLink": "https://latz.co.kr/shipping"
+     },
+     "itemOffered": {
+      "@id": "https://latz.co.kr/shop/latz/#product"
+     },
+     "position": 1
+    },
+    {
+     "@type": "Offer",
+     "name": "2박스 (12캔)",
+     "sku": "latz-12",
+     "url": "https://latz.co.kr/shop/latz/?n=12",
+     "image": "https://latz.co.kr/assets/img/gen/shop2-p12-1200.webp",
+     "price": "69800",
+     "priceCurrency": "KRW",
+     "availability": "https://schema.org/InStock",
+     "itemCondition": "https://schema.org/NewCondition",
+     "eligibleQuantity": {
+      "@type": "QuantitativeValue",
+      "value": 12,
+      "unitText": "캔"
+     },
+     "seller": {
+      "@id": "https://latz.co.kr/#organization"
+     },
+     "shippingDetails": {
+      "@type": "OfferShippingDetails",
+      "shippingRate": {
+       "@type": "MonetaryAmount",
+       "value": "0",
+       "currency": "KRW"
+      },
+      "shippingDestination": {
+       "@type": "DefinedRegion",
+       "addressCountry": "KR"
+      },
+      "deliveryTime": {
+       "@type": "ShippingDeliveryTime",
+       "handlingTime": {
+        "@type": "QuantitativeValue",
+        "minValue": 1,
+        "maxValue": 3,
+        "unitCode": "DAY"
+       },
+       "transitTime": {
+        "@type": "QuantitativeValue",
+        "minValue": 1,
+        "maxValue": 2,
+        "unitCode": "DAY"
+       }
+      }
+     },
+     "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": "KR",
+      "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+      "merchantReturnDays": 7,
+      "returnMethod": "https://schema.org/ReturnByMail",
+      "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+      "merchantReturnLink": "https://latz.co.kr/shipping"
+     },
+     "itemOffered": {
+      "@id": "https://latz.co.kr/shop/latz/#product"
+     },
+     "position": 2
+    },
+    {
+     "@type": "Offer",
+     "name": "3+1박스 (24캔)",
+     "sku": "latz-24",
+     "url": "https://latz.co.kr/shop/latz/?n=24",
+     "image": "https://latz.co.kr/assets/img/gen/shop2-p24-1200.webp",
+     "price": "106000",
+     "priceCurrency": "KRW",
+     "availability": "https://schema.org/InStock",
+     "itemCondition": "https://schema.org/NewCondition",
+     "eligibleQuantity": {
+      "@type": "QuantitativeValue",
+      "value": 24,
+      "unitText": "캔"
+     },
+     "seller": {
+      "@id": "https://latz.co.kr/#organization"
+     },
+     "shippingDetails": {
+      "@type": "OfferShippingDetails",
+      "shippingRate": {
+       "@type": "MonetaryAmount",
+       "value": "0",
+       "currency": "KRW"
+      },
+      "shippingDestination": {
+       "@type": "DefinedRegion",
+       "addressCountry": "KR"
+      },
+      "deliveryTime": {
+       "@type": "ShippingDeliveryTime",
+       "handlingTime": {
+        "@type": "QuantitativeValue",
+        "minValue": 1,
+        "maxValue": 3,
+        "unitCode": "DAY"
+       },
+       "transitTime": {
+        "@type": "QuantitativeValue",
+        "minValue": 1,
+        "maxValue": 2,
+        "unitCode": "DAY"
+       }
+      }
+     },
+     "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": "KR",
+      "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+      "merchantReturnDays": 7,
+      "returnMethod": "https://schema.org/ReturnByMail",
+      "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+      "merchantReturnLink": "https://latz.co.kr/shipping"
+     },
+     "itemOffered": {
+      "@id": "https://latz.co.kr/shop/latz/#product"
+     },
+     "position": 3
+    },
+    {
+     "@type": "Offer",
+     "name": "6+2박스 (48캔)",
+     "sku": "latz-48",
+     "url": "https://latz.co.kr/shop/latz/?n=48",
+     "image": "https://latz.co.kr/assets/img/gen/shop2-p48-1200.webp",
+     "price": "192800",
+     "priceCurrency": "KRW",
+     "availability": "https://schema.org/LimitedAvailability",
+     "itemCondition": "https://schema.org/NewCondition",
+     "eligibleQuantity": {
+      "@type": "QuantitativeValue",
+      "value": 48,
+      "unitText": "캔"
+     },
+     "seller": {
+      "@id": "https://latz.co.kr/#organization"
+     },
+     "shippingDetails": {
+      "@type": "OfferShippingDetails",
+      "shippingRate": {
+       "@type": "MonetaryAmount",
+       "value": "0",
+       "currency": "KRW"
+      },
+      "shippingDestination": {
+       "@type": "DefinedRegion",
+       "addressCountry": "KR"
+      },
+      "deliveryTime": {
+       "@type": "ShippingDeliveryTime",
+       "handlingTime": {
+        "@type": "QuantitativeValue",
+        "minValue": 1,
+        "maxValue": 3,
+        "unitCode": "DAY"
+       },
+       "transitTime": {
+        "@type": "QuantitativeValue",
+        "minValue": 1,
+        "maxValue": 2,
+        "unitCode": "DAY"
+       }
+      }
+     },
+     "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": "KR",
+      "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+      "merchantReturnDays": 7,
+      "returnMethod": "https://schema.org/ReturnByMail",
+      "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+      "merchantReturnLink": "https://latz.co.kr/shipping"
+     },
+     "itemOffered": {
+      "@id": "https://latz.co.kr/shop/latz/#product"
+     },
+     "position": 4
+    }
+   ]
+  },
+  {
+   "@type": "Product",
+   "@id": "https://latz.co.kr/shop/latz/#product",
+   "name": "라츠(LATZ) 대체알코올 맥주 355ml",
+   "url": "https://latz.co.kr/shop/latz/"
+  }
+ ]
+}
+</script>
+<!-- /site-data -->
 <link rel="icon" href="/assets/logo/latz-plum.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

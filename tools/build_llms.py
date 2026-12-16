@@ -170,21 +170,7 @@ def put_prices(path, before):
     f.write_text(s)
 
 
-def set_desc(path, text):
-    """샵 페이지 설명(meta description, og:description)의 가격 문장도 shop.js 값으로."""
-    f = ROOT / path
-    s = f.read_text()
-    t = html.escape(text, quote=True)
-    s = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + t, s, count=1)
-    s = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m.group(1) + t, s, count=1)
-    f.write_text(s)
-
-
-def shop_descs():
-    lst = ", ".join(f"{pack_label(x)} {won(x['price'])}" for x in PACKS)
-    first = PACKS[0]
-    set_desc("shop/index.html", f"라츠 대체알코올 맥주 355ml 구성별 가격. {lst}. {SHIP_RULE}.")
-    set_desc("shop/latz/index.html", f"라츠 355ml 대체알코올 맥주. {pack_label(first)} {won(first['price'])}부터, {SHIP_RULE}. 알코올 1% 미만, 한 캔 32kcal, 당류 1g.")
+# 261217 샵/상품 페이지 설명(meta, og)은 build_product_data.py 가 만든다 (SHOP_DESC, PRODUCT_DESC)
 
 
 def sitemap():
@@ -210,7 +196,6 @@ def main():
     (ROOT / "llms-full.txt").write_text(llms_full())
     put_prices("shop/latz/index.html", '    <section id="ship" class="pd-sec">')
     put_prices("shop/index.html", "</main>")
-    shop_descs()
     print("llms.txt, llms-full.txt, shop 가격표")
 
 

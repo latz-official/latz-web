@@ -9,10 +9,17 @@
 <title>라츠(LATZ) 제품 정보 | 355ml 32kcal, 알코올 1% 미만 논알콜 맥주</title>
 <meta name="description" content="세븐브로이가 양조하고 포항공대 연구진과 함께 개발한 대체알코올 맥주 라츠. 355ml 한 캔 32kcal, 당류 1g, 알코올 1% 미만. 영양정보와 원료, 구성과 가격.">
 <link rel="canonical" href="https://latz.co.kr/product">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="라츠 LATZ">
+<meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="라츠(LATZ) 제품 정보 | 355ml 32kcal, 알코올 1% 미만 논알콜 맥주">
 <meta property="og:description" content="세븐브로이가 양조하고 포항공대 연구진과 함께 개발한 대체알코올 맥주 라츠. 355ml 한 캔 32kcal, 당류 1g, 알코올 1% 미만. 영양정보와 원료, 구성과 가격.">
-<meta property="og:type" content="website">
 <meta property="og:url" content="https://latz.co.kr/product">
+<meta property="og:image" content="https://latz.co.kr/assets/img/og/og-latz-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="라츠 LATZ 대체알코올 맥주 355ml 캔과 맥주잔">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/logo/latz-plum.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,6 +34,51 @@
 {
  "@context": "https://schema.org",
  "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://latz.co.kr/#organization",
+   "name": "주식회사 프로그레스",
+   "alternateName": [
+    "LATZ",
+    "라츠",
+    "Progress Inc."
+   ],
+   "url": "https://latz.co.kr/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://latz.co.kr/assets/logo/latz-black.svg"
+   },
+   "email": "contact@lagerchill.com",
+   "telephone": "+82-70-8098-1664",
+   "foundingDate": "2026-06-17",
+   "brand": {
+    "@type": "Brand",
+    "name": "LATZ"
+   },
+   "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "KR",
+    "addressRegion": "경상북도",
+    "addressLocality": "포항시 남구",
+    "streetAddress": "중앙로 154, 16층 월드비즈타운 1607-16호"
+   },
+   "contactPoint": [
+    {
+     "@type": "ContactPoint",
+     "contactType": "customer service",
+     "email": "contact@lagerchill.com",
+     "telephone": "+82-70-8098-1664",
+     "availableLanguage": "ko",
+     "url": "https://pf.kakao.com/_VCIxnX/chat"
+    }
+   ],
+   "sameAs": [
+    "https://www.instagram.com/latz_official/",
+    "https://pf.kakao.com/_VCIxnX",
+    "https://smartstore.naver.com/lagerchill",
+    "https://www.wadiz.io/funding/424470"
+   ]
+  },
   {
    "@type": "BreadcrumbList",
    "itemListElement": [
@@ -46,13 +98,29 @@
   },
   {
    "@type": "Product",
-   "name": "라츠(LATZ) 논알콜 맥주 355ml",
+   "@id": "https://latz.co.kr/shop/latz/#product",
+   "name": "라츠(LATZ) 대체알코올 맥주 355ml",
+   "description": "세븐브로이가 양조하고 포항공대 연구진과 원료 배합을 연구한 대체알코올 맥주. 알코올 1% 미만 함유, 355ml 캔, 한 캔 32kcal, 당류 1g. 만 19세 이상 성인용.",
    "brand": {
     "@type": "Brand",
     "name": "LATZ"
    },
-   "description": "알코올 1% 미만 대체알코올 맥주. 355ml 32kcal, 당류 1g.",
-   "url": "https://latz.co.kr/product",
+   "manufacturer": {
+    "@type": "Organization",
+    "name": "세븐브로이"
+   },
+   "category": "Food, Beverages & Tobacco > Beverages",
+   "image": [
+    "https://latz.co.kr/assets/img/gen/shop2-p6-1200.webp",
+    "https://latz.co.kr/assets/img/gen/shop2-p12-1200.webp",
+    "https://latz.co.kr/assets/img/gen/shop2-p24-1200.webp",
+    "https://latz.co.kr/assets/img/gen/shop2-p48-1200.webp"
+   ],
+   "url": "https://latz.co.kr/shop/latz/",
+   "audience": {
+    "@type": "PeopleAudience",
+    "suggestedMinAge": 19
+   },
    "nutrition": {
     "@type": "NutritionInformation",
     "servingSize": "355ml",
@@ -63,13 +131,260 @@
     "fatContent": "0 g",
     "sodiumContent": "66 mg"
    },
-   "offers": {
-    "@type": "AggregateOffer",
-    "priceCurrency": "KRW",
-    "lowPrice": "38400",
-    "highPrice": "109000",
-    "offerCount": "3"
-   }
+   "additionalProperty": [
+    {
+     "@type": "PropertyValue",
+     "name": "용량",
+     "value": "355ml 캔"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "알코올",
+     "value": "1% 미만 함유 (비알코올, 성인용)"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "열량",
+     "value": "32kcal (1캔)"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "당류",
+     "value": "1g (1캔)"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "배송비",
+     "value": "12캔 이상은 무료배송, 그보다 적으면 배송비 3,000원"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "구매 조건",
+     "value": "만 19세 이상, 결제 전 휴대폰 본인인증"
+    }
+   ],
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "1박스 (6캔)",
+     "sku": "latz-6",
+     "url": "https://latz.co.kr/shop/latz/?n=6",
+     "image": "https://latz.co.kr/assets/img/gen/shop2-p6-1200.webp",
+     "price": "35400",
+     "priceCurrency": "KRW",
+     "availability": "https://schema.org/InStock",
+     "itemCondition": "https://schema.org/NewCondition",
+     "eligibleQuantity": {
+      "@type": "QuantitativeValue",
+      "value": 6,
+      "unitText": "캔"
+     },
+     "seller": {
+      "@id": "https://latz.co.kr/#organization"
+     },
+     "shippingDetails": {
+      "@type": "OfferShippingDetails",
+      "shippingRate": {
+       "@type": "MonetaryAmount",
+       "value": "3000",
+       "currency": "KRW"
+      },
+      "shippingDestination": {
+       "@type": "DefinedRegion",
+       "addressCountry": "KR"
+      },
+      "deliveryTime": {
+       "@type": "ShippingDeliveryTime",
+       "handlingTime": {
+        "@type": "QuantitativeValue",
+        "minValue": 1,
+        "maxValue": 3,
+        "unitCode": "DAY"
+       },
+       "transitTime": {
+        "@type": "QuantitativeValue",
+        "minValue": 1,
+        "maxValue": 2,
+        "unitCode": "DAY"
+       }
+      }
+     },
+     "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": "KR",
+      "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+      "merchantReturnDays": 7,
+      "returnMethod": "https://schema.org/ReturnByMail",
+      "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+      "merchantReturnLink": "https://latz.co.kr/shipping"
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "2박스 (12캔)",
+     "sku": "latz-12",
+     "url": "https://latz.co.kr/shop/latz/?n=12",
+     "image": "https://latz.co.kr/assets/img/gen/shop2-p12-1200.webp",
+     "price": "69800",
+     "priceCurrency": "KRW",
+     "availability": "https://schema.org/InStock",
+     "itemCondition": "https://schema.org/NewCondition",
+     "eligibleQuantity": {
+      "@type": "QuantitativeValue",
+      "value": 12,
+      "unitText": "캔"
+     },
+     "seller": {
+      "@id": "https://latz.co.kr/#organization"
+     },
+     "shippingDetails": {
+      "@type": "OfferShippingDetails",
+      "shippingRate": {
+       "@type": "MonetaryAmount",
+       "value": "0",
+       "currency": "KRW"
+      },
+      "shippingDestination": {
+       "@type": "DefinedRegion",
+       "addressCountry": "KR"
+      },
+      "deliveryTime": {
+       "@type": "ShippingDeliveryTime",
+       "handlingTime": {
+        "@type": "QuantitativeValue",
+        "minValue": 1,
+        "maxValue": 3,
+        "unitCode": "DAY"
+       },
+       "transitTime": {
+        "@type": "QuantitativeValue",
+        "minValue": 1,
+        "maxValue": 2,
+        "unitCode": "DAY"
+       }
+      }
+     },
+     "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": "KR",
+      "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+      "merchantReturnDays": 7,
+      "returnMethod": "https://schema.org/ReturnByMail",
+      "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+      "merchantReturnLink": "https://latz.co.kr/shipping"
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "3+1박스 (24캔)",
+     "sku": "latz-24",
+     "url": "https://latz.co.kr/shop/latz/?n=24",
+     "image": "https://latz.co.kr/assets/img/gen/shop2-p24-1200.webp",
+     "price": "106000",
+     "priceCurrency": "KRW",
+     "availability": "https://schema.org/InStock",
+     "itemCondition": "https://schema.org/NewCondition",
+     "eligibleQuantity": {
+      "@type": "QuantitativeValue",
+      "value": 24,
+      "unitText": "캔"
+     },
+     "seller": {
+      "@id": "https://latz.co.kr/#organization"
+     },
+     "shippingDetails": {
+      "@type": "OfferShippingDetails",
+      "shippingRate": {
+       "@type": "MonetaryAmount",
+       "value": "0",
+       "currency": "KRW"
+      },
+      "shippingDestination": {
+       "@type": "DefinedRegion",
+       "addressCountry": "KR"
+      },
+      "deliveryTime": {
+       "@type": "ShippingDeliveryTime",
+       "handlingTime": {
+        "@type": "QuantitativeValue",
+        "minValue": 1,
+        "maxValue": 3,
+        "unitCode": "DAY"
+       },
+       "transitTime": {
+        "@type": "QuantitativeValue",
+        "minValue": 1,
+        "maxValue": 2,
+        "unitCode": "DAY"
+       }
+      }
+     },
+     "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": "KR",
+      "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+      "merchantReturnDays": 7,
+      "returnMethod": "https://schema.org/ReturnByMail",
+      "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+      "merchantReturnLink": "https://latz.co.kr/shipping"
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "6+2박스 (48캔)",
+     "sku": "latz-48",
+     "url": "https://latz.co.kr/shop/latz/?n=48",
+     "image": "https://latz.co.kr/assets/img/gen/shop2-p48-1200.webp",
+     "price": "192800",
+     "priceCurrency": "KRW",
+     "availability": "https://schema.org/LimitedAvailability",
+     "itemCondition": "https://schema.org/NewCondition",
+     "eligibleQuantity": {
+      "@type": "QuantitativeValue",
+      "value": 48,
+      "unitText": "캔"
+     },
+     "seller": {
+      "@id": "https://latz.co.kr/#organization"
+     },
+     "shippingDetails": {
+      "@type": "OfferShippingDetails",
+      "shippingRate": {
+       "@type": "MonetaryAmount",
+       "value": "0",
+       "currency": "KRW"
+      },
+      "shippingDestination": {
+       "@type": "DefinedRegion",
+       "addressCountry": "KR"
+      },
+      "deliveryTime": {
+       "@type": "ShippingDeliveryTime",
+       "handlingTime": {
+        "@type": "QuantitativeValue",
+        "minValue": 1,
+        "maxValue": 3,
+        "unitCode": "DAY"
+       },
+       "transitTime": {
+        "@type": "QuantitativeValue",
+        "minValue": 1,
+        "maxValue": 2,
+        "unitCode": "DAY"
+       }
+      }
+     },
+     "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": "KR",
+      "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+      "merchantReturnDays": 7,
+      "returnMethod": "https://schema.org/ReturnByMail",
+      "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+      "merchantReturnLink": "https://latz.co.kr/shipping"
+     }
+    }
+   ]
   }
  ]
 }
