@@ -132,7 +132,8 @@ def llms_full():
 def price_block():
     rows = "\n".join(f"<tr><th>{r[0]}</th><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td></tr>" for r in price_rows())
     return f"""<!-- prices:start (tools/build_llms.py 가 shop.js 값으로 채움. 손으로 고치지 말 것) -->
-<section class="pd-sec plain-prices" id="prices" aria-labelledby="prices-h">
+<!-- 261217 대표: 사람 눈에는 안 보이게. 흰 글씨 대신 화면 읽기 프로그램용 숨김 방식(검색엔진 숨김 글자 문제 피함). 화면에 JS로 보이는 가격과 같은 값이라 속이는 글자가 아님 -->
+<section class="plain-prices" id="prices" aria-labelledby="prices-h" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">
   <div class="wrap">
     <h2 class="kicker" id="prices-h">Price</h2>
     <p>라츠 355ml 구성별 가격 (부가세 포함). {SHIP_RULE}입니다. 쿠폰을 쓰면 결제 금액이 더 낮아질 수 있습니다.</p>
