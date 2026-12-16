@@ -6,7 +6,9 @@ select * from no_plan();
 update public.inventory_items set on_hand = 7200, reserved = 0 where code = 'latz-can';
 set local role anon;
 select set_config('request.jwt.claims', '{"role":"anon"}', true);
-select is((select count(*)::int from public.product_availability() where available is not null), 0, '7,200캔: 모든 상품 수량 숨김');
+select is((select count(*)::int from public.product_availability() where available is not null and sku <> 'latz-48'), 0, '7,200캔: 월 한정 아닌 상품 수량 숨김');
+-- 370: 월 한정 상품(6+2박스, 월 10개)은 이번 달 남은 수를 10 이상이어도 보임
+select is((select available from public.product_availability() where sku = 'latz-48'), 10, '7,200캔: 6+2박스는 월 한정 남은 수 10 보임 (370)');
 select is((select count(*)::int from public.product_availability() where sold_out), 0, '7,200캔: 품절 없음');
 reset role;
 
