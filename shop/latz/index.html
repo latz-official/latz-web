@@ -249,7 +249,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
 <link rel="stylesheet" href="/assets/css/site.css">
-<link rel="stylesheet" href="/assets/css/tone.css?v=261216x">
+<link rel="stylesheet" href="/assets/css/tone.css?v=261216y">
 <link rel="stylesheet" href="/assets/css/detail.css?v=0fa0cdc6">
 <script src="/assets/js/ga.js" defer></script>
 <script src="/assets/js/band.js" defer></script>
@@ -302,6 +302,7 @@
       </div>
       <div class="pd-info">
         <h1 class="pd-name">라츠 355ml <span id="pd-n">24캔</span></h1>
+        <p class="pd-basis" id="pd-basis" hidden></p>
         <div class="pp">
           <div class="pp-row pp-list"><span>정상가</span><s id="pd-list"></s></div>
           <div class="pp-row pp-sale"><span>판매가</span><p class="pd-price"><b id="pd-price"></b> <em id="pd-off"></em></p></div>
@@ -501,7 +502,10 @@
   }).join('');
   function render() {
     var off = pct(cur);
-    $('pd-n').textContent = packLabel(cur);
+    /* 261216 대표: 안 골랐을 때도 객단가를 위해 추천 구성(3+1) 가격을 기준으로 보여 줌. 제목은 상품명만, 가격 위에 '기준' 표시 */
+    $('pd-n').textContent = needPick ? '' : packLabel(cur);
+    $('pd-basis').hidden = !needPick;
+    $('pd-basis').textContent = (cur.tag === 'BEST' ? '추천 구성 ' : '') + packLabel(cur) + ' 기준';
     $('pd-list').textContent = off > 0 ? won(cur.list) : '';
     $('pd-off').textContent = off > 0 ? off + '%' : '';
     // 261216 대표: '할인율은 캔당 6,500원 정상가 대비 (… 기준)' 줄 뺌

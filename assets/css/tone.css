@@ -682,3 +682,5 @@ body .acct-title, .card > h2, .ord main .acct-title, .ord main .card > h2 { font
 .pd-buyarea:not(.pick-open) .pd-opts { display: none; }
 .pick-open .pd-opts { margin-top: -1px; }
 .pd-buyarea .pd-pick-msg:not([hidden]) { margin: 8px 0 0; }
+/* 261216 대표: 옵션 안 골랐을 때 가격 위 '추천 구성 3+1박스 (24캔) 기준' */
+.pd-basis:not([hidden]) { display: inline-block; margin: 0 0 10px; padding: 3px 8px; border-radius: 4px; background: #F5F7F1; color: #3E8E2C; font-size: 12.5px; font-weight: 700; }
