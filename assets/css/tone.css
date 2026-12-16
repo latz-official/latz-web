@@ -642,3 +642,5 @@ body .acct-title, .card > h2, .ord main .acct-title, .ord main .card > h2 { font
 /* 261216 대표: 캔당 칸을 상자 대신 배송비 아래 줄처럼 글자 한 줄로 */
 .pp-unit .pd-per { display: block; margin: 0; padding: 0; background: none; border-radius: 0; font-size: 12.5px; color: #888888; }
 #pd-badge { display: none !important; }
+/* 261216 대표: 휴대폰은 맨 아래 구매하기 막대가 있으니 총 상품금액 밑 버튼은 숨김 (구매 창 안에서는 보임) */
+@media (max-width: 860px) { .pd-info #pd-buy { display: none; } .pd-info .pd-total { margin-bottom: 0; } }
