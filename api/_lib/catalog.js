@@ -83,7 +83,6 @@ export const CATALOG = {
  "shipping": {
   "country": "KR",
   "freeShippingMinSubtotal": 50000,
-  "freeShippingMinCans": 12,
   "baseFee": 3000,
   "remoteAreaFee": 0,
   "handlingDays": [
