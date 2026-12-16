@@ -249,7 +249,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
 <link rel="stylesheet" href="/assets/css/site.css">
-<link rel="stylesheet" href="/assets/css/tone.css?v=261216z4">
+<link rel="stylesheet" href="/assets/css/tone.css?v=261216z5">
 <link rel="stylesheet" href="/assets/css/detail.css?v=0fa0cdc6">
 <script src="/assets/js/ga.js" defer></script>
 <script src="/assets/js/band.js" defer></script>
@@ -330,7 +330,6 @@
           </div>
           <p class="pd-ship" id="pd-ship"></p>
         </div>
-        <p class="pd-shipnote" id="pd-shipnote"></p>
         <p class="pd-total"><span>총 상품금액</span> <b id="pd-total"></b></p>
         <a class="btn btn-buy btn-block" id="pd-buy" href="/go/buy/?from=shop-detail">구매하기</a>
         </div>
@@ -509,11 +508,10 @@
     var el = $('pd-nudge'), one = LATZ_PACKS.filter(function (p) { return p.n === 6; })[0],
         up = LATZ_PACKS.filter(function (p) { return p.n === 24; })[0], html = '';
     if (!needPick && one && up) {
-      var boxes = cur.n / one.n, save = one.price * boxes - cur.price;
-      if (cur.n >= 24 && save > 0) {
-        html = '<span>1박스씩 ' + boxes + '번 사는 것보다 <b>' + won(save) + ' 아껴요</b></span>';
-      } else if (cur.n < 24) {
-        html = '<span><b>' + won(up.price - cur.price) + ' 더 내면 ' + (up.n - cur.n) + '캔 더</b><br>3+1박스 캔당 ' + won(perCan(up)) + '</span>' +
+      /* 261216 대표: 3+1, 6+2를 고른 사람에게는 아무 줄도 안 띄움. 1박스, 2박스만 '얼마 더 내면 몇 캔 더' + 3+1 쿠폰가 */
+      if (cur.n < 24) {
+        html = '<span class="pd-up-t"><b>' + won(up.price - cur.price) + ' 더 내면 ' + (up.n - cur.n) + '캔 더</b>' +
+          '<small>3+1박스 쿠폰가 캔당 ' + won(Math.round((up.price - firstCoupon(up.price)) / up.n)) + '</small></span>' +
           '<button type="button" class="pd-up" data-to="' + up.n + '">3+1박스로 바꾸기</button>';
       }
     }
@@ -545,9 +543,7 @@
     // 261213 대표: 1박스만 배송비 3,000원, 12캔 이상 무료 (DB shipping_policy). 같은 상품 여러 개면 12캔 넘는 순간 무료
     var ship = cur.ship && cur.n * qty < 12 ? cur.ship : 0;
     $('pd-ship').textContent = ship ? '배송비 ' + won(ship) : '무료배송';
-    // 구매 창 안에만 보이는 배송 안내 (아누아 '○○원 더 담으면 무료배송')
-    $('pd-shipnote').innerHTML = '<b>결제 확인 후 1~3영업일 안에 출고</b><span>' +
-      (ship ? '1박스 더 담으면 <em>무료배송</em>' : '<em>무료배송</em>으로 보내드려요') + ' / 우체국택배, 주말/공휴일 제외</span>';
+    /* 261216 대표: 구매 창 안 출고 안내 칸 뺌 */
     nudge();
     $('pd-qty').textContent = qty;
     $('pd-total').textContent = needPick ? '0원' : won(cur.price * qty + ship);

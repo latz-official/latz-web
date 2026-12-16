@@ -701,3 +701,8 @@ body .acct-title, .card > h2, .ord main .acct-title, .ord main .card > h2 { font
 .pd-name .pd-basis:not([hidden]) { flex: 0 0 auto; max-width: 128px; margin: 0; top: 0; white-space: normal; text-align: center; word-break: keep-all; padding: 5px 8px; }
 /* 261216 대표: 기준 표시는 캔 수 빼고 한 줄 ('추천 구성 3+1박스 기준') */
 .pd-name .pd-basis:not([hidden]) { max-width: none; white-space: nowrap; }
+/* 261216 대표: 1박스/2박스 고른 뒤 한 줄 = 글 두 줄 + 그 아래 폭 전체 '3+1박스로 바꾸기' */
+.pd-nudge:not([hidden]) { flex-direction: column; align-items: stretch; gap: 10px; }
+.pd-nudge .pd-up-t { display: grid; gap: 2px; }
+.pd-nudge .pd-up-t small { font-size: 13px; color: #555555; }
+.pd-nudge .pd-up { width: 100%; padding: 10px 12px; font-size: 13.5px; }
