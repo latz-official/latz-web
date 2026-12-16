@@ -580,3 +580,5 @@ body .acct-title, .card > h2, .ord main .acct-title, .ord main .card > h2 { font
 .pd-opts button b em.opt-tag { display: inline-block; margin-right: 8px; padding: 3px 7px 2px; border: 1px solid #B0124A; border-radius: 4px; font-style: normal; font-size: 12px; font-weight: 700; line-height: 1.3; letter-spacing: 0; color: #B0124A; background: #fff; }
 .pd-opts button b em.opt-tag.is-pick { color: #fff; background: #B0124A; }
 .pd-opts button[aria-checked="true"] b::before { order: -1; }
+/* 261216 대표: 헤더 Cart 옆 숫자를 지움. 담긴 게 있다는 작은 점만 남김 (숫자는 글자 크기 0으로 숨김) */
+.hd-right a .hd-cart-n { min-width: 0; width: 7px; height: 7px; padding: 0; margin-left: 3px; border-radius: 50%; font-size: 0; line-height: 0; vertical-align: 6px; }
