@@ -707,3 +707,6 @@ body .acct-title, .card > h2, .ord main .acct-title, .ord main .card > h2 { font
 .pd-nudge .pd-up-t small { font-size: 13px; color: #555555; }
 .pd-nudge .pd-up { width: 100%; padding: 10px 12px; font-size: 13.5px; }
 .pd-nudge .pd-up-t b { justify-self: start; }
+/* 261216 대표: 상품명은 작게(아누아처럼), 판매가와 할인율이 가장 크게 보이게 */
+.pd-info .pd-name { font-size: 18px; font-weight: 600; line-height: 1.4; letter-spacing: -.01em; }
+@media (min-width: 861px) { .pd-info .pd-name { font-size: 20px; } }
