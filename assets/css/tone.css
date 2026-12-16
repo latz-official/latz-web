@@ -595,3 +595,47 @@ body .acct-title, .card > h2, .ord main .acct-title, .ord main .card > h2 { font
 .pd-opts button:focus:not(:focus-visible) { outline: none; }
 /* 261216 대표: 헤더 Cart 옆 점도 없앰 (숫자/점 모두 안 보임) */
 .hd-right a .hd-cart-n { display: none; }
+/* 261216 대표: 상품 상세 색을 아래 모바일 상세(/mobile/ base.css: 세이지 #EEF1E8/#F5F7F1, 올리브 #4A5240, 숲색 #1F241A,
+   형광 라임 #D8F26A, 진한 녹색 #3E8E2C)에 맞춤 (시안 A). 라즈베리는 할인율과 구매하기에만 */
+.pd-benefit { background: #F5F7F1; color: #4A5240; }
+.pd-benefit b { color: #1F241A; font-weight: 800; background: linear-gradient(transparent 58%, #D8F26A 58%, #D8F26A 92%, transparent 92%); }
+.pd-opts button[aria-checked="true"] { background: #F5F7F1; box-shadow: inset 0 0 0 2px #1F241A; }
+.pd-opts button[aria-checked="true"] b::before { color: #3E8E2C; }
+.pd-opts button b em.opt-tag { color: #3E8E2C; border-color: #3E8E2C; }
+.pd-opts button b em.opt-tag.is-pick { color: #fff; background: #3E8E2C; }
+.pd-opts button span i { color: #3E8E2C; }
+/* 캔당 / 첫 구매 쿠폰 적용 시 캔당: 판매가 아래 두 칸 */
+.pp-unit { margin-top: 2px; }
+.pd-per { display: grid; grid-template-columns: 1fr 1fr; background: #F5F7F1; border-radius: 4px; }
+.pd-per p { margin: 0; padding: 9px 12px; display: grid; gap: 2px; }
+.pd-per p + p { border-left: 1px solid #E2E6DA; }
+.pd-per span { font-size: 12px; color: #66705C; }
+.pd-per b { font-size: 15px; font-weight: 700; color: #111111; }
+.pd-per .cp b { color: #1F241A; }
+.pd-per .cp b { justify-self: start; background: linear-gradient(transparent 58%, #D8F26A 58%, #D8F26A 92%, transparent 92%); }
+/* 배송비 아래 출고 안내 한 줄 */
+.pp-ship { align-items: start; }
+.pp-ship small { display: block; margin-top: 3px; font-size: 12.5px; font-weight: 400; color: #888888; }
+/* 구매 창 안에서만 보이는 배송 안내 */
+.pd-shipnote { display: none; }
+.pd-sheet .pd-shipnote { display: grid; gap: 3px; margin: 0 0 16px; padding: 14px 16px; background: #F5F7F1; border-radius: 4px; }
+.pd-shipnote b { font-size: 14.5px; color: #111111; }
+.pd-shipnote span { font-size: 13px; color: #555555; }
+.pd-shipnote em { font-style: normal; font-weight: 700; color: #3E8E2C; }
+/* 휴대폰: 아래 '구매하기' 막대가 늘 보이고, 누르면 구매 창 (아누아 바로구매) */
+.pd-mbar, .pd-sheet { display: none; }
+@media (max-width: 860px) {
+  .dt-bar { display: none !important; }
+  body { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+  .pd-mbar { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); background: #fff; border-top: 1px solid #E5E5E5; }
+  .pd-mbar .btn { display: block; width: 100%; min-height: 52px; font-size: 17px; }
+  .pd-sheet:not([hidden]) { display: block; position: fixed; inset: 0; z-index: 60; }
+  .pd-sheet-dim { position: absolute; inset: 0; background: rgba(0, 0, 0, .45); }
+  .pd-sheet-box { position: absolute; left: 0; right: 0; bottom: 0; max-height: 86vh; overflow-y: auto; background: #fff; border-radius: 12px 12px 0 0; padding: 44px 16px calc(14px + env(safe-area-inset-bottom, 0px)); }
+  .pd-sheet-x { position: absolute; top: 6px; right: 8px; width: 40px; height: 40px; border: 0; background: none; font-size: 28px; line-height: 1; color: #111111; cursor: pointer; }
+  .pd-sheet .pd-row { margin: 14px 0 12px; }
+  .pd-sheet .pd-total { padding-top: 16px; margin-bottom: 14px; }
+  .pd-sheet .pd-total b { font-size: 24px; }
+  html.pd-sheet-open, html.pd-sheet-open body { overflow: hidden; }
+}
+.pd-sheet-box:focus { outline: none; }

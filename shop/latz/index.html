@@ -305,12 +305,18 @@
         <div class="pp">
           <div class="pp-row pp-list"><span>정상가</span><s id="pd-list"></s></div>
           <div class="pp-row pp-sale"><span>판매가</span><p class="pd-price"><b id="pd-price"></b> <em id="pd-off"></em></p></div>
-          <div class="pp-row pp-unit"><span></span><p><span class="pd-unit" id="pd-unit"></span></p></div>
-          <div class="pp-row pp-ship"><span>배송비</span><p>3,000원 (50,000원 이상 구매 시 무료)</p></div>
+          <!-- 261216 대표: 캔당 가격과 첫 구매 쿠폰 적용 시 캔당 가격을 두 칸으로. '3박스 값에 4박스' 같은 문구는 뺌 -->
+          <div class="pp-row pp-unit"><span></span><div class="pd-per">
+            <p><span>캔당</span><b id="pd-unit"></b></p>
+            <p class="cp"><span>첫 구매 쿠폰 적용 시</span><b id="pd-cpu"></b></p>
+          </div></div>
+          <div class="pp-row pp-ship"><span>배송비</span><p>3,000원 (50,000원 이상 구매 시 무료)<small>결제 확인 후 1~3영업일 안에 우체국택배 출고 (주말/공휴일 제외)</small></p></div>
         </div>
         <!-- 261216 대표: 영문 줄과 설명 문단 뺌, 혜택 띠는 아누아처럼 '1초 가입하고 ○○ 받기' + 가입으로 가는 링크 -->
         <a class="pd-benefit" href="/signup/">네이버 1초 가입하고 <b>2만원 할인 쿠폰팩</b> 받기</a>
-        <!-- 261216 대표: 상세 안에서 박스를 바로 바꿀 수 있게 옵션 칸 되살림 (82fcdbb 에서 뺀 것). 주소 ?n= 도 같이 바뀜 -->
+        <!-- 261216 대표: 상세 안에서 박스를 바로 바꿀 수 있게 옵션 칸 되살림 (82fcdbb 에서 뺀 것). 주소 ?n= 도 같이 바뀜.
+             pd-buyarea 는 휴대폰에서 '구매하기'를 누르면 아래 구매 창(pd-sheet) 안으로 통째로 옮겨 감 (아누아 바로구매 창) -->
+        <div class="pd-buyarea" id="pd-buyarea">
         <p class="pd-label">옵션 <small>구성을 골라 주세요</small></p>
         <div class="pd-opts" id="pd-opts" role="radiogroup" aria-label="구성 선택"></div>
         <p class="pd-gift" id="pd-gift" hidden></p>
@@ -323,12 +329,10 @@
           </div>
           <p class="pd-ship" id="pd-ship"></p>
         </div>
-        <div class="pd-shipbox">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg></span>
-          <p><b>결제 확인 후 1~3영업일 안에 출고</b><span>우체국택배로 보내드려요 / 주말/공휴일 제외</span></p>
-        </div>
+        <p class="pd-shipnote" id="pd-shipnote"></p>
         <p class="pd-total"><span>총 상품금액</span> <b id="pd-total"></b></p>
         <a class="btn btn-buy btn-block" id="pd-buy" href="/go/buy/?from=shop-detail">구매하기</a>
+        </div>
         <p class="pd-note" id="pd-note">결제는 네이버 스마트스토어에서 진행됩니다.</p>
       </div>
     </div>
@@ -415,6 +419,15 @@
       </div>
     </section>
 
+    <!-- 261216 대표: 휴대폰은 아누아처럼 아래 '구매하기' 막대가 늘 보이고, 누르면 구매 창이 올라옴 -->
+    <div class="pd-mbar" id="pd-mbar"><button type="button" class="btn btn-buy" id="pd-mbar-btn" aria-haspopup="dialog">구매하기</button></div>
+    <div class="pd-sheet" id="pd-sheet" hidden>
+      <div class="pd-sheet-dim" data-close></div>
+      <div class="pd-sheet-box" role="dialog" aria-modal="true" aria-label="구매하기" tabindex="-1">
+        <button type="button" class="pd-sheet-x" data-close aria-label="닫기">×</button>
+        <div class="pd-sheet-body" id="pd-sheet-body"></div>
+      </div>
+    </div>
     <div class="dt-bar" id="dt-bar" aria-hidden="true">
       <p><span id="dt-bar-n">라츠 355ml</span><b id="dt-bar-price"></b></p>
       <button type="button" class="btn btn-buy" id="dt-bar-buy" tabindex="-1">구매하기</button>
@@ -469,6 +482,10 @@
   var $ = function (id) { return document.getElementById(id); };
   var opts = $('pd-opts');
   var OPT_TAG = { 24: '추천', 48: '한정' };
+  // 261216 대표: '첫 구매 쿠폰 적용 시 캔당'. 가입 쿠폰(270_signup_coupons_261210.sql, 첫 주문, 주문당 1장) 중
+  // 상품 금액에 맞는 가장 큰 것: 10만원 이상 10,000 / 5만원 이상 5,000 / 3만원 이상 3,000. 쿠폰이 바뀌면 여기도 고칠 것
+  var FIRST_COUPONS = [[100000, 10000], [50000, 5000], [30000, 3000]];
+  function firstCoupon(sub) { for (var k = 0; k < FIRST_COUPONS.length; k++) if (sub >= FIRST_COUPONS[k][0]) return FIRST_COUPONS[k][1]; return 0; }
   opts.innerHTML = LATZ_PACKS.map(function (p) {
     // 261216 대표: 3+1박스는 '추천', 6+2박스는 '한정'을 이름 왼쪽에 (묶음 상품으로 눈이 가게)
     var tag = OPT_TAG[p.n];
@@ -484,9 +501,9 @@
     $('pd-off').textContent = off > 0 ? off + '%' : '';
     // 261216 대표: '할인율은 캔당 6,500원 정상가 대비 (… 기준)' 줄 뺌
     $('pd-price').textContent = won(cur.price);
-    $('pd-unit').textContent = cur.coupon
-      ? '회원 쿠폰 ' + won(cur.coupon) + ' 적용가 ' + won(cur.price - cur.coupon) + ' (캔당 ' + won(Math.round((cur.price - cur.coupon) / cur.n)) + ')'
-      : '캔당 ' + won(perCan(cur)) + (cur.deal ? ' / ' + cur.deal : '');
+    $('pd-unit').textContent = won(perCan(cur));
+    var cp = firstCoupon(cur.price);
+    $('pd-cpu').textContent = '캔당 ' + won(Math.round((cur.price - cp) / cur.n));
     $('pd-img').src = '/assets/img/gen/' + cur.img + '-1200.webp';
     $('pd-img').alt = '라츠 ' + packLabel(cur);
     $('pd-badge').textContent = packLabel(cur) + (cur.ship ? '' : ' / 무료배송') + (cur.tag ? ' / ' + cur.tag : '');
@@ -496,6 +513,9 @@
     // 261213 대표: 1박스만 배송비 3,000원, 12캔 이상 무료 (DB shipping_policy). 같은 상품 여러 개면 12캔 넘는 순간 무료
     var ship = cur.ship && cur.n * qty < 12 ? cur.ship : 0;
     $('pd-ship').textContent = ship ? '배송비 ' + won(ship) : '무료배송';
+    // 구매 창 안에만 보이는 배송 안내 (아누아 '○○원 더 담으면 무료배송')
+    $('pd-shipnote').innerHTML = '<b>결제 확인 후 1~3영업일 안에 출고</b><span>' +
+      (ship ? '1박스 더 담으면 <em>무료배송</em>' : '<em>무료배송</em>으로 보내드려요') + ' / 우체국택배, 주말/공휴일 제외</span>';
     $('pd-qty').textContent = qty;
     $('pd-total').textContent = won(cur.price * qty + ship);
     $('pd-buy').href = cur.ask ? 'https://pf.kakao.com/_VCIxnX/chat' : '/go/buy/?from=shop-detail-' + cur.n;
@@ -555,6 +575,20 @@
     if (C && C.CHECKOUT_MODE === 'own') this.href = C.checkoutHref({ sku: 'latz-' + cur.n, qty: qty, from: 'shop-detail-' + cur.n });
   });
   render();
+  // 휴대폰 구매 창: 구매 영역(pd-buyarea)을 창 안으로 옮겼다가 닫으면 제자리로. 상태와 이벤트는 그대로 하나
+  var sheet = $('pd-sheet'), area = $('pd-buyarea'), home = document.createComment('pd-buyarea');
+  area.parentNode.insertBefore(home, area);
+  function openSheet() {
+    $('pd-sheet-body').appendChild(area); sheet.hidden = false; document.documentElement.classList.add('pd-sheet-open');
+    sheet.querySelector('.pd-sheet-box').focus();   // 창으로 초점 (옵션에 바로 두면 파란 테두리가 떠 보임)
+  }
+  function closeSheet() {
+    home.parentNode.insertBefore(area, home.nextSibling); sheet.hidden = true; document.documentElement.classList.remove('pd-sheet-open');
+    $('pd-mbar-btn').focus();
+  }
+  $('pd-mbar-btn').addEventListener('click', openSheet);
+  sheet.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) closeSheet(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sheet.hidden) closeSheet(); });
   // 월 한정 박스(LATZ_PACKS limit)가 이번 달 다 팔렸는지: 자사 결제일 때만, 장바구니와 같은 견적 API(/api/orders/quote)로 1개를 물어본다.
   // short 는 월 한정 초과(DB _monthly_remaining)나 재고 부족일 때 true. 실패하면 아무것도 바꾸지 않는다 (결제 때 서버가 다시 막음)
   (function checkLimit(tries) {
