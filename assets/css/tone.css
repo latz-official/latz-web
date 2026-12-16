@@ -660,3 +660,9 @@ body .acct-title, .card > h2, .ord main .acct-title, .ord main .card > h2 { font
 
 .pd-opts button b, .pd-opts button span i { white-space: nowrap; }
 @media (max-width: 480px) { .pd-opts button span { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; } .pd-opts button span i { margin: 0; font-size: 12px; } }
+/* 261216 대표 "밑에 구매하기 어딨어": 구매 창이 길어져도 총액과 구매하기는 창 맨 아래에 붙어 늘 보임 */
+@media (max-width: 860px) {
+  .pd-sheet-box { max-height: 82vh; max-height: 82dvh; }
+  .pd-sheet .pd-total { position: sticky; bottom: 58px; z-index: 2; margin: 0; padding: 14px 0 10px; background: #fff; }
+  .pd-sheet #pd-buy { position: sticky; bottom: 0; z-index: 2; margin: 0; box-shadow: 0 10px 0 #fff; }
+}
