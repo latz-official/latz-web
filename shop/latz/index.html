@@ -525,7 +525,7 @@
   opts.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b || b.disabled || +b.dataset.n === cur.n) return;
     cur = LATZ_PACKS.filter(function (p) { return p.n === +b.dataset.n; })[0];
-    qty = 1;   // 261216: 박스를 바꾸면 개수는 1로 (대표 확인 필요)
+    qty = 1;   // 261216 대표 확정: 박스를 바꾸면 개수는 1로
     render();
   });
   // 라디오 묶음 키보드: 화살표로 앞뒤 박스 고르기 (마감 박스는 건너뜀)
