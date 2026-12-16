@@ -489,7 +489,7 @@
     return '<button type="button" role="radio" data-n="' + p.n + '"><b>' +
       (tag ? '<em class="opt-tag' + (tag === '추천' ? ' is-pick' : '') + '">' + tag + '</em>' : '') + packLabel(p) + '</b>' +
       // 한정 표시는 가격 칸 안에 넣는다 (따로 두면 넓은 화면에서 가격이 가운데로 떠서 세 칸이 됨)
-      '<span>' + (p.tag && p.tag !== 'BEST' ? '<i>' + p.tag + '</i>' : '') + won(p.price) + '</span></button>';
+      '<span>' + (p.limit ? '<i>' + p.limit + '개 남았습니다!</i>' : (p.tag && p.tag !== 'BEST' ? '<i>' + p.tag + '</i>' : '')) + won(p.price) + '</span></button>';   // 261216 대표: 월 한정 박스는 'N개 남았습니다!' (지금은 고정 문구)
   }).join('');
   function render() {
     var off = pct(cur);
