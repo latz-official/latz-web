@@ -249,7 +249,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
 <link rel="stylesheet" href="/assets/css/site.css">
-<link rel="stylesheet" href="/assets/css/tone.css?v=261216s">
+<link rel="stylesheet" href="/assets/css/tone.css?v=261216t">
 <link rel="stylesheet" href="/assets/css/detail.css?v=0fa0cdc6">
 <script src="/assets/js/ga.js" defer></script>
 <script src="/assets/js/band.js" defer></script>
@@ -493,7 +493,7 @@
     return '<button type="button" role="radio" data-n="' + p.n + '"><b>' +
       (tag ? '<em class="opt-tag' + (tag === '추천' ? ' is-pick' : '') + '">' + tag + '</em>' : '') + packLabel(p) + '</b>' +
       // 한정 표시는 가격 칸 안에 넣는다 (따로 두면 넓은 화면에서 가격이 가운데로 떠서 세 칸이 됨)
-      '<span>' + (p.limit ? '<i>' + p.limit + '개 남았습니다!</i>' : (p.tag && p.tag !== 'BEST' ? '<i>' + p.tag + '</i>' : '')) + won(p.price) + '</span></button>';   // 261216 대표: 월 한정 박스는 'N개 남았습니다!' (지금은 고정 문구)
+      '<span>' + (p.limit ? '<i>잔여 ' + p.limit + '개</i>' : (p.tag && p.tag !== 'BEST' ? '<i>' + p.tag + '</i>' : '')) + won(p.price) + '</span></button>';   // 261216 대표: 월 한정 박스는 '잔여 N개' 한 줄 (고정 문구, 360px 폭에서도 한 줄)
   }).join('');
   function render() {
     var off = pct(cur);

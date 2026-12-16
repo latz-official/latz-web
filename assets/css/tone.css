@@ -666,3 +666,5 @@ body .acct-title, .card > h2, .ord main .acct-title, .ord main .card > h2 { font
   .pd-sheet .pd-total { position: sticky; bottom: 58px; z-index: 2; margin: 0; padding: 14px 0 10px; background: #fff; }
   .pd-sheet #pd-buy { position: sticky; bottom: 0; z-index: 2; margin: 0; box-shadow: 0 10px 0 #fff; }
 }
+/* 261216 대표: '잔여 10개'는 가격 왼쪽 한 줄 (두 줄로 쌓지 않음) */
+@media (max-width: 480px) { .pd-opts button span { flex-direction: row; align-items: center; gap: 8px; } }
