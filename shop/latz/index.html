@@ -671,7 +671,8 @@
         packs.forEach(function (p) {
           var row = d.products.filter(function (x) { return x.sku === 'latz-' + p.n; })[0]; if (!row) return;
           if (row.soldOut) closed[p.n] = true;
-          else left[p.n] = row.available == null ? p.limit : Math.min(row.available, p.limit);
+          // 261216 대표: 남은 수는 DB 값 그대로 (370: 월 한정 상품은 DB 가 이번 달 남은 수를 줌). 값이 없으면 글자 안 띄움
+          else if (row.available != null) left[p.n] = row.available;
         });
         render();
       }).catch(function () {});
