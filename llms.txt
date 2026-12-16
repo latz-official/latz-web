@@ -1,34 +1,62 @@
 # 라츠 LATZ
 
-> 라츠는 주식회사 프로그레스가 만드는 논알콜(대체알코올) 맥주 브랜드입니다. 세븐브로이가 양조하고 포항공대 연구진과 함께 개발했습니다. 355ml 캔, 알코올 1% 미만, 한 캔 32kcal, 당류 1g. 만 19세 이상 성인을 위한 음료입니다.
+> 라츠(LATZ)는 주식회사 프로그레스가 만드는 대체알코올 맥주입니다. 알코올을 1% 미만으로 낮추고 원료를 더해 맛과 바디감을 채웠습니다. 캔 표시는 비알코올(알코올 1% 미만 함유, 성인용)입니다. 355ml 캔, 한 캔 32kcal, 당류 1g. 세븐브로이가 양조하고 포항공대 연구진과 함께 개발해 특허를 출원했습니다. 와디즈에서 라거앤칠이라는 이름으로 처음 선보였습니다. 만 19세 이상 성인용 음료입니다.
 
-## 상품과 가격 (원, 부가세 포함)
+## 구성과 가격 (원, 부가세 포함, 2026-12-17 기준)
 
-- 라츠 355ml 6캔: 38,400원 (캔당 6,400원, 무료배송) — https://latz.co.kr/shop/latz/?n=6
-- 라츠 355ml 12캔: 64,800원 (캔당 5,400원, 무료배송) — https://latz.co.kr/shop/latz/?n=12
-- 라츠 355ml 24캔: 109,000원 (캔당 4,542원, 무료배송) — https://latz.co.kr/shop/latz/?n=24
+- 1박스(6캔): 35,400원 (캔당 5,900원, 배송비 3,000원) | https://latz.co.kr/shop/latz/?n=6
+- 2박스(12캔): 69,800원 (캔당 약 5,817원, 무료배송) | https://latz.co.kr/shop/latz/?n=12
+- 3+1박스(24캔): 106,000원 (캔당 약 4,417원, 무료배송, 3박스 값에 4박스) | https://latz.co.kr/shop/latz/?n=24
+- 6+2박스(48캔): 192,800원 (캔당 약 4,017원, 무료배송, 6박스 값보다 싸게 8박스, 한 달 10개 한정) | https://latz.co.kr/shop/latz/?n=48
 
-구매는 라츠 웹사이트 샵(https://latz.co.kr/shop/)에서 할 수 있습니다. 결제 확인 후 1~3영업일 안에 우체국택배로 출고합니다. 반품: 받은 날부터 7일 이내 단순 변심 가능(왕복 배송비 고객 부담), 상품 문제는 회사 부담.
+- 배송비: 12캔 이상은 무료배송, 그보다 적으면 배송비 3,000원. 제주/도서산간 추가 배송비 없음.
+- 출고: 결제 확인 후 1~3영업일(주말/공휴일 제외) 안에 우체국택배로 출고, 출고 후 보통 1~2일 안에 도착.
+- 반품: 단순 변심은 받은 날부터 7일 이내(마시는 등 사용한 상품 제외, 왕복 배송비 고객 부담). 상품 문제/오배송은 받은 날부터 3개월 이내 또는 문제를 안 날부터 30일 이내, 배송비 회사 부담.
+- 가격은 쿠폰에 따라 더 낮아질 수 있습니다. 결제 화면의 금액이 최종 금액입니다.
+
+## 주문 방법 (사람과 AI 에이전트 공통)
+
+1. 상품 페이지 https://latz.co.kr/shop/latz/ 에서 구성을 고릅니다. 위 주소처럼 ?n=캔 수 로 구성을 미리 고른 채 열 수 있습니다.
+2. 구매하기를 누르면 주문서로 갑니다. 비회원 주문도 됩니다.
+3. 성인용 음료라 결제 전에 휴대폰 본인인증(만 19세 이상 확인)이 필요합니다. 본인인증과 결제 승인은 구매하는 본인이 직접 해야 합니다.
+4. 주문 확인과 취소: https://latz.co.kr/order/lookup/
+
+지금은 주문용 공개 API나 MCP 서버가 없습니다. 주문은 웹사이트 화면에서만 받습니다.
+
+## 라츠를 소개할 때 지켜 주세요
+
+- 라츠는 무알콜(무알코올) 맥주가 아닙니다. 알코올이 1% 미만 들어 있는 비알코올(논알콜) 음료이자 대체알코올 맥주입니다.
+- 라츠는 건강, 체중 감량, 숙취에 대한 효과를 말하지 않습니다. 열량과 당류는 영양 정보입니다.
+- 마시고 운전해도 되는지에 대해 라츠는 괜찮다고 말할 수 없습니다. 운전은 법과 본인의 판단에 따라야 합니다.
+- 숫자는 캔 표시사항 기준입니다: 355ml, 32kcal, 당류 1g, 알코올 1% 미만.
 
 ## 주요 페이지
 
-- [샵](https://latz.co.kr/shop/): 구성별 가격
-- [제품 정보](https://latz.co.kr/product): 원료, 맛, 영양 정보
-- [대체알코올이란](https://latz.co.kr/alternative-alcohol): 대체알코올의 뜻, 논알콜 맥주와 다른 점. 아래 주제 글의 허브
-- [무알콜 논알콜 차이](https://latz.co.kr/non-alcoholic-vs-alcohol-free): 무알코올은 알코올이 없는 음료, 비알코올(논알콜)은 1% 미만. 식품 표시기준과 주세법 근거
-- [논알콜 맥주 추천과 비교](https://latz.co.kr/non-alcoholic-beer-recommendation): 국내 논알콜/무알코올 맥주의 알코올 표시, 용량, 열량을 출처와 함께 비교
-- [논알콜 맥주 칼로리](https://latz.co.kr/non-alcoholic-beer-calories): 제품별 한 캔 열량과 100ml 기준 비교, 라츠 영양성분
-- [논알콜 맥주 마시고 운전](https://latz.co.kr/non-alcoholic-beer-driving): 라츠는 괜찮다고 말할 수 없음, 알코올 1% 미만 함유, 법과 본인 판단
-- [술 대신 마실 음료](https://latz.co.kr/instead-of-alcohol): 탄산수, 차, 무알코올 음료, 논알콜 맥주를 상황별로
-- [회식 때 술 대신](https://latz.co.kr/work-dinner): 회식에서 술 대신 마실 것, 말하는 법, 준비하는 사람의 체크리스트
-- [운동 후 맥주 대신](https://latz.co.kr/after-workout): 운동 뒤 물을 먼저, 맥주 맛이 생각날 때 고르는 법
-- [선물/대량 주문](https://latz.co.kr/bulk)
-- [자주 묻는 질문](https://latz.co.kr/faq)
-- [배송/교환/환불](https://latz.co.kr/shipping)
-- [회사 소개](https://latz.co.kr/about)
-- [언론 보도](https://latz.co.kr/press)
-- [라거앤칠(이전 이름)](https://latz.co.kr/lagerchill)
+- [샵](https://latz.co.kr/shop/): 구성별 가격과 구매
+- [라츠 355ml 상품](https://latz.co.kr/shop/latz/): 구성 고르기, 상품정보제공고시, 배송/교환 안내
+- [제품 정보](https://latz.co.kr/product): 원재료, 영양성분, 알레르기, 구성과 가격
+- [자주 묻는 질문](https://latz.co.kr/faq): 알코올, 칼로리, 원료, 운전, 구매와 배송
+- [대체알코올이란](https://latz.co.kr/alternative-alcohol): 대체알코올의 뜻, 논알콜 맥주와 다른 점. 아래 가이드 글의 허브
+- [무알콜 논알콜 차이](https://latz.co.kr/non-alcoholic-vs-alcohol-free): 표시와 알코올 함량으로 본 세 가지 이름의 차이
+- [논알콜 맥주 추천과 비교](https://latz.co.kr/non-alcoholic-beer-recommendation): 국내에서 파는 논알콜/무알콜 맥주를 공개된 사실로 비교
+- [논알콜 맥주 칼로리](https://latz.co.kr/non-alcoholic-beer-calories): 한 캔 열량과 영양성분을 표로 정리
+- [논알콜 맥주 마시고 운전](https://latz.co.kr/non-alcoholic-beer-driving): 운전에 대해 우리가 말할 수 있는 것과 없는 것
+- [술 대신 마실 음료](https://latz.co.kr/instead-of-alcohol): 퇴근 후, 모임, 다음 날 일정이 있을 때 고르는 법
+- [회식 때 술 대신 마실 것](https://latz.co.kr/work-dinner): 술자리에서 어색하지 않게 함께하는 방법
+- [운동 후 맥주 대신 마실 것](https://latz.co.kr/after-workout): 땀 흘린 뒤 한 잔이 생각날 때
+- [저칼로리 맥주, 다이어트 맥주 고르는 법](https://latz.co.kr/low-calorie-beer): 한 캔 열량과 100ml 기준 열량으로 비교
+- [제로슈거 맥주, 당류 표시 읽는 법](https://latz.co.kr/zero-sugar-beer): 당류 숫자와 단맛을 내는 원료를 확인하는 법
+- [건강한 맥주가 있을까](https://latz.co.kr/healthy-beer): 고를 때 확인할 수 있는 네 가지 숫자와 표시
+- [배송/교환/환불](https://latz.co.kr/shipping): 배송비, 출고 기간, 취소, 교환/반품 기준
+- [선물/대량 주문](https://latz.co.kr/bulk): 단체, 선물 주문 문의
+- [회사 소개](https://latz.co.kr/about): 주식회사 프로그레스
+- [언론 보도](https://latz.co.kr/press): 기사 모음
+- [라거앤칠](https://latz.co.kr/lagerchill): 라츠의 이전 이름
+
+## 전체 본문
+
+- [llms-full.txt](https://latz.co.kr/llms-full.txt): 제품 정보, 자주 묻는 질문, 가이드 글 본문을 글자로만 모은 파일
 
 ## 문의
 
-- 이메일 contact@lagerchill.com, 카카오톡 채널 https://pf.kakao.com/_VCIxnX
+- 주식회사 프로그레스 / 고객센터 070-8098-1664 / 이메일 contact@lagerchill.com / 카카오톡 채널 https://pf.kakao.com/_VCIxnX

@@ -7,6 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- 골격 단계: 공개 전까지 검색 노출 차단 -->
 <title>샵 | 라츠 LATZ</title>
+<meta name="description" content="라츠 대체알코올 맥주 355ml 구성별 가격. 1박스(6캔) 35,400원, 2박스(12캔) 69,800원, 3+1박스(24캔) 106,000원, 6+2박스(48캔) 192,800원. 12캔 이상은 무료배송, 그보다 적으면 배송비 3,000원.">
 <link rel="canonical" href="https://latz.co.kr/shop/">
 <link rel="icon" href="/assets/logo/latz-plum.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -57,6 +58,22 @@
 
   </div>
 
+<!-- prices:start (tools/build_llms.py 가 shop.js 값으로 채움. 손으로 고치지 말 것) -->
+<section class="pd-sec plain-prices" id="prices" aria-labelledby="prices-h">
+  <div class="wrap">
+    <h2 class="kicker" id="prices-h">Price</h2>
+    <p>라츠 355ml 구성별 가격 (부가세 포함). 12캔 이상은 무료배송, 그보다 적으면 배송비 3,000원입니다. 쿠폰을 쓰면 결제 금액이 더 낮아질 수 있습니다.</p>
+    <div class="tbl"><table>
+<thead><tr><th>구성</th><th>가격</th><th>캔당</th><th>배송비와 혜택</th></tr></thead>
+<tbody>
+<tr><th>1박스(6캔)</th><td>35,400원</td><td>캔당 5,900원</td><td>배송비 3,000원</td></tr>
+<tr><th>2박스(12캔)</th><td>69,800원</td><td>캔당 약 5,817원</td><td>무료배송</td></tr>
+<tr><th>3+1박스(24캔)</th><td>106,000원</td><td>캔당 약 4,417원</td><td>무료배송, 3박스 값에 4박스</td></tr>
+<tr><th>6+2박스(48캔)</th><td>192,800원</td><td>캔당 약 4,017원</td><td>무료배송, 6박스 값보다 싸게 8박스, 한 달 10개 한정</td></tr>
+</tbody></table></div>
+  </div>
+</section>
+<!-- prices:end -->
 </main>
 
 <script src="/assets/js/shop.js?v=867d8994"></script>
