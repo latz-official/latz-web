@@ -234,7 +234,6 @@ def catalog():
         "shipping": {
             "country": "KR",
             "freeShippingMinSubtotal": FREE_MIN_AMOUNT,  # 고객 안내 기준 (쿠폰 할인 전 상품 금액)
-            "freeShippingMinCans": FREE_MIN,  # DB 계산 기준. 지금 구성에서는 결과가 같음
             "baseFee": BASE_FEE,
             "remoteAreaFee": 0,
             "handlingDays": list(HANDLING_DAYS),
@@ -288,7 +287,7 @@ def merchant_feed():
    <g:mpn>{sku(x)}</g:mpn>
    <g:identifier_exists>no</g:identifier_exists>
    <g:multipack>{n}</g:multipack>
-   <g:product_type>{escape('식품 > 음료 > 무알콜/논알콜 맥주')}</g:product_type>
+   <g:product_type>{escape('식품 > 음료 > 논알콜 맥주')}</g:product_type>
    <g:age_group>adult</g:age_group>
    <g:shipping><g:country>KR</g:country><g:price>{x['ship']} KRW</g:price></g:shipping>
    <g:min_handling_time>{HANDLING_DAYS[0]}</g:min_handling_time>

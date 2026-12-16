@@ -102,7 +102,8 @@ if (items.length !== packs.length) fail(`피드 구성 수 ${items.length}`);
 
 // 4b) 배송비 안내 기준(5만 원 이상 무료, 쿠폰 할인 전 상품 금액)과 DB 계산 기준(12캔 이상 무료)이 모든 장바구니에서 같은지 (261217 대표)
 {
-  const minAmt = CATALOG.shipping.freeShippingMinSubtotal, minCans = CATALOG.shipping.freeShippingMinCans;
+  // DB 계산 기준(12캔)은 공개 데이터에 두지 않는다 (AI가 '12캔 이상 무료'로 옮기지 않게, 261217). shop.js 의 무료배송 구성 중 가장 작은 캔 수로 구한다
+  const minAmt = CATALOG.shipping.freeShippingMinSubtotal, minCans = Math.min(...packs.filter((p) => !p.ship).map((p) => p.cans));
   if (minAmt !== 50000) fail(`안내 기준 금액 ${minAmt} ≠ 50000`);
   const small = [[0, 0]], seen = new Set();
   let bad2 = 0;
@@ -139,7 +140,7 @@ if (!process.argv.includes('--no-db')) {
         const ship = r.cans >= pol.free_min_cans ? 0 : pol.base_fee;
         if (ship !== p.ship) fail(`${name} ${r.sku} 배송비(정책 계산) ${ship} ≠ ${p.ship}`);
       }
-      if (pol.free_min_cans !== CATALOG.shipping.freeShippingMinCans || pol.base_fee !== CATALOG.shipping.baseFee) fail(`${name} 배송 정책 ${JSON.stringify(pol)}`);
+      if (pol.free_min_cans !== Math.min(...packs.filter((p) => !p.ship).map((p) => p.cans)) || pol.base_fee !== CATALOG.shipping.baseFee) fail(`${name} 배송 정책 ${JSON.stringify(pol)}`);
     } catch (e) { fail(`${name} 읽기 실패 ${e.message}`); }
   }
 }
