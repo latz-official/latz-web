@@ -668,3 +668,17 @@ body .acct-title, .card > h2, .ord main .acct-title, .ord main .card > h2 { font
 }
 /* 261216 대표: '잔여 10개'는 가격 왼쪽 한 줄 (두 줄로 쌓지 않음) */
 @media (max-width: 480px) { .pd-opts button span { flex-direction: row; align-items: center; gap: 8px; } }
+/* 261216 대표: 본문 옵션도 처음엔 아무것도 안 골라짐. 고르기 전에는 수량 줄 숨김, 총액 0원, 구매하기를 누르면 안내 글자 */
+.need-pick .pd-opts button[aria-checked="true"] { background: #fff; box-shadow: none; }
+.need-pick .pd-opts button[aria-checked="true"] b::before { content: none; }
+.need-pick .pd-row, .need-pick .pd-gift { display: none; }
+.pd-pick-msg:not([hidden]) { display: block; margin: 0 0 10px; font-size: 13px; font-weight: 700; color: #B0124A; }
+.pd-sheet .pd-pick-msg:not([hidden]) { margin: 8px 0 0; }
+/* 261216 대표: 본문 옵션도 구매 창처럼 '[필수] 옵션을 선택해 주세요 ∨' 칸으로 접혀 있고, 누르면 펼침 (휴대폰, PC 모두) */
+.pd-pick { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 52px; padding: 0 16px; border: 1px solid #1F241A; border-radius: 0; background: #fff; font: inherit; font-size: 15px; color: #111111; text-align: left; cursor: pointer; }
+.pd-pick::after { content: ""; width: 8px; height: 8px; margin: -4px 2px 0 12px; border-right: 1.5px solid #111; border-bottom: 1.5px solid #111; transform: rotate(45deg); }
+.pick-open .pd-pick::after { margin-top: 4px; transform: rotate(-135deg); }
+.need-pick .pd-pick span { color: #666666; }
+.pd-buyarea:not(.pick-open) .pd-opts { display: none; }
+.pick-open .pd-opts { margin-top: -1px; }
+.pd-buyarea .pd-pick-msg:not([hidden]) { margin: 8px 0 0; }

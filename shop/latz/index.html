@@ -249,7 +249,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
 <link rel="stylesheet" href="/assets/css/site.css">
-<link rel="stylesheet" href="/assets/css/tone.css?v=261216v">
+<link rel="stylesheet" href="/assets/css/tone.css?v=261216x">
 <link rel="stylesheet" href="/assets/css/detail.css?v=0fa0cdc6">
 <script src="/assets/js/ga.js" defer></script>
 <script src="/assets/js/band.js" defer></script>
@@ -477,8 +477,10 @@
   var q = new URLSearchParams(location.search);
   var cur = LATZ_PACKS.filter(function (p) { return p.n === +q.get('n'); })[0] || LATZ_PACKS[0];
   var qty = 1;
-  // 261216 대표: 휴대폰 구매 창은 '[필수] 옵션을 선택해 주세요'로 시작. 고르기 전에 구매하기를 누르면 옵션 목록을 연다
-  var needPick = false;
+  // 261216 대표: 본문 옵션은 처음에 아무것도 안 골라진 상태(가격 칸은 ?n= 박스, 없으면 3+1박스 기준으로 보여 줌).
+  // 손님이 박스를 눌러야 골라짐. 고르기 전에 구매하기를 누르면 넘어가지 않고 옵션을 고르게 함. 구매 창도 이 상태를 같이 씀
+  // 261216 대표 최종: 주소에 ?n=(맞는 박스)가 있으면 그 박스가 골라진 채로, 없으면 아무것도 안 골라진 채로 시작
+  var needPick = !LATZ_PACKS.some(function (p) { return p.n === +q.get('n'); });
   var closed = {};   // 이번 달 마감된 박스 (n: true). 아래 checkLimit 이 서버 재고로 채움
   var left = {};     // 월 한정 박스의 이번 달 남은 수 (n: 개수). 아래 checkLimit 이 채움
   var $ = function (id) { return document.getElementById(id); };
@@ -520,13 +522,13 @@
     $('pd-shipnote').innerHTML = '<b>결제 확인 후 1~3영업일 안에 출고</b><span>' +
       (ship ? '1박스 더 담으면 <em>무료배송</em>' : '<em>무료배송</em>으로 보내드려요') + ' / 우체국택배, 주말/공휴일 제외</span>';
     $('pd-qty').textContent = qty;
-    $('pd-total').textContent = won(cur.price * qty + ship);
+    $('pd-total').textContent = needPick ? '0원' : won(cur.price * qty + ship);
     $('pd-buy').href = cur.ask ? 'https://pf.kakao.com/_VCIxnX/chat' : '/go/buy/?from=shop-detail-' + cur.n;
     $('pd-buy').textContent = cur.ask ? '카카오톡으로 구매 문의' : closed[cur.n] ? '이번 달 마감' : '구매하기';
     $('pd-buy').setAttribute('aria-disabled', closed[cur.n] ? 'true' : 'false');
     opts.querySelectorAll('button').forEach(function (b) {
       var n = +b.dataset.n;
-      b.setAttribute('aria-checked', n === cur.n);
+      b.setAttribute('aria-checked', !needPick && n === cur.n);
       b.tabIndex = n === cur.n ? 0 : -1;
       if (closed[n]) {
         b.disabled = true; b.setAttribute('aria-disabled', 'true'); b.style.opacity = '.45'; b.style.cursor = 'default';
@@ -544,8 +546,11 @@
       $('dt-bar-buy').textContent = $('pd-buy').textContent;
     }
     // n 만 바꾸고 다른 주소 값(?checkout_preview=1 등)은 남긴다: config.js 가 나중에 읽음
-    var sp = new URLSearchParams(location.search); sp.set('n', cur.n);
-    history.replaceState(null, '', '?' + sp.toString());
+    // 261216 대표: 아무것도 안 골랐을 때는 주소를 건드리지 않음 (/shop/latz/ 그대로). 손님이 고르면 ?n= 을 붙임
+    if (!needPick) {
+      var sp = new URLSearchParams(location.search); sp.set('n', cur.n);
+      history.replaceState(null, '', '?' + sp.toString());
+    }
   }
   opts.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b || b.disabled) return;
@@ -577,7 +582,11 @@
     $('pd-payvia').textContent = '라츠 웹사이트 (신용카드/계좌이체 등, 비회원 주문 가능)';
   })(0);
   $('pd-buy').addEventListener('click', function (e) {
-    if (needPick) { e.preventDefault(); setPick(true, true); return; }
+    if (needPick) {
+      e.preventDefault(); setPick(true, true);
+      if (sheet.hidden) $('pd-pick-msg').scrollIntoView({ block: 'center', behavior: 'smooth' });
+      return;
+    }
     var C = window.LATZ_CONFIG;
     if (closed[cur.n]) { e.preventDefault(); return; }
     if (cur.ask) return;
@@ -598,20 +607,21 @@
     pick.setAttribute('aria-expanded', open ? 'true' : 'false');
     $('pd-pick-msg').hidden = !warn;
     pickText();
-    if (needPick) $('pd-total').textContent = '0원'; else render();
+    render();
   }
-  function pickDone() { if (!sheet.hidden) setPick(false); else pickText(); }
+  function pickDone() { setPick(false); }
   pick.addEventListener('click', function () { setPick(!area.classList.contains('pick-open')); });
   function openSheet() {
-    needPick = true; setPick(true);
+    setPick(false);   // 261216 대표: 목록 접힌 채 시작. 본문에서 안 골랐으면 '[필수] 옵션을 선택해 주세요', 골랐으면 그 박스
     $('pd-sheet-body').appendChild(area); sheet.hidden = false; document.documentElement.classList.add('pd-sheet-open');
     sheet.querySelector('.pd-sheet-box').focus();   // 창으로 초점 (옵션에 바로 두면 파란 테두리가 떠 보임)
   }
   function closeSheet() {
-    needPick = false; setPick(false); area.classList.remove('pick-open');
+    setPick(false);
     home.parentNode.insertBefore(area, home.nextSibling); sheet.hidden = true; document.documentElement.classList.remove('pd-sheet-open');
     $('pd-mbar-btn').focus();
   }
+  setPick(false);   // 처음 상태: 아무것도 안 골라짐
   $('pd-mbar-btn').addEventListener('click', openSheet);
   // 창이 열린 채 화면이 넓어지면(태블릿 가로 돌림) 창은 CSS로 사라지므로, 구매 영역을 제자리로 돌려놓는다
   if (window.matchMedia) {
