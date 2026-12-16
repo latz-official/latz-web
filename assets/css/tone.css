@@ -582,3 +582,14 @@ body .acct-title, .card > h2, .ord main .acct-title, .ord main .card > h2 { font
 .pd-opts button[aria-checked="true"] b::before { order: -1; }
 /* 261216 대표: 헤더 Cart 옆 숫자를 지움. 담긴 게 있다는 작은 점만 남김 (숫자는 글자 크기 0으로 숨김) */
 .hd-right a .hd-cart-n { min-width: 0; width: 7px; height: 7px; padding: 0; margin-left: 3px; border-radius: 50%; font-size: 0; line-height: 0; vertical-align: 6px; }
+/* 261216 대표: 상품 상세 가격 칸 여백 줄이고 정렬 맞춤, 혜택 띠는 아누아처럼 얇은 띠 + 굵은 키컬러 금액 */
+.pd-info .pd-name { padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid #EEEEEE; }
+.pp { gap: 6px; margin: 0 0 18px; }
+.pp-row { grid-template-columns: 64px 1fr; align-items: center; }
+.pp-row > span { font-size: 14px; }
+.pp-unit { margin-top: -4px; }
+.pd-benefit { margin: 0 0 24px; padding: 11px 14px; background: #F7F0F2; border-radius: 0; font-size: 14px; line-height: 1.4; }
+.pd-benefit b { color: #B0124A; font-weight: 700; }
+/* 261216 대표: 옵션의 '월 10개 한정'도 키컬러 글자. 마우스로 누를 때 생기는 파란 포커스 테두리는 숨김 (키보드 이동 때는 보임) */
+.pd-opts button span i { color: #B0124A; font-weight: 700; }
+.pd-opts button:focus:not(:focus-visible) { outline: none; }

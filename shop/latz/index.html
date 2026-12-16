@@ -301,16 +301,15 @@
         </div>
       </div>
       <div class="pd-info">
-        <p class="sp-en">LATZ ALTERNATIVE BEER</p>
         <h1 class="pd-name">라츠 355ml <span id="pd-n">24캔</span></h1>
-        <p class="pd-desc">세븐브로이가 양조하고 포항공대 연구진과 함께 개발한 대체알코올 맥주입니다. 맥주의 맛과 바디감은 살리고, 알코올은 1% 미만으로 낮췄습니다.</p>
         <div class="pp">
           <div class="pp-row pp-list"><span>정상가</span><s id="pd-list"></s></div>
           <div class="pp-row pp-sale"><span>판매가</span><p class="pd-price"><b id="pd-price"></b> <em id="pd-off"></em></p></div>
-          <div class="pp-row pp-unit"><span></span><p><span class="pd-unit" id="pd-unit"></span><span class="pd-basis" id="pd-basis"></span></p></div>
+          <div class="pp-row pp-unit"><span></span><p><span class="pd-unit" id="pd-unit"></span></p></div>
           <div class="pp-row pp-ship"><span>배송비</span><p>1박스 3,000원 / 12캔 이상 무료배송</p></div>
         </div>
-        <p class="pd-benefit">회원가입 즉시 <b>2만원 쿠폰팩</b> 증정</p>
+        <!-- 261216 대표: 영문 줄과 설명 문단 뺌, 혜택 띠는 아누아처럼 '1초 가입하고 ○○ 받기' + 가입으로 가는 링크 -->
+        <a class="pd-benefit" href="/signup/">네이버 1초 가입하고 <b>2만원 할인 쿠폰팩</b> 받기</a>
         <!-- 261216 대표: 상세 안에서 박스를 바로 바꿀 수 있게 옵션 칸 되살림 (82fcdbb 에서 뺀 것). 주소 ?n= 도 같이 바뀜 -->
         <p class="pd-label">옵션 <small>구성을 골라 주세요</small></p>
         <div class="pd-opts" id="pd-opts" role="radiogroup" aria-label="구성 선택"></div>
@@ -483,7 +482,7 @@
     $('pd-n').textContent = packLabel(cur);
     $('pd-list').textContent = off > 0 ? won(cur.list) : '';
     $('pd-off').textContent = off > 0 ? off + '%' : '';
-    $('pd-basis').textContent = off > 0 ? '할인율은 ' + basis(cur) + ' (' + won(cur.list) + ' 기준)' : '';
+    // 261216 대표: '할인율은 캔당 6,500원 정상가 대비 (… 기준)' 줄 뺌
     $('pd-price').textContent = won(cur.price);
     $('pd-unit').textContent = cur.coupon
       ? '회원 쿠폰 ' + won(cur.coupon) + ' 적용가 ' + won(cur.price - cur.coupon) + ' (캔당 ' + won(Math.round((cur.price - cur.coupon) / cur.n)) + ')'
