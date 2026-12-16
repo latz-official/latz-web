@@ -10,7 +10,8 @@
     "test:rls": "sh scripts/test-db.sh",
     "test:db": "sh scripts/test-db.sh",
     "test:orders": "node --test --test-concurrency=1 tests/orders/*.test.mjs",
-    "test:security": "node --test tests/security/*.test.mjs"
+    "test:security": "node --test tests/security/*.test.mjs",
+    "db:compare": "sh scripts/db-compare.sh"
   },
   "dependencies": {
     "@portone/server-sdk": "0.20.4",

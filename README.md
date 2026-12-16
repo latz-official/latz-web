@@ -18,6 +18,20 @@ LATZ 공식 웹사이트 소스.
   - 값은 `supabase status` 의 로컬 API URL·secret·publishable 키
 - 두 시험은 서로 남긴 데이터에 기대지 않는다. 어느 순서로 돌려도 통과해야 한다
 
+## DB 바꾸기 (dev 먼저, 운영 나중)
+DB 는 둘이다: 개발 `latz-dev`(dev.latz.co.kr, Vercel Preview) 와 운영 `latz`(latz.co.kr). 둘에 **같은 파일**을 **같은 방법**으로 넣는다.
+링크 폴더는 저장소 밖에 한 번만 만든다 (저장소의 `supabase/` 에는 link 하지 않는다). 방법은 `scripts/db-compare.sh` 맨 위 주석.
+1. `supabase/migrations/` 에 다음 번호 파일을 만든다 (예: `370_무엇_YYMMDD.sql`). 이미 넣은 파일은 고치지 않는다
+2. 파일을 링크 폴더로 옮긴다: `rsync -a --delete supabase/migrations/ ~/latz-db/dev/supabase/migrations/`
+3. dev 에 넣는다: `supabase db push --linked --workdir ~/latz-db/dev --dry-run` 으로 넣을 파일만 보이는지 보고, `--dry-run` 빼고 다시
+   - SQL 편집기에 직접 붙여 넣지 않는다 (기록이 안 남아 어긋난다)
+4. dev.latz.co.kr 에서 확인
+5. 대표가 "운영 올려" 하면 운영 링크 폴더(`~/latz-db/prod`)로 2~3 을 똑같이
+6. 비교: `npm run db:compare -- ~/latz-db/dev ~/latz-db/prod` (읽기 전용). 구조와 migration 기록이 둘 다 "같음" 이어야 끝
+   - 지금 알고 있는 차이(261216): 운영에만 `rls_auto_enable` 함수와 `ensure_rls` 이벤트 트리거가 있다 (Supabase 화면의 "새 표 RLS 자동 켜기" 설정이 만든 것, 파일에 없음).
+     `hold_for_deposit` 은 운영 쪽에 230 파일의 주석 한 줄이 없다 (동작은 같음)
+- 기록만 어긋났을 때(내용은 이미 들어가 있음): 내용을 SQL 로 확인한 뒤 `supabase migration repair --linked --workdir <링크 폴더> --status applied <번호>`. 운영은 대표 허락 뒤에만
+
 ## 결제 실연동 (KG이니시스로 바꿀 때)
 지금 주문서 결제는 토스페이먼츠 **테스트** 채널이다. 포트원에서 KG이니시스 실채널이 나오면:
 1. `assets/js/config.js`
