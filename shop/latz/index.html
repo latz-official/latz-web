@@ -249,7 +249,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
 <link rel="stylesheet" href="/assets/css/site.css">
-<link rel="stylesheet" href="/assets/css/tone.css?v=261216x">
+<link rel="stylesheet" href="/assets/css/tone.css?v=261216z7">
 <link rel="stylesheet" href="/assets/css/detail.css?v=0fa0cdc6">
 <script src="/assets/js/ga.js" defer></script>
 <script src="/assets/js/band.js" defer></script>
@@ -301,13 +301,14 @@
         </div>
       </div>
       <div class="pd-info">
-        <h1 class="pd-name">라츠 355ml <span id="pd-n">24캔</span></h1>
+        <!-- 261216 대표: 상품명은 '라츠 대체알코올 맥주 355ml', 안 골랐을 때 오른쪽에 초록 '추천 구성 … 기준' -->
+        <h1 class="pd-name"><span class="pd-name-t">라츠 대체알코올 맥주 355ml <span id="pd-n">24캔</span></span><span class="pd-basis" id="pd-basis" hidden></span></h1>
         <div class="pp">
           <div class="pp-row pp-list"><span>정상가</span><s id="pd-list"></s></div>
           <div class="pp-row pp-sale"><span>판매가</span><p class="pd-price"><b id="pd-price"></b> <em id="pd-off"></em></p></div>
           <!-- 261216 대표: 캔당 가격과 첫 구매 쿠폰 적용 시 캔당 가격을 두 칸으로. '3박스 값에 4박스' 같은 문구는 뺌 -->
-          <div class="pp-row pp-unit"><span></span><p class="pd-per">캔당 <span id="pd-unit"></span> / 첫 구매 쿠폰 적용 시 <span id="pd-cpu"></span></p></div>
-          <div class="pp-row pp-ship"><span>배송비</span><p>3,000원 (50,000원 이상 구매 시 무료)<small>결제 확인 후 1~3영업일 안에 우체국택배 출고 (주말/공휴일 제외)</small></p></div>
+          <div class="pp-row pp-unit"><span></span><p class="pd-per">첫 구매 쿠폰 적용 시 <span id="pd-cpu"></span><span id="pd-unit" hidden></span></p></div>
+          <div class="pp-row pp-ship"><span>배송비</span><p>3,000원 (50,000원 이상 구매 시 무료)</p></div>
         </div>
         <!-- 261216 대표: 영문 줄과 설명 문단 뺌, 혜택 띠는 아누아처럼 '1초 가입하고 ○○ 받기' + 가입으로 가는 링크 -->
         <a class="pd-benefit" href="/signup/">네이버 1초 가입하고 <b>2만원 할인 쿠폰팩</b> 받기</a>
@@ -318,6 +319,7 @@
         <button type="button" class="pd-pick" id="pd-pick" aria-expanded="false" aria-controls="pd-opts"><span>[필수] 옵션을 선택해 주세요</span></button>
         <p class="pd-pick-msg" id="pd-pick-msg" role="alert" hidden>옵션을 선택해 주세요</p>
         <div class="pd-opts" id="pd-opts" role="radiogroup" aria-label="구성 선택"></div>
+        <p class="pd-nudge" id="pd-nudge" hidden></p>
         <p class="pd-gift" id="pd-gift" hidden></p>
 
         <div class="pd-row">
@@ -328,7 +330,6 @@
           </div>
           <p class="pd-ship" id="pd-ship"></p>
         </div>
-        <p class="pd-shipnote" id="pd-shipnote"></p>
         <p class="pd-total"><span>총 상품금액</span> <b id="pd-total"></b></p>
         <a class="btn btn-buy btn-block" id="pd-buy" href="/go/buy/?from=shop-detail">구매하기</a>
         </div>
@@ -495,13 +496,38 @@
     var tag = OPT_TAG[p.n];
     return '<button type="button" role="radio" data-n="' + p.n + '"><b>' +
       (tag ? '<em class="opt-tag' + (tag === '추천' ? ' is-pick' : '') + '">' + tag + '</em>' : '') + packLabel(p) + '</b>' +
+      /* 261216 대표: 옵션 줄의 캔당 가격과 '1박스 무료'는 뺌 */
       // 한정 표시는 가격 칸 안에 넣는다 (따로 두면 넓은 화면에서 가격이 가운데로 떠서 세 칸이 됨)
       // 261216 대표: 월 한정 박스는 실제 '잔여 N개' (아래 checkLimit 이 /api/orders/stock 으로 채움). 받기 전/실패 때는 글자 없음 ('한정' 표시는 이름 왼쪽에 있음)
       '<span>' + (!p.limit && p.tag && p.tag !== 'BEST' ? '<i>' + p.tag + '</i>' : '') + won(p.price) + '</span></button>';
   }).join('');
+  /* 261216 대표(와디즈 장치): 고른 박스 아래 한 줄. 값은 모두 LATZ_PACKS 실제 가격으로 계산 (지어낸 숫자 없음)
+     - 묶음(3+1, 6+2): 1박스를 같은 수만큼 따로 사는 값과의 차이
+     - 1박스, 2박스: 3+1박스로 올리면 얼마 더 내고 몇 캔 더 받는지 + 바꾸기 버튼 */
+  function nudge() {
+    var el = $('pd-nudge'), one = LATZ_PACKS.filter(function (p) { return p.n === 6; })[0],
+        up = LATZ_PACKS.filter(function (p) { return p.n === 24; })[0], html = '';
+    if (!needPick && one && up) {
+      /* 261216 대표: 3+1, 6+2를 고른 사람에게는 아무 줄도 안 띄움. 1박스, 2박스만 '얼마 더 내면 몇 캔 더' + 3+1 쿠폰가 */
+      if (cur.n < 24) {
+        /* 261216 대표 확정(2안 추가 금액): '12캔 추가 +36,200원' / '3+1박스 첫 구매 쿠폰가 캔당 4,000원' / [3+1박스로 변경] */
+        html = '<span class="pd-up-t"><b>' + (up.n - cur.n) + '캔 추가 +' + won(up.price - cur.price) + '</b>' +
+          '<small>3+1박스 첫 구매 쿠폰가 캔당 ' + won(Math.round((up.price - firstCoupon(up.price)) / up.n)) + '</small></span>' +
+          '<button type="button" class="pd-up" data-to="' + up.n + '">3+1박스로 변경</button>';
+      }
+    }
+    el.innerHTML = html; el.hidden = !html;
+  }
+  $('pd-nudge').addEventListener('click', function (e) {
+    var b = e.target.closest('.pd-up'); if (!b) return;
+    var o = opts.querySelector('button[data-n="' + b.dataset.to + '"]'); if (o && !o.disabled) o.click();
+  });
   function render() {
     var off = pct(cur);
-    $('pd-n').textContent = packLabel(cur);
+    /* 261216 대표: 안 골랐을 때도 객단가를 위해 추천 구성(3+1) 가격을 기준으로 보여 줌. 제목은 상품명만, 가격 위에 '기준' 표시 */
+    $('pd-n').textContent = needPick ? '' : packLabel(cur);
+    $('pd-basis').hidden = !needPick;
+    $('pd-basis').textContent = (cur.tag === 'BEST' ? '추천 구성 ' : '') + cur.name + ' 기준';
     $('pd-list').textContent = off > 0 ? won(cur.list) : '';
     $('pd-off').textContent = off > 0 ? off + '%' : '';
     // 261216 대표: '할인율은 캔당 6,500원 정상가 대비 (… 기준)' 줄 뺌
@@ -518,9 +544,8 @@
     // 261213 대표: 1박스만 배송비 3,000원, 12캔 이상 무료 (DB shipping_policy). 같은 상품 여러 개면 12캔 넘는 순간 무료
     var ship = cur.ship && cur.n * qty < 12 ? cur.ship : 0;
     $('pd-ship').textContent = ship ? '배송비 ' + won(ship) : '무료배송';
-    // 구매 창 안에만 보이는 배송 안내 (아누아 '○○원 더 담으면 무료배송')
-    $('pd-shipnote').innerHTML = '<b>결제 확인 후 1~3영업일 안에 출고</b><span>' +
-      (ship ? '1박스 더 담으면 <em>무료배송</em>' : '<em>무료배송</em>으로 보내드려요') + ' / 우체국택배, 주말/공휴일 제외</span>';
+    /* 261216 대표: 구매 창 안 출고 안내 칸 뺌 */
+    nudge();
     $('pd-qty').textContent = qty;
     $('pd-total').textContent = needPick ? '0원' : won(cur.price * qty + ship);
     $('pd-buy').href = cur.ask ? 'https://pf.kakao.com/_VCIxnX/chat' : '/go/buy/?from=shop-detail-' + cur.n;
