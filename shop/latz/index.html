@@ -603,7 +603,7 @@
   function pickDone() { if (!sheet.hidden) setPick(false); else pickText(); }
   pick.addEventListener('click', function () { setPick(!area.classList.contains('pick-open')); });
   function openSheet() {
-    needPick = true; setPick(true);
+    needPick = true; setPick(false);   // 261216 대표: 처음엔 '[필수] 옵션을 선택해 주세요' 칸만 (목록 접힘). 칸이나 구매하기를 누르면 펼침
     $('pd-sheet-body').appendChild(area); sheet.hidden = false; document.documentElement.classList.add('pd-sheet-open');
     sheet.querySelector('.pd-sheet-box').focus();   // 창으로 초점 (옵션에 바로 두면 파란 테두리가 떠 보임)
   }
