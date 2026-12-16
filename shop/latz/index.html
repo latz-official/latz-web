@@ -545,8 +545,11 @@
       $('dt-bar-buy').textContent = $('pd-buy').textContent;
     }
     // n 만 바꾸고 다른 주소 값(?checkout_preview=1 등)은 남긴다: config.js 가 나중에 읽음
-    var sp = new URLSearchParams(location.search); sp.set('n', cur.n);
-    history.replaceState(null, '', '?' + sp.toString());
+    // 261216 대표: 아무것도 안 골랐을 때는 주소를 건드리지 않음 (/shop/latz/ 그대로). 손님이 고르면 ?n= 을 붙임
+    if (!needPick) {
+      var sp = new URLSearchParams(location.search); sp.set('n', cur.n);
+      history.replaceState(null, '', '?' + sp.toString());
+    }
   }
   opts.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b || b.disabled) return;
