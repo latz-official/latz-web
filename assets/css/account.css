@@ -220,3 +220,22 @@
 .addr-del { flex: none; min-height: 36px; padding: 0 14px; border: 1px solid #D9D9D9; border-radius: 999px; background: #FFFFFF; font: inherit; font-size: 13px; color: #333333; cursor: pointer; }
 .addr-del:disabled { opacity: .5; }
 .addr-empty { padding: 14px 0; font-size: 14px; color: #888888; border-bottom: 1px solid var(--line, #E6E6E6); }
+
+/* 261216 쿠폰 (/account/coupons/): 왼쪽 할인 금액, 오른쪽 이름/조건/기간. 쓴 것과 만료는 흐리게 */
+.cpn-list { list-style: none; display: grid; gap: 10px; margin: 8px 0 18px; padding: 0; }
+.cpn { display: grid; grid-template-columns: 128px minmax(0, 1fr); border: 1px solid var(--a-line); border-radius: var(--a-r); overflow: hidden; background: #fff; }
+.cpn-amt { display: flex; align-items: center; justify-content: center; padding: 16px 10px; background: var(--leaf, #EEF1E8); color: var(--olive-deep, #4A5240); font-size: 17px; font-weight: 700; letter-spacing: -.01em; text-align: center; line-height: 1.35; word-break: keep-all; border-right: 1px dashed #CDD3C4; }
+.cpn-body { display: grid; gap: 4px; padding: 14px 16px; min-width: 0; }
+.cpn-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.cpn-top b { color: var(--a-ink); font-size: 15.5px; font-weight: 700; word-break: keep-all; }
+.cpn-terms { font-size: 13.5px; color: var(--a-text); word-break: keep-all; }
+.cpn-when { font-size: 13.5px; color: var(--a-muted); }
+.cpn-soon { font-style: normal; font-weight: 600; color: var(--a-key); margin-left: 4px; }
+.cpn .badge { display: inline-block; font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--a-soft); color: var(--a-ink); white-space: nowrap; }
+.cpn .badge.is-ok { background: #e7f5ec; color: #1f5c3b; }
+.cpn .badge.is-off { background: #F1F1F1; color: #777777; }
+.cpn.is-used, .cpn.is-expired { background: #FAFAFA; }
+.cpn.is-used .cpn-amt, .cpn.is-expired .cpn-amt { background: #F1F1F1; color: #9A9A9A; border-right-color: #DDDDDD; }
+.cpn.is-used .cpn-top b, .cpn.is-expired .cpn-top b, .cpn.is-used .cpn-terms, .cpn.is-expired .cpn-terms { color: #9A9A9A; }
+.cpn-list .ord-empty { border: 0; padding: 22px 0; }
+@media (max-width: 420px) { .cpn { grid-template-columns: 92px minmax(0, 1fr); } .cpn-amt { font-size: 15px; padding: 14px 8px; } .cpn-body { padding: 12px 14px; } }

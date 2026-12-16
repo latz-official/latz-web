@@ -6,7 +6,7 @@
     "node": "22.x"
   },
   "scripts": {
-    "check": "for f in api/_lib/*.js api/*.js api/*/*.js api/_orders/*.js scripts/*.mjs assets/js/*.js; do node --check $f || exit 1; done",
+    "check": "for f in api/_lib/*.js api/*.js api/*/*.js api/_orders/*.js scripts/*.mjs assets/js/*.js; do node --check $f || exit 1; done && node scripts/check-catalog.mjs --no-db",
     "test:rls": "sh scripts/test-db.sh",
     "test:db": "sh scripts/test-db.sh",
     "test:orders": "node --test --test-concurrency=1 tests/orders/*.test.mjs",

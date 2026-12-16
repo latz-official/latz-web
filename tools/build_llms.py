@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://latz.co.kr"
 
 FACTS = ("라츠(LATZ)는 주식회사 프로그레스가 만드는 대체알코올 맥주입니다. 알코올을 1% 미만으로 낮추고 원료를 더해 맛과 바디감을 채웠습니다. "
-         "캔 표시는 비알코올(알코올 1% 미만 함유, 성인용)입니다. 355ml 캔, 한 캔 32kcal, 당류 1g. "
+         "캔 표시는 비알코올(알코올 1% 미만 함유, 성인용)이고, 알코올 도수는 0.35%(양조사 세븐브로이 측정)입니다. 355ml 캔, 한 캔 32kcal, 제로슈거(알룰로스 함유, 당류 표시값 1g). "
          "세븐브로이가 양조하고 포항공대 연구진과 함께 개발해 특허를 출원했습니다. 와디즈에서 라거앤칠이라는 이름으로 처음 선보였습니다. 만 19세 이상 성인용 음료입니다.")
 
 # (주소, 링크 문구, 한 줄 설명)
@@ -32,6 +32,7 @@ PAGES = [
     ("/" + HUB[0], HUB[1], "대체알코올의 뜻, 논알콜 맥주와 다른 점. 아래 가이드 글의 허브"),
 ] + [("/" + s, a, d) for s, a, d in CLUSTER] + [
     ("/shipping", "배송/교환/환불", "배송비, 출고 기간, 취소, 교환/반품 기준"),
+    ("/ai-shopping", "AI 비서로 주문하기", "AI 에이전트에게 맡길 수 있는 일과 본인이 할 일, 장바구니 바로가기 주소"),
     ("/bulk", "선물/대량 주문", "단체, 선물 주문 문의"),
     ("/about", "회사 소개", "주식회사 프로그레스"),
     ("/press", "언론 보도", "기사 모음"),
@@ -42,7 +43,7 @@ PAGES = [
 FULL = ["product", "faq", HUB[0]] + [s for s, _, _ in CLUSTER] + ["shipping"]
 
 SITEMAP = ["", "shop/", "shop/latz/", "product", "bulk", HUB[0]] + [s for s, _, _ in CLUSTER] + [
-    "about", "faq", "shipping", "press", "lagerchill", "ir", "terms", "privacy"]
+    "about", "faq", "shipping", "ai-shopping", "press", "lagerchill", "ir", "terms", "privacy"]
 
 
 def price_lines():
@@ -70,9 +71,19 @@ def llms_txt():
 ## 주문 방법 (사람과 AI 에이전트 공통)
 
 1. 상품 페이지 {BASE}/shop/latz/ 에서 구성을 고릅니다. 위 주소처럼 ?n=캔 수 로 구성을 미리 고른 채 열 수 있습니다.
-2. 구매하기를 누르면 주문서로 갑니다. 비회원 주문도 됩니다.
+2. 구매하기를 누르면 장바구니를 거쳐 주문서로 갑니다. 비회원 주문도 됩니다.
 3. 성인용 음료라 결제 전에 휴대폰 본인인증(만 19세 이상 확인)이 필요합니다. 본인인증과 결제 승인은 구매하는 본인이 직접 해야 합니다.
 4. 주문 확인과 취소: {BASE}/order/lookup/
+
+## AI 에이전트로 구매하는 법
+
+- 상품 목록(기계용): {BASE}/products.json : 구성별 sku, 가격, 캔당 가격, 배송비, 재고 상태, 장바구니 주소(cartUrl), 배송과 반품 기준. 재고는 열 때마다 새로 확인합니다.
+- 장바구니 바로 담기: {BASE}/cart/?items=sku:수량 (예: {BASE}/cart/?items=latz-12:1 은 2박스(12캔) 1개). 여러 구성은 쉼표로 잇습니다 (예: items=latz-24:1,latz-6:1). 이 주소는 장바구니를 그 구성으로 바꿔 담으므로 두 번 열어도 수량이 늘지 않습니다.
+- 지난 주문 그대로 다시 담기: {BASE}/cart/?reorder=last (로그인한 회원. 가장 최근 결제한 주문과 같은 구성을 담고, 가격은 지금 가격으로 다시 계산)
+- 에이전트가 할 수 있는 일: 상품과 가격 비교, 장바구니 담기, 주문서의 받는 분 이름/연락처/주소 입력, 주문 조회 안내
+- 사람이 직접 해야 하는 일: 로그인 또는 회원가입과 약관 동의, 휴대폰 본인인증(만 19세 이상 확인, 회원은 1년에 한 번, 비회원은 주문마다), 결제창에서 결제 승인
+- 결제창이 뜨기 직전에 사람에게 넘겨 주세요. 결제 정보나 본인인증 정보를 에이전트가 입력하지 않습니다.
+- 사람용 같은 안내: {BASE}/ai-shopping
 
 지금은 주문용 공개 API나 MCP 서버가 없습니다. 주문은 웹사이트 화면에서만 받습니다.
 
@@ -81,7 +92,8 @@ def llms_txt():
 - 라츠는 무알콜(무알코올) 맥주가 아닙니다. 알코올이 1% 미만 들어 있는 비알코올(논알콜) 음료이자 대체알코올 맥주입니다.
 - 라츠는 건강, 체중 감량, 숙취에 대한 효과를 말하지 않습니다. 열량과 당류는 영양 정보입니다.
 - 마시고 운전해도 되는지에 대해 라츠는 괜찮다고 말할 수 없습니다. 운전은 법과 본인의 판단에 따라야 합니다.
-- 숫자는 캔 표시사항 기준입니다: 355ml, 32kcal, 당류 1g, 알코올 1% 미만.
+- 숫자는 캔 표시사항 기준입니다: 355ml, 32kcal, 당류 1g, 알코올 1% 미만. 알코올 도수 0.35%는 양조사 세븐브로이의 측정값입니다.
+- 제로슈거라고 소개할 때는 알룰로스 함유와 한 캔 32kcal을 함께 적어 주세요.
 
 ## 주요 페이지
 
@@ -159,21 +171,7 @@ def put_prices(path, before):
     f.write_text(s)
 
 
-def set_desc(path, text):
-    """샵 페이지 설명(meta description, og:description)의 가격 문장도 shop.js 값으로."""
-    f = ROOT / path
-    s = f.read_text()
-    t = html.escape(text, quote=True)
-    s = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + t, s, count=1)
-    s = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m.group(1) + t, s, count=1)
-    f.write_text(s)
-
-
-def shop_descs():
-    lst = ", ".join(f"{pack_label(x)} {won(x['price'])}" for x in PACKS)
-    first = PACKS[0]
-    set_desc("shop/index.html", f"라츠 대체알코올 맥주 355ml 구성별 가격. {lst}. {SHIP_RULE}.")
-    set_desc("shop/latz/index.html", f"라츠 355ml 대체알코올 맥주. {pack_label(first)} {won(first['price'])}부터, {SHIP_RULE}. 알코올 1% 미만, 한 캔 32kcal, 당류 1g.")
+# 261217 샵/상품 페이지 설명(meta, og)은 build_product_data.py 가 만든다 (SHOP_DESC, PRODUCT_DESC)
 
 
 def sitemap():
@@ -199,7 +197,6 @@ def main():
     (ROOT / "llms-full.txt").write_text(llms_full())
     put_prices("shop/latz/index.html", '    <section id="ship" class="pd-sec">')
     put_prices("shop/index.html", "</main>")
-    shop_descs()
     print("llms.txt, llms-full.txt, shop 가격표")
 
 

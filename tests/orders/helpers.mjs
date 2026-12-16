@@ -133,7 +133,7 @@ export function orderBody(items, extra = {}) {
 }
 
 /** 비회원: 본인인증(가짜 포트원) → 주문 생성까지. 반환 { guestKey, accessToken, order } */
-export async function guestOrder(items, { birth = '1990-01-01', extra = {}, ci = null } = {}) {
+export async function guestOrder(items, { birth = '1990-01-01', extra = {}, ci = null, headers } = {}) {
   const guestKey = secret(), accessToken = secret(), ip = newIp();
   const s = await call('identity/start', { body: { guestKey }, ip });
   if (s.status !== 200) throw new Error('identity/start ' + JSON.stringify(s.body));
@@ -141,7 +141,7 @@ export async function guestOrder(items, { birth = '1990-01-01', extra = {}, ci =
   const c = await call('identity/confirm', { body: { identityVerificationId: s.body.identityVerificationId, guestKey }, ip });
   if (c.status !== 200) throw new Error('identity/confirm ' + JSON.stringify(c.body));
   const o = await call('orders/create', { body: orderBody(items, { guest: { accessToken, guestKey, identityVerificationId: s.body.identityVerificationId }, ...extra }),
-    idem: secret(), ip });
+    idem: secret(), ip, headers });
   return { guestKey, accessToken, ivId: s.body.identityVerificationId, confirm: c, order: o, ip };
 }
 

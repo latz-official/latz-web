@@ -1,69 +1,96 @@
 #!/usr/bin/env python3
-"""상품 정보를 기계가 읽는 형태로 만든다 (261206, 에이전틱 커머스 준비).
+"""상품 정보를 기계가 읽는 형태로 만든다 (261206 처음, 261217 에이전트 커머스로 다시 씀).
 
 AI 에이전트/검색엔진/Google Merchant Center 가 같은 값을 읽도록 한 곳에서 만든다.
-- shop/latz/index.html : <!-- product-data --> 사이에 설명/OG 태그와 Product JSON-LD
-- llms.txt             : AI 어시스턴트용 사이트 요약
+- shop/latz/index.html      : <!-- product-data --> 사이에 설명/OG 태그와 Product JSON-LD (상품 @id 하나)
+- index.html (홈)           : <!-- site-data --> 사이에 설명/OG 태그와 회사/사이트/상품 참조 JSON-LD
+- shop/index.html (샵 목록)  : <!-- site-data --> 사이에 설명/OG 태그와 구성 4개 목록(OfferCatalog), 위치(BreadcrumbList)
 - feeds/google-merchant.xml : Merchant Center 상품 피드 (RSS 2.0)
+- api/_lib/catalog.js       : /products.json (= /api/catalog) 이 내주는 상품 목록의 고정 부분. 재고는 API 가 DB 에서 붙인다
+llms.txt 는 tools/build_llms.py 가 만든다 (261217부터). 여기서는 쓰지 않는다.
 
-값은 assets/js/shop.js 의 PACKS 와 /shipping 페이지를 따른다. 가격을 바꾸면 shop.js 와 이 표를 같이 고치고
-`python3 tools/build_product_data.py` 를 다시 돌린다.
-48캔/아이스박스는 시연값(결정사항 D9)이라 기계용 데이터에는 넣지 않는다.
+가격/배송비는 assets/js/shop.js 의 LATZ_PACKS 하나만 본다 (seo_pages.PACKS). 여기에 숫자를 직접 쓰지 않는다.
+DB products 와 같은지는 `node scripts/check-catalog.mjs` 로 확인한다.
+정가(list, 캔당 6,500원 기준)는 기계용 데이터에 넣지 않는다 (판매 실적 근거 확인 전, 261206 결정 유지).
+build_pages.py 가 끝에 부른다. 혼자 돌려도 된다:  python3 tools/build_product_data.py
 """
 import json
 import re
+import sys
 from pathlib import Path
 from xml.sax.saxutils import escape
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from seo_pages import PACKS, SHIP_RULE, FREE_MIN, FREE_MIN_AMOUNT, BASE_FEE, UPDATED, pack_label, won  # noqa: E402
+import site_ld  # noqa: E402
+from site_ld import ORG, ORG_REF, WEBSITE, PRODUCT_ID, OG_IMAGE, OG_IMAGE_SHOP, breadcrumb, og_tags  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://latz.co.kr"
 
-NAME = "라츠(LATZ) 논알콜 맥주 355ml"
-DESC = ("세븐브로이가 양조하고 포항공대 연구진과 함께 개발한 대체알코올 맥주. "
-        "맥주의 맛과 바디감은 살리고 알코올은 1% 미만으로 낮췄습니다. 355ml 캔, 한 캔 32kcal, 당류 1g.")
-PACKS = [  # n, 판매가, 정가(기계용 데이터에는 안 씀: 정가 근거 확인 전), 배송비, 이미지
-    (6, 38400, 39000, 0, "shop2-p6"),
-    (12, 64800, 78000, 0, "shop2-p12"),
-    (24, 109000, 156000, 0, "shop2-p24"),
-]
-SELLER = {"@type": "Organization", "name": "주식회사 프로그레스", "url": BASE + "/"}
+NAME = "라츠(LATZ) 대체알코올 맥주 355ml"
+# 사실 표기는 docs/facts-261217.md: 알코올은 법적 표시 '1% 미만 함유' (측정값 0.35%는 세븐브로이 측정, 같이 쓸 수 있음. 다른 숫자 금지), 효과 표현 없음
+DESC = ("세븐브로이가 양조하고 포항공대 연구진과 원료 배합을 연구한 대체알코올 맥주. "
+        "알코올 1% 미만 함유, 355ml 캔, 한 캔 32kcal, 당류 1g. 만 19세 이상 성인용.")
+SELLER = ORG_REF   # 회사 정보는 site_ld.ORG (@id https://latz.co.kr/#organization) 하나
+
+# /shipping 과 같은 기준 (바뀌면 /shipping, build_llms.py 와 같이 고칠 것)
+HANDLING_DAYS = (1, 3)   # 결제 확인 후 1~3영업일 안에 우체국택배 출고
+TRANSIT_DAYS = (1, 2)    # 출고 후 보통 1~2일
+RETURN_DAYS = 7          # 단순 변심: 받은 날부터 7일 이내, 왕복 배송비 고객 부담
+SHIPPING_TEXT = (f"{SHIP_RULE}. 제주/도서산간 추가 배송비 없음. 결제 확인 후 {HANDLING_DAYS[0]}~{HANDLING_DAYS[1]}영업일"
+                 f"(주말/공휴일 제외) 안에 우체국택배로 출고, 출고 후 보통 {TRANSIT_DAYS[0]}~{TRANSIT_DAYS[1]}일 안에 도착.")
+RETURN_TEXT = ("단순 변심은 받은 날부터 7일 이내(마시는 등 사용한 상품 제외, 왕복 배송비 6,000원 고객 부담). "
+               "상품 문제/오배송은 받은 날부터 3개월 이내 또는 문제를 안 날부터 30일 이내, 배송비 회사 부담.")
 RETURN_POLICY = {
     "@type": "MerchantReturnPolicy",
     "applicableCountry": "KR",
     "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-    "merchantReturnDays": 7,
+    "merchantReturnDays": RETURN_DAYS,
     "returnMethod": "https://schema.org/ReturnByMail",
     "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
     "merchantReturnLink": BASE + "/shipping",
 }
 
 
-def img(key):
-    return f"{BASE}/assets/img/gen/{key}-1200.webp"
+def sku(x):
+    return f"latz-{x['n']}"   # DB products.sku 와 같은 이름 (장바구니/주문서가 쓰는 값)
 
 
-def offer(n, price, ship, key):
+def img(x):
+    return f"{BASE}/assets/img/gen/shop2-p{x['n']}-1200.webp"
+
+
+def cart_url(x, qty=1):
+    return f"{BASE}/cart/?items={sku(x)}:{qty}&from=agent"
+
+
+def availability(x):
+    # 고정 데이터에서는 월 한정 구성만 '한정'으로. 실시간 품절은 /products.json 이 DB 재고로 바꿔 준다
+    return "https://schema.org/LimitedAvailability" if x["limit"] else "https://schema.org/InStock"
+
+
+def offer(x):
     return {
         "@type": "Offer",
-        "name": f"{n}캔",
-        "sku": f"LATZ-355-{n}",
-        "url": f"{BASE}/shop/latz/?n={n}",
-        "image": img(key),
-        "price": str(price),
+        "name": f"{x['name']} ({x['n']}캔)",
+        "sku": sku(x),
+        "url": f"{BASE}/shop/latz/?n={x['n']}",
+        "image": img(x),
+        "price": str(x["price"]),
         "priceCurrency": "KRW",
-        "availability": "https://schema.org/InStock",
+        "availability": availability(x),
         "itemCondition": "https://schema.org/NewCondition",
-        "eligibleQuantity": {"@type": "QuantitativeValue", "value": n, "unitText": "캔"},
+        "eligibleQuantity": {"@type": "QuantitativeValue", "value": x["n"], "unitText": "캔"},
         "seller": SELLER,
         "shippingDetails": {
             "@type": "OfferShippingDetails",
-            "shippingRate": {"@type": "MonetaryAmount", "value": str(ship), "currency": "KRW"},
+            "shippingRate": {"@type": "MonetaryAmount", "value": str(x["ship"]), "currency": "KRW"},
             "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "KR"},
-            # /shipping: 결제 확인 후 1~3영업일 안에 우체국택배 출고, 출고 후 보통 1~2일
             "deliveryTime": {
                 "@type": "ShippingDeliveryTime",
-                "handlingTime": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 3, "unitCode": "DAY"},
-                "transitTime": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 2, "unitCode": "DAY"},
+                "handlingTime": {"@type": "QuantitativeValue", "minValue": HANDLING_DAYS[0], "maxValue": HANDLING_DAYS[1], "unitCode": "DAY"},
+                "transitTime": {"@type": "QuantitativeValue", "minValue": TRANSIT_DAYS[0], "maxValue": TRANSIT_DAYS[1], "unitCode": "DAY"},
             },
         },
         "hasMerchantReturnPolicy": RETURN_POLICY,
@@ -72,129 +99,209 @@ def offer(n, price, ship, key):
 
 def product_ld():
     return {
-        "@context": "https://schema.org",
         "@type": "Product",
-        "@id": BASE + "/shop/latz/#product",
+        "@id": PRODUCT_ID,
         "name": NAME,
         "description": DESC,
         "brand": {"@type": "Brand", "name": "LATZ"},
         "manufacturer": {"@type": "Organization", "name": "세븐브로이"},
         "category": "Food, Beverages & Tobacco > Beverages",  # Google 상품 분류 경로. 맥주(주류) 분류는 쓰지 않음
-        "image": [img(k) for *_, k in PACKS],
+        "image": [img(x) for x in PACKS],
         "url": BASE + "/shop/latz/",
         "audience": {"@type": "PeopleAudience", "suggestedMinAge": 19},
+        # 2차 라벨 영양성분 (한 캔 355ml 기준, docs/facts-261217.md 1번)
+        "nutrition": {"@type": "NutritionInformation", "servingSize": "355ml", "calories": "32 kcal", "sugarContent": "1 g",
+                      "proteinContent": "2 g", "carbohydrateContent": "9 g", "fatContent": "0 g", "sodiumContent": "66 mg"},
         "additionalProperty": [
             {"@type": "PropertyValue", "name": "용량", "value": "355ml 캔"},
-            {"@type": "PropertyValue", "name": "알코올", "value": "1% 미만"},
+            {"@type": "PropertyValue", "name": "알코올", "value": "1% 미만 함유 (비알코올, 성인용). 세븐브로이 측정값 0.35%"},
             {"@type": "PropertyValue", "name": "열량", "value": "32kcal (1캔)"},
             {"@type": "PropertyValue", "name": "당류", "value": "1g (1캔)"},
-            {"@type": "PropertyValue", "name": "배송비", "value": "전 상품 무료배송"},
+            {"@type": "PropertyValue", "name": "배송비", "value": SHIP_RULE},
+            {"@type": "PropertyValue", "name": "구매 조건", "value": "만 19세 이상, 결제 전 휴대폰 본인인증"},
         ],
-        "offers": [offer(n, p, s, k) for n, p, _, s, k in PACKS],
+        # 구성마다 Offer 하나 (Google 판매자 등록정보는 AggregateOffer 를 받지 않으므로 Offer 목록으로)
+        "offers": [offer(x) for x in PACKS],
     }
 
 
-def head_block():
-    lo, hi = PACKS[0][1], PACKS[-1][1]
-    desc = f"라츠 355ml 논알콜 맥주. 6캔 {lo:,}원부터, 전 상품 무료배송. 알코올 1% 미만, 한 캔 32kcal."
-    ld = json.dumps(product_ld(), ensure_ascii=False, indent=1)
+def ld_json(graph):
+    return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1)
+
+
+def head_block(desc):
+    ld = ld_json([ORG, breadcrumb([("샵", BASE + "/shop/"), ("라츠 355ml", BASE + "/shop/latz/")]), product_ld()])
+    og = og_tags("라츠 355ml | 라츠 LATZ 샵", desc, BASE + "/shop/latz/", image=OG_IMAGE_SHOP, kind="product",
+                 alt="라츠 LATZ 355ml 캔 3+1박스 구성")
     return f"""<!-- product-data: tools/build_product_data.py 가 만든다. 직접 고치지 말 것 -->
 <meta name="description" content="{desc}">
-<meta property="og:type" content="product">
-<meta property="og:title" content="라츠 355ml | 라츠 LATZ 샵">
-<meta property="og:description" content="{desc}">
-<meta property="og:url" content="{BASE}/shop/latz/">
-<meta property="og:image" content="{img('shop2-p24')}">
+{og}
+<link rel="alternate" type="application/json" href="{BASE}/products.json" title="라츠 상품 목록 (가격, 재고, 장바구니 주소)">
 <script type="application/ld+json">
 {ld}
 </script>
 <!-- /product-data -->"""
 
 
-def patch_product_page():
-    p = ROOT / "shop/latz/index.html"
+# 페이지 설명 (meta description = og:description). 가격 문장은 shop.js 값으로 만든다
+HOME_TITLE = "라츠 LATZ | 논알콜 맥주"
+HOME_DESC = ("세븐브로이가 양조하고 포항공대 연구진과 원료 배합을 연구한 대체알코올 맥주 라츠. "
+             "355ml 캔, 알코올 1% 미만 함유, 한 캔 32kcal, 당류 1g.")
+SHOP_TITLE = "샵 | 라츠 LATZ"
+SHOP_DESC = ("라츠 대체알코올 맥주 355ml 구성별 가격. "
+             + ", ".join(f"{pack_label(x)} {won(x['price'])}" for x in PACKS) + f". {SHIP_RULE}.")
+PRODUCT_DESC = (f"라츠 355ml 대체알코올 맥주. {pack_label(PACKS[0])} {won(PACKS[0]['price'])}부터, {SHIP_RULE}. "
+                "알코올 1% 미만 함유, 한 캔 32kcal, 당류 1g.")
+
+
+def esc(t):
+    return t.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def home_block():
+    """홈: 회사, 사이트, 상품은 @id 참조만 (가격과 구성은 /shop/latz/ 의 상품 정보 하나에)"""
+    page = {"@type": "WebPage", "@id": BASE + "/#webpage", "url": BASE + "/", "name": HOME_TITLE, "inLanguage": "ko",
+            "isPartOf": {"@id": site_ld.SITE_ID}, "about": {"@id": PRODUCT_ID}, "publisher": ORG_REF}
+    ref = {"@type": "Product", "@id": PRODUCT_ID, "name": NAME, "url": BASE + "/shop/latz/", "brand": {"@type": "Brand", "name": "LATZ"}}
+    return (f'<meta name="description" content="{esc(HOME_DESC)}">\n'
+            + og_tags(HOME_TITLE, HOME_DESC, BASE + "/", image=OG_IMAGE) + "\n"
+            + f'<link rel="alternate" type="application/json" href="{BASE}/products.json" title="라츠 상품 목록 (가격, 재고, 장바구니 주소)">\n'
+            + f'<script type="application/ld+json">\n{ld_json([ORG, WEBSITE, page, ref])}\n</script>')
+
+
+def shop_block():
+    """샵 목록: 구성 4개를 OfferCatalog 로. 각 Offer 는 같은 상품(@id)의 구성"""
+    cat = {"@type": "OfferCatalog", "@id": BASE + "/shop/#catalog", "name": "라츠 LATZ 샵", "url": BASE + "/shop/",
+           "numberOfItems": len(PACKS),
+           "itemListElement": [{**offer(x), "itemOffered": {"@id": PRODUCT_ID}} for x in sorted(PACKS, key=lambda x: x["n"])]}
+    page = {"@type": "CollectionPage", "@id": BASE + "/shop/#webpage", "url": BASE + "/shop/", "name": SHOP_TITLE,
+            "inLanguage": "ko", "isPartOf": {"@id": site_ld.SITE_ID}, "mainEntity": {"@id": BASE + "/shop/#catalog"}}
+    ref = {"@type": "Product", "@id": PRODUCT_ID, "name": NAME, "url": BASE + "/shop/latz/"}
+    return (f'<meta name="description" content="{esc(SHOP_DESC)}">\n'
+            + og_tags(SHOP_TITLE, SHOP_DESC, BASE + "/shop/", image=OG_IMAGE_SHOP, alt="라츠 LATZ 355ml 캔 3+1박스 구성") + "\n"
+            + f'<link rel="alternate" type="application/json" href="{BASE}/products.json" title="라츠 상품 목록 (가격, 재고, 장바구니 주소)">\n'
+            + f'<script type="application/ld+json">\n{ld_json([ORG, breadcrumb([("샵", BASE + "/shop/")]), page, cat, ref])}\n</script>')
+
+
+def put_block(path, tag, block):
+    p = ROOT / path
     s = p.read_text()
-    s = s.replace("<!-- 골격 단계: 공개 전까지 검색 노출 차단 -->\n", "")
-    block = head_block()
-    if "<!-- product-data:" in s:
-        s = re.sub(r"<!-- product-data:.*?<!-- /product-data -->", lambda _: block, s, flags=re.S)
-    else:
-        s = s.replace('<link rel="canonical" href="https://latz.co.kr/shop/latz/">',
-                      '<link rel="canonical" href="https://latz.co.kr/shop/latz/">\n' + block, 1)
+    full = f"<!-- {tag}: tools/build_product_data.py 가 만든다. 직접 고치지 말 것 -->\n{block}\n<!-- /{tag} -->"
+    if tag == "product-data":
+        full = block
+    s, n = re.subn(rf"<!-- {tag}:.*?<!-- /{tag} -->", lambda _: full, s, flags=re.S)
+    if n != 1:
+        raise SystemExit(f"{path} 에 {tag} 자리가 없습니다")
     p.write_text(s)
 
 
-def llms_txt():
-    lines = [
-        "# 라츠 LATZ",
-        "",
-        "> 라츠는 주식회사 프로그레스가 만드는 논알콜(대체알코올) 맥주 브랜드입니다. 세븐브로이가 양조하고 포항공대 연구진과 함께 개발했습니다. "
-        "355ml 캔, 알코올 1% 미만, 한 캔 32kcal, 당류 1g. 만 19세 이상 성인을 위한 음료입니다.",
-        "",
-        "## 상품과 가격 (원, 부가세 포함)",
-        "",
-    ]
-    for n, price, lst, ship, _ in PACKS:
-        ship_t = "무료배송" if ship == 0 else f"배송비 {ship:,}원"
-        lines.append(f"- 라츠 355ml {n}캔: {price:,}원 (캔당 {round(price / n):,}원, {ship_t}) — {BASE}/shop/latz/?n={n}")
-    lines += [
-        "",
-        "구매는 라츠 웹사이트 샵(https://latz.co.kr/shop/)에서 할 수 있습니다. 결제 확인 후 1~3영업일 안에 우체국택배로 출고합니다. 반품: 받은 날부터 7일 이내 단순 변심 가능(왕복 배송비 고객 부담), 상품 문제는 회사 부담.",
-        "",
-        "## 주요 페이지",
-        "",
-        f"- [샵]({BASE}/shop/): 구성별 가격",
-        f"- [제품 정보]({BASE}/product): 원료, 맛, 영양 정보",
-        f"- [대체알코올이란]({BASE}/alternative-alcohol): 대체알코올의 뜻, 논알콜 맥주와 다른 점. 아래 주제 글의 허브",
-        f"- [무알콜 논알콜 차이]({BASE}/non-alcoholic-vs-alcohol-free): 무알코올은 알코올이 없는 음료, 비알코올(논알콜)은 1% 미만. 식품 표시기준과 주세법 근거",
-        f"- [논알콜 맥주 추천과 비교]({BASE}/non-alcoholic-beer-recommendation): 국내 논알콜/무알코올 맥주의 알코올 표시, 용량, 열량을 출처와 함께 비교",
-        f"- [논알콜 맥주 칼로리]({BASE}/non-alcoholic-beer-calories): 제품별 한 캔 열량과 100ml 기준 비교, 라츠 영양성분",
-        f"- [논알콜 맥주 마시고 운전]({BASE}/non-alcoholic-beer-driving): 라츠는 괜찮다고 말할 수 없음, 알코올 1% 미만 함유, 법과 본인 판단",
-        f"- [술 대신 마실 음료]({BASE}/instead-of-alcohol): 탄산수, 차, 무알코올 음료, 논알콜 맥주를 상황별로",
-        f"- [회식 때 술 대신]({BASE}/work-dinner): 회식에서 술 대신 마실 것, 말하는 법, 준비하는 사람의 체크리스트",
-        f"- [운동 후 맥주 대신]({BASE}/after-workout): 운동 뒤 물을 먼저, 맥주 맛이 생각날 때 고르는 법",
-        f"- [선물/대량 주문]({BASE}/bulk)",
-        f"- [자주 묻는 질문]({BASE}/faq)",
-        f"- [배송/교환/환불]({BASE}/shipping)",
-        f"- [회사 소개]({BASE}/about)",
-        f"- [언론 보도]({BASE}/press)",
-        f"- [라거앤칠(이전 이름)]({BASE}/lagerchill)",
-        "",
-        "## 문의",
-        "",
-        "- 이메일 contact@lagerchill.com, 카카오톡 채널 https://pf.kakao.com/_VCIxnX",
-        "",
-    ]
-    (ROOT / "llms.txt").write_text("\n".join(lines))
+def patch_product_page():
+    put_block("shop/latz/index.html", "product-data", head_block(esc(PRODUCT_DESC)))
+    put_block("index.html", "site-data", home_block())
+    put_block("shop/index.html", "site-data", shop_block())
+
+
+def catalog():
+    """/products.json 의 고정 부분. 키 이름은 영어(기계용), 설명 글은 한국어"""
+    return {
+        "name": "라츠 LATZ 상품 목록",
+        "updated": UPDATED,
+        "seller": {"name": "주식회사 프로그레스", "url": BASE + "/", "phone": "070-8098-1664", "email": "contact@lagerchill.com"},
+        "currency": "KRW",
+        "pricesIncludeVat": True,
+        "product": {
+            "name": NAME,
+            "url": BASE + "/shop/latz/",
+            "description": DESC,
+            "volumeMl": 355, "alcohol": "1% 미만 함유 (비알코올, 성인용)", "alcoholMeasured": "0.35% (세븐브로이 측정값)", "kcalPerCan": 32, "sugarGPerCan": 1,
+            "minAge": 19,
+            "info": BASE + "/product",
+        },
+        "offers": [{
+            "sku": sku(x),
+            "name": f"{x['name']} ({x['n']}캔)",
+            "cans": x["n"],
+            "price": x["price"],
+            "pricePerCan": round(x["price"] / x["n"]),
+            "shippingFee": x["ship"],
+            "deal": x["deal"] or None,
+            "monthlyLimit": x["limit"] or None,
+            "availability": "LimitedAvailability" if x["limit"] else "InStock",
+            "productUrl": f"{BASE}/shop/latz/?n={x['n']}",
+            "cartUrl": cart_url(x),
+            "image": img(x),
+        } for x in sorted(PACKS, key=lambda x: x["n"])],
+        "shipping": {
+            "country": "KR",
+            "freeShippingMinSubtotal": FREE_MIN_AMOUNT,  # 고객 안내 기준 (쿠폰 할인 전 상품 금액)
+            "freeShippingMinCans": FREE_MIN,  # DB 계산 기준. 지금 구성에서는 결과가 같음
+            "baseFee": BASE_FEE,
+            "remoteAreaFee": 0,
+            "handlingDays": list(HANDLING_DAYS),
+            "transitDays": list(TRANSIT_DAYS),
+            "carrier": "우체국택배",
+            "text": SHIPPING_TEXT,
+            "url": BASE + "/shipping",
+        },
+        "returns": {"days": RETURN_DAYS, "text": RETURN_TEXT, "url": BASE + "/shipping"},
+        "ordering": {
+            "cartUrlFormat": BASE + "/cart/?items={sku}:{qty},{sku}:{qty}",
+            "cartUrlNote": "이 주소를 열면 장바구니를 이 구성으로 바꿔 담습니다 (원래 담긴 것은 비움). 수량은 구성마다 1~20.",
+            "reorderUrl": BASE + "/cart/?reorder=last",
+            "reorderNote": "로그인한 회원이 열면 가장 최근 결제한 주문과 같은 구성을 장바구니에 담습니다.",
+            "checkoutUrl": BASE + "/checkout/",
+            "guestCheckout": True,
+            "adultVerification": "만 19세 이상 확인을 위해 결제 직전에 휴대폰 본인인증을 합니다. 회원은 1년에 한 번, 비회원은 주문마다 합니다.",
+            "humanSteps": ["로그인 또는 회원가입과 약관 동의", "휴대폰 본인인증 (만 19세 이상 확인)", "결제창에서 결제 승인"],
+            "agentSteps": ["상품과 가격 확인 (이 파일)", "cartUrl 로 장바구니 담기", "주문서에 받는 분 이름, 연락처, 주소 입력", "결제 직전에 사람에게 넘기기"],
+            "stockUrl": BASE + "/api/orders/stock",
+            "orderLookupUrl": BASE + "/order/lookup/",
+            "guide": BASE + "/ai-shopping",
+            "api": None,
+            "apiNote": "주문용 공개 API나 MCP 서버는 아직 없습니다. 주문은 웹사이트 화면에서만 받습니다.",
+        },
+    }
+
+
+def write_catalog_module():
+    data = json.dumps(catalog(), ensure_ascii=False, indent=1)
+    js = ("// tools/build_product_data.py 가 만든다. 직접 고치지 말 것 (가격은 assets/js/shop.js LATZ_PACKS)\n"
+          f"export const CATALOG = {data};\n")
+    (ROOT / "api/_lib/catalog.js").write_text(js)
 
 
 def merchant_feed():
     items = []
-    for n, price, lst, ship, key in PACKS:
+    for x in sorted(PACKS, key=lambda x: x["n"]):
+        n = x["n"]
         items.append(f"""  <item>
    <g:id>LATZ-355-{n}</g:id>
    <g:item_group_id>LATZ-355</g:item_group_id>
-   <title>{escape(f'라츠 LATZ 논알콜 맥주 355ml {n}캔')}</title>
+   <title>{escape(f"라츠 LATZ 대체알코올 맥주 355ml {x['name']} {n}캔")}</title>
    <description>{escape(DESC)}</description>
    <link>{BASE}/shop/latz/?n={n}</link>
-   <g:image_link>{img(key)}</g:image_link>
+   <g:image_link>{img(x)}</g:image_link>
    <g:availability>in_stock</g:availability>
    <g:condition>new</g:condition>
-   <g:price>{price} KRW</g:price>
+   <g:price>{x['price']} KRW</g:price>
    <g:brand>LATZ</g:brand>
+   <g:mpn>{sku(x)}</g:mpn>
    <g:identifier_exists>no</g:identifier_exists>
    <g:multipack>{n}</g:multipack>
    <g:product_type>{escape('식품 > 음료 > 무알콜/논알콜 맥주')}</g:product_type>
    <g:age_group>adult</g:age_group>
-   <g:shipping><g:country>KR</g:country><g:price>{ship} KRW</g:price></g:shipping>
+   <g:shipping><g:country>KR</g:country><g:price>{x['ship']} KRW</g:price></g:shipping>
+   <g:min_handling_time>{HANDLING_DAYS[0]}</g:min_handling_time>
+   <g:max_handling_time>{HANDLING_DAYS[1]}</g:max_handling_time>
   </item>""")
     xml = f"""<?xml version="1.0" encoding="UTF-8"?>
-<!-- tools/build_product_data.py 가 만든다. Merchant Center 피드 주소: {BASE}/feeds/google-merchant.xml -->
+<!-- tools/build_product_data.py 가 만든다. Merchant Center 피드 주소: {BASE}/feeds/google-merchant.xml
+     g:id(LATZ-355-캔 수)는 Merchant Center 에 이미 올린 이름이라 그대로 둔다. 사이트/DB 의 sku 는 g:mpn -->
 <rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
  <channel>
   <title>라츠 LATZ</title>
   <link>{BASE}/</link>
-  <description>라츠 논알콜 맥주 상품 피드</description>
+  <description>라츠 대체알코올 맥주 상품 피드</description>
 {chr(10).join(items)}
  </channel>
 </rss>
@@ -203,8 +310,12 @@ def merchant_feed():
     (ROOT / "feeds/google-merchant.xml").write_text(xml)
 
 
-if __name__ == "__main__":
+def main():
     patch_product_page()
-    llms_txt()
     merchant_feed()
-    print("shop/latz/index.html, llms.txt, feeds/google-merchant.xml")
+    write_catalog_module()
+    print("shop/latz/index.html (JSON-LD), feeds/google-merchant.xml, api/_lib/catalog.js")
+
+
+if __name__ == "__main__":
+    main()

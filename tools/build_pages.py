@@ -19,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 # 261217 가격/배송 문구는 shop.js(LATZ_PACKS) 하나에서 가져온다. 아래 표와 문장에 숫자를 직접 쓰지 않는다
 from seo_pages import price_rows, PACK_NAMES, SHIP_RULE, PACKS, won  # noqa: E402
+from site_ld import ORG, ORG_REF, og_tags, breadcrumb  # noqa: E402  261217 회사/미리보기 정보는 한 곳에서
 BASE = "https://latz.co.kr"  # 261206 공식 도메인 연결 (그 전 latz-web.vercel.app)
 
 index = (ROOT / "index.html").read_text()
@@ -37,10 +38,7 @@ HEAD = """<!doctype html>
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
-<meta property="og:title" content="{title}">
-<meta property="og:description" content="{desc}">
-<meta property="og:type" content="website">
-<meta property="og:url" content="{url}">
+{og}
 <link rel="icon" href="/assets/logo/latz-plum.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -189,10 +187,8 @@ PAGES = [
 <h2>보관과 마시는 법</h2>
 <p>직사광선을 피해 서늘한 곳에 보관하고, 마시기 전에 차갑게 해 주세요. 잔에 따르면 맑은 황금빛과 거품을 함께 즐길 수 있습니다.</p>
 """,
-        "ld": lambda url: {"@type": "Product", "name": "라츠(LATZ) 논알콜 맥주 355ml", "brand": {"@type": "Brand", "name": "LATZ"},
-                           "description": "알코올 1% 미만 대체알코올 맥주. 355ml 32kcal, 당류 1g.", "url": url,
-                           "nutrition": {"@type": "NutritionInformation", "servingSize": "355ml", "calories": "32 kcal", "sugarContent": "1 g", "proteinContent": "2 g", "carbohydrateContent": "9 g", "fatContent": "0 g", "sodiumContent": "66 mg"},
-                           "offers": {"@type": "AggregateOffer", "priceCurrency": "KRW", "lowPrice": "38400", "highPrice": "109000", "offerCount": "3"}},
+        # 261217 상품 정보는 /shop/latz/ 와 같은 것 하나 (@id https://latz.co.kr/shop/latz/#product, build_product_data.product_ld)
+        "ld": lambda url: __import__("build_product_data").product_ld(),
     },
     {
         "slug": "bulk", "crumb": "선물/대량 주문", "kicker": "Gifts & bulk",
@@ -248,9 +244,8 @@ PAGES = [
     ["이메일", "<a href=\"mailto:contact@lagerchill.com\">contact@lagerchill.com</a>"],
 ])}
 """,
-        "ld": lambda url: {"@type": "Organization", "name": "주식회사 프로그레스", "url": BASE + "/", "email": "contact@lagerchill.com",
-                           "foundingDate": "2026-06-17", "brand": {"@type": "Brand", "name": "LATZ"},
-                           "address": {"@type": "PostalAddress", "addressCountry": "KR", "addressRegion": "경상북도", "addressLocality": "포항시 남구", "streetAddress": "중앙로 154, 16층 월드비즈타운 1607-16호"}},
+        # 261217 회사 정보는 site_ld.ORG 하나 (모든 페이지 @graph 에 들어간다). 여기서는 이 페이지가 회사 소개라는 것만
+        "ld": lambda url: {"@type": "AboutPage", "url": url, "name": "회사 소개", "mainEntity": ORG_REF},
     },
     {
         "slug": "faq", "crumb": "자주 묻는 질문", "kicker": "FAQ",
@@ -288,7 +283,7 @@ PAGES = [
         "body": f"""
 <h2>배송비</h2>
 {table([[r[0], "무료" if PACKS[i]["ship"] == 0 else won(PACKS[i]["ship"])] for i, r in enumerate(price_rows())], ["구성", "배송비"])}
-<p>{SHIP_RULE}이며, 제주/도서산간 지역도 추가 배송비가 없습니다.</p>
+<p>{SHIP_RULE}이며(쿠폰 할인 전 상품 금액 기준), 제주/도서산간 지역도 추가 배송비가 없습니다.</p>
 <h2>배송 기간</h2>
 <!-- 261206 PG(KG이니시스) 사전심사 필수: 상품 상세/안내에 배송기간 기재. 숫자는 대표 확인 후 바꿀 수 있음 (이용약관 제6조 출고일과 같게) -->
 <p>결제가 확인된 날부터 <b>1~3영업일(주말/공휴일 제외) 안에 우체국택배로 출고</b>하며, 출고 후 보통 1~2일 안에 받으실 수 있습니다. 제주/도서산간 지역은 1~2일 더 걸릴 수 있습니다.</p>
@@ -308,6 +303,44 @@ PAGES = [
 <p>캔이 찌그러지거나 새는 등 받은 상품에 문제가 있다면, 받은 날 사진과 함께 <a href="https://pf.kakao.com/_VCIxnX/chat" rel="noopener">카카오톡 채널 1:1 채팅</a>으로 알려 주세요.</p>
 <h2>문의</h2>
 <p>카카오톡 채널 1:1 채팅이나 이메일 <a href="mailto:contact@lagerchill.com">contact@lagerchill.com</a>으로 보내 주세요.</p>
+""",
+    },
+    # 261217 에이전트 커머스: AI 비서(에이전트)에게 주문을 맡길 때 사람이 알아 둘 것. llms.txt 의 같은 절과 내용이 같아야 함
+    {
+        "slug": "ai-shopping", "crumb": "AI 비서로 주문하기", "kicker": "Shopping with AI",
+        "h1": "AI 비서로 라츠 주문하기",
+        "title": "AI 비서로 라츠 주문하기 | 라츠 LATZ",
+        "desc": "ChatGPT, Claude 같은 AI 비서에게 라츠 주문을 맡길 때 AI가 할 수 있는 일과 본인이 직접 할 일을 안내합니다.",
+        "lead": "AI 비서(에이전트)에게 \"라츠 12캔 담아 줘\"처럼 맡길 수 있습니다. 상품 고르기와 장바구니 담기는 AI가 하고, 본인인증과 결제는 본인이 직접 합니다.",
+        "cta": False,
+        "body": f"""
+<h2>AI가 할 수 있는 일</h2>
+<ul>
+<li>구성별 가격, 캔당 가격, 배송비 비교</li>
+<li>원하는 구성을 장바구니에 담기</li>
+<li>주문서에 받는 분 이름, 연락처, 주소 입력</li>
+<li>주문 조회 화면 안내</li>
+</ul>
+<h2>본인이 직접 해야 하는 일</h2>
+<ul>
+<li>로그인 또는 회원가입과 약관 동의</li>
+<li>휴대폰 본인인증: 성인용 음료라 만 19세 이상인지 확인합니다. 회원은 1년에 한 번, 비회원은 주문할 때마다 합니다.</li>
+<li>결제창에서 결제 승인</li>
+</ul>
+<p>AI에게는 결제창이 뜨기 직전까지만 맡기고, 카드 번호나 인증 정보는 직접 입력해 주세요.</p>
+<h2>장바구니 바로가기 주소</h2>
+<p>아래 주소를 열면 장바구니가 그 구성으로 바뀝니다. 같은 주소를 두 번 열어도 수량이 늘지 않습니다.</p>
+{table([[f"{x['name']}({x['n']}캔)", won(x['price']), f"/cart/?items=latz-{x['n']}:1"] for x in sorted(PACKS, key=lambda x: x['n'])], ["구성", "가격", "장바구니 주소"])}
+<p>여러 구성을 한 번에 담으려면 쉼표로 잇습니다. 예: <code>/cart/?items=latz-24:1,latz-6:1</code></p>
+<h2>지난 주문 그대로 다시 주문하기</h2>
+<p>로그인한 상태에서 <a href="/cart/?reorder=last">/cart/?reorder=last</a>를 열면 가장 최근에 결제한 주문과 같은 구성이 장바구니에 담깁니다. <a href="/account/orders/">주문 내역</a>의 '같은 구성 다시 담기'도 같습니다. 가격은 그때가 아니라 지금 가격으로 다시 계산됩니다.</p>
+<h2>AI 비서와 개발자를 위한 정보</h2>
+<ul>
+<li>상품 목록: <a href="/products.json">/products.json</a> (구성, 가격, 재고 상태, 장바구니 주소, 배송/반품 기준)</li>
+<li>사이트 안내: <a href="/llms.txt">/llms.txt</a></li>
+<li>주문용 공개 API나 MCP 서버는 아직 없습니다. 주문은 웹사이트 화면에서만 받습니다.</li>
+</ul>
+<p>배송비와 교환/환불 기준은 <a href="/shipping">배송/교환/환불</a>에 있습니다.</p>
 """,
     },
     {
@@ -414,6 +447,7 @@ PAGES = [
         "title": "이용약관 | 라츠 LATZ",
         "desc": "주식회사 프로그레스가 운영하는 라츠(LATZ) 웹사이트 이용약관입니다.",
         "lead": "이 약관은 주식회사 프로그레스가 운영하는 라츠(LATZ) 웹사이트에서 제품을 사고 서비스를 이용할 때의 기준을 정합니다.",
+        # 261217 대표: 배송비 조항을 "5만 원 이상 주문하면 무료, 그보다 적으면 3,000원"으로 바로 개정. 시행일 2026-12-17
         "body": """
 <h2>제1조 (목적)</h2>
 <p>이 약관은 주식회사 프로그레스(이하 "회사")이 운영하는 라츠(LATZ) 웹사이트(이하 "사이트")를 이용하는 데 필요한 회사와 이용자의 권리, 의무, 책임 사항을 정하는 것을 목적으로 합니다.</p>
@@ -460,7 +494,7 @@ PAGES = [
 <p>③ 배송 준비 전에 주문 전체를 취소하면 쓴 쿠폰은 유효기간이 남아 있으면 되돌려 드립니다. 상품을 받은 뒤 반품해 환불받은 경우에는 쿠폰을 쓴 것으로 봅니다.</p>
 <p>④ 다른 사람의 정보를 쓰거나 탈퇴와 재가입을 되풀이하는 등 부정한 방법으로 쿠폰을 받거나 쓴 것이 확인되면 회사는 그 주문을 취소하거나 할인액을 청구할 수 있습니다.</p>
 <h2>제5조의6 (배송)</h2>
-<p>① 배송비는 모든 상품이 무료입니다. 제주/도서산간 지역도 추가 배송비를 받지 않으며, 배송에 1~2일이 더 걸릴 수 있습니다.</p>
+<p>① 5만 원 이상 주문하면 배송비는 무료이고, 그보다 적으면 배송비 3,000원입니다. 5만 원은 쿠폰 할인 전 상품 금액 기준입니다. 배송비는 결제 전 주문서에 표시합니다. 제주/도서산간 지역도 추가 배송비를 받지 않으며, 배송에 1~2일이 더 걸릴 수 있습니다.</p>
 <p>② 회사는 결제가 확인된 날부터 1~3영업일(주말/공휴일 제외) 안에 상품을 출고합니다. 택배사는 우체국택배이며, 출고하면 주문 조회 화면에서 택배사와 운송장 번호를 확인할 수 있습니다.</p>
 <p>③ 이용자가 받는 분 정보를 잘못 적어 생긴 배송 지연이나 분실은 회사가 책임지지 않습니다. 다만 회사에 잘못이 있으면 그렇지 않습니다.</p>
 <h2>제5조의7 (주문 취소와 청약철회)</h2>
@@ -495,7 +529,7 @@ PAGES = [
 <p>② 이용자는 한국소비자원, 전자거래분쟁조정위원회 등 관계 기관에 분쟁 조정을 신청할 수 있습니다.</p>
 <p>③ 소송은 제기할 때의 이용자 주소를 관할하는 지방법원에, 주소가 없으면 거소를 관할하는 지방법원에 제기합니다. 이용자의 주소나 거소가 분명하지 않거나 외국에 사는 경우에는 「민사소송법」에 따른 관할 법원에 제기합니다.</p>
 <h2>부칙</h2>
-<p>이 약관은 2026년 12월 14일부터 시행합니다. 이전 약관(2026년 12월 6일 시행본)은 카카오톡 채널이나 이메일로 요청하시면 보내 드립니다.</p>
+<p>이 약관은 2026년 12월 17일부터 시행합니다. 이전 약관(2026년 12월 14일 시행본)은 카카오톡 채널이나 이메일로 요청하시면 보내 드립니다.</p>
 """,
     },
     {
@@ -613,15 +647,12 @@ PAGES = [
 ]
 
 
-ORG = {"@type": "Organization", "name": "주식회사 프로그레스", "url": BASE + "/"}
-
-
 def article_ld(p, url):
     """Article: 날짜와 작성자는 페이지 상단 meta_line 에 보이는 값과 같다."""
     return {"@type": "Article", "headline": p["h1"], "description": p["desc"], "inLanguage": "ko",
             "url": url, "mainEntityOfPage": url,
             "datePublished": p["published"] + "T09:00:00+09:00", "dateModified": p["modified"] + "T09:00:00+09:00",
-            "author": ORG, "publisher": {**ORG, "logo": {"@type": "ImageObject", "url": BASE + "/assets/logo/latz-black.svg"}}}
+            "author": ORG_REF, "publisher": ORG_REF}
 
 
 def kdate(d):
@@ -645,9 +676,7 @@ def faq_section(p):
 
 def build(p):
     url = f"{BASE}/{p['slug']}"
-    graph = [{"@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "홈", "item": BASE + "/"},
-        {"@type": "ListItem", "position": 2, "name": p["crumb"], "item": url}]}]
+    graph = [ORG, breadcrumb([(p["crumb"], url)])]
     if p.get("ld"):
         graph.append(p["ld"](url))
     if p.get("published") and p["slug"] != "faq":
@@ -655,7 +684,8 @@ def build(p):
     if p.get("faq"):
         graph.append(faq_ld(p["faq"]))
     jsonld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1)
-    page = HEAD.format(title=html.escape(p["title"]), desc=html.escape(p["desc"]), url=url, jsonld=jsonld, band=band)
+    og = og_tags(p["title"], p["desc"], url, kind="article" if p.get("published") else "website")
+    page = HEAD.format(title=html.escape(p["title"]), desc=html.escape(p["desc"]), url=url, jsonld=jsonld, band=band, og=og)
     if p["slug"] in LEGAL:
         return build_legal(p, page)
     page += f"""
@@ -684,7 +714,7 @@ def build(p):
 # 261206 약관·처리방침: 밝은 머리, 시행일 표시, 목차(데스크톱은 왼쪽 고정, 모바일은 접기). 모양은 assets/css/legal.css
 # 261206 밤 개정(감사-legal-docs 4절): dev 에만 올림. 시행일은 자사 결제·회원가입 오픈일 확정 후 기재 (이전 판 = 2026년 12월 6일 시행본)
 # 261206 이니시스 사전심사 대비로 빈칸 채움: 게시 후 7일 뒤 시행 (대표 위임)
-LEGAL = {"terms": "2026년 12월 14일",
+LEGAL = {"terms": "2026년 12월 17일",  # 261217 배송비 조항 개정 (대표)
          "privacy": "2026년 12월 16일"}
 
 
@@ -732,10 +762,45 @@ def build_legal(p, page):
     return out
 
 
+def build_404():
+    """261217 없는 주소: 검색 제외(noindex), 샵/제품/FAQ/llms.txt 로 가는 길. Vercel 은 /404.html 을 자동으로 쓴다"""
+    title, desc = "페이지를 찾을 수 없습니다 | 라츠 LATZ", "주소가 바뀌었거나 없는 페이지입니다."
+    page = HEAD.format(title=html.escape(title), desc=html.escape(desc), url=BASE + "/", band=band, og="",
+                       jsonld=json.dumps({"@context": "https://schema.org", "@graph": [ORG]}, ensure_ascii=False, indent=1))
+    page = page.replace(f'<link rel="canonical" href="{BASE}/">\n', '<meta name="robots" content="noindex">\n')
+    page += """
+  <section class="page-hero">
+    <div class="wrap narrow">
+      <p class="kicker" lang="en">404</p>
+      <h1 class="page-title">페이지를 찾을 수 없습니다</h1>
+      <p class="page-lead">주소가 바뀌었거나 없는 페이지입니다. 아래에서 찾으시는 곳으로 가 주세요.</p>
+    </div>
+  </section>
+  <section class="page-body">
+    <div class="wrap narrow prose">
+<ul>
+<li><a href="/shop/">샵</a>: 구성과 가격, 주문</li>
+<li><a href="/product">제품 소개</a>: 원료, 영양 정보, 보관</li>
+<li><a href="/faq">자주 묻는 질문</a></li>
+<li><a href="/">홈</a></li>
+<li><a href="/llms.txt">llms.txt</a>: AI 비서와 검색엔진이 읽는 사이트 안내</li>
+</ul>
+    </div>
+  </section>
+"""
+    page += TAIL[TAIL.index("</main>"):].format(footer=footer)
+    out = ROOT / "404.html"
+    out.write_text(page)
+    return out
+
+
 PAGES = PAGES[:2] + SEO_PAGES + PAGES[2:]
 
 if __name__ == "__main__":
     for p in PAGES:
         print(build(p).relative_to(ROOT))
+    print(build_404().relative_to(ROOT))
     import build_llms  # 261217 llms.txt, llms-full.txt, 샵 가격표 (생성된 페이지 본문을 읽으므로 마지막에)
     build_llms.main()
+    import build_product_data  # 261217 상품 JSON-LD, Merchant 피드, /products.json 고정 부분
+    build_product_data.main()

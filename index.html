@@ -8,8 +8,109 @@
 <!-- 골격 단계: 공개 전까지 검색 노출 차단 -->
 <title>라츠 LATZ | 논알콜 맥주</title>
 <link rel="canonical" href="https://latz.co.kr/">
-<meta name="description" content="세븐브로이가 양조하고 포항공대 연구진과 함께 개발한 대체알코올 맥주 라츠. 355ml 한 캔 32kcal, 당류 1g, 알코올 1% 미만. 맥주 맛과 바디감은 그대로 살렸습니다.">
-<meta property="og:description" content="세븐브로이가 양조하고 포항공대 연구진과 함께 개발한 대체알코올 맥주 라츠. 355ml 한 캔 32kcal, 당류 1g, 알코올 1% 미만. 맥주 맛과 바디감은 그대로 살렸습니다.">
+<!-- site-data: tools/build_product_data.py 가 만든다. 직접 고치지 말 것 -->
+<meta name="description" content="세븐브로이가 양조하고 포항공대 연구진과 원료 배합을 연구한 대체알코올 맥주 라츠. 355ml 캔, 알코올 1% 미만 함유, 한 캔 32kcal, 당류 1g.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="라츠 LATZ">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="라츠 LATZ | 논알콜 맥주">
+<meta property="og:description" content="세븐브로이가 양조하고 포항공대 연구진과 원료 배합을 연구한 대체알코올 맥주 라츠. 355ml 캔, 알코올 1% 미만 함유, 한 캔 32kcal, 당류 1g.">
+<meta property="og:url" content="https://latz.co.kr/">
+<meta property="og:image" content="https://latz.co.kr/assets/img/og/og-latz-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="라츠 LATZ 대체알코올 맥주 355ml 캔과 맥주잔">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/json" href="https://latz.co.kr/products.json" title="라츠 상품 목록 (가격, 재고, 장바구니 주소)">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://latz.co.kr/#organization",
+   "name": "주식회사 프로그레스",
+   "alternateName": [
+    "LATZ",
+    "라츠",
+    "Progress Inc."
+   ],
+   "url": "https://latz.co.kr/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://latz.co.kr/assets/logo/latz-black.svg"
+   },
+   "email": "contact@lagerchill.com",
+   "telephone": "+82-70-8098-1664",
+   "foundingDate": "2026-06-17",
+   "brand": {
+    "@type": "Brand",
+    "name": "LATZ"
+   },
+   "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "KR",
+    "addressRegion": "경상북도",
+    "addressLocality": "포항시 남구",
+    "streetAddress": "중앙로 154, 16층 월드비즈타운 1607-16호"
+   },
+   "contactPoint": [
+    {
+     "@type": "ContactPoint",
+     "contactType": "customer service",
+     "email": "contact@lagerchill.com",
+     "telephone": "+82-70-8098-1664",
+     "availableLanguage": "ko",
+     "url": "https://pf.kakao.com/_VCIxnX/chat"
+    }
+   ],
+   "sameAs": [
+    "https://www.instagram.com/latz_official/",
+    "https://pf.kakao.com/_VCIxnX",
+    "https://smartstore.naver.com/lagerchill",
+    "https://www.wadiz.io/funding/424470"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://latz.co.kr/#website",
+   "name": "라츠 LATZ",
+   "url": "https://latz.co.kr/",
+   "inLanguage": "ko",
+   "publisher": {
+    "@id": "https://latz.co.kr/#organization"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://latz.co.kr/#webpage",
+   "url": "https://latz.co.kr/",
+   "name": "라츠 LATZ | 논알콜 맥주",
+   "inLanguage": "ko",
+   "isPartOf": {
+    "@id": "https://latz.co.kr/#website"
+   },
+   "about": {
+    "@id": "https://latz.co.kr/shop/latz/#product"
+   },
+   "publisher": {
+    "@id": "https://latz.co.kr/#organization"
+   }
+  },
+  {
+   "@type": "Product",
+   "@id": "https://latz.co.kr/shop/latz/#product",
+   "name": "라츠(LATZ) 대체알코올 맥주 355ml",
+   "url": "https://latz.co.kr/shop/latz/",
+   "brand": {
+    "@type": "Brand",
+    "name": "LATZ"
+   }
+  }
+ ]
+}
+</script>
+<!-- /site-data -->
 <link rel="icon" href="assets/logo/latz-plum.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,16 +123,6 @@
 <script src="/assets/js/band.js" defer></script>
 <script src="/assets/js/header-account.js" defer></script>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {"@type": "Organization", "name": "주식회사 프로그레스", "alternateName": ["LATZ", "라츠"], "url": "https://latz.co.kr/", "logo": "https://latz.co.kr/assets/logo/latz-black.svg", "sameAs": ["https://www.instagram.com/latz_official/", "https://pf.kakao.com/_VCIxnX"], "email": "contact@lagerchill.com", "foundingDate": "2026-06-17", "address": {"@type": "PostalAddress", "addressCountry": "KR", "addressRegion": "경상북도", "addressLocality": "포항시 남구", "streetAddress": "중앙로 154, 16층 월드비즈타운 1607-16호"}, "brand": {"@type": "Brand", "name": "LATZ"}},
-    {"@type": "WebSite", "name": "LATZ 라츠", "url": "https://latz.co.kr/", "inLanguage": "ko"},
-    {"@type": "Product", "name": "라츠(LATZ) 논알콜 맥주 355ml", "brand": {"@type": "Brand", "name": "LATZ"}, "image": "https://latz.co.kr/assets/img/gen/hero-ivory-1920.webp", "offers": {"@type": "AggregateOffer", "priceCurrency": "KRW", "lowPrice": "38400", "highPrice": "109000", "offerCount": "3"}}
-  ]
-}
-</script>
 </head>
 <body class="home-c">
 
@@ -59,8 +150,8 @@
     <div class="hc-hero-text">
       <p class="hc-en" lang="en">Brewed on Research</p>
       <h1 id="hero-title" class="hc-h1">맥주 맛 맥주 느낌 그대로,<br>대체알코올 맥주 라츠</h1>
-      <!-- 261207 히어로 설명·배지 3개 (대표 문구) -->
-      <p class="hc-lead">라츠는 건강한 즐거움을 주기 위해 탄생했습니다. <br>퇴근길 맥주 한 캔, 운동 끝 시원한 한 잔, 친구들과의 늦은 밤까지. <br>우리의 즐거운 일상에 함께하는 맥주, <br>이제는 숙취 없이, 걱정 없이 편하게 즐기세요.</p>
+      <!-- 261207 히어로 설명 (대표 문구). 261217 대표 요청: 회사 표기 기준(docs/facts-261217.md)에 맞춤 -->
+      <p class="hc-lead">라츠는 맥주를 좋아하는 사람이 그 즐거움을 포기하지 않도록 태어났습니다. <br>퇴근길 맥주 한 캔, 운동 끝 시원한 한 잔, 친구들과의 늦은 밤까지. <br>우리의 즐거운 일상에 함께하는 맥주, <br>이제는 평일 저녁에도 가볍게 즐기세요.</p>
       <div class="hc-cta">
         <a class="btn btn-buy" href="/shop/?from=hero">구매하기</a>
         <a class="hc-more" href="#story">만든 이야기</a>
@@ -71,13 +162,13 @@
     </div>
   </section>
 
-  <!-- 제품 특징 3줄 (세로 목록). 한 캔 355ml 기준 -->
+  <!-- 제품 특징 3줄 (세로 목록). 한 캔 355ml 기준. 261217: 제로슈거 옆에 알룰로스 함유와 열량(표시기준 2026.1). 알코올 0.35%는 세븐브로이 측정값(대표 확인) -->
   <section class="hc-spec" aria-label="제품 특징">
     <div class="hc-wrap">
       <dl class="hc-spec-list">
-        <div class="hc-spec-row"><dt>제로슈거</dt><dd><b>Zero</b><span>당류</span><p>현대인의 식단에는 설탕이 너무 많습니다. 라츠를 마실 때만큼은 편안히 즐기시도록,<br class="pc-br"> 라츠만의 양조 방식으로 제로슈거를 맞췄습니다.</p></dd></div>
+        <div class="hc-spec-row"><dt>제로슈거</dt><dd><b>Zero</b><span>당류</span><p>현대인의 식단에는 설탕이 너무 많습니다. 라츠를 마실 때만큼은 편안히 즐기시도록,<br class="pc-br"> 라츠만의 양조 방식으로 제로슈거를 맞췄습니다. (알룰로스 함유, 한 캔 32kcal)</p></dd></div>
         <div class="hc-spec-row"><dt>저칼로리</dt><dd><b>32<small>kcal</small></b><span>한 캔 열량</span><p>맥주 칼로리의 대부분은 알코올에서 나옵니다. 라츠는 알코올을 덜어 내고 따로 설계한 양조 방식을 써서,<br class="pc-br"> 맥주 맛은 지키면서 한 캔 32kcal까지 낮췄습니다.</p></dd></div>
-        <div class="hc-spec-row"><dt>논알코올</dt><dd><b>0.35<small>%</small></b><span>알코올 도수</span><p>무알코올 맥주는 음료 공장에서 탄산음료와 동일한 방식으로 만들어 보리차 맛이 납니다.<br class="pc-br"> 라츠는 맥주의 맛과 느낌을 그대로 지키기 위해 국내 최대 수제맥주 양조장에서 전통 논알콜 양조 방식 그대로 만듭니다.</p></dd></div>
+        <div class="hc-spec-row"><dt>논알코올</dt><dd><b>0.35<small>%</small></b><span>알코올 도수</span><p>라츠는 맥주의 맛과 느낌을 지키기 위해 곰표 밀맥주를 만든 수제맥주 양조장 세븐브로이에서 맥주와 같은 방식으로 빚고,<br class="pc-br"> 알코올은 0.35%까지 덜어 냅니다. 만 19세 이상을 위한 성인용 비알코올 음료입니다.</p></dd></div>
       </dl>
     </div>
   </section>
@@ -181,7 +272,7 @@ document.querySelectorAll('.hc-ing-head').forEach(function (h) {
       <div class="shelf-head">
         <p class="hc-kick" lang="en">Shop</p>
         <h2 id="buy-title" class="hc-h2">지금 만나보기</h2>
-        <p class="hc-lead">6캔부터 주문할 수 있고, 12캔 이상은 배송비 없이 보내드려요.</p>
+        <p class="hc-lead">6캔부터 주문할 수 있고, 5만 원 이상 주문하면 배송비 없이 보내드려요.</p>
         <div class="shelf-tabs" role="group" aria-label="묶음 보기">
           <button type="button" aria-pressed="true" data-f="all">전체</button>
           <button type="button" aria-pressed="false" data-f="daily">데일리</button>
@@ -235,7 +326,7 @@ document.querySelectorAll('.hc-ing-head').forEach(function (h) {
       </details>
       <details>
         <summary>배송비는 얼마인가요?</summary>
-        <p>12캔 이상은 무료배송, 그보다 적으면 배송비 3,000원입니다. 결제가 확인된 날부터 1~3영업일 안에 우체국택배로 출고합니다. 자세한 내용은 <a href="/shipping">배송/교환/환불</a>에 있습니다.</p>
+        <p>5만 원 이상 주문하면 무료배송, 그보다 적으면 배송비 3,000원입니다. 결제가 확인된 날부터 1~3영업일 안에 우체국택배로 출고합니다. 자세한 내용은 <a href="/shipping">배송/교환/환불</a>에 있습니다.</p>
       </details>
     </div>
   </section>
