@@ -490,6 +490,68 @@
     });
   };
 
+  // 261216 쿠폰: 회원 본인이 받은 쿠폰만 (RLS coupon_issues_own, coupons_read). 사용 가능한 것을 위에, 기간이 짧은 순
+  H.coupons = function () {
+    var box = $('[data-coupons]');
+    var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+    var won = function (n) { return Number(n || 0).toLocaleString('ko-KR') + '원'; };
+    var day = function (t) { var d = new Date(t); return d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '.'; };
+    // 상태: used = 사용함 / 기간 지남(발급 만료일 또는 쿠폰 종료일) = 만료 / 나머지(available, 결제 대기 주문이 잡아 둔 reserved) = 사용 가능
+    function view(ci) {
+      var c = ci.coupons || {}, now = Date.now();
+      var end = Date.parse(ci.expires_at);
+      if (c.ends_at && Date.parse(c.ends_at) < end) end = Date.parse(c.ends_at);
+      var state = ci.status === 'used' ? 'used' : (ci.status === 'expired' || end <= now) ? 'expired' : 'ok';
+      return { ci: ci, c: c, end: end, state: state };
+    }
+    function benefit(c) {
+      if (c.kind === 'percent') return c.value + '% 할인' + (c.max_discount ? ' (최대 ' + won(c.max_discount) + ')' : '');
+      return won(c.value) + ' 할인';
+    }
+    function terms(c) {
+      var t = [];
+      t.push(c.min_subtotal > 0 ? won(c.min_subtotal) + ' 이상 주문 시' : '금액 조건 없음');
+      if (c.first_order_only) t.push('첫 주문에만');
+      if (c.applies_to_skus && c.applies_to_skus.length) t.push('일부 상품에만');
+      return t.join(' / ');
+    }
+    requireMember().then(function (m) {
+      return m.client.from('coupon_issues')
+        .select('id,status,issued_at,expires_at,coupons(name,kind,value,max_discount,min_subtotal,applies_to_skus,first_order_only,ends_at)')
+        .eq('user_id', m.session.user.id).neq('status', 'revoked')
+        .order('issued_at', { ascending: false }).limit(100);
+    }).then(function (r) {
+      if (r.error) throw r.error;
+      var LABEL = { ok: '사용 가능', used: '사용함', expired: '만료' };
+      var rank = { ok: 0, used: 1, expired: 2 };
+      var rows = (r.data || []).map(view).sort(function (a, b) {
+        if (rank[a.state] !== rank[b.state]) return rank[a.state] - rank[b.state];
+        return a.state === 'ok' ? a.end - b.end : Date.parse(b.ci.issued_at) - Date.parse(a.ci.issued_at);
+      });
+      box.removeAttribute('aria-busy');
+      if (!rows.length) {
+        box.innerHTML = '<li class="ord-empty">아직 받은 쿠폰이 없습니다. 쿠폰을 받으면 여기에 보입니다.</li>';
+        return;
+      }
+      var okCount = rows.filter(function (v) { return v.state === 'ok'; }).length;
+      var lead = $('.acct-lead');
+      if (lead) lead.innerHTML = '사용 가능한 쿠폰 <b>' + okCount + '장</b>. 주문서의 쿠폰 칸에서 고를 수 있습니다.';
+      box.innerHTML = rows.map(function (v) {
+        var left = Math.ceil((v.end - Date.now()) / 864e5);
+        var soon = v.state === 'ok' && left <= 7 ? ' <em class="cpn-soon">' + (left <= 1 ? '오늘까지' : left + '일 남음') + '</em>' : '';
+        var when = v.state === 'ok' ? day(v.end) + '까지' + soon : v.state === 'used' ? day(v.ci.issued_at) + ' 받음' : day(v.end) + ' 만료';
+        return '<li class="cpn is-' + v.state + '">'
+          + '<div class="cpn-amt">' + esc(benefit(v.c)) + '</div>'
+          + '<div class="cpn-body"><span class="cpn-top"><b>' + esc(v.c.name || '쿠폰') + '</b><span class="badge' + (v.state === 'ok' ? ' is-ok' : ' is-off') + '">' + LABEL[v.state] + '</span></span>'
+          + '<span class="cpn-terms">' + esc(terms(v.c)) + '</span>'
+          + '<span class="cpn-when">' + when + '</span></div></li>';
+      }).join('');
+    }).catch(function () {
+      box.removeAttribute('aria-busy');
+      box.innerHTML = '<li class="ord-empty">쿠폰을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</li>';
+    });
+  };
+
   H.profile = function () {
     var pf =$('[data-form=profile]'), mf = $('[data-form=marketing]');
     var current = {};
