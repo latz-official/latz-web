@@ -173,8 +173,7 @@ def shop_block():
     """샵 목록: 구성 4개를 OfferCatalog 로. 각 Offer 는 같은 상품(@id)의 구성"""
     cat = {"@type": "OfferCatalog", "@id": BASE + "/shop/#catalog", "name": "라츠 LATZ 샵", "url": BASE + "/shop/",
            "numberOfItems": len(PACKS),
-           "itemListElement": [{**offer(x), "itemOffered": {"@id": PRODUCT_ID}, "position": i + 1}
-                               for i, x in enumerate(sorted(PACKS, key=lambda x: x["n"]))]}
+           "itemListElement": [{**offer(x), "itemOffered": {"@id": PRODUCT_ID}} for x in sorted(PACKS, key=lambda x: x["n"])]}
     page = {"@type": "CollectionPage", "@id": BASE + "/shop/#webpage", "url": BASE + "/shop/", "name": SHOP_TITLE,
             "inLanguage": "ko", "isPartOf": {"@id": site_ld.SITE_ID}, "mainEntity": {"@id": BASE + "/shop/#catalog"}}
     ref = {"@type": "Product", "@id": PRODUCT_ID, "name": NAME, "url": BASE + "/shop/latz/"}
