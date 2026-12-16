@@ -41,7 +41,7 @@ HEAD_TOP = """<!doctype html>
 """
 
 # 로그인·가입·비밀번호 찾기: 사이트 메뉴 없이 가운데 카드 하나 (머리는 로고, 꼬리는 약관 링크만)
-AUTH = HEAD_TOP + """<body class="acct acct-auth" data-page="{page}"{body_attrs}>
+AUTH = HEAD_TOP + """<body class="acct acct-auth" data-page="{page}"{body_attrs}>{promo}
 <header class="auth-hd">
   <a class="back" href="/shop/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>쇼핑 계속하기</span></a>
   <a class="logo" href="/" aria-label="LATZ 홈"><img src="/assets/logo/latz-black.svg" alt="LATZ" width="64" height="41"></a>
@@ -136,19 +136,22 @@ CONSENTS = """
         <p class="note">광고성 정보는 동의한 방법으로만 보내고, 2년마다 수신 동의 여부를 다시 확인합니다. 거부해도 주문/배송 안내는 받으실 수 있습니다.</p>
       </fieldset>"""
 
-# 261207 대표: 카카오 간편 로그인 버튼 뺌(네이버·구글만)
+# 261207 대표: 카카오 간편 로그인 버튼 뺌 / 261215 대표: 구글도 뺌(네이버만)
 SOCIAL = """
       <div class="social" data-social>
+        <button type="button" class="sbtn sbtn-kakao" data-provider="kakao" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#000" d="M12 3.2c-5.3 0-9.6 3.4-9.6 7.6 0 2.7 1.8 5.1 4.5 6.4l-.9 3.4c-.1.3.3.6.5.4l4-2.6c.5.1 1 .1 1.5.1 5.3 0 9.6-3.4 9.6-7.7S17.3 3.2 12 3.2z"/></svg>카카오 1초 로그인/회원가입</button>
         <button type="button" class="sbtn sbtn-naver" data-provider="naver" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M15.3 12.6 8.5 3H3v18h5.7v-9.6L15.5 21H21V3h-5.7z"/></svg>네이버 1초 로그인/회원가입</button>
-        <button type="button" class="sbtn sbtn-google" data-provider="google" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.6-.2-2.3H12v4.3h5.9c-.3 1.4-1 2.5-2.2 3.3v2.8h3.6c2.1-1.9 3.3-4.8 3.3-8.1z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.8c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.9C3.9 20.5 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.8 14.1c-.2-.7-.4-1.4-.4-2.1s.1-1.4.4-2.1V7H2.1C1.4 8.5 1 10.2 1 12s.4 3.5 1.1 5l3.7-2.9z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2C17.5 2.1 15 1 12 1 7.7 1 3.9 3.5 2.1 7l3.7 2.9C6.7 7.3 9.1 5.4 12 5.4z"/></svg>구글 1초 로그인/회원가입</button>
       </div>
       <p class="or" data-or hidden><span>또는</span></p>"""
 
 # 261207 대표: 아누아 로그인 구성(간편가입 -> 혜택 -> 또는 -> 이메일). SOCIAL 을 버튼 묶음과 '또는' 줄로 나눠 씀
 SOCIAL_TOP, _or_rest = SOCIAL.split('      <p class="or" data-or hidden>')
 OR = '\n      <p class="or" data-or hidden>' + _or_rest + '\n'
+# 261215 대표: 아누아 로그인 화면처럼 큰 제목 + 3D 쿠폰팩 그림(힉스필드 생성, 시안 v1-1, 대표가 최종 선택). 문구 "신규회원 누구나 / 2만원 쿠폰팩" 대표 확정
+# 261215 대표: 아누아처럼 맨 위에 계속 떠 있는 띠 (쿠폰팩이 보이는 로그인·가입 화면만)
+PROMO = '\n<div class="promo-bar">회원가입 즉시 <b>2만원 쿠폰팩</b> 증정</div>'
 BENEFIT = """
-      <div class="acct-benefit"><p class="ab-kick">회원가입하면</p><p class="ab-big">가입 쿠폰 4장</p><p class="ab-note">3만원 이상 첫 주문 시 3,000원<br>5만원 이상 첫 주문 시 5,000원<br>10만원 이상 첫 주문 시 10,000원<br>금액 상관없이 2,000원<br>가입 후 30일 동안, 주문당 1장 사용</p></div>
+      <div class="acct-benefit ab-pack"><p class="ab-kick"><span class="pc">신규회원 누구나</span><span class="mo">오직 공식몰에서만 드리는</span></p><p class="ab-big"><span class="pc">2만원 쿠폰팩</span><span class="mo">신규 회원 혜택</span></p><img class="ab-art" src="/assets/img/gen/coupon-pack-480.webp?v=3" srcset="/assets/img/gen/coupon-pack-480.webp?v=3 480w, /assets/img/gen/coupon-pack-720.webp?v=3 720w" sizes="300px" width="480" height="480" alt="라츠 회원가입 쿠폰팩" loading="lazy"></div>
 """
 
 PAGES = [
@@ -162,27 +165,24 @@ PAGES = [
         <label class="fld"><span>비밀번호</span><span class="pw"><input type="password" name="password" autocomplete="current-password" required minlength="8" maxlength="72"><button type="button" class="pw-toggle" data-pw-toggle aria-label="비밀번호 보기" aria-pressed="false"><svg class="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7c1.7 0 3.2-.5 4.5-1.2"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></span></label>
         <button class="btn-main btn-soft" type="submit">기존 회원 로그인</button>
       </form>
-      <p class="acct-links acct-links-split"><a href="/account/reset-password/">비밀번호 찾기</a><a href="/signup/" data-keep-next>회원가입</a></p>
-      <p class="acct-foot">첫 구매가 빨라지는 <b>1초 회원가입</b><br>저장한 배송지로 다음 주문은 더 간단하게</p>""",
+      <p class="acct-links acct-links-split"><a href="/account/reset-password/">비밀번호 찾기</a><a href="/signup/" data-keep-next>회원가입</a></p>""",
     },
     {
         # 261207 대표: 가입 첫 화면은 간편가입 버튼만, 이메일 가입은 다음 화면으로 (아누아 회원가입 구성)
         "path": "signup", "page": "signup", "title": "회원가입", "h1": "회원가입", "layout": "auth",
-        "lead": '<p class="acct-lead">아이디와 비밀번호 입력하기 번거로우시죠?<br>1초 회원가입으로 입력 없이 간편하게 가입하세요.</p>',
+        "lead": '<p class="acct-lead">1초 회원가입으로 입력 없이 간편하게 가입하세요.</p>',  # 261215 대표: 첫 줄 삭제
         "body": SOCIAL_TOP + BENEFIT + OR + """
       <a class="btn-sub" href="/signup/email/" data-keep-next>이메일/비밀번호로 가입하기</a>
-      <p class="acct-links">이미 회원이신가요? <a href="/login/" data-keep-next>로그인</a></p>
-      <p class="acct-foot">첫 구매가 빨라지는 <b>1초 회원가입</b><br>저장한 배송지로 다음 주문은 더 간단하게</p>""",
+      <p class="acct-links">이미 회원이신가요? <a href="/login/" data-keep-next>로그인</a></p>""",  # 261215 대표: 아래 "첫 구매가 빨라지는 1초 회원가입" 문구 삭제
     },
     {
         "path": "signup/box", "page": "signup", "title": "회원가입", "h1": "회원가입", "layout": "auth",
         # 261215 대표: 택배 동봉물(팜플렛) QR 도착 화면. /signup/ 과 완전히 같은 화면이고, 가입 경로만 signup_source='box' 로 남긴다 (account.js)
         "body_attrs": ' data-signup-source="box"',
-        "lead": '<p class="acct-lead">아이디와 비밀번호 입력하기 번거로우시죠?<br>1초 회원가입으로 입력 없이 간편하게 가입하세요.</p>',
+        "lead": '<p class="acct-lead">1초 회원가입으로 입력 없이 간편하게 가입하세요.</p>',  # 261215 대표: 첫 줄 삭제
         "body": SOCIAL_TOP + BENEFIT + OR + """
       <a class="btn-sub" href="/signup/email/" data-keep-next>이메일/비밀번호로 가입하기</a>
-      <p class="acct-links">이미 회원이신가요? <a href="/login/" data-keep-next>로그인</a></p>
-      <p class="acct-foot">첫 구매가 빨라지는 <b>1초 회원가입</b><br>저장한 배송지로 다음 주문은 더 간단하게</p>""",
+      <p class="acct-links">이미 회원이신가요? <a href="/login/" data-keep-next>로그인</a></p>""",  # 261215 대표: 아래 "첫 구매가 빨라지는 1초 회원가입" 문구 삭제
     },
     {
         "path": "signup/email", "page": "signup", "title": "이메일로 가입", "h1": "이메일로 가입", "layout": "auth", "wide": True,
@@ -314,7 +314,7 @@ PAGES = [
 def build(p):
     tpl = AUTH if p.get("layout") == "auth" else SITE
     page = tpl.format(title=p["title"], page=p["page"], h1=p["h1"], lead=p["lead"], body=p["body"],
-                      footer=footer, body_attrs=p.get("body_attrs", ""), card_cls=p.get("card") or (" acct-card-wide" if p.get("wide") else ""))
+                      footer=footer, promo=PROMO if BENEFIT in p["body"] else "", body_attrs=p.get("body_attrs", ""), card_cls=p.get("card") or (" acct-card-wide" if p.get("wide") else ""))
     out = ROOT / p["path"] / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page)

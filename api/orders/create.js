@@ -8,6 +8,7 @@ import { ApiError } from '../_lib/errors.js';
 import { newPortoneId } from '../_lib/portone.js';
 import { POLICY_VERSIONS } from '../_lib/policy.js';
 import { Items, Name, Phone010, PhoneAny, PortoneId, Secret, Uuid, callRpc, hashSecret, rpcError } from '../_orders/common.js';
+import { pickTracking } from '../_lib/attribution.js';
 
 const Body = z.object({
   items: Items,
@@ -23,12 +24,17 @@ const Body = z.object({
   consents: z.object({ marketing_use: z.boolean().optional(), ad_email: z.boolean().optional(), ad_kakao: z.boolean().optional() }).strict().optional(),
   marketingVersion: z.string().max(40).optional(),
   guest: z.object({ accessToken: Secret, guestKey: Secret, identityVerificationId: PortoneId }).strict().optional(),
+  // 261215 유입 경로 (ga.js 가 이 브라우저에 모아 둔 값: 방문자 번호, 첫 방문, 주문 전 방문 기록). 모양이 틀리면 기록만 버린다
+  visitorId: z.unknown().optional(),
+  attribution: z.unknown().optional(),
+  journey: z.unknown().optional(),
 }).strict();
 
 export const POST = createHandler({
   auth: 'optional',
   body: Body,
   idempotency: true,
+  maxBody: 64 * 1024, // 261215 방문 기록(journey) 때문에 늘림. 브라우저는 40KB 안으로 줄여 보낸다
   rateLimit: [{ name: 'orders.create', by: 'user', limit: 10, windowSec: 60 }],
   async handler({ user, body, idempotencyKey }) {
     if (body.purchaseTerms.version !== POLICY_VERSIONS.terms) {
@@ -63,6 +69,11 @@ export const POST = createHandler({
     if (!r || r.ok !== true) throw rpcError(r);
     if (r.idempotent && r.status !== 'pending_payment') {
       throw new ApiError(409, 'order_closed', '이미 처리된 주문입니다. 다시 결제하려면 주문서를 새로 작성해 주세요.', { orderNo: r.orderNo });
+    }
+    // 261215 주문 유입 경로 기록 (비회원 포함). 주문당 처음 한 번만 남고, 실패해도 주문은 계속한다
+    const tracking = pickTracking(body);
+    if (tracking) {
+      try { await callRpc('record_order_attribution', { p_order_id: r.orderId, p_input: tracking }); } catch { /* 로그는 callRpc 가 남김 */ }
     }
     return {
       orderId: r.orderId, orderNo: r.orderNo, paymentId: r.paymentId, orderName: r.orderName,

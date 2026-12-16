@@ -147,7 +147,23 @@
       + (o.orderer && o.orderer.name !== r.name ? '<p><small>주문자 ' + esc(o.orderer.name) + ' ' + esc(phone(o.orderer.phone)) + '</small></p>' : '')
       + '<button type="button" class="copy" data-copy>주소 복사</button></div>';
     h += '<div><h3>상품</h3><p>' + items + '</p></div>';
+    h += '<div><h3>유입</h3>' + sourceHtml(o.source) + '</div>';
     h += '<div class="adm-act">' + actions(o) + '</div></li>';
+    return h;
+  }
+
+  // 261215 주문 유입 경로: 처음 들어온 곳, 주문 전 방문 횟수와 방문마다 들어온 곳
+  function sourceHtml(src) {
+    if (!src) return '<p><small>기록 없음 (유입 기록 기능 전 주문이거나 브라우저 저장소를 막은 경우)</small></p>';
+    var first = src.utmSource ? src.utmSource + (src.utmMedium ? ' / ' + src.utmMedium : '') + (src.utmCampaign ? ' / ' + src.utmCampaign : '')
+      : src.refHost || (src.from ? 'from=' + src.from : '직접 방문');
+    var h = '<p>처음: <b>' + esc(first) + '</b></p>';
+    if (src.landing) h += '<p><small>첫 페이지 ' + esc(src.landing) + (src.firstSeenAt ? ' · ' + esc(fmtDate(src.firstSeenAt)) : '') + '</small></p>';
+    if (src.visits) {
+      h += '<details><summary>주문 전 방문 ' + esc(src.visits) + '번</summary><ol>' + (src.trail || []).map(function (v) {
+        return '<li>' + esc(fmtDate(new Date(v.at).toISOString())) + ' · ' + esc(v.from || '직접') + ' · ' + esc(v.pages) + '페이지</li>';
+      }).join('') + '</ol></details>';
+    }
     return h;
   }
 

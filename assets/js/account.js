@@ -111,6 +111,8 @@
     // 261215 가입 전 방문 기록 (ga.js 의 latz_journey). 서버가 받는 모양으로만 골라 보낸다
     var journey = readJourney();
     if (journey) body.journey = journey;
+    // 261215 방문자 번호: 방문 기록(site_pageviews)과 이 회원을 잇는다
+    try { var tv = A.tracking ? A.tracking().visitorId : null; if (tv) body.visitorId = tv; } catch (e) { /* 무시 */ }
     return A.api('/account/complete-signup', { auth: 'required', body: body }).then(function (r) {
       if (r && !r.already) { clearSource(); try { localStorage.removeItem('latz_journey'); } catch (e) {} }
       return r;
@@ -147,6 +149,10 @@
         return tagSource(client, session.user).then(function () {
           var pending = null;
           try { pending = JSON.parse(localStorage.getItem(PENDING_KEY) || 'null'); } catch (e) { pending = null; }
+          var meta = session.user.user_metadata || {};
+          if (!pending && meta.pending_consents && meta.pending_consents_at) {
+            pending = { email: session.user.email, consents: meta.pending_consents, at: +meta.pending_consents_at };
+          }
           var fresh = pending && pending.email && session.user.email && pending.email.toLowerCase() === session.user.email.toLowerCase()
             && Date.now() - pending.at < 7 * 864e5 && requiredOk(pending.consents || {});
           if (!fresh) { go(withNext('/account/welcome/')); return; }
@@ -272,8 +278,10 @@
       // 메일 확인 뒤 콜백에서 바로 기록할 수 있게 동의 내용을 이 브라우저에 잠시 둔다 (서버가 다시 검증)
       try { localStorage.setItem(PENDING_KEY, JSON.stringify({ email: email, consents: c, at: Date.now() })); } catch (e2) {}
       A.getClient().then(function (client) {
-        var src = readSource(), opts = { emailRedirectTo: callbackUrl() };
-        if (src) opts.data = { signup_source: src.src, signup_source_at: new Date(src.at).toISOString() };
+        var src = readSource(), opts = { emailRedirectTo: callbackUrl(), data: {} };
+        if (src) { opts.data.signup_source = src.src; opts.data.signup_source_at = new Date(src.at).toISOString(); }
+        // 261215 대표: 메일 링크가 다른 브라우저(메일 앱 등)에서 열려도 동의를 다시 묻지 않게 가입 정보에도 둔다 (서버가 다시 검증)
+        opts.data.pending_consents = c; opts.data.pending_consents_at = Date.now();
         return client.auth.signUp({ email: email, password: pw, options: opts });
       }).then(function (r) {
         if (r.error) throw r.error;

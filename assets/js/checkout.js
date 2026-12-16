@@ -352,6 +352,8 @@
         });
       }).then(function (iv) {
         if (!member) body.guest = { accessToken: guestToken, guestKey: guestKey, identityVerificationId: iv };
+        // 261215 유입 경로 (방문자 번호, 첫 방문, 주문 전 방문 기록). 비회원 주문도 어디서 왔는지 남긴다
+        try { var tr = A.tracking ? A.tracking() : {}; Object.keys(tr).forEach(function (k) { body[k] = tr[k]; }); } catch (e) { /* 무시 */ }
         ss(PENDING_KEY, { draft: true, idem: idem, guestToken: guestToken });
         payBtn.textContent = '주문 만드는 중…';
         return A.api('/orders/create', { body: body, idempotencyKey: idem });
