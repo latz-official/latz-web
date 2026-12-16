@@ -668,3 +668,9 @@ body .acct-title, .card > h2, .ord main .acct-title, .ord main .card > h2 { font
 }
 /* 261216 대표: '잔여 10개'는 가격 왼쪽 한 줄 (두 줄로 쌓지 않음) */
 @media (max-width: 480px) { .pd-opts button span { flex-direction: row; align-items: center; gap: 8px; } }
+/* 261216 대표: 본문 옵션도 처음엔 아무것도 안 골라짐. 고르기 전에는 수량 줄 숨김, 총액 0원, 구매하기를 누르면 안내 글자 */
+.need-pick .pd-opts button[aria-checked="true"] { background: #fff; box-shadow: none; }
+.need-pick .pd-opts button[aria-checked="true"] b::before { content: none; }
+.need-pick .pd-row, .need-pick .pd-gift { display: none; }
+.pd-pick-msg:not([hidden]) { display: block; margin: 0 0 10px; font-size: 13px; font-weight: 700; color: #B0124A; }
+.pd-sheet .pd-pick-msg:not([hidden]) { margin: 8px 0 0; }
