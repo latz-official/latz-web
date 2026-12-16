@@ -571,3 +571,100 @@ body .acct-title, .card > h2, .ord main .acct-title, .ord main .card > h2 { font
 /* 261215 대표: 맨 위 띠(홈·쇼핑 promo-band, 로그인·가입 promo-bar)를 눈에 띄는 라임으로. 쿠폰 그림 색과 맞춤 */
 .promo-band, .subpage .promo-band, .promo-bar { background: #C6E35A; color: #22300A; }
 .promo-band .pb-msg { font-weight: 400; } .promo-band .pb-msg b { font-weight: 800; }
+/* 261216 대표: 상품 상세 박스 선택.
+   - 고른 줄이 위쪽 선만 까맣게 되던 것(줄마다 윗선만 있어서) → 고른 줄 네 변을 모두 검정으로. 바깥 틀은 옅게 해서 고른 줄이 드러나게
+   - 3+1박스 '추천'(키컬러 바탕), 6+2박스 '한정'(키컬러 테두리)을 이름 왼쪽에 붙여 묶음 상품으로 눈이 가게 */
+.pd-opts { border-color: #E0E0E0; }
+.pd-opts button[aria-checked="true"] { border-color: #E5E5E5; box-shadow: inset 0 0 0 2px #111111; }
+.pd-opts button b { display: inline-flex; align-items: center; }
+.pd-opts button b em.opt-tag { display: inline-block; margin-right: 8px; padding: 3px 7px 2px; border: 1px solid #B0124A; border-radius: 4px; font-style: normal; font-size: 12px; font-weight: 700; line-height: 1.3; letter-spacing: 0; color: #B0124A; background: #fff; }
+.pd-opts button b em.opt-tag.is-pick { color: #fff; background: #B0124A; }
+.pd-opts button[aria-checked="true"] b::before { order: -1; }
+/* 261216 대표: 헤더 Cart 옆 숫자를 지움. 담긴 게 있다는 작은 점만 남김 (숫자는 글자 크기 0으로 숨김) */
+.hd-right a .hd-cart-n { min-width: 0; width: 7px; height: 7px; padding: 0; margin-left: 3px; border-radius: 50%; font-size: 0; line-height: 0; vertical-align: 6px; }
+/* 261216 대표: 상품 상세 가격 칸 여백 줄이고 정렬 맞춤, 혜택 띠는 아누아처럼 얇은 띠 + 굵은 키컬러 금액 */
+.pd-info .pd-name { padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid #EEEEEE; }
+.pp { gap: 6px; margin: 0 0 18px; }
+.pp-row { grid-template-columns: 64px 1fr; align-items: center; }
+.pp-row > span { font-size: 14px; }
+.pp-unit { margin-top: -4px; }
+.pd-benefit { margin: 0 0 24px; padding: 11px 14px; background: #F7F0F2; border-radius: 0; font-size: 14px; line-height: 1.4; }
+.pd-benefit b { color: #B0124A; font-weight: 700; }
+/* 261216 대표: 옵션의 '월 10개 한정'도 키컬러 글자. 마우스로 누를 때 생기는 파란 포커스 테두리는 숨김 (키보드 이동 때는 보임) */
+.pd-opts button span i { color: #B0124A; font-weight: 700; }
+.pd-opts button:focus:not(:focus-visible) { outline: none; }
+/* 261216 대표: 헤더 Cart 옆 점도 없앰 (숫자/점 모두 안 보임) */
+.hd-right a .hd-cart-n { display: none; }
+/* 261216 대표: 상품 상세 색을 아래 모바일 상세(/mobile/ base.css: 세이지 #EEF1E8/#F5F7F1, 올리브 #4A5240, 숲색 #1F241A,
+   형광 라임 #D8F26A, 진한 녹색 #3E8E2C)에 맞춤 (시안 A). 라즈베리는 할인율과 구매하기에만 */
+.pd-benefit { background: #F5F7F1; color: #4A5240; }
+.pd-benefit b { color: #1F241A; font-weight: 800; background: linear-gradient(transparent 58%, #D8F26A 58%, #D8F26A 92%, transparent 92%); }
+.pd-opts button[aria-checked="true"] { background: #F5F7F1; box-shadow: inset 0 0 0 2px #1F241A; }
+.pd-opts button[aria-checked="true"] b::before { color: #3E8E2C; }
+.pd-opts button b em.opt-tag { color: #3E8E2C; border-color: #3E8E2C; }
+.pd-opts button b em.opt-tag.is-pick { color: #fff; background: #3E8E2C; }
+.pd-opts button span i { color: #3E8E2C; }
+/* 캔당 / 첫 구매 쿠폰 적용 시 캔당: 판매가 아래 두 칸 */
+.pp-unit { margin-top: -2px; }
+.pd-per { display: grid; grid-template-columns: 1fr 1fr; background: #F5F7F1; border-radius: 4px; }
+.pd-per p { margin: 0; padding: 9px 12px; display: grid; gap: 2px; }
+.pd-per p + p { border-left: 1px solid #E2E6DA; }
+.pd-per span { font-size: 12px; color: #66705C; }
+.pd-per b { font-size: 15px; font-weight: 700; color: #111111; }
+.pd-per .cp b { color: #1F241A; }
+.pd-per .cp b { justify-self: start; background: linear-gradient(transparent 58%, #D8F26A 58%, #D8F26A 92%, transparent 92%); }
+/* 배송비 아래 출고 안내 한 줄 */
+.pp-ship { align-items: start; }
+.pp-ship small { display: block; margin-top: 3px; font-size: 12.5px; font-weight: 400; color: #888888; }
+/* 구매 창 안에서만 보이는 배송 안내 */
+.pd-shipnote { display: none; }
+.pd-sheet .pd-shipnote { display: grid; gap: 3px; margin: 0 0 16px; padding: 14px 16px; background: #F5F7F1; border-radius: 4px; }
+.pd-shipnote b { font-size: 14.5px; color: #111111; }
+.pd-shipnote span { font-size: 13px; color: #555555; }
+.pd-shipnote em { font-style: normal; font-weight: 700; color: #3E8E2C; }
+/* 휴대폰: 아래 '구매하기' 막대가 늘 보이고, 누르면 구매 창 (아누아 바로구매) */
+.pd-mbar, .pd-sheet { display: none; }
+@media (max-width: 860px) {
+  .dt-bar { display: none !important; }
+  body.has-mbar { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }   /* 상품 상세에만 (tone.css 는 모든 페이지 공용) */
+  .pd-mbar { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); background: #fff; border-top: 1px solid #E5E5E5; }
+  .pd-mbar .btn { display: block; width: 100%; min-height: 52px; font-size: 17px; }
+  .pd-sheet:not([hidden]) { display: block; position: fixed; inset: 0; z-index: 60; }
+  .pd-sheet-dim { position: absolute; inset: 0; background: rgba(0, 0, 0, .45); }
+  .pd-sheet-box { position: absolute; left: 0; right: 0; bottom: 0; max-height: 86vh; overflow-y: auto; background: #fff; border-radius: 12px 12px 0 0; padding: 44px 16px calc(14px + env(safe-area-inset-bottom, 0px)); }
+  .pd-sheet-x { position: absolute; top: 6px; right: 8px; width: 40px; height: 40px; border: 0; background: none; font-size: 28px; line-height: 1; color: #111111; cursor: pointer; }
+  .pd-sheet .pd-row { margin: 14px 0 12px; }
+  .pd-sheet .pd-total { padding-top: 16px; margin-bottom: 14px; }
+  .pd-sheet .pd-total b { font-size: 24px; }
+  html.pd-sheet-open, html.pd-sheet-open body { overflow: hidden; }
+}
+.pd-sheet-box:focus { outline: none; }
+/* 261216 대표: 캔당 칸을 상자 대신 배송비 아래 줄처럼 글자 한 줄로 */
+.pp-unit .pd-per { display: block; margin: 0; padding: 0; background: none; border-radius: 0; font-size: 12.5px; color: #888888; }
+#pd-badge { display: none !important; }
+/* 261216 대표: 휴대폰은 맨 아래 구매하기 막대가 있으니 총 상품금액 밑 버튼은 숨김 (구매 창 안에서는 보임) */
+@media (max-width: 860px) { .pd-info #pd-buy { display: none; } .pd-info .pd-total { margin-bottom: 0; } }
+/* 261216 대표: 구매 창은 '[필수] 옵션을 선택해 주세요' 칸으로 시작 (아누아 바로구매). 창 밖에서는 안 보임 */
+.pd-pick, .pd-pick-msg { display: none; }
+.pd-sheet .pd-label { display: none; }
+.pd-sheet .pd-pick { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 50px; padding: 0 14px; border: 1px solid #1F241A; border-radius: 0; background: #fff; font: inherit; font-size: 15px; color: #111111; text-align: left; cursor: pointer; }
+.pd-sheet .pd-pick::after { content: ""; width: 8px; height: 8px; margin: -4px 2px 0 12px; border-right: 1.5px solid #111; border-bottom: 1.5px solid #111; transform: rotate(45deg); }
+.pd-sheet .pick-open .pd-pick::after { margin-top: 4px; transform: rotate(-135deg); }
+.pd-sheet .need-pick .pd-pick span { color: #666666; }
+.pd-sheet .pd-pick-msg:not([hidden]) { display: block; margin: 8px 0 0; font-size: 13px; font-weight: 700; color: #B0124A; }
+.pd-sheet .pd-buyarea:not(.pick-open) .pd-opts { display: none; }
+.pd-sheet .pd-opts { margin-top: -1px; }
+.pd-sheet .need-pick .pd-opts button[aria-checked="true"] { background: #fff; box-shadow: none; }
+.pd-sheet .need-pick .pd-opts button[aria-checked="true"] b::before { content: none; }
+.pd-sheet .need-pick .pd-row, .pd-sheet .need-pick .pd-shipnote, .pd-sheet .need-pick .pd-gift { display: none; }
+
+.pd-opts button b, .pd-opts button span i { white-space: nowrap; }
+@media (max-width: 480px) { .pd-opts button span { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; } .pd-opts button span i { margin: 0; font-size: 12px; } }
+/* 261216 대표 "밑에 구매하기 어딨어": 구매 창이 길어져도 총액과 구매하기는 창 맨 아래에 붙어 늘 보임 */
+@media (max-width: 860px) {
+  .pd-sheet-box { max-height: 82vh; max-height: 82dvh; }
+  .pd-sheet .pd-total { position: sticky; bottom: 58px; z-index: 2; margin: 0; padding: 14px 0 10px; background: #fff; }
+  .pd-sheet #pd-buy { position: sticky; bottom: 0; z-index: 2; margin: 0; box-shadow: 0 10px 0 #fff; }
+}
+/* 261216 대표: '잔여 10개'는 가격 왼쪽 한 줄 (두 줄로 쌓지 않음) */
+@media (max-width: 480px) { .pd-opts button span { flex-direction: row; align-items: center; gap: 8px; } }
