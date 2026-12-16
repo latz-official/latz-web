@@ -510,9 +510,10 @@
     if (!needPick && one && up) {
       /* 261216 대표: 3+1, 6+2를 고른 사람에게는 아무 줄도 안 띄움. 1박스, 2박스만 '얼마 더 내면 몇 캔 더' + 3+1 쿠폰가 */
       if (cur.n < 24) {
-        html = '<span class="pd-up-t"><b>' + won(up.price - cur.price) + ' 더 내면 ' + (up.n - cur.n) + '캔 더</b>' +
-          '<small>3+1박스 쿠폰가 캔당 ' + won(Math.round((up.price - firstCoupon(up.price)) / up.n)) + '</small></span>' +
-          '<button type="button" class="pd-up" data-to="' + up.n + '">3+1박스로 바꾸기</button>';
+        /* 261216 대표 확정(2안 추가 금액): '12캔 추가 +36,200원' / '3+1박스 첫 구매 쿠폰가 캔당 4,000원' / [3+1박스로 변경] */
+        html = '<span class="pd-up-t"><b>' + (up.n - cur.n) + '캔 추가 +' + won(up.price - cur.price) + '</b>' +
+          '<small>3+1박스 첫 구매 쿠폰가 캔당 ' + won(Math.round((up.price - firstCoupon(up.price)) / up.n)) + '</small></span>' +
+          '<button type="button" class="pd-up" data-to="' + up.n + '">3+1박스로 변경</button>';
       }
     }
     el.innerHTML = html; el.hidden = !html;
