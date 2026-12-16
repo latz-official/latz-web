@@ -479,7 +479,8 @@
   var qty = 1;
   // 261216 대표: 본문 옵션은 처음에 아무것도 안 골라진 상태(가격 칸은 ?n= 박스, 없으면 3+1박스 기준으로 보여 줌).
   // 손님이 박스를 눌러야 골라짐. 고르기 전에 구매하기를 누르면 넘어가지 않고 옵션을 고르게 함. 구매 창도 이 상태를 같이 씀
-  var needPick = true;
+  // 261216 대표 최종: 주소에 ?n=(맞는 박스)가 있으면 그 박스가 골라진 채로, 없으면 아무것도 안 골라진 채로 시작
+  var needPick = !LATZ_PACKS.some(function (p) { return p.n === +q.get('n'); });
   var closed = {};   // 이번 달 마감된 박스 (n: true). 아래 checkLimit 이 서버 재고로 채움
   var left = {};     // 월 한정 박스의 이번 달 남은 수 (n: 개수). 아래 checkLimit 이 채움
   var $ = function (id) { return document.getElementById(id); };
