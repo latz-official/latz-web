@@ -5,6 +5,7 @@ import { getServiceClient } from '../_lib/supabase.js';
 import { storeId } from '../_lib/portone.js';
 import { portone } from './deps.js';
 import { callRpc, methodLabel } from './common.js';
+import { sendPurchaseToMeta } from './meta-capi.js';
 
 function log(level, code, extra) {
   console[level === 'error' ? 'error' : 'log'](JSON.stringify({ level, code, ...extra }));
@@ -84,7 +85,12 @@ export async function syncPayment(paymentId, opt = {}) {
       p_receipt_url: p.receiptUrl && /^https:\/\//.test(p.receiptUrl) ? String(p.receiptUrl).slice(0, 500) : null,
       p_paid_at: p.paidAt || new Date().toISOString(),
     });
-    if (r === 'confirmed' || r === 'already_paid') return { status: 'paid' };
+    if (r === 'confirmed' || r === 'already_paid') {
+      // 261218 Meta 전환 API '구매' (토큰 있을 때만, 주문당 한 번, 실패해도 확정은 그대로).
+      // already_paid 도 부른다: 앞선 전송이 실패했으면 다음 확인(완료 화면 재방문·웹훅 재전송)에서 다시 보냄. 보낸 뒤엔 차지에서 걸러짐
+      await sendPurchaseToMeta(local.order_id);
+      return { status: 'paid' };
+    }
     if (r === 'amount_mismatch' || r === 'out_of_stock') {
       await autoCancel(p, r);
       return { status: 'failed', reason: r };

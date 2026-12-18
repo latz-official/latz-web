@@ -10,6 +10,8 @@ import { POLICY_VERSIONS } from '../_lib/policy.js';
 import { Items, Name, Phone010, PhoneAny, PortoneId, Secret, Uuid, callRpc, hashSecret, rpcError } from '../_orders/common.js';
 import { pickTracking } from '../_lib/attribution.js';
 import { agentOf } from '../_lib/agents.js';
+import { clientIp } from '../_lib/ratelimit.js';
+import { recordAdSignals } from '../_orders/meta-signals.js';
 
 const Body = z.object({
   items: Items,
@@ -29,6 +31,8 @@ const Body = z.object({
   visitorId: z.unknown().optional(),
   attribution: z.unknown().optional(),
   journey: z.unknown().optional(),
+  // 261218 Meta 픽셀 쿠키 (_fbp, _fbc). 모양이 틀리면 버린다 (전환 API 구매 매칭용)
+  meta: z.unknown().optional(),
 }).strict();
 
 export const POST = createHandler({
@@ -79,6 +83,8 @@ export const POST = createHandler({
     if (tracking) {
       try { await callRpc('record_order_attribution', { p_order_id: r.orderId, p_input: tracking }); } catch { /* 로그는 callRpc 가 남김 */ }
     }
+    // 261218 Meta 전환 API 매칭용 신호 (fbp·fbc·접속 IP·브라우저). 주문당 처음 한 번만, 실패해도 주문은 계속
+    await recordAdSignals(r.orderId, { meta: body.meta, ip: clientIp(request), userAgent: request.headers.get('user-agent') });
     return {
       orderId: r.orderId, orderNo: r.orderNo, paymentId: r.paymentId, orderName: r.orderName,
       amounts: r.amounts, expiresAt: r.expiresAt,

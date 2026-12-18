@@ -358,6 +358,13 @@
         if (!member) body.guest = { accessToken: guestToken, guestKey: guestKey, identityVerificationId: iv };
         // 261215 유입 경로 (방문자 번호, 첫 방문, 주문 전 방문 기록). 비회원 주문도 어디서 왔는지 남긴다
         try { var tr = A.tracking ? A.tracking() : {}; Object.keys(tr).forEach(function (k) { body[k] = tr[k]; }); } catch (e) { /* 무시 */ }
+        // 261218 Meta 픽셀 브라우저 번호(_fbp)·광고 클릭 번호(_fbc). 서버가 결제 확정 때 전환 API 로 '구매'를 보낼 때 같이 보낸다
+        try {
+          var ck = function (n) { var m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : undefined; };
+          var mt = { fbp: ck('_fbp'), fbc: ck('_fbc') };
+          if (!mt.fbc) { var fc = new URLSearchParams(location.search).get('fbclid'); if (fc) mt.fbc = 'fb.1.' + Date.now() + '.' + fc; }
+          if (mt.fbp || mt.fbc) body.meta = mt;
+        } catch (e) { /* 무시 */ }
         ss(PENDING_KEY, { draft: true, idem: idem, guestToken: guestToken });
         payBtn.textContent = '주문 만드는 중…';
         return A.api('/orders/create', { body: body, idempotencyKey: idem });
