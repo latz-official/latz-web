@@ -29,6 +29,8 @@
       var items = read(), hit = items.filter(function (i) { return i.sku === sku; })[0];
       if (hit) hit.qty = Math.min(20, hit.qty + (qty || 1)); else items.push({ sku: sku, qty: Math.min(20, Math.max(1, qty || 1)) });
       write(items);
+      // 261218 Meta 픽셀 장바구니 담기 (가격은 서버가 계산하므로 여기서는 상품·수량만)
+      if (window.latzTrack) window.latzTrack('AddToCart', { content_type: 'product', content_ids: [sku], contents: [{ id: sku, quantity: Math.min(20, Math.max(1, qty || 1)) }], currency: 'KRW' });
     },
     set: function (sku, qty) {
       write(read().map(function (i) { return i.sku === sku ? { sku: sku, qty: Math.min(20, Math.max(1, qty | 0)) } : i; }));
