@@ -119,6 +119,10 @@
       var qb = { items: items, couponIssueId: coupon };
       if (!member && ivId) qb.guest = { guestKey: guestKey, identityVerificationId: ivId };   // 인증 뒤: 첫 주문 할인까지 계산
       return A.api('/orders/quote', { body: qb }).then(function (q) {
+        // 261218 Meta 픽셀: 주문서 금액을 처음 받았을 때 한 번만
+        if (!quote && window.latzTrack) window.latzTrack('InitiateCheckout', { value: q.total, currency: 'KRW', content_type: 'product',
+          content_ids: q.lines.map(function (l) { return l.sku; }), contents: q.lines.map(function (l) { return { id: l.sku, quantity: l.qty }; }),
+          num_items: q.lines.reduce(function (n, l) { return n + l.qty; }, 0) });
         quote = q;
         linesEl.innerHTML = q.lines.map(function (l) { return U.lineHtml(l, false); }).join('');
         U.fillSummary(q);
@@ -426,6 +430,10 @@
           root.querySelector('[data-lookup-link]').href = '/order/lookup/?no=' + encodeURIComponent(o.orderNo);
           ss(PENDING_KEY, null);
           try { if (window.gtag) window.gtag('event', 'purchase', { transaction_id: o.orderNo, value: o.amounts.total, currency: 'KRW' }); } catch (e) { /* 무시 */ }
+          // 261218 Meta 픽셀 구매. eventID = 주문번호: 나중에 서버 전환 API 가 같은 주문을 보내도 한 번으로 센다
+          if (window.latzTrack) window.latzTrack('Purchase', { value: o.amounts.total, currency: 'KRW', content_type: 'product',
+            content_ids: o.items.map(function (i) { return i.sku; }), contents: o.items.map(function (i) { return { id: i.sku, quantity: i.qty }; }),
+            num_items: o.items.reduce(function (n, i) { return n + i.qty; }, 0) }, o.orderNo);
           return;
         }
         if (r.status === 'awaiting_deposit') {

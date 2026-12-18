@@ -23,6 +23,29 @@
   });
 })();
 
+/* 261218 Meta 픽셀 (이벤트 관리자 데이터세트 '라츠 LATZ 웹사이트', 광고 계정 1038534428928961 에 연결).
+   - 메타 광고 전환 캠페인·ROAS 용. 방문(PageView)은 모든 페이지, 상품 상세(/shop/latz/)는 ViewContent
+   - 나머지 이벤트는 각 화면 코드가 window.latzTrack(이름, 값, eventID) 로 보낸다
+       AddToCart(cart.js 담기) / InitiateCheckout(checkout.js 주문서 첫 금액) / Purchase(주문 완료, eventID = 주문번호) / CompleteRegistration(account.js 가입 완료)
+   - 이름·이메일·전화번호 같은 개인정보는 보내지 않는다 (고급 매칭 끔). 서버 전환 API(CAPI)는 따로 붙인다
+   - ID 를 비우면 꺼진다 */
+(function () {
+  var ID = '3466746696861181';
+  window.latzTrack = function () {};
+  if (!ID || /^\/admin\//.test(location.pathname)) return;
+  /* eslint-disable */
+  !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+    if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v;
+    s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+  /* eslint-enable */
+  fbq('init', ID);
+  fbq('track', 'PageView');
+  window.latzTrack = function (name, params, eventId) {
+    try { fbq('track', name, params || {}, eventId ? { eventID: String(eventId) } : undefined); } catch (e) { /* 무시 */ }
+  };
+  if (location.pathname === '/shop/latz/') latzTrack('ViewContent', { content_ids: ['latz'], content_type: 'product_group', content_name: '라츠 355ml', currency: 'KRW' });
+})();
+
 /* 261211 가입 경로 기록용: 이 브라우저의 "첫 방문" 값을 localStorage(latz_attr)에 30일 동안 적어 둔다.
    가입을 마칠 때 account.js 가 이 값을 서버로 보내 signup_attribution 에 남긴다. 이미 적어 둔 값은 덮어쓰지 않는다(첫 방문 기준).
    개인정보는 없다: 첫 페이지 경로, 들어온 사이트 주소(host 만), UTM, ref, from 꼬리표 */
