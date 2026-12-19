@@ -27,11 +27,14 @@ export async function sendPurchaseToMeta(orderId) {
     if (!signals) {
       const ins = await sb.from('order_ad_signals').insert({ order_id: orderId, capi_sent_at: stamp }).select('order_id');
       if (ins.error) {
-        if (ins.error.code === '23505') return 'already_sent';   // 이미 줄이 있고 보낸 적 있음
-        log('error', 'meta_capi_claim_failed', { pgCode: ins.error.code });
-        return 'failed';
-      }
-      signals = null;
+        if (ins.error.code !== '23505') { log('error', 'meta_capi_claim_failed', { pgCode: ins.error.code }); return 'failed'; }
+        // 261219 줄이 그 사이 생김 (OpenAI 전송이 동시에 먼저 만들었을 수 있음) → 한 번 더 차지 시도. 그래도 없으면 이미 보낸 것
+        ({ data: claimed, error } = await sb.from('order_ad_signals').update({ capi_sent_at: stamp })
+          .eq('order_id', orderId).is('capi_sent_at', null).select('fbp, fbc, client_ip, user_agent, event_source_url'));
+        if (error) { log('error', 'meta_capi_claim_failed', { pgCode: error.code }); return 'failed'; }
+        signals = claimed && claimed[0];
+        if (!signals) return 'already_sent';
+      } else signals = null;
     }
     // 2) 보내기
     const order = await loadOrder({ orderId });

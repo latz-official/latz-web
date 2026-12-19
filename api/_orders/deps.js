@@ -4,6 +4,7 @@
 // 폴더 이름이 _ 로 시작하므로 Vercel 이 이 파일을 서버 함수로 공개하지 않는다.
 import { getPayment, cancelPayment, getIdentityVerification } from '../_lib/portone.js';
 import { postEvents } from '../_lib/meta.js';
+import { postEvents as postOpenAIEvents } from '../_lib/openai-ads.js';
 
 export const portone = {
   getPayment,
@@ -14,4 +15,9 @@ export const portone = {
 // 261218 Meta 전환 API 전송 (시험에서는 가짜로 바꿔 끼운다)
 export const meta = {
   post: postEvents,
+};
+
+// 261219 OpenAI 전환 API 전송 (시험에서는 가짜로 바꿔 끼운다)
+export const openaiAds = {
+  post: postOpenAIEvents,
 };

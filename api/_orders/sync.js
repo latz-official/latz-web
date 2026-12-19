@@ -6,6 +6,7 @@ import { storeId } from '../_lib/portone.js';
 import { portone } from './deps.js';
 import { callRpc, methodLabel } from './common.js';
 import { sendPurchaseToMeta } from './meta-capi.js';
+import { sendPurchaseToOpenAI } from './openai-capi.js';
 
 function log(level, code, extra) {
   console[level === 'error' ? 'error' : 'log'](JSON.stringify({ level, code, ...extra }));
@@ -88,7 +89,8 @@ export async function syncPayment(paymentId, opt = {}) {
     if (r === 'confirmed' || r === 'already_paid') {
       // 261218 Meta 전환 API '구매' (토큰 있을 때만, 주문당 한 번, 실패해도 확정은 그대로).
       // already_paid 도 부른다: 앞선 전송이 실패했으면 다음 확인(완료 화면 재방문·웹훅 재전송)에서 다시 보냄. 보낸 뒤엔 차지에서 걸러짐
-      await sendPurchaseToMeta(local.order_id);
+      // 261219 OpenAI 전환 API order_created 도 같은 규칙으로 (둘이 동시에, 서로 기다리지 않게)
+      await Promise.all([sendPurchaseToMeta(local.order_id), sendPurchaseToOpenAI(local.order_id)]);
       return { status: 'paid' };
     }
     if (r === 'amount_mismatch' || r === 'out_of_stock') {

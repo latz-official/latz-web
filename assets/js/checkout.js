@@ -372,6 +372,9 @@
           var mt = { fbp: ck('_fbp'), fbc: ck('_fbc') };
           if (!mt.fbc) { var fc = new URLSearchParams(location.search).get('fbclid'); if (fc) mt.fbc = 'fb.1.' + Date.now() + '.' + fc; }
           if (mt.fbp || mt.fbc) body.meta = mt;
+          // 261219 OpenAI 픽셀 광고 클릭 번호(__oppref)·브라우저 번호(__obref). 서버 전환 API 로 '구매'를 보낼 때 같이 보낸다
+          var oa = { oppref: ck('__oppref'), obref: ck('__obref') };
+          if (oa.oppref || oa.obref) body.oai = oa;
         } catch (e) { /* 무시 */ }
         ss(PENDING_KEY, { draft: true, idem: idem, guestToken: guestToken });
         payBtn.textContent = '주문 만드는 중…';

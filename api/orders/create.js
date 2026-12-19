@@ -34,6 +34,8 @@ const Body = z.object({
   journey: z.unknown().optional(),
   // 261218 Meta 픽셀 쿠키 (_fbp, _fbc). 모양이 틀리면 버린다 (전환 API 구매 매칭용)
   meta: z.unknown().optional(),
+  // 261219 OpenAI 픽셀 쿠키 (__oppref 광고 클릭, __obref 브라우저). 모양이 틀리면 버린다
+  oai: z.unknown().optional(),
 }).strict();
 
 export const POST = createHandler({
@@ -94,7 +96,7 @@ export const POST = createHandler({
       try { await callRpc('record_order_attribution', { p_order_id: r.orderId, p_input: tracking }); } catch { /* 로그는 callRpc 가 남김 */ }
     }
     // 261218 Meta 전환 API 매칭용 신호 (fbp·fbc·접속 IP·브라우저). 주문당 처음 한 번만, 실패해도 주문은 계속
-    await recordAdSignals(r.orderId, { meta: body.meta, ip: clientIp(request), userAgent: request.headers.get('user-agent') });
+    await recordAdSignals(r.orderId, { meta: body.meta, oai: body.oai, ip: clientIp(request), userAgent: request.headers.get('user-agent') });
     return {
       orderId: r.orderId, orderNo: r.orderNo, paymentId: r.paymentId, orderName: r.orderName,
       amounts: r.amounts, expiresAt: r.expiresAt,
