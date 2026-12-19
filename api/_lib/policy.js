@@ -8,3 +8,8 @@ export const POLICY_VERSIONS = Object.freeze({
   privacy: 'privacy-2026-12-16', // 261215: 가입 전 방문 기록 / 261216(운영 배포일로 맞출 것): 전체 방문 기록·비회원 주문 연결
   marketing: 'marketing-draft-261206b',
 });
+
+// 261219 비회원 결제 → 본인인증 → 발송 (대표). 끄면(GUEST_VERIFY_AFTER_PAY=0) 예전처럼 비회원도 결제 전에 인증.
+// 브라우저 쪽 스위치는 assets/js/config.js GUEST_VERIFY_AFTER_PAY (둘을 같이 바꾼다)
+export const GUEST_VERIFY_HOURS = 24;
+export function guestVerifyAfterPay() { return process.env.GUEST_VERIFY_AFTER_PAY !== '0'; }

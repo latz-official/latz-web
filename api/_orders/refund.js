@@ -31,7 +31,7 @@ function actorOf(requestedBy, admin) {
     if (!admin || !/^[0-9a-f-]{36}$/.test(admin.userId || '')) throw new ApiError(500, 'internal_error');
     return `admin:${admin.userId}`;
   }
-  if (requestedBy === 'customer' || requestedBy === 'guest') return requestedBy;
+  if (requestedBy === 'customer' || requestedBy === 'guest' || requestedBy === 'system') return requestedBy;   // system: 261219 본인인증 미완료·미성년 자동 취소, 첫 주문 할인 환불
   throw new ApiError(500, 'internal_error');
 }
 
@@ -68,7 +68,7 @@ export async function refundOrder({ orderId, amount = null, items = null, reason
       paymentId: b.paymentId,
       amount: b.amount,
       reason,
-      requester: requestedBy === 'admin' ? 'ADMIN' : 'CUSTOMER',
+      requester: requestedBy === 'customer' || requestedBy === 'guest' ? 'CUSTOMER' : 'ADMIN',
       currentCancellableAmount: b.cancellableAmount,
     });
     const c = res && res.cancellation;

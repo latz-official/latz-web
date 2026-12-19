@@ -6,11 +6,11 @@ import { z } from 'zod';
 import { createHandler } from '../_lib/http.js';
 import { ApiError } from '../_lib/errors.js';
 import { newPortoneId } from '../_lib/portone.js';
-import { POLICY_VERSIONS } from '../_lib/policy.js';
+import { POLICY_VERSIONS, guestVerifyAfterPay } from '../_lib/policy.js';
 import { Items, Name, Phone010, PhoneAny, PortoneId, Secret, Uuid, callRpc, hashSecret, rpcError } from '../_orders/common.js';
 import { pickTracking } from '../_lib/attribution.js';
 import { agentOf } from '../_lib/agents.js';
-import { clientIp } from '../_lib/ratelimit.js';
+import { clientIp, rateLimit } from '../_lib/ratelimit.js';
 import { recordAdSignals } from '../_orders/meta-signals.js';
 
 const Body = z.object({
@@ -26,7 +26,8 @@ const Body = z.object({
   // [선택] 마케팅 수신 — 기본 미동의, 동의하지 않아도 주문 가능 (개인정보보호법 제22조 제5항)
   consents: z.object({ marketing_use: z.boolean().optional(), ad_email: z.boolean().optional(), ad_kakao: z.boolean().optional() }).strict().optional(),
   marketingVersion: z.string().max(40).optional(),
-  guest: z.object({ accessToken: Secret, guestKey: Secret, identityVerificationId: PortoneId }).strict().optional(),
+  // 261219 비회원 본인인증은 결제 뒤로 (guestVerifyAfterPay). 인증 ID 없이 오면 결제 뒤 24시간 안에 인증해야 출고
+  guest: z.object({ accessToken: Secret, guestKey: Secret, identityVerificationId: PortoneId.optional() }).strict().optional(),
   // 261215 유입 경로 (ga.js 가 이 브라우저에 모아 둔 값: 방문자 번호, 첫 방문, 주문 전 방문 기록). 모양이 틀리면 기록만 버린다
   visitorId: z.unknown().optional(),
   attribution: z.unknown().optional(),
@@ -46,6 +47,12 @@ export const POST = createHandler({
       throw new ApiError(409, 'policy_version_outdated', '약관이 바뀌었습니다. 새로고침 후 다시 확인해 주세요.');
     }
     if (!user && !body.guest) throw new ApiError(409, 'needs_adult_verification', '만 19세 이상 본인인증이 필요합니다.');
+    const verifyAfterPay = !user && !body.guest.identityVerificationId;
+    if (verifyAfterPay) {
+      if (!guestVerifyAfterPay()) throw new ApiError(409, 'needs_adult_verification', '만 19세 이상 본인인증이 필요합니다.');
+      // 인증 없이 재고를 잡을 수 있게 됐으므로 같은 IP 의 비회원 주문 만들기를 1시간 20번까지 (재고 묶어 두기 막기)
+      await rateLimit({ name: 'orders.create.guest_noiv', subject: `ip:${clientIp(request)}`, limit: 20, windowSec: 3600 });
+    }
     if (user && body.guest) throw new ApiError(400, 'invalid_input', '입력값을 확인해 주세요.');
     if (body.marketingVersion && body.marketingVersion !== POLICY_VERSIONS.marketing) {
       throw new ApiError(409, 'policy_version_outdated', '동의 문구가 바뀌었습니다. 새로고침 후 다시 확인해 주세요.');
@@ -67,7 +74,8 @@ export const POST = createHandler({
       input.guest = {
         accessTokenHash: hashSecret('order', body.guest.accessToken),
         keyHash: hashSecret('guest', body.guest.guestKey),
-        identityRequestId: body.guest.identityVerificationId,
+        identityRequestId: body.guest.identityVerificationId || null,
+        verifyAfterPay,
       };
     }
     const r = await callRpc('place_order', { p_user_id: user ? user.userId : null, p_input: input });

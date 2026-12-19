@@ -51,6 +51,10 @@
     // 다날 계약이 끝나면: 포트원 콘솔에 다날 실연동 채널(CPID·CPPWD·상품코드)을 추가하고, 그 채널 키를 위 identity 에 넣고 이 값을 'danal' 로.
     // 다날 본인인증은 테스트 채널이 없다 (다날 정책) → dev·미리보기도 실채널 하나로 시험한다 (인증 1건마다 실제 요금)
     IDENTITY_PG: 'inicis',
+    // 261219 비회원은 결제 뒤에 본인인증 (대표 "결제 하고, 본인인증 해야지만 받아볼 수 있도록").
+    // 결제 후 24시간 안에 인증해야 출고, 안 하면 자동 전액 취소, 만 19세 미만이면 즉시 취소. 회원은 그대로 결제 전 1년 1회.
+    // false 로 바꾸면 예전처럼 비회원도 결제 직전에 인증 (서버 환경변수 GUEST_VERIFY_AFTER_PAY=0 과 같이 바꿀 것)
+    GUEST_VERIFY_AFTER_PAY: true,
     // 주문서에 보일 결제 수단 (이 순서대로). 쓸 수 있는 값:
     //   CARD 카드 · TRANSFER 실시간 계좌이체 · VIRTUAL_ACCOUNT 무통장입금(가상계좌) · MOBILE 휴대폰
     //   간편결제: KAKAOPAY 카카오페이 · NAVERPAY 네이버페이 · TOSSPAY 토스페이 · SAMSUNGPAY 삼성페이 · PAYCO 페이코
