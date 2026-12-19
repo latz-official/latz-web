@@ -46,6 +46,49 @@
   if (location.pathname === '/shop/latz/') latzTrack('ViewContent', { content_ids: ['latz'], content_type: 'product_group', content_name: '라츠 355ml', currency: 'KRW' });
 })();
 
+/* 261219 OpenAI(ChatGPT 광고) 픽셀 'My first pixel' (Ads Manager → Conversions → Data sources).
+   - ChatGPT 광고 전환·ROAS 용. 공식 문서: developers.openai.com/ads/measurement-pixel, /ads/supported-events
+   - Meta 와 같은 window.latzTrack(이름, 값, eventID) 호출을 받아 OpenAI 이름으로 바꿔 보낸다
+       PageView → page_viewed(모든 페이지) / ViewContent → contents_viewed(/shop/latz/) / AddToCart → items_added
+       InitiateCheckout → checkout_started / Purchase → order_created(event_id = 주문번호) / CompleteRegistration → registration_completed
+   - 금액은 원 단위 정수 그대로 (원화는 소수 단위가 없음. 문서의 엔화 예시 8900 = 8,900엔과 같은 방식)
+   - 개인정보(이메일·전화 해시 등 user)는 보내지 않는다. debug 는 dev·로컬에서만 켠다
+   - ID 를 비우면 꺼진다 */
+(function () {
+  var PIXEL = '8MicQEkbTvALDaYT4dra3V';
+  if (!PIXEL || /^\/admin\//.test(location.pathname)) return;
+  var host = location.hostname, debug = host === 'dev.latz.co.kr' || host === 'localhost' || host === '127.0.0.1';
+  /* eslint-disable */
+  !function (w, d, s, u) { if (w.oaiq) return; var q = function () { q.q.push(arguments); }; q.q = []; w.oaiq = q; var j = d.createElement(s); j.async = 1; j.src = u;
+    var f = d.getElementsByTagName(s)[0]; f.parentNode.insertBefore(j, f); }(window, document, 'script', 'https://bzrcdn.openai.com/sdk/oaiq.min.js');
+  /* eslint-enable */
+  oaiq('init', { pixelId: PIXEL, debug: debug });
+  var NAMES = { PageView: 'page_viewed', ViewContent: 'contents_viewed', AddToCart: 'items_added', InitiateCheckout: 'checkout_started',
+    Purchase: 'order_created', CompleteRegistration: 'registration_completed' };
+  function send(name, p, eventId) {
+    var ev = NAMES[name]; if (!ev) return;
+    p = p || {};
+    var data;
+    if (ev === 'registration_completed') data = { type: 'customer_action' };
+    else {
+      data = { type: 'contents' };
+      if (typeof p.value === 'number' && isFinite(p.value)) { data.amount = Math.round(p.value); data.currency = p.currency || 'KRW'; }
+      var items = p.contents || (p.content_ids || []).map(function (id) { return { id: id }; });
+      if (items.length) data.contents = items.map(function (i) {
+        var c = { id: String(i.id), content_type: 'product' };
+        if (i.quantity) c.quantity = i.quantity | 0;
+        if (p.content_name) c.name = p.content_name;
+        return c;
+      });
+    }
+    try { oaiq('measure', ev, data, eventId ? { event_id: String(eventId) } : undefined); } catch (e) { /* 무시 */ }
+  }
+  var prev = window.latzTrack || function () {};
+  window.latzTrack = function (name, params, eventId) { prev(name, params, eventId); send(name, params, eventId); };
+  send('PageView');
+  if (location.pathname === '/shop/latz/') send('ViewContent', { content_ids: ['latz'], content_type: 'product_group', content_name: '라츠 355ml', currency: 'KRW' });
+})();
+
 /* 261211 가입 경로 기록용: 이 브라우저의 "첫 방문" 값을 localStorage(latz_attr)에 30일 동안 적어 둔다.
    가입을 마칠 때 account.js 가 이 값을 서버로 보내 signup_attribution 에 남긴다. 이미 적어 둔 값은 덮어쓰지 않는다(첫 방문 기준).
    개인정보는 없다: 첫 페이지 경로, 들어온 사이트 주소(host 만), UTM, ref, from 꼬리표 */
