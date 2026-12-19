@@ -78,6 +78,8 @@ export const POST = createHandler({
         verifyAfterPay,
       };
     }
+    // 261219 성인 인증이 없거나 만료된 회원도 결제 뒤 인증 (DB 는 유효한 인증이 없을 때만 이 값을 봄)
+    if (user) input.verifyAfterPay = guestVerifyAfterPay();
     const r = await callRpc('place_order', { p_user_id: user ? user.userId : null, p_input: input });
     if (!r || r.ok !== true) throw rpcError(r);
     if (r.idempotent && r.status !== 'pending_payment') {

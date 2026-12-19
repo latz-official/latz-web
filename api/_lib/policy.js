@@ -12,4 +12,5 @@ export const POLICY_VERSIONS = Object.freeze({
 // 261219 비회원 결제 → 본인인증 → 발송 (대표). 끄면(GUEST_VERIFY_AFTER_PAY=0) 예전처럼 비회원도 결제 전에 인증.
 // 브라우저 쪽 스위치는 assets/js/config.js GUEST_VERIFY_AFTER_PAY (둘을 같이 바꾼다)
 export const GUEST_VERIFY_HOURS = 24;
+// 261219 대표 "다 반영": 운영 포함 기본 켜짐. 성인 인증 없는(만료 포함) 회원에게도 같이 적용. 환경변수 GUEST_VERIFY_AFTER_PAY=0 이면 끔
 export function guestVerifyAfterPay() { return process.env.GUEST_VERIFY_AFTER_PAY !== '0'; }

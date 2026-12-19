@@ -153,7 +153,9 @@
       member = session ? session.user : null;
       form.querySelector('[data-guest-note]').hidden = !!member;
       var ll = form.querySelector('[data-login-link]'); if (ll) ll.href = C.loginHref('/checkout/');
-      form.querySelector('[data-adult-hint]').textContent = member ? '회원은 결제 전에 인증하고, 1년에 한 번만 합니다.'
+      form.querySelector('[data-adult-hint]').textContent = member ? (C.GUEST_VERIFY_AFTER_PAY
+          ? '성인 인증 기록이 없으면 결제 뒤에 한 번 인증합니다 (1년 유효). 결제 후 24시간 안에 인증해야 출고되고, 인증하지 않으면 주문이 자동 취소·전액 환불됩니다.'
+          : '회원은 결제 전에 인증하고, 1년에 한 번만 합니다.')
         : C.GUEST_VERIFY_AFTER_PAY ? '비회원은 결제 뒤에 인증합니다. 결제 후 24시간 안에 인증해야 출고되고, 인증하지 않으면 주문이 자동 취소·전액 환불됩니다.'
           : '비회원은 주문할 때마다 결제 직전에 인증합니다.';
       if (!member) return refreshQuote();
@@ -240,7 +242,7 @@
     function verifyAdult() {
       if (member && info && info.adult.verified) return Promise.resolve(null);
       if (!member && ivId) return Promise.resolve(ivId);
-      if (!member && C.GUEST_VERIFY_AFTER_PAY) return Promise.resolve(null);   // 261219 비회원은 결제 뒤 인증 (주문 완료 화면)
+      if (C.GUEST_VERIFY_AFTER_PAY) return Promise.resolve(null);   // 261219 비회원·미인증 회원은 결제 뒤 인증 (주문 완료 화면)
       if (!member) guestKey = guestKey || secret();
       return A.api('/identity/start', { body: member ? {} : { guestKey: guestKey } }).then(function (s) {
         if (s.testBypass || ivNeedsTest) {
@@ -419,15 +421,15 @@
   function adultCard(scope, o, auth, rerender) {
     var card = scope.querySelector('[data-adult-card]');
     if (!card) return;
-    card.hidden = !(o.adult && o.adult.required && auth && (auth.guestToken || auth.phone));
+    card.hidden = !(o.adult && o.adult.required && auth && (auth.guestToken || auth.phone || auth.member));
     if (card.hidden) return;
     var due = card.querySelector('[data-adult-due]');
     due.textContent = o.adult.dueAt ? fmtDate(o.adult.dueAt) + '까지 인증하지 않으면 주문이 자동으로 취소되고 전액 환불됩니다.' : '';
     var btn = card.querySelector('[data-adult-go]');
     btn.onclick = function () {
       btn.disabled = true; btn.textContent = '본인인증 여는 중…';
-      var guestKey = secret();
-      A.api('/identity/start', { body: { guestKey: guestKey } }).then(function (s) {
+      var guestKey = auth.member ? null : secret();   // 회원은 로그인으로 확인 (인증 요청이 회원에게 묶임)
+      A.api('/identity/start', { body: guestKey ? { guestKey: guestKey } : {} }).then(function (s) {
         var job = { id: s.identityVerificationId, guestKey: guestKey, auth: auth };
         if (s.testBypass) {
           if (!LOCAL) throw new Error('본인인증을 할 수 없습니다.');
@@ -453,8 +455,9 @@
     };
   }
   function finishAdult(job, rerender) {
-    var body = { identityVerificationId: job.id, guestKey: job.guestKey };
-    for (var k in job.auth) body[k] = job.auth[k];
+    var body = { identityVerificationId: job.id };
+    if (job.guestKey) body.guestKey = job.guestKey;
+    for (var k in job.auth) if (k !== 'member') body[k] = job.auth[k];
     if (job.testBirthDate) body.testBirthDate = job.testBirthDate;
     return A.api('/orders/verify-adult', { body: body }).then(function (r) {
       rerender(r.order);
@@ -493,7 +496,8 @@
         finalSum(root.querySelector('[data-sum-final]'), o.amounts);
         if (r.status === 'paid') {
           show('ok');
-          if (o.adult && pending.guestToken) adultCard(root, o, { orderNo: o.orderNo, guestToken: pending.guestToken });
+          if (o.adult) adultCard(root, o, pending.guestToken ? { orderNo: o.orderNo, guestToken: pending.guestToken }
+            : o.buyerType === 'member' ? { orderNo: o.orderNo, member: true } : null);
           orderKv(root.querySelector('[data-order-kv]'), o);
           if (pending.skus) window.LatzCart.removeSkus(pending.skus);
           root.querySelector('[data-guest-keep]').hidden = o.buyerType !== 'guest';
@@ -555,7 +559,7 @@
       st.textContent = o.statusLabel;
       st.className = 'badge' + (['cancelled', 'refunded', 'expired'].indexOf(o.status) >= 0 ? ' is-off' : o.status === 'pending_payment' ? '' : ' is-ok');
       orderKv(res.querySelector('[data-order-kv]'), o);
-      adultCard(res, o, auth, render);
+      adultCard(res, o, auth && o.buyerType === 'member' ? { orderNo: o.orderNo, member: true } : auth, render);
       var dep = res.querySelector('[data-deposit]');
       if (dep) { dep.hidden = !o.deposit; if (o.deposit) depositKv(dep.querySelector('[data-deposit-kv]'), o.deposit, o.amounts.total); }
       res.querySelector('[data-lines]').innerHTML = itemsHtml(o);
@@ -599,8 +603,9 @@
       ss(ADULT_KEY, null);
       if (saved && saved.id === backIv) {
         f.order_no.value = saved.auth.orderNo;
-        if (p.get('code')) { U.msg('본인인증이 완료되지 않았습니다. 주문을 조회한 뒤 다시 본인인증하기를 눌러 주세요.', 'error'); lookup(saved.auth); return; }
-        auth = saved.auth;
+        var clean = {}; for (var k in saved.auth) if (k !== 'member') clean[k] = saved.auth[k];   // 조회·취소 API 에는 회원 표시 안 보냄
+        if (p.get('code')) { U.msg('본인인증이 완료되지 않았습니다. 주문을 조회한 뒤 다시 본인인증하기를 눌러 주세요.', 'error'); A.ready.then(function () { lookup(clean); }); return; }
+        auth = clean;
         A.ready.then(function () { return finishAdult(saved, render); });
         return;
       }

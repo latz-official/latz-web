@@ -1,4 +1,4 @@
-// 261219 비회원 결제 뒤 본인인증 (대표 "결제 하고, 본인인증 해야지만 받아볼 수 있도록")
+// 261219 결제 뒤 본인인증 (비회원 + 성인 인증이 없거나 만료된 회원) (대표 "결제 하고, 본인인증 해야지만 받아볼 수 있도록")
 //
 //   verifyGuestAdult({ order, identityVerificationId, guestKey, testBirthDate, testCi, request })
 //     포트원에 인증 결과를 직접 조회 → DB attach_guest_identity (supabase/migrations/400) →
@@ -21,7 +21,7 @@ function log(level, code, extra) {
 async function readIdentity({ identityVerificationId, testBirthDate, testCi, request }) {
   if (identityVerificationId.startsWith(TEST_IDENTITY_PREFIX)) {
     if (!identityTestBypassAllowed(request) || !testBirthDate) throw new ApiError(403, 'forbidden');
-    return { verified: true, adult: isAtLeastAge(testBirthDate, 19), ciHash: hashCi(`test:${testCi || testBirthDate}`) };
+    return { verified: true, adult: isAtLeastAge(testBirthDate, 19), ciHash: hashCi(`test:${testCi || testBirthDate}`), method: 'test_bypass' };
   }
   const iv = await portone.getIdentityVerification(identityVerificationId);
   if (!iv || (iv.id && iv.id !== identityVerificationId)) throw new ApiError(400, 'identity_mismatch');
@@ -29,13 +29,15 @@ async function readIdentity({ identityVerificationId, testBirthDate, testCi, req
   return { verified: s.verified, adult: s.adult, reason: s.reason, ciHash: hashCi(iv.verifiedCustomer && iv.verifiedCustomer.ci) };
 }
 
-export async function verifyGuestAdult({ order, identityVerificationId, guestKey, testBirthDate, testCi, request }) {
+export async function verifyGuestAdult({ order, userId = null, identityVerificationId, guestKey, testBirthDate, testCi, request }) {
   const id = await readIdentity({ identityVerificationId, testBirthDate, testCi, request });
   if (!id.verified) return { verified: false, adult: false, reason: id.reason || 'not_verified', firstOrderRefund: 0, refund: null, cancelled: null };
 
-  const r = await callRpc('attach_guest_identity', {
-    p_order_id: order.id, p_request_id: identityVerificationId, p_key_hash: hashSecret('guest', guestKey),
-    p_adult: !!id.adult, p_ci_hash: id.ciHash || null,
+  // 회원 주문은 로그인한 회원의 인증 요청, 비회원은 이 브라우저 키로 만든 인증 요청만 (supabase/migrations/410)
+  const r = await callRpc('attach_order_identity', {
+    p_order_id: order.id, p_request_id: identityVerificationId, p_user_id: userId,
+    p_key_hash: userId ? null : hashSecret('guest', guestKey),
+    p_adult: !!id.adult, p_ci_hash: id.ciHash || null, p_method: id.method || 'portone_identity',
   });
   if (!r || r.ok !== true) throw rpcError(r);
   if (r.already) return { verified: true, adult: true, firstOrderRefund: 0, refund: null, cancelled: null };

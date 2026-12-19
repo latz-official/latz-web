@@ -120,3 +120,60 @@ test('스위치를 끄면(GUEST_VERIFY_AFTER_PAY=0) 예전처럼 인증 없는 �
   assert.equal(r.status, 409);
   assert.equal(r.body.error.code, 'needs_adult_verification');
 });
+
+test('스위치: 기본 켜짐(운영 포함), GUEST_VERIFY_AFTER_PAY=0 이면 꺼짐', async () => {
+  const { guestVerifyAfterPay } = await import('../../api/_lib/policy.js');
+  const saved = process.env.VERCEL_ENV;
+  try {
+    process.env.VERCEL_ENV = 'production';
+    assert.equal(guestVerifyAfterPay(), true);
+    process.env.GUEST_VERIFY_AFTER_PAY = '0';
+    assert.equal(guestVerifyAfterPay(), false);
+  } finally { delete process.env.GUEST_VERIFY_AFTER_PAY; if (saved === undefined) delete process.env.VERCEL_ENV; else process.env.VERCEL_ENV = saved; }
+});
+
+test('성인 인증 없는 회원: 인증 없이 주문·결제 → 결제 뒤 인증 → 1년 인증 기록, 다음 주문은 바로', async () => {
+  const m = await makeMember({ adult: false });
+  const r = await call('orders/create', { body: orderBody([{ sku: 'latz-6', qty: 1 }]), token: m.token, idem: secret() });
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  fakePaid(r.body.paymentId, r.body.amounts.total);
+  const done = await call('payments/complete', { body: { paymentId: r.body.paymentId }, token: m.token });
+  assert.equal(done.body.status, 'paid');
+  assert.ok(done.body.order.adult && done.body.order.adult.required, '회원도 본인인증 대기');
+
+  // 다른 사람(비로그인)은 회원 주문 인증 불가
+  const s0 = await call('identity/start', { body: { guestKey: secret() } });
+  fakeIdentity(s0.body.identityVerificationId, '1990-01-01');
+  const no = await call('orders/verify-adult', { body: { orderNo: r.body.orderNo, phone: '01012345678', identityVerificationId: s0.body.identityVerificationId, guestKey: secret() } });
+  assert.equal(no.status, 404);
+
+  const s = await call('identity/start', { body: {}, token: m.token });
+  assert.equal(s.status, 200, JSON.stringify(s.body));
+  fakeIdentity(s.body.identityVerificationId, '1990-01-01', 'VERIFIED', 'CI-m-' + secret().slice(0, 10));
+  const v = await call('orders/verify-adult', { body: { orderNo: r.body.orderNo, identityVerificationId: s.body.identityVerificationId }, token: m.token });
+  assert.equal(v.status, 200, JSON.stringify(v.body));
+  assert.equal(v.body.result.adult, true);
+  assert.equal(v.body.order.adult, null);
+  const { data: av } = await sb.from('adult_verifications').select('valid_until').eq('user_id', m.userId).single();
+  assert.ok(new Date(av.valid_until) > new Date(Date.now() + 360 * 864e5), '1년 인증 기록');
+
+  const r2 = await call('orders/create', { body: orderBody([{ sku: 'latz-6', qty: 1 }]), token: m.token, idem: secret() });
+  fakePaid(r2.body.paymentId, r2.body.amounts.total);
+  const d2 = await call('payments/complete', { body: { paymentId: r2.body.paymentId }, token: m.token });
+  assert.equal(d2.body.order.adult, null, '두 번째 주문은 인증 대기 없음');
+});
+
+test('미성년 회원: 결제 뒤 인증에서 만 19세 미만 → 즉시 전액 취소, 인증 기록 안 남김', async () => {
+  const m = await makeMember({ adult: false });
+  const r = await call('orders/create', { body: orderBody([{ sku: 'latz-6', qty: 1 }]), token: m.token, idem: secret() });
+  fakePaid(r.body.paymentId, r.body.amounts.total);
+  await call('payments/complete', { body: { paymentId: r.body.paymentId }, token: m.token });
+  const s = await call('identity/start', { body: {}, token: m.token });
+  const kid = new Date(); kid.setFullYear(kid.getFullYear() - 16);
+  fakeIdentity(s.body.identityVerificationId, kid.toISOString().slice(0, 10));
+  const v = await call('orders/verify-adult', { body: { orderNo: r.body.orderNo, identityVerificationId: s.body.identityVerificationId }, token: m.token });
+  assert.equal(v.body.result.adult, false);
+  assert.equal(v.body.order.status, 'cancelled');
+  const { count } = await sb.from('adult_verifications').select('user_id', { count: 'exact', head: true }).eq('user_id', m.userId);
+  assert.equal(count, 0);
+});
