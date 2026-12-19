@@ -76,7 +76,9 @@ test('비회원: 인증 → 주문 → 결제 확인 → 조회 → 고객 취�
   assert.equal((await call('orders/cancel', { body: { orderNo: o.orderNo, guestToken: g.accessToken } })).status, 409);
 });
 
-test('회원: 성인 인증 없으면 409 → 인증(포트원 조회) → 주문 → 웹훅으로 확정(중복 웹훅 1번만)', async () => {
+test('회원: (결제 뒤 인증 스위치를 끄면) 성인 인증 없으면 409 → 인증(포트원 조회) → 주문 → 웹훅으로 확정(중복 웹훅 1번만)', async (t) => {
+  process.env.GUEST_VERIFY_AFTER_PAY = '0';   // 261219 켜져 있으면 결제 뒤 인증 (guest-verify-after-pay.test.mjs)
+  t.after(() => { delete process.env.GUEST_VERIFY_AFTER_PAY; });
   const m = await makeMember();
   const items = [{ sku: 'latz-12', qty: 1 }];
   const r1 = await call('orders/create', { body: orderBody(items), token: m.token, idem: secret() });

@@ -21,6 +21,7 @@ const ERRORS = {
   not_found: [404, '주문을 찾을 수 없습니다.'],
   invalid_status: [409, '지금 주문 상태에서는 할 수 없습니다. 새로고침해 주세요.'],
   cancellation_pending: [409, '취소/환불이 진행 중인 주문이라 출고할 수 없습니다.'],
+  adult_unverified: [409, '본인인증 전인 주문이라 출고할 수 없습니다. 고객이 인증하면 출고할 수 있습니다.'],
 };
 
 export async function listShippingOrders({ statuses, limit = 100, admin, request }) {
@@ -28,7 +29,7 @@ export async function listShippingOrders({ statuses, limit = 100, admin, request
   if (!list.length) throw new ApiError(400, 'invalid_input');
   const sb = getServiceClient();
   const { data, error } = await sb.from('orders')
-    .select('id, order_no, buyer_type, status, total, refunded_amount, orderer_name, orderer_phone, recipient_name, recipient_phone, '
+    .select('id, order_no, buyer_type, status, total, refunded_amount, orderer_name, orderer_phone, recipient_name, recipient_phone, adult_verified_at, adult_due_at, '
       + 'postcode, address1, address2, delivery_memo, courier, tracking_no, paid_at, shipped_at, delivered_at, created_at, '
       + 'order_items(name, qty, gift), payments(payment_id, payment_cancellations(status)), '
       + 'order_attribution(landing_path, referrer_host, utm_source, utm_medium, utm_campaign, from_tag, first_seen_at, journey)')
@@ -51,6 +52,8 @@ export async function listShippingOrders({ statuses, limit = 100, admin, request
     items: (o.order_items || []).map((i) => ({ name: i.name, qty: i.qty, gift: i.gift })),
     courier: o.courier, trackingNo: o.tracking_no,
     cancellationPending: (o.payments || []).some((p) => (p.payment_cancellations || []).some((c) => c.status === 'requested')),
+    // 261219 비회원 결제 뒤 본인인증 대기 (출고 막힘, 기한 지나면 자동 취소)
+    adultPending: !o.adult_verified_at ? { dueAt: o.adult_due_at } : null,
     source: sourceOf(o.order_attribution),
   }));
 }
@@ -70,6 +73,12 @@ function sourceOf(a) {
 
 export async function setShipping({ orderId, action, courier, trackingNo, admin, request }) {
   if (!admin || !admin.userId) throw new ApiError(500, 'internal_error');
+  if (action !== 'delivered') {
+    // 261219 본인인증 전 비회원 주문은 출고 금지 (DB 트리거도 막지만, 여기서 알아듣기 쉬운 오류로)
+    const { data: o, error } = await getServiceClient().from('orders').select('adult_verified_at').eq('id', orderId).maybeSingle();
+    if (error) throw new ApiError(500, 'internal_error');
+    if (o && !o.adult_verified_at) throw new ApiError(ERRORS.adult_unverified[0], 'adult_unverified', ERRORS.adult_unverified[1]);
+  }
   const r = await callRpc('admin_set_shipping', {
     p_order_id: orderId, p_action: action, p_courier: courier || null, p_tracking_no: trackingNo || null, p_admin_user_id: admin.userId,
   });

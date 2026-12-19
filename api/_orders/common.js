@@ -73,6 +73,11 @@ const MESSAGES = {
   invalid_input: [400, '입력값을 확인해 주세요.'],
   invalid_items: [400, '환불할 상품/수량을 확인해 주세요.'],
   not_pending: [409, '이미 처리된 주문입니다.'],
+  // 261219 결제 뒤 본인인증
+  not_verifiable: [409, '본인인증을 할 수 있는 주문 상태가 아닙니다. 새로고침해 주세요.'],
+  identity_not_found: [404, '인증 요청을 찾을 수 없습니다. 다시 인증해 주세요.'],
+  identity_used: [409, '이미 사용한 인증입니다. 다시 인증해 주세요.'],
+  identity_expired: [409, '인증 시간이 지났습니다. 다시 인증해 주세요.'],
 };
 
 /** RPC 가 돌려준 { ok:false, error } 를 ApiError 로. 공개해도 되는 부가 정보(skus 등)만 싣는다 */
@@ -97,7 +102,7 @@ export async function callRpc(name, args) {
 // ---------------------------------------------------------------- 주문 불러오기·본인 확인
 const ORDER_COLS = 'id, order_no, buyer_type, user_id, guest_access_token_hash, status, subtotal, discount, discount_kind, shipping_fee, total, refunded_amount, '
   + 'orderer_name, orderer_phone, orderer_email, recipient_name, recipient_phone, postcode, address1, address2, delivery_memo, '
-  + 'courier, tracking_no, paid_at, cancelled_at, cancel_reason, expires_at, created_at';
+  + 'courier, tracking_no, paid_at, cancelled_at, cancel_reason, expires_at, created_at, adult_verified_at, adult_due_at';
 
 export async function loadOrder({ orderId, orderNo, paymentId }) {
   const sb = getServiceClient();
@@ -136,7 +141,7 @@ export function assertOwner(order, { user, guestToken, phone }) {
 }
 
 const STATUS_LABEL = {
-  pending_payment: '결제 대기', paid: '결제 완료', preparing: '배송 준비 중', shipping: '배송 중', delivered: '배송 완료',
+  pending_payment: '결제 대기', paid: '결제 완료', paid_unverified: '본인인증 대기', preparing: '배송 준비 중', shipping: '배송 중', delivered: '배송 완료',
   cancelled: '주문 취소', refunded: '환불 완료', expired: '결제 시간 만료',
 };
 
@@ -155,14 +160,22 @@ function maskName(n) {
  * 고객 화면용 주문 요약. 조회 토큰 해시·회원 ID·내부 값은 빼고, 전화번호는 가린다.
  * masked: 주문번호 + 전화번호로만 확인된 비회원 조회 → 받는 분 이름·주소·메모를 가리고 결제한 주문은 버튼 취소 불가
  */
+/** 261219 결제 뒤 본인인증을 아직 안 한 주문인지 (비회원·미인증 회원. 출고 막힘, 기한 지나면 자동 취소) */
+export function needsAdultVerification(o) {
+  return !!o && o.status === 'paid' && !o.adult_verified_at;
+}
+
 export function orderSummary(o, { masked = false } = {}) {
   const pay = (o.payments || []).find((p) => ['paid', 'partial_cancelled', 'cancelled'].includes(p.status)) || null;
+  const needsAdult = needsAdultVerification(o);
   return {
     orderId: o.id,
     orderNo: o.order_no,
     buyerType: o.buyer_type,
     status: o.status,
-    statusLabel: STATUS_LABEL[o.status] || o.status,
+    statusLabel: needsAdult ? STATUS_LABEL.paid_unverified : (STATUS_LABEL[o.status] || o.status),
+    // 261219 결제 뒤 본인인증: 남은 기한. 인증하면 출고, 기한이 지나면 자동 전액 취소
+    adult: needsAdult ? { required: true, dueAt: o.adult_due_at || null } : null,
     items: (o.order_items || []).map((i) => ({ sku: i.sku, name: i.name, qty: i.qty, unitPrice: i.unit_price, lineTotal: i.line_total, gift: i.gift })),
     amounts: { subtotal: o.subtotal, discount: o.discount, discountKind: o.discount_kind || null, shippingFee: o.shipping_fee, total: o.total, refunded: o.refunded_amount },
     recipient: masked ? {

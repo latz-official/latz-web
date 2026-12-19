@@ -4,6 +4,7 @@
 import { createHandler, requireCron } from '../_lib/http.js';
 import { callRpc } from '../_orders/common.js';
 import { syncPayment } from '../_orders/sync.js';
+import { cancelUnverifiedOrder } from '../_orders/adult.js';
 
 export const GET = createHandler({
   auth: 'none',
@@ -27,9 +28,18 @@ export const GET = createHandler({
         console.error(JSON.stringify({ level: 'error', code: 'expire_order_failed', orderId: row.order_id, err: e && e.code }));
       }
     }
+    // 261219 비회원 결제 뒤 본인인증: 기한(결제 + 24시간)이 지났거나 만 19세 미만으로 나온 주문을 전액 취소
+    let unverified = 0;
+    try {
+      const rows = await callRpc('list_due_unverified_orders', { p_limit: 20 });
+      for (const row of rows || []) {
+        const r = await cancelUnverifiedOrder(row.order_id, { under19: !!row.under_19 });
+        if (r === 'succeeded' || r === 'pending') unverified += 1; else errors += 1;
+      }
+    } catch { errors += 1; }
     // 261215 13개월 지난 방문 기록 파기 (개인정보처리방침 2번). 5분마다 돌지만 지울 것이 없으면 바로 끝난다
     let purged = 0;
     try { purged = (await callRpc('purge_old_pageviews', {})) || 0; } catch { /* 로그는 callRpc 가 남김 */ }
-    return { ok: true, checked: (due || []).length, expired, paid, errors, purged };
+    return { ok: true, checked: (due || []).length, expired, paid, unverified, errors, purged };
   },
 });
