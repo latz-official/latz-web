@@ -6,7 +6,7 @@ export const CATALOG = {
   "name": "주식회사 프로그레스",
   "url": "https://latz.co.kr/",
   "phone": "070-8098-1664",
-  "email": "contact@lagerchill.com"
+  "email": "contact@latz.co.kr"
  },
  "currency": "KRW",
  "pricesIncludeVat": true,

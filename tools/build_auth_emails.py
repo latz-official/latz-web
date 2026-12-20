@@ -72,7 +72,7 @@ def page(title, preheader, heading, body, action, after, notice):
       </td></tr>
       <tr><td style="padding:28px 0 40px;font-size:12px;line-height:1.8;color:#A0A0A0;">
         라츠 LATZ 회원 안내 메일입니다. 이 주소로는 답장을 받지 않습니다.<br>
-        문의 <a href="mailto:contact@lagerchill.com" style="color:{MUTED};text-decoration:underline;">contact@lagerchill.com</a> / 고객센터 070-8098-1664 / <a href="https://pf.kakao.com/_VCIxnX/chat" target="_blank" style="color:{MUTED};text-decoration:underline;">카카오톡 채널</a><br>
+        문의 <a href="mailto:contact@latz.co.kr" style="color:{MUTED};text-decoration:underline;">contact@latz.co.kr</a> / 고객센터 070-8098-1664 / <a href="https://pf.kakao.com/_VCIxnX/chat" target="_blank" style="color:{MUTED};text-decoration:underline;">카카오톡 채널</a><br>
         <a href="{{{{ .SiteURL }}}}/terms" target="_blank" style="color:{MUTED};text-decoration:underline;">이용약관</a> / <a href="{{{{ .SiteURL }}}}/privacy" target="_blank" style="color:{MUTED};text-decoration:underline;font-weight:700;">개인정보처리방침</a><br><br>
         주식회사 프로그레스 / 대표 안영준<br>
         사업자등록번호 351-87-03624 / 통신판매업신고 제2026-경북포항-1008호<br>
@@ -118,7 +118,7 @@ T = [
           </table>''',
           button("이메일 변경 확인하기", confirm_url("email_change")),
           expiry(),
-          "직접 요청하지 않았다면 버튼을 누르지 말고 <a href=\"mailto:contact@lagerchill.com\" style=\"color:#888888;text-decoration:underline;\">contact@lagerchill.com</a>으로 알려 주세요.<br>" + SAFE)),
+          "직접 요청하지 않았다면 버튼을 누르지 말고 <a href=\"mailto:contact@latz.co.kr\" style=\"color:#888888;text-decoration:underline;\">contact@latz.co.kr</a>으로 알려 주세요.<br>" + SAFE)),
     ("magic-link", "Magic link", "[라츠 LATZ] 로그인 링크",
      page("로그인 링크", "버튼을 누르면 라츠에 바로 로그인됩니다.",
           "라츠에 로그인하세요",

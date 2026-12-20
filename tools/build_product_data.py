@@ -206,7 +206,7 @@ def catalog():
     return {
         "name": "라츠 LATZ 상품 목록",
         "updated": UPDATED,
-        "seller": {"name": "주식회사 프로그레스", "url": BASE + "/", "phone": "070-8098-1664", "email": "contact@lagerchill.com"},
+        "seller": {"name": "주식회사 프로그레스", "url": BASE + "/", "phone": "070-8098-1664", "email": "contact@latz.co.kr"},
         "currency": "KRW",
         "pricesIncludeVat": True,
         "product": {
