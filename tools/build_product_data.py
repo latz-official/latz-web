@@ -144,9 +144,10 @@ def head_block(desc):
 
 
 # 페이지 설명 (meta description = og:description). 가격 문장은 shop.js 값으로 만든다
-HOME_TITLE = "라츠 LATZ | 논알콜 맥주"
-HOME_DESC = ("퇴근길에도 회식에도, 맥주 맛 그대로. 윗면이 통째로 열리는 캔에 담은 논알콜 맥주 라츠. "
-             "355ml 32kcal, 당류 1g, 알코올 1% 미만 함유.")
+HOME_TITLE = "라츠 LATZ | 대체알코올 논알콜 맥주"
+HOME_DESC = ("국내 유일 대체알코올 맥주, 라츠. "
+             "맥주 맛, 맥주 느낌 그대로 살리기 위해 연구진이 2년간 개발했습니다. "
+             "우리의 즐거운 일상에 함께하는 맥주, 이제는 숙취 없이, 걱정 없이 편하게 즐기세요.")
 # 261222 대표: 홈의 검색·공유 사진은 캔을 잔에 따르는 컷 (pour-open-1200 을 자름)
 HOME_IMAGE = BASE + "/assets/img/og/og-home-pour-1200x630.jpg"
 HOME_IMAGE_SQUARE = BASE + "/assets/img/og/og-home-pour-1200x1200.jpg"
