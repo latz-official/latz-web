@@ -145,12 +145,12 @@ def head_block(desc):
 
 # 페이지 설명 (meta description = og:description). 가격 문장은 shop.js 값으로 만든다
 HOME_TITLE = "라츠 LATZ | 대체알코올 논알콜 맥주"
-HOME_DESC = ("국내 유일 대체알코올 맥주, 라츠. "
+HOME_DESC = ("대체알코올 맥주, 라츠. "
              "맥주 맛, 맥주 느낌 그대로 살리기 위해 연구진이 2년간 개발했습니다. "
-             "우리의 즐거운 일상에 함께하는 맥주, 이제는 숙취 없이, 걱정 없이 편하게 즐기세요.")
-# 261222 대표: 홈의 검색·공유 사진은 캔을 잔에 따르는 컷 (pour-open-1200 을 자름)
-HOME_IMAGE = BASE + "/assets/img/og/og-home-pour-1200x630.jpg"
-HOME_IMAGE_SQUARE = BASE + "/assets/img/og/og-home-pour-1200x1200.jpg"
+             "우리의 즐거운 일상에 함께하는 맥주, 이제는 걱정 없이 편하게 즐기세요.")
+# 261222 대표: 홈의 검색·공유 사진은 캔을 튤립 잔에 따르는 컷 (261222 생성, 뚜껑·금테 지움)
+HOME_IMAGE = BASE + "/assets/img/og/og-home-glass-1200x630.jpg"
+HOME_IMAGE_SQUARE = BASE + "/assets/img/og/og-home-glass-1200x1200.jpg"
 SHOP_TITLE = "샵 | 라츠 LATZ"
 SHOP_DESC = ("라츠 대체알코올 맥주 355ml 구성별 가격. "
              + ", ".join(f"{pack_label(x)} {won(x['price'])}" for x in PACKS) + f". {SHIP_RULE}.")
