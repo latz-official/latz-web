@@ -26,7 +26,7 @@ const Body = z.object({
   // [선택] 마케팅 수신 — 기본 미동의, 동의하지 않아도 주문 가능 (개인정보보호법 제22조 제5항)
   consents: z.object({ marketing_use: z.boolean().optional(), ad_email: z.boolean().optional(), ad_kakao: z.boolean().optional() }).strict().optional(),
   marketingVersion: z.string().max(40).optional(),
-  // 261219 비회원 본인인증은 결제 뒤로 (guestVerifyAfterPay). 인증 ID 없이 오면 결제 뒤 24시간 안에 인증해야 출고
+  // 261219 비회원 본인인증은 결제 뒤로 (guestVerifyAfterPay). 인증 ID 없이 오면 결제 뒤 인증해야 출고
   guest: z.object({ accessToken: Secret, guestKey: Secret, identityVerificationId: PortoneId.optional() }).strict().optional(),
   // 261215 유입 경로 (ga.js 가 이 브라우저에 모아 둔 값: 방문자 번호, 첫 방문, 주문 전 방문 기록). 모양이 틀리면 기록만 버린다
   visitorId: z.unknown().optional(),

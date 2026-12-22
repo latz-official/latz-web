@@ -154,9 +154,9 @@
       form.querySelector('[data-guest-note]').hidden = !!member;
       var ll = form.querySelector('[data-login-link]'); if (ll) ll.href = C.loginHref('/checkout/');
       form.querySelector('[data-adult-hint]').textContent = member ? (C.GUEST_VERIFY_AFTER_PAY
-          ? '성인 인증 기록이 없으면 결제 뒤에 한 번 인증합니다 (1년 유효). 결제 후 24시간 안에 인증해야 출고되고, 인증하지 않으면 주문이 자동 취소·전액 환불됩니다.'
+          ? '성인 인증 기록이 없으면 결제 뒤에 한 번 인증합니다 (1년 유효). 본인인증을 하셔야 발송됩니다. 인증 전에는 상품이 발송되지 않습니다. 만 19세 미만으로 확인되면 주문이 취소되고 결제 금액은 전액 환불됩니다.'
           : '회원은 결제 전에 인증하고, 1년에 한 번만 합니다.')
-        : C.GUEST_VERIFY_AFTER_PAY ? '비회원은 결제 뒤에 인증합니다. 결제 후 24시간 안에 인증해야 출고되고, 인증하지 않으면 주문이 자동 취소·전액 환불됩니다.'
+        : C.GUEST_VERIFY_AFTER_PAY ? '비회원은 결제 뒤에 인증합니다. 본인인증을 하셔야 발송됩니다. 인증 전에는 상품이 발송되지 않습니다. 만 19세 미만으로 확인되면 주문이 취소되고 결제 금액은 전액 환불됩니다.'
           : '비회원은 주문할 때마다 결제 직전에 인증합니다.';
       if (!member) return refreshQuote();
       form.querySelector('[data-save-address]').hidden = false;
@@ -423,8 +423,6 @@
     if (!card) return;
     card.hidden = !(o.adult && o.adult.required && auth && (auth.guestToken || auth.phone || auth.member));
     if (card.hidden) return;
-    var due = card.querySelector('[data-adult-due]');
-    due.textContent = o.adult.dueAt ? fmtDate(o.adult.dueAt) + '까지 인증하지 않으면 주문이 자동으로 취소되고 전액 환불됩니다.' : '';
     var btn = card.querySelector('[data-adult-go]');
     btn.onclick = function () {
       btn.disabled = true; btn.textContent = '본인인증 여는 중…';

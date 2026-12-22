@@ -56,7 +56,7 @@
     // 261219 대표: 다날이 아니라 NHN KCP 로 계약 → 'kcp' (위 다날 설명은 옛 계획)
     IDENTITY_PG: 'kcp',
     // 261219 비회원은 결제 뒤에 본인인증 (대표 "결제 하고, 본인인증 해야지만 받아볼 수 있도록").
-    // 결제 후 24시간 안에 인증해야 출고, 안 하면 자동 전액 취소, 만 19세 미만이면 즉시 취소. 회원은 그대로 결제 전 1년 1회.
+    // 인증해야 출고 (261222 기한·자동 취소 없음), 만 19세 미만이면 즉시 취소. 회원은 그대로 결제 전 1년 1회.
     // 성인 인증이 없거나 1년이 지난 회원도 같음 (261219 대표 "로그인한 사람도 똑같이"). 운영 포함 켬 (261219 대표 "다 반영")
     GUEST_VERIFY_AFTER_PAY: true,
     // 주문서에 보일 결제 수단 (이 순서대로). 쓸 수 있는 값:
@@ -71,7 +71,7 @@
 
     // 화면 문구·버전 (동의 기록에 같이 저장)
     // api/_lib/policy.js 와 반드시 같아야 함. 시행일이 정해지면 'terms-2027-01-01' 처럼
-    POLICY_VERSIONS: { terms: 'terms-2026-12-17', privacy: 'privacy-2026-12-16', marketing: 'marketing-draft-261206b' }
+    POLICY_VERSIONS: { terms: 'terms-2026-12-22', privacy: 'privacy-2026-12-16', marketing: 'marketing-draft-261206b' }
   };
 
   C.PAY_METHODS = IS_PROD ? C.PAY_METHODS_LIVE : C.PAY_METHODS_TEST;

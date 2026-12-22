@@ -583,7 +583,7 @@
       client.from('adult_verifications').select('verified_at,valid_until').maybeSingle().then(function (r) {
         var a = r.data, el = $('[data-adult]');
         if (a && new Date(a.valid_until) > new Date()) el.textContent = '인증 완료 / ' + a.valid_until.slice(0, 10) + '까지 유효합니다.';
-        else el.textContent = '아직 없습니다. 첫 결제 직전에 휴대폰 본인인증으로 한 번 확인합니다(1년 유효).';
+        else el.textContent = '아직 없습니다. 첫 주문 결제 뒤 휴대폰 본인인증으로 한 번 확인합니다(1년 유효).';
       });
 
       // 261208 저장한 배송지: 주문서에서 '이 배송지를 저장'한 주소를 보고 지운다 (주문서 안내 문구가 여기를 가리킴)

@@ -712,3 +712,9 @@ body .acct-title, .card > h2, .ord main .acct-title, .ord main .card > h2 { font
 /* 261216 대표: 상품명은 작게(아누아처럼), 판매가와 할인율이 가장 크게 보이게 */
 .pd-info .pd-name { font-size: 18px; font-weight: 600; line-height: 1.4; letter-spacing: -.01em; }
 @media (min-width: 861px) { .pd-info .pd-name { font-size: 20px; } }
+
+/* 261222 상품 상세 상단 19세 안내 */
+.pd-adult{display:flex;gap:12px;align-items:flex-start;border:1px solid #E0E0E0;padding:14px;margin:0 0 18px}
+.pd-adult-mark{flex:none;width:34px;height:34px;box-sizing:border-box;border:2px solid #D0342C;border-radius:50%;color:#111;font-weight:700;font-size:14px;line-height:30px;text-align:center}
+.pd-adult p{margin:0;font-size:13px;line-height:1.6;color:#555;word-break:keep-all}
+.pd-adult b{display:block;font-size:14px;color:#111}

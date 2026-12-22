@@ -118,7 +118,7 @@ def product_ld():
             {"@type": "PropertyValue", "name": "열량", "value": "32kcal (1캔)"},
             {"@type": "PropertyValue", "name": "당류", "value": "1g (1캔)"},
             {"@type": "PropertyValue", "name": "배송비", "value": SHIP_RULE},
-            {"@type": "PropertyValue", "name": "구매 조건", "value": "만 19세 이상, 결제 전 휴대폰 본인인증"},
+            {"@type": "PropertyValue", "name": "구매 조건", "value": "만 19세 이상, 상품 발송 전 휴대폰 본인인증"},
         ],
         # 구성마다 Offer 하나 (Google 판매자 등록정보는 AggregateOffer 를 받지 않으므로 Offer 목록으로)
         "offers": [offer(x) for x in PACKS],
@@ -250,7 +250,7 @@ def catalog():
             "reorderNote": "로그인한 회원이 열면 가장 최근 결제한 주문과 같은 구성을 장바구니에 담습니다.",
             "checkoutUrl": BASE + "/checkout/",
             "guestCheckout": True,
-            "adultVerification": "만 19세 이상 확인을 위해 결제 직전에 휴대폰 본인인증을 합니다. 회원은 1년에 한 번, 비회원은 주문마다 합니다.",
+            "adultVerification": "만 19세 이상 확인을 위해 휴대폰 본인인증을 합니다. 본인인증을 하셔야 발송됩니다. 회원은 1년에 한 번, 비회원은 주문마다 합니다.",
             "humanSteps": ["로그인 또는 회원가입과 약관 동의", "휴대폰 본인인증 (만 19세 이상 확인)", "결제창에서 결제 승인"],
             "agentSteps": ["상품과 가격 확인 (이 파일)", "cartUrl 로 장바구니 담기", "주문서에 받는 분 이름, 연락처, 주소 입력", "결제 직전에 사람에게 넘기기"],
             "stockUrl": BASE + "/api/orders/stock",

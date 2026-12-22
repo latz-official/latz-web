@@ -107,7 +107,7 @@ CART_BODY = """
           </div>
         </div>
         <aside class="ord-side">""" + SUMMARY.format(button='<a class="btn btn-buy btn-block" href="/checkout/" data-go-checkout>주문하기</a>') + """
-          <p class="note center">회원이 아니어도 주문할 수 있습니다. 결제 직전에 휴대폰 본인인증으로 만 19세 이상인지 확인합니다. 회원가입하면 첫 주문에 쓰는 쿠폰을 드립니다.</p>
+          <p class="note center">회원이 아니어도 주문할 수 있습니다. 휴대폰 본인인증으로 만 19세 이상인지 확인한 뒤 발송합니다. 회원가입하면 첫 주문에 쓰는 쿠폰을 드립니다.</p>
         </aside>
       </div>"""
 
@@ -216,7 +216,7 @@ CHECKOUT_BODY = """
         </div>
 
         <aside class="ord-side">
-          <p class="adult-note"><span aria-hidden="true">🔞</span><span><b>만 19세 이상만 구매할 수 있습니다.</b> 결제 직전에 휴대폰 본인인증으로 확인합니다. <span data-adult-hint>회원은 1년에 한 번만 인증합니다.</span></span></p>""" + SUMMARY.format(button='<button class="btn btn-buy btn-block" type="submit" data-pay>결제하기</button>') + """
+          <p class="adult-note"><span aria-hidden="true">🔞</span><span><b>만 19세 이상만 구매할 수 있습니다.</b> 휴대폰 본인인증으로 확인합니다. <span data-adult-hint>회원은 1년에 한 번만 인증합니다.</span></span></p>""" + SUMMARY.format(button='<button class="btn btn-buy btn-block" type="submit" data-pay>결제하기</button>') + """
           <div class="test-iv" data-test-iv hidden>
             <p><b>시험용 본인인증 (이 컴퓨터에서만)</b><br>본인인증 채널이 아직 없어 생년월일로 대신 확인합니다. 실제 사이트에서는 나타나지 않습니다.</p>
             <div class="row"><input type="date" name="test_birth" value="1990-01-01" aria-label="시험용 생년월일"><button type="button" class="btn-line" data-test-iv-go>인증한 것으로 하기</button></div>
