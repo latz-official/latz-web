@@ -1083,3 +1083,7 @@ button.btn-buy { border: 0; cursor: pointer; } /* button 으로 만든 구매 �
 .shelf-card.is-soon { cursor: default; }
 @media (max-width: 760px) { .shelf-card { flex-basis: 68%; } .shelf-row { gap: 12px; } }
 .page-meta { font-size: 13.5px; color: #888888; margin: 16px 0 0; }
+
+/* 261222 상단 메뉴를 한글로 (검색 하위 메뉴용). 휴대폰에서는 "정보/소개"를 빼서 로고가 가운데 있게 함 */
+.hd-left a { white-space: nowrap; }
+@media (max-width: 760px) { .hd-long { display: none; } }

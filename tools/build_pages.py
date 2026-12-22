@@ -38,7 +38,9 @@ HEAD = """<!doctype html>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
 {og}
-<link rel="icon" href="/assets/logo/latz-plum.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500&display=swap">
@@ -57,9 +59,10 @@ HEAD = """<!doctype html>
 <header class="site-header hd2">
   <div class="wrap hd-row">
     <nav class="hd-left" aria-label="주요 메뉴">
-      <a href="/shop/">Shop</a>
-      <a href="/press">Press</a>
-      <a href="/alternative-alcohol">Guide</a>
+      <a href="/shop/">샵</a>
+      <a href="/product">제품<span class="hd-long"> 정보</span></a>
+      <a href="/about">브랜드<span class="hd-long"> 소개</span></a>
+      <a href="/faq">FAQ</a>
     </nav>
     <a class="logo hd-logo" href="/" aria-label="LATZ 홈"><img src="/assets/logo/latz-black.svg" alt="LATZ" width="72" height="46"></a>
     <div class="hd-right"><a href="#">Login</a><a href="/shop/">Cart</a></div>
