@@ -25,6 +25,7 @@ import { logAdminAction } from '../_lib/audit.js';
 import { portone } from './deps.js';
 import { callRpc, loadOrder, rpcError } from './common.js';
 import { cancelIssuedAccounts } from './sync.js';
+import { sendRefundsToGa } from './ga.js';
 
 function actorOf(requestedBy, admin) {
   if (requestedBy === 'admin') {
@@ -98,6 +99,7 @@ export async function refundOrder({ orderId, amount = null, items = null, reason
     orderStatus: outcome.orderStatus, refundedAmount: outcome.refundedAmount, restocked: outcome.restocked,
     fullRefund: outcome.fullRefund ?? b.fullRefund, amount: b.amount,
   };
+  if (result.status === 'succeeded') await sendRefundsToGa({ orderId });   // 261222 GA4 refund 바로
   if (requestedBy === 'admin') {
     await logAdminAction({
       admin, action: 'order.refund', targetType: 'order', targetId: orderId, request,

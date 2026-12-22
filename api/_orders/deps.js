@@ -5,6 +5,7 @@
 import { getPayment, cancelPayment, getIdentityVerification } from '../_lib/portone.js';
 import { postEvents } from '../_lib/meta.js';
 import { postEvents as postOpenAIEvents } from '../_lib/openai-ads.js';
+import { postGa4 } from '../_lib/ga4.js';
 
 export const portone = {
   getPayment,
@@ -20,4 +21,9 @@ export const meta = {
 // 261219 OpenAI 전환 API 전송 (시험에서는 가짜로 바꿔 끼운다)
 export const openaiAds = {
   post: postOpenAIEvents,
+};
+
+// 261222 GA4 서버 전송 (시험에서는 가짜로 바꿔 끼운다)
+export const ga = {
+  post: postGa4,
 };
