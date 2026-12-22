@@ -160,7 +160,7 @@ function maskName(n) {
  * 고객 화면용 주문 요약. 조회 토큰 해시·회원 ID·내부 값은 빼고, 전화번호는 가린다.
  * masked: 주문번호 + 전화번호로만 확인된 비회원 조회 → 받는 분 이름·주소·메모를 가리고 결제한 주문은 버튼 취소 불가
  */
-/** 261219 결제 뒤 본인인증을 아직 안 한 주문인지 (비회원·미인증 회원. 출고 막힘, 기한 지나면 자동 취소) */
+/** 261219 결제 뒤 본인인증을 아직 안 한 주문인지 (비회원·미인증 회원. 출고만 막힘. 261222 자동 취소 없음) */
 export function needsAdultVerification(o) {
   return !!o && o.status === 'paid' && !o.adult_verified_at;
 }
@@ -174,8 +174,8 @@ export function orderSummary(o, { masked = false } = {}) {
     buyerType: o.buyer_type,
     status: o.status,
     statusLabel: needsAdult ? STATUS_LABEL.paid_unverified : (STATUS_LABEL[o.status] || o.status),
-    // 261219 결제 뒤 본인인증: 남은 기한. 인증하면 출고, 기한이 지나면 자동 전액 취소
-    adult: needsAdult ? { required: true, dueAt: o.adult_due_at || null } : null,
+    // 261219 결제 뒤 본인인증: 인증하면 출고. 261222 기한 없음 (안 하면 발송만 안 됨)
+    adult: needsAdult ? { required: true } : null,
     items: (o.order_items || []).map((i) => ({ sku: i.sku, name: i.name, qty: i.qty, unitPrice: i.unit_price, lineTotal: i.line_total, gift: i.gift })),
     amounts: { subtotal: o.subtotal, discount: o.discount, discountKind: o.discount_kind || null, shippingFee: o.shipping_fee, total: o.total, refunded: o.refunded_amount },
     recipient: masked ? {

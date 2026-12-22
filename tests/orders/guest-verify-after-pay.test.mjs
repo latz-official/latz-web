@@ -30,12 +30,11 @@ async function verify({ o, accessToken, ip }, birth, { ci = null, auth } = {}) {
   return call('orders/verify-adult', { body: { orderNo: o.orderNo, ...(auth || { guestToken: accessToken }), identityVerificationId: s.body.identityVerificationId, guestKey }, ip });
 }
 
-test('인증 없이 주문·결제 → 본인인증 대기(24시간 기한), 출고 막힘 → 인증하면 출고 가능', async () => {
+test('인증 없이 주문·결제 → 본인인증 대기(기한 없음), 출고 막힘 → 인증하면 출고 가능', async () => {
   const p = await paidWithoutIv([{ sku: 'latz-24', qty: 1 }]);
   assert.equal(p.done.order.statusLabel, '본인인증 대기');
   assert.ok(p.done.order.adult && p.done.order.adult.required);
-  const due = new Date(p.done.order.adult.dueAt).getTime();
-  assert.ok(Math.abs(due - (Date.now() + 24 * 3600e3)) < 120e3, '기한 = 결제 + 24시간');
+  assert.equal(p.done.order.adult.dueAt, undefined, '고객 화면에 기한 없음');
 
   const admin = { userId: (await makeMember()).userId, email: 'admin@test.local' };
   await assert.rejects(setShipping({ orderId: p.o.orderId, action: 'preparing', admin }), (e) => e.code === 'adult_unverified');
@@ -66,19 +65,16 @@ test('만 19세 미만으로 인증되면 즉시 전액 취소·재고 복구', 
   assert.deepEqual(await stock(), { on_hand: 240, reserved: 0 });
 });
 
-test('24시간 안에 인증 안 하면 예약 작업이 전액 취소', async () => {
+test('인증을 오래 안 해도 예약 작업이 취소하지 않는다', async () => {
   process.env.CRON_SECRET = 'cron-test-secret';
   const p = await paidWithoutIv([{ sku: 'latz-12', qty: 1 }]);
-  const keep = await paidWithoutIv([{ sku: 'latz-6', qty: 1 }]);
   await sb.from('orders').update({ adult_due_at: new Date(Date.now() - 60000).toISOString() }).eq('id', p.o.orderId);
   const r = await call('cron/expire-orders', { method: 'GET', headers: { authorization: 'Bearer cron-test-secret', origin: '' } });
   assert.equal(r.status, 200, JSON.stringify(r.body));
-  assert.equal(r.body.unverified, 1);
-  const { data } = await sb.from('orders').select('id, status, cancel_reason').in('id', [p.o.orderId, keep.o.orderId]);
-  const a = data.find((x) => x.id === p.o.orderId), b = data.find((x) => x.id === keep.o.orderId);
-  assert.equal(a.status, 'cancelled');
-  assert.equal(b.status, 'paid', '기한 안 지난 주문은 그대로');
-  assert.deepEqual(await stock(), { on_hand: 240 - 6, reserved: 0 });
+  assert.equal(r.body.unverified, 0);
+  const { data } = await sb.from('orders').select('status').eq('id', p.o.orderId).single();
+  assert.equal(data.status, 'paid');
+  assert.equal(fake.cancelCalls.length, 0);
 });
 
 test('전화번호로 조회한 사람도 인증 가능, 남의 주문·남의 인증 키는 안 됨', async () => {

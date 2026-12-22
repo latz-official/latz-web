@@ -141,7 +141,7 @@
     h += '<div><h3>주문</h3><p class="no">' + esc(o.orderNo) + '</p><p>결제 ' + esc(fmtDate(o.paidAt)) + '</p>'
       + '<p>' + esc(won(o.total)) + (o.refunded ? ' <small>(환불 ' + esc(won(o.refunded)) + ')</small>' : '') + '</p>'
       + '<span class="st ' + esc(o.status) + '">' + esc(LABEL[o.status] || o.status) + '</span>'
-      + (o.adultPending ? ' <span class="st" title="본인인증 전에는 출고할 수 없습니다. 기한이 지나면 자동 취소됩니다.">본인인증 대기</span>' : '')
+      + (o.adultPending ? ' <span class="st" title="본인인증 전에는 출고할 수 없습니다. 만 19세 미만으로 확인되면 취소됩니다.">본인인증 대기</span>' : '')
       + (o.buyerType === 'guest' ? ' <span class="st">비회원</span>' : '') + '</div>';
     h += '<div><h3>받는 분</h3><p><b>' + esc(r.name) + '</b> ' + esc(phone(r.phone)) + '</p><p>' + esc(addr) + '</p>'
       + (r.memo ? '<p class="memo">메모: ' + esc(r.memo) + '</p>' : '')

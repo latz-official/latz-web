@@ -28,7 +28,7 @@ export const GET = createHandler({
         console.error(JSON.stringify({ level: 'error', code: 'expire_order_failed', orderId: row.order_id, err: e && e.code }));
       }
     }
-    // 261219 비회원 결제 뒤 본인인증: 기한(결제 + 24시간)이 지났거나 만 19세 미만으로 나온 주문을 전액 취소
+    // 261222 만 19세 미만으로 나왔는데 취소가 안 끝난 주문만 다시 취소 (migration 430). 미인증 주문은 취소하지 않는다
     let unverified = 0;
     try {
       const rows = await callRpc('list_due_unverified_orders', { p_limit: 20 });

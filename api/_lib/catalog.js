@@ -109,7 +109,7 @@ export const CATALOG = {
   "reorderNote": "로그인한 회원이 열면 가장 최근 결제한 주문과 같은 구성을 장바구니에 담습니다.",
   "checkoutUrl": "https://latz.co.kr/checkout/",
   "guestCheckout": true,
-  "adultVerification": "만 19세 이상 확인을 위해 결제 직전에 휴대폰 본인인증을 합니다. 회원은 1년에 한 번, 비회원은 주문마다 합니다.",
+  "adultVerification": "만 19세 이상 확인을 위해 휴대폰 본인인증을 합니다. 본인인증을 하셔야 발송됩니다. 회원은 1년에 한 번, 비회원은 주문마다 합니다.",
   "humanSteps": [
    "로그인 또는 회원가입과 약관 동의",
    "휴대폰 본인인증 (만 19세 이상 확인)",

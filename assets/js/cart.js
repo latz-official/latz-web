@@ -100,7 +100,7 @@
     if (fo) fo.hidden = true;
     if (fo && f && f.active !== false) {
       fo.hidden = false;
-      fo.textContent = f.eligible === null ? '첫 주문이면 결제 직전 본인인증 뒤 상품 금액의 ' + f.rate + '%를 할인해 드립니다.'
+      fo.textContent = f.eligible === null ? '첫 주문이면 본인인증 뒤 상품 금액의 ' + f.rate + '%를 할인해 드립니다.'
         : f.eligible && q.discountKind === 'first_order' ? '첫 주문 ' + f.rate + '% 할인이 적용되었습니다.'
         : f.eligible ? '쿠폰 할인이 더 커서 쿠폰을 적용했습니다. 첫 주문 할인은 다음 주문에 쓸 수 있습니다.'
         : '첫 주문 할인은 이미 받으셨습니다.';
