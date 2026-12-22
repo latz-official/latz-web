@@ -145,8 +145,11 @@ def head_block(desc):
 
 # 페이지 설명 (meta description = og:description). 가격 문장은 shop.js 값으로 만든다
 HOME_TITLE = "라츠 LATZ | 논알콜 맥주"
-HOME_DESC = ("세븐브로이가 양조하고 포항공대 연구진과 원료 배합을 연구한 대체알코올 맥주 라츠. "
-             "355ml 캔, 알코올 1% 미만 함유, 한 캔 32kcal, 당류 1g.")
+HOME_DESC = ("퇴근길에도 회식에도, 맥주 맛 그대로. 윗면이 통째로 열리는 캔에 담은 논알콜 맥주 라츠. "
+             "355ml 32kcal, 당류 1g, 알코올 1% 미만 함유.")
+# 261222 대표: 홈의 검색·공유 사진은 캔을 잔에 따르는 컷 (pour-open-1200 을 자름)
+HOME_IMAGE = BASE + "/assets/img/og/og-home-pour-1200x630.jpg"
+HOME_IMAGE_SQUARE = BASE + "/assets/img/og/og-home-pour-1200x1200.jpg"
 SHOP_TITLE = "샵 | 라츠 LATZ"
 SHOP_DESC = ("라츠 대체알코올 맥주 355ml 구성별 가격. "
              + ", ".join(f"{pack_label(x)} {won(x['price'])}" for x in PACKS) + f". {SHIP_RULE}.")
@@ -161,10 +164,11 @@ def esc(t):
 def home_block():
     """홈: 회사, 사이트, 상품은 @id 참조만 (가격과 구성은 /shop/latz/ 의 상품 정보 하나에)"""
     page = {"@type": "WebPage", "@id": BASE + "/#webpage", "url": BASE + "/", "name": HOME_TITLE, "inLanguage": "ko",
+            "primaryImageOfPage": {"@type": "ImageObject", "url": HOME_IMAGE_SQUARE, "width": 1200, "height": 1200},
             "isPartOf": {"@id": site_ld.SITE_ID}, "about": {"@id": PRODUCT_ID}, "publisher": ORG_REF}
     ref = {"@type": "Product", "@id": PRODUCT_ID, "name": NAME, "url": BASE + "/shop/latz/", "brand": {"@type": "Brand", "name": "LATZ"}}
     return (f'<meta name="description" content="{esc(HOME_DESC)}">\n'
-            + og_tags(HOME_TITLE, HOME_DESC, BASE + "/", image=OG_IMAGE) + "\n"
+            + og_tags(HOME_TITLE, HOME_DESC, BASE + "/", image=HOME_IMAGE, alt="라츠 캔에서 잔으로 따르는 장면") + "\n"
             + f'<link rel="alternate" type="application/json" href="{BASE}/products.json" title="라츠 상품 목록 (가격, 재고, 장바구니 주소)">\n'
             + f'<script type="application/ld+json">\n{ld_json([ORG, WEBSITE, page, ref])}\n</script>')
 
