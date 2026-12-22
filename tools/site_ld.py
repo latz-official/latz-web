@@ -43,7 +43,7 @@ ORG = {
     "sameAs": SAME_AS,
 }
 
-WEBSITE = {"@type": "WebSite", "@id": SITE_ID, "name": "라츠 LATZ", "url": BASE + "/", "inLanguage": "ko", "publisher": {"@id": ORG_ID}}
+WEBSITE = {"@type": "WebSite", "@id": SITE_ID, "name": "라츠", "alternateName": ["LATZ", "라츠 LATZ"], "url": BASE + "/", "inLanguage": "ko", "publisher": {"@id": ORG_ID}}
 
 ORG_REF = {"@id": ORG_ID}
 
@@ -58,7 +58,7 @@ def breadcrumb(items):
 def og_tags(title, desc, url, image=OG_IMAGE, kind="website", alt="라츠 LATZ 대체알코올 맥주 355ml 캔과 맥주잔"):
     e = lambda s: html.escape(s, quote=True)
     return (f'<meta property="og:type" content="{kind}">\n'
-            f'<meta property="og:site_name" content="라츠 LATZ">\n'
+            f'<meta property="og:site_name" content="라츠">\n'
             f'<meta property="og:locale" content="ko_KR">\n'
             f'<meta property="og:title" content="{e(title)}">\n'
             f'<meta property="og:description" content="{e(desc)}">\n'
