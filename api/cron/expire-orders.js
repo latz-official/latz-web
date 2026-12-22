@@ -5,6 +5,7 @@ import { createHandler, requireCron } from '../_lib/http.js';
 import { callRpc } from '../_orders/common.js';
 import { syncPayment } from '../_orders/sync.js';
 import { cancelUnverifiedOrder } from '../_orders/adult.js';
+import { sendRefundsToGa } from '../_orders/ga.js';
 
 export const GET = createHandler({
   auth: 'none',
@@ -40,6 +41,8 @@ export const GET = createHandler({
     // 261215 13개월 지난 방문 기록 파기 (개인정보처리방침 2번). 5분마다 돌지만 지울 것이 없으면 바로 끝난다
     let purged = 0;
     try { purged = (await callRpc('purge_old_pageviews', {})) || 0; } catch { /* 로그는 callRpc 가 남김 */ }
-    return { ok: true, checked: (due || []).length, expired, paid, unverified, errors, purged };
+    // 261222 바로 못 보낸 GA4 refund 다시 보내기
+    const gaRefunds = (await sendRefundsToGa()).refunds;
+    return { ok: true, gaRefunds, checked: (due || []).length, expired, paid, unverified, errors, purged };
   },
 });

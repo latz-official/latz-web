@@ -6,6 +6,7 @@ import { storeId } from '../_lib/portone.js';
 import { portone } from './deps.js';
 import { callRpc, methodLabel } from './common.js';
 import { sendPurchaseToMeta } from './meta-capi.js';
+import { sendRefundsToGa } from './ga.js';
 
 function log(level, code, extra) {
   console[level === 'error' ? 'error' : 'log'](JSON.stringify({ level, code, ...extra }));
@@ -126,6 +127,7 @@ export async function syncPayment(paymentId, opt = {}) {
       });
       if (r && r.ok === false) log('error', 'reconcile_failed', { paymentId, err: r.error });
     }
+    await sendRefundsToGa({ orderId: local.order_id });   // 261222 포트원 콘솔에서 취소한 것도 GA4 refund
     return { status: 'cancelled' };
   }
 
