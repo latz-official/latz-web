@@ -214,6 +214,7 @@ main .kicker, main .tagline, body .kicker { letter-spacing: .01em; text-transfor
 }
 
 /* 261207 대표: 로그인·가입 화면도 홈 톤으로. 컴퓨터에선 왼쪽 원료 사진 + 오른쪽 입력, 휴대폰에선 위에 사진 띠.
+
    카카오·네이버·구글 버튼 색은 각 회사 규칙대로 그대로. 동작(js)은 손대지 않음 */
 .acct {
   --a-ink: #111111; --a-key: #111111; --a-key-dark: #2A2F24; --a-text: #2B2F27;
@@ -719,3 +720,77 @@ body .acct-title, .card > h2, .ord main .acct-title, .ord main .card > h2 { font
 .pd-adult p{margin:0;font-size:13px;line-height:1.6;color:#555;word-break:keep-all}
 .pd-adult b{display:block;font-size:14px;color:#111}
 @media (max-width:860px){.dt-img .pd-adult{margin:0 16px 24px}}
+
+/* 261224 홈 A안 개선 (.home-c 전용 — 서브페이지 영향 없음) */
+.home-c .promo-band { background: #2F3528; color: #EEF1E8; height: 38px; }
+.home-c .promo-band .pb-msg { font-size: 13.5px; letter-spacing: .01em; }
+.home-c .promo-band .pb-msg b { font-weight: 700; color: #FFFFFF; }
+
+/* 헤더: PC 언어 통일 + 모바일 햄버거 드로어 */
+.home-c .hd-burger { display: none; background: none; border: 0; padding: 10px; margin-left: -10px; width: 44px; height: 44px; align-items: center; justify-content: center; flex-direction: column; gap: 5px; cursor: pointer; }
+.home-c .hd-burger span { display: block; width: 20px; height: 1.5px; background: #111111; transition: transform .18s ease, opacity .18s ease; }
+.home-c .hd-burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.home-c .hd-burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.home-c .hd-burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+.home-c .mo-nav { position: absolute; left: 0; right: 0; top: 100%; background: rgba(255,255,255,.98); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; padding: 8px 20px 18px; box-shadow: 0 12px 28px rgba(0,0,0,.08); }
+.home-c .mo-nav[hidden] { display: none; }
+.home-c .mo-nav a { padding: 14px 4px; font-size: 16px; font-weight: 500; color: #111111; text-decoration: none; border-bottom: 1px solid rgba(31,36,26,.08); }
+.home-c .mo-nav a:last-child { border-bottom: 0; }
+.home-c .mo-nav .mo-nav-acct { color: var(--olive); }
+.home-c .hd-left a, .home-c .hd-right a { font-family: var(--sans); font-size: 14.5px; font-weight: 500; letter-spacing: 0; }
+@media (max-width: 760px) {
+  .home-c .promo-band { height: 36px; }
+  .home-c .hd-burger { display: inline-flex; justify-self: start; }
+  .home-c .hd-left { display: none; }
+  .home-c .hd-right a[data-latz-account="login"] { display: none; }
+  .home-c .hd-right a { font-size: 14px; min-height: 44px; display: inline-flex; align-items: center; }
+  .home-c .hd-row { height: 56px; }
+}
+
+/* 히어로 신뢰 1줄 */
+.home-c .hc-trust { margin: 22px 0 0; font-size: 13px; color: var(--olive); letter-spacing: -.01em; line-height: 1.5; }
+.home-c .hc-trust span { margin: 0 6px; opacity: .55; }
+
+/* 원료 캐러셀: 다 보이면 화살표 숨김, 5장은 우측 peek, 끝에서 흐리게 */
+.home-c .hc-ing-head.is-fit .hc-ing-nav { visibility: hidden; pointer-events: none; }
+.home-c .hc-ing-nav button:disabled { opacity: .2; cursor: default; }
+@media (min-width: 861px) {
+  .home-c .hc-ing-row-5 { grid-auto-columns: calc((100% - 3 * 20px) / 4.28); }
+}
+
+/* Shop 지금 만나보기: 1열에서 사진 높이 제한 + 2×2 한눈에 보기 + 깔끔한 탭 포커스 */
+.home-c .shelf-tabs button { outline: none; border-radius: 0; padding: 8px 2px; min-height: 40px; }
+.home-c .shelf-tabs button:focus-visible { outline: 2px solid #4A5240; outline-offset: 4px; border-radius: 4px; }
+.home-c .hc-shop .shelf-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 18px;
+  overflow: visible;
+  padding: 6px clamp(24px, 4vw, 64px) 0 0;
+}
+.home-c .hc-shop .shelf-card { flex: none; width: auto; min-width: 0; }
+.home-c .hc-shop .sc-ph { position: relative; display: block; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 12px; background: #EEF1E8; }
+.home-c .hc-shop .sc-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.home-c .hc-shop .sc-badge { position: absolute; left: 10px; top: 10px; z-index: 2; padding: 4px 9px; border-radius: 999px; background: #2F3528; color: #FFFFFF; font-size: 11px; font-weight: 600; letter-spacing: .01em; line-height: 1.2; }
+.home-c .hc-shop .sc-badge.is-best { background: #9E1946; }
+.home-c .hc-shop .sc-ty { font-size: 11.5px; }
+.home-c .hc-shop .sc-nm { font-size: 15.5px; line-height: 1.35; }
+.home-c .hc-shop .sc-sb { font-size: 12.5px; }
+.home-c .hc-shop .sc-pr { font-size: 15px; }
+.home-c .hc-shop-body { padding: clamp(44px, 4.8vw, 72px) 0 clamp(44px, 4.8vw, 72px) clamp(28px, 4vw, 64px); }
+@media (max-width: 860px) {
+  .home-c .hc-shop-photo img { aspect-ratio: 16 / 9; max-height: 280px; min-height: 0; object-position: center 42%; }
+  .home-c .hc-shop-body { padding: 32px 20px 44px; }
+  .home-c .hc-shop .shelf-head { padding-right: 0; }
+  .home-c .hc-shop .shelf-row { padding-right: 0; gap: 18px 12px; }
+  .home-c .hc-shop .sc-badge { left: 8px; top: 8px; padding: 3px 8px; font-size: 10.5px; }
+  .home-c .hc-shop .sc-nm { font-size: 14.5px; }
+  .home-c .hc-shop .sc-pr { font-size: 14px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 5px; }
+  .home-c .hc-shop .sc-pr s { flex: 0 0 100%; font-size: 11.5px; }
+}
+
+/* 데스크톱 플로팅: 인스타는 푸터 일원화, 카톡 1:1 문의만 깔끔하게 + 푸터 도달 시 숨김 */
+.home-c .fab .fab-ig { display: none; }
+.home-c .fab a { width: 46px; height: 46px; box-shadow: 0 4px 12px rgba(0,0,0,.14); }
+.home-c .fab { right: 20px; bottom: 20px; transition: opacity .2s ease, transform .2s ease; }
+.home-c .fab.is-hidden { opacity: 0; pointer-events: none; transform: translateY(8px); }

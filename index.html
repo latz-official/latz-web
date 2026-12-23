@@ -100,21 +100,8 @@
    "isPartOf": {
     "@id": "https://latz.co.kr/#website"
    },
-   "about": {
-    "@id": "https://latz.co.kr/shop/latz/#product"
-   },
    "publisher": {
     "@id": "https://latz.co.kr/#organization"
-   }
-  },
-  {
-   "@type": "Product",
-   "@id": "https://latz.co.kr/shop/latz/#product",
-   "name": "라츠(LATZ) 대체알코올 맥주 355ml",
-   "url": "https://latz.co.kr/shop/latz/",
-   "brand": {
-    "@type": "Brand",
-    "name": "LATZ"
    }
   }
  ]
@@ -140,18 +127,28 @@
 
 <header class="site-header hd2">
   <div class="wrap hd-row">
+    <button type="button" class="hd-burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mo-nav">
+      <span></span><span></span><span></span>
+    </button>
     <nav class="hd-left" aria-label="주요 메뉴">
       <a href="/shop/">샵</a>
-      <a href="/product">제품<span class="hd-long"> 정보</span></a>
-      <a href="/about">브랜드<span class="hd-long"> 소개</span></a>
+      <a href="/product">제품 정보</a>
+      <a href="/about">브랜드 소개</a>
       <a href="/faq">FAQ</a>
     </nav>
     <a class="logo hd-logo" href="/" aria-label="LATZ 홈"><img src="/assets/logo/latz-black.svg" alt="LATZ" width="72" height="46"></a>
     <div class="hd-right">
-      <a href="#">Login</a>
-      <a href="/shop/">Cart</a>
+      <a href="#" data-latz-account="login" data-ko="1">로그인</a>
+      <a href="/shop/" data-latz-cart data-ko="1">장바구니</a>
     </div>
   </div>
+  <nav id="mo-nav" class="mo-nav" aria-label="모바일 메뉴" hidden>
+    <a href="/shop/">샵</a>
+    <a href="/product">제품 정보</a>
+    <a href="/about">브랜드 소개</a>
+    <a href="/faq">FAQ</a>
+    <a href="/login/?next=%2F" class="mo-nav-acct">로그인</a>
+  </nav>
 </header>
 <!-- 261205 혜택 띠: 헤더 바로 밑 (Athletic·아티스트보틀클럽 배치). 261215 대표: 문구는 '회원가입 즉시 2만원 쿠폰팩 증정' (2만원 쿠폰팩 굵게) -->
 <a class="promo-band" href="/signup/" aria-label="혜택 안내"> <span class="pb-msg on"><span>회원가입 즉시 <b>2만원 쿠폰팩</b> 증정</span></span></a>
@@ -163,12 +160,13 @@
     <div class="hc-hero-text">
       <p class="hc-en" lang="en">Brewed on Research</p>
       <h1 id="hero-title" class="hc-h1">맥주 맛 맥주 느낌 그대로,<br>대체알코올 맥주 라츠</h1>
-      <!-- 261207 히어로 설명·배지 3개 (대표 문구) -->
-      <p class="hc-lead">라츠는 건강한 즐거움을 주기 위해 탄생했습니다. <br>퇴근길 맥주 한 캔, 운동 끝 시원한 한 잔, 친구들과의 늦은 밤까지. <br>우리의 즐거운 일상에 함께하는 맥주, <br>이제는 숙취 없이, 걱정 없이 편하게 즐기세요.</p>
+      <!-- 261224 홈 A안: 금지 표현 제거, 2줄 압축 + 신뢰 1줄 추가 -->
+      <p class="hc-lead">퇴근길 한 캔, 운동 끝 한 잔, 늦은 밤 모임까지.<br>우리의 즐거운 일상에 함께하는 맥주, 이제 걱정 없이 편하게 즐기세요.</p>
       <div class="hc-cta">
         <a class="btn btn-buy" href="/shop/?from=hero">구매하기</a>
         <a class="hc-more" href="#story">만든 이야기</a>
       </div>
+      <p class="hc-trust">포항공대 연구진 개발 <span>·</span> 세븐브로이 양조 <span>·</span> 와디즈 1,120명 참여</p>
     </div>
     <div class="hc-hero-photo">
       <img src="assets/img/gen/hero-ing-800.webp" srcset="assets/img/gen/hero-ing-800.webp 800w, assets/img/gen/hero-ing-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 50vw" alt="라벤더 리넨 위에 놓인 라츠 캔과 거품 가득한 맥주잔, 홉과 맥아" width="800" height="800" fetchpriority="high">
@@ -179,9 +177,9 @@
   <section data-nosnippet class="hc-spec" aria-label="제품 특징">
     <div class="hc-wrap">
       <dl class="hc-spec-list">
-        <div class="hc-spec-row"><dt>제로슈거</dt><dd><b>Zero</b><span>당류</span><p>현대인의 식단에는 설탕이 너무 많습니다. 라츠를 마실 때만큼은 편안히 즐기시도록,<br class="pc-br"> 라츠만의 양조 방식으로 제로슈거를 맞췄습니다.</p></dd></div>
-        <div class="hc-spec-row"><dt>저칼로리</dt><dd><b>32<small>kcal</small></b><span>한 캔 열량</span><p>맥주 칼로리의 대부분은 알코올에서 나옵니다. 라츠는 알코올을 덜어 내고 따로 설계한 양조 방식을 써서,<br class="pc-br"> 맥주 맛은 지키면서 한 캔 32kcal까지 낮췄습니다.</p></dd></div>
-        <div class="hc-spec-row"><dt>논알코올</dt><dd><b>0.35<small>%</small></b><span>알코올 도수</span><p>무알코올 맥주는 음료 공장에서 탄산음료와 동일한 방식으로 만들어 보리차 맛이 납니다.<br class="pc-br"> 라츠는 맥주의 맛과 느낌을 그대로 지키기 위해 국내 최대 수제맥주 양조장에서 전통 논알콜 양조 방식 그대로 만듭니다.</p></dd></div>
+        <div class="hc-spec-row"><dt>제로슈거</dt><dd><b>Zero</b><span>당류 (알룰로스 함유, 한 캔 32kcal)</span><p>현대인의 식단에는 설탕이 너무 많습니다. 가볍게 즐기시도록,<br class="pc-br"> 설탕 대신 알룰로스로 단맛을 내 제로슈거를 맞췄습니다.</p></dd></div>
+        <div class="hc-spec-row"><dt>저칼로리</dt><dd><b>32<small>kcal</small></b><span>한 캔 열량</span><p>맥주 칼로리의 대부분은 알코올에서 나옵니다. 알코올을 1% 미만으로 낮춘 양조 방식으로,<br class="pc-br"> 맥주 맛은 지키면서 한 캔 32kcal로 맞췄습니다.</p></dd></div>
+        <div class="hc-spec-row"><dt>논알코올</dt><dd><b>0.35<small>%</small></b><span>알코올 도수 (1% 미만 함유)</span><p>맥주와 같은 공정으로 양조한 뒤 알코올을 1% 미만으로 낮췄습니다.<br class="pc-br"> 수제맥주 양조장 세븐브로이에서 맥주의 맛과 향을 살려 만듭니다.</p></dd></div>
       </dl>
     </div>
   </section>
@@ -196,7 +194,7 @@
         <div class="hc-mis-photo"><img src="assets/img/gen/shop2-c-still-1200.webp" srcset="assets/img/gen/shop2-c-still-720.webp 720w, assets/img/gen/shop2-c-still-1200.webp 1200w" sizes="(max-width: 860px) 100vw, 50vw" alt="뚜껑을 연 라츠 캔과 거품 가득한 맥주잔, 홉과 레몬밤" width="1200" height="1200" loading="lazy"></div>
         <div class="hc-mis-qa">
           <h3>라츠는 어떻게 시작했나요?</h3>
-          <p>‘맥주 맛은 그대로 두고, 알코올 부담만 덜 수는 없을까?’라는 질문에서 시작했습니다. 마셔 본 논알콜 맥주는 밍밍해서, 결국 다시 맥주를 찾게 됐거든요.</p>
+          <p>‘맥주 맛은 그대로 두고, 알코올 부담만 덜 수는 없을까?’라는 질문에서 시작했습니다. 마셔 본 논알콜 맥주는 맥주 맛이 아쉬워서, 결국 다시 맥주를 찾게 됐거든요.</p>
           <h3>라츠가 만들고 싶은 것은?</h3>
           <p>어떤 자리에서도 편하게 꺼낼 수 있는 한 캔입니다. 평일 저녁에도, 운동을 마친 뒤에도, 친구들과의 자리에서도 맥주 맛을 포기하지 않아도 되도록요.</p>
         </div>
@@ -236,7 +234,7 @@
         </article>
       </div>
       <div class="hc-ing-head hc-ing-head-2"><p class="hc-ing-sub hc-ing-sub-2"><b lang="en">Alternative alcohol</b> 대체알코올 원료</p><span class="hc-ing-nav"><button type="button" class="hc-ing-prev" aria-label="이전 원료">&lt;</button><button type="button" class="hc-ing-next" aria-label="다음 원료">&gt;</button></span></div>
-      <div class="hc-ing-row">
+      <div class="hc-ing-row hc-ing-row-5">
         <article class="hc-ing-item">
           <img src="assets/img/gen/ing3-tea-800.webp" alt="차밭의 어린 녹차 잎" width="800" height="800" loading="lazy">
           <h3>테아닌</h3>
@@ -267,13 +265,26 @@
     </div>
   </section>
 <script>
-/* 261207 대표: 원료 칸 아누아처럼 크게, 오른쪽 위 화살표로 넘기기 */
+/* 261224 원료 캐러셀: 넘칠 때만 화살표 표시 + 끝에서 비활성화 */
 document.querySelectorAll('.hc-ing-head').forEach(function (h) {
   var row = h.nextElementSibling;
   if (!row || !row.classList.contains('hc-ing-row')) return;
-  function go(d) { var it = row.querySelector('.hc-ing-item'); row.scrollBy({ left: d * (it ? it.getBoundingClientRect().width + 28 : 300), behavior: 'smooth' }); }
-  h.querySelector('.hc-ing-prev').addEventListener('click', function () { go(-1); });
-  h.querySelector('.hc-ing-next').addEventListener('click', function () { go(1); });
+  var prev = h.querySelector('.hc-ing-prev'), next = h.querySelector('.hc-ing-next');
+  function sync() {
+    var overflow = row.scrollWidth - row.clientWidth > 8;
+    h.classList.toggle('is-fit', !overflow);
+    if (prev) prev.disabled = !overflow || row.scrollLeft <= 2;
+    if (next) next.disabled = !overflow || row.scrollLeft >= row.scrollWidth - row.clientWidth - 2;
+  }
+  function go(d) {
+    var it = row.querySelector('.hc-ing-item');
+    row.scrollBy({ left: d * (it ? it.getBoundingClientRect().width + 20 : 300), behavior: 'smooth' });
+  }
+  prev.addEventListener('click', function () { go(-1); });
+  next.addEventListener('click', function () { go(1); });
+  row.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('resize', sync);
+  sync();
 });
 </script>
 
@@ -311,7 +322,7 @@ document.querySelectorAll('.hc-ing-head').forEach(function (h) {
       </details>
       <details>
         <summary>논알콜 맥주, 정말 맛있나요?</summary>
-        <p>네. 맥주의 맛과 향은 살리고 알코올만 덜어냈습니다. "논알콜이 맞나 의심했다"는 후기가 나올 정도예요. 와디즈 1차 펀딩은 6,000%를 달성하며 완판으로 마무리됐습니다.</p>
+        <p>네. 맥주의 맛과 향은 살리고 알코올만 덜어냈습니다. "논알콜이 맞나 의심했다"는 후기가 나올 정도예요. 와디즈 1차 펀딩은 약 6,000%를 달성했습니다.</p>
       </details>
       <details>
         <summary>언제 마시면 좋나요?</summary>
@@ -319,7 +330,7 @@ document.querySelectorAll('.hc-ing-head').forEach(function (h) {
       </details>
       <details>
         <summary>라츠는 어떻게 만드나요?</summary>
-        <p>포항공대 연구진과 함께 개발해 특허를 출원했고, 양조는 세븐브로이가 맡고 있습니다. 개발부터 양조까지 맛의 기준은 처음부터 "진짜 맥주"였습니다.</p>
+        <p>포항공대 연구진과 함께 개발했고, 이 연구로 포항공과대학교 산학협력단이 특허를 출원했습니다. 양조는 세븐브로이가 맡고 있으며, 맛의 기준은 처음부터 "진짜 맥주"였습니다.</p>
       </details>
       <details>
         <summary>누가 주로 마시나요?</summary>
@@ -410,29 +421,71 @@ document.querySelectorAll('.hc-ing-head').forEach(function (h) {
 
 <script src="/assets/js/shop.js?v=867d8994"></script>
 <script>
-// 261206 홈 샵 진열대(시안 A): 카드 그리기 + 탭으로 묶음 걸러 보기
+// 261224 홈 A안 진열대: 가상 1캔 카드 제거, 진입 장벽 낮은 순서(1박스 → 2박스 → 3+1 → 6+2), 2×2 한눈에 보기
 (function(){
   var row=document.getElementById('shelf-row'); if(!row||!window.LATZ_PACKS)return;
-  var by={}; LATZ_PACKS.forEach(function(p){by[p.n]=p;});
-  var six=by[6];
-  var cards=[{g:'daily',ty:'SINGLE',nm:'라츠 1캔',sb:'6캔부터 주문',pr:'<b>'+won(perCan(six))+'</b>',img:'gen/g-flatlay-800.webp',href:'/shop/latz/?n=6&from=home_shelf_1'}];
-  // 261207 대표: 동그란 딱지(무료배송/BEST/출시 예정)와 + 버튼 뺌, 캔당 가격 뺌. 48캔은 세트(맥주잔 + 맥주 가방)로
-  // 261213 대표: 이벤트(3+1 / 6+2) 먼저, 그다음 1박스 / 2박스 (shop.js 배열 순서)
-  LATZ_PACKS.forEach(function(p){var n=p.n; var off=pct(p);
-    cards.push({g:n>=24?'big':'daily',ty:n+' CANS',nm:'라츠 '+packLabel(p),sb:p.tag&&p.tag!=='BEST'?p.tag:(p.ship?'배송비 '+won(p.ship):'무료배송'),
+  var ordered=LATZ_PACKS.slice().sort(function(a,b){return a.n-b.n;});
+  var cards=ordered.map(function(p){
+    var n=p.n, off=pct(p);
+    var badge=p.tag==='BEST'?'BEST':(p.tag?p.tag:'');
+    var sub=p.ship?'배송비 '+won(p.ship):'무료배송';
+    return {
+      g:n>=24?'big':'daily',
+      ty:n+' CANS',
+      nm:'라츠 '+packLabel(p),
+      badge:badge,
+      sb:sub,
       pr:(off>0?'<s aria-label="'+basis(p)+' '+won(p.list)+'">'+won(p.list)+'</s><em>'+off+'%</em>':'')+'<b>'+won(p.price)+'</b>',
-      img:'gen/'+p.img+'-720.webp',href:'/shop/latz/?n='+n+'&from=home_shelf'});});
+      img:'gen/'+p.img+'-720.webp',
+      href:'/shop/latz/?n='+n+'&from=home_shelf'
+    };
+  });
   function draw(f){
     row.innerHTML=cards.filter(function(c){return f==='all'||c.g===f;}).map(function(c){
-      var tag=c.soon?'div':'a', href=c.soon?'':' href="'+c.href+'"';
-      return '<'+tag+' class="shelf-card'+(c.soon?' is-soon':'')+'"'+href+'><span class="sc-ph"><img src="/assets/img/'+c.img+'" alt="'+c.nm+'" loading="lazy">'+
-        '</span>'+
-        '<span class="sc-ty">'+c.ty+'</span><span class="sc-nm">'+c.nm+'</span><span class="sc-sb">'+c.sb+'</span><span class="sc-pr">'+c.pr+'</span></'+tag+'>';
-    }).join(''); row.scrollLeft=0;
+      return '<a class="shelf-card" href="'+c.href+'">'
+        +'<span class="sc-ph">'
+        +(c.badge?'<span class="sc-badge'+(c.badge==='BEST'?' is-best':'')+'">'+c.badge+'</span>':'')
+        +'<img src="/assets/img/'+c.img+'" alt="'+c.nm+'" loading="lazy">'
+        +'</span>'
+        +'<span class="sc-ty">'+c.ty+'</span>'
+        +'<span class="sc-nm">'+c.nm+'</span>'
+        +'<span class="sc-sb">'+c.sb+'</span>'
+        +'<span class="sc-pr">'+c.pr+'</span>'
+        +'</a>';
+    }).join('');
   }
   draw('all');
   document.querySelectorAll('.shelf-tabs button').forEach(function(b){b.addEventListener('click',function(){
     document.querySelectorAll('.shelf-tabs button').forEach(function(x){x.setAttribute('aria-pressed',x===b);}); draw(b.dataset.f);});});
+})();
+
+// 모바일 햄버거 메뉴 + FAQ aria-expanded + 푸터 진입 시 플로팅 버튼 숨김
+(function(){
+  var btn=document.querySelector('.hd-burger'), nav=document.getElementById('mo-nav');
+  if(btn&&nav){
+    btn.addEventListener('click',function(){
+      var open=btn.getAttribute('aria-expanded')==='true';
+      btn.setAttribute('aria-expanded',String(!open));
+      btn.setAttribute('aria-label',open?'메뉴 열기':'메뉴 닫기');
+      nav.hidden=open;
+    });
+    nav.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click',function(){ btn.setAttribute('aria-expanded','false'); nav.hidden=true; });
+    });
+  }
+  document.querySelectorAll('#faq details').forEach(function(d){
+    var s=d.querySelector('summary'); if(!s)return;
+    s.setAttribute('aria-expanded',String(d.open));
+    d.addEventListener('toggle',function(){ s.setAttribute('aria-expanded',String(d.open)); });
+  });
+  document.addEventListener('DOMContentLoaded',function(){
+    var fab=document.querySelector('.fab'), foot=document.querySelector('.site-footer');
+    if(fab&&foot&&'IntersectionObserver' in window){
+      new IntersectionObserver(function(es){
+        fab.classList.toggle('is-hidden',es[0].isIntersecting);
+      },{threshold:0.05}).observe(foot);
+    }
+  });
 })();
 </script>
 <!-- 261206 오른쪽 아래 SNS 아이콘 (푸터 링크는 그대로 둠). 인스타 주소는 https://www.instagram.com/latz_official/ 자리 -->

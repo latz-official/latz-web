@@ -28,8 +28,8 @@
     var out = {};
     Array.prototype.forEach.call(box.querySelectorAll('a'), function (a) {
       var t = (a.textContent || '').trim().toLowerCase();
-      if (t === 'login' || a.hasAttribute('data-latz-account')) out.login = a;
-      else if (t === 'cart' || a.hasAttribute('data-latz-cart')) out.cart = a;
+      if (t === 'login' || t === '로그인' || a.hasAttribute('data-latz-account')) out.login = a;
+      else if (t === 'cart' || t === '장바구니' || a.hasAttribute('data-latz-cart')) out.cart = a;
     });
     return out;
   }
@@ -43,11 +43,12 @@
       l.cart.setAttribute('href', C.cartHref());
     }
     // D25 (대표 결정 261206, B안 · 아티스트보틀클럽 참고): 로그인 전 LOGIN·CART, 로그인 뒤 MY PAGE·LOGOUT·CART n
+    var ko = !!(l.login && l.login.hasAttribute('data-ko')) || !!(l.cart && l.cart.hasAttribute('data-ko'));
     var out = null;
     function logoutLink() {
       if (out) return out;
       out = document.createElement('a');
-      out.href = '#'; out.textContent = 'Logout'; out.setAttribute('data-latz-logout', '');
+      out.href = '#'; out.textContent = ko ? '로그아웃' : 'Logout'; out.setAttribute('data-latz-logout', '');
       out.addEventListener('click', function (e) {
         e.preventDefault();
         if (A) A.signOut().then(function () { location.href = '/'; });
@@ -61,13 +62,15 @@
         if (signedIn) {
           l.login.setAttribute('data-latz-signed-in', '');
           l.login.setAttribute('href', '/account/');
-          l.login.innerHTML = '<span class="hd-lbl-full">My Page</span><span class="hd-lbl-short">My</span>';
+          l.login.innerHTML = ko
+            ? '<span class="hd-lbl-full">마이페이지</span><span class="hd-lbl-short">MY</span>'
+            : '<span class="hd-lbl-full">My Page</span><span class="hd-lbl-short">My</span>';
           l.login.setAttribute('aria-label', '마이페이지');
           if (!out || !out.parentNode) l.login.parentNode.insertBefore(logoutLink(), l.login.nextSibling);
         } else {
           l.login.removeAttribute('data-latz-signed-in');
           l.login.setAttribute('href', C.ACCOUNTS_ENABLED ? C.loginHref() : '#');
-          l.login.textContent = 'Login';
+          l.login.textContent = ko ? '로그인' : 'Login';
           l.login.removeAttribute('aria-label');
           if (out && out.parentNode) out.parentNode.removeChild(out);
         }
@@ -77,9 +80,10 @@
       if (band) band.setAttribute('href', signedIn ? '/account/' : '/signup/');
       if (l.cart && A) {
         var n = A.cartCount();
+        var cartLbl = ko ? '장바구니' : 'Cart';
         if (n > 0) l.cart.setAttribute('data-count', String(n)); else l.cart.removeAttribute('data-count');
         // 261206 대표: 숫자에 색 넣어 다르게 보이게 → 키컬러 동그라미 뱃지
-        l.cart.innerHTML = n > 0 ? 'Cart<span class="hd-cart-n">' + n + '</span>' : 'Cart';
+        l.cart.innerHTML = n > 0 ? cartLbl + '<span class="hd-cart-n">' + n + '</span>' : cartLbl;
         if (n > 0) l.cart.setAttribute('aria-label', '장바구니 ' + n + '개'); else l.cart.removeAttribute('aria-label');
       }
     }
