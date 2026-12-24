@@ -57,7 +57,7 @@
       ['주문 상태', U.esc(o.statusLabel)],
       ['주문일', U.esc(fmtDate(o.createdAt))],
       ['받는 분', U.esc((r.name || '') + ' ' + (r.phone || ''))],
-      ['주소', U.esc('(' + (r.postcode || '') + ') ' + (r.address1 || '') + ' ' + (r.address2 || ''))]
+      ['주소', U.esc((r.postcode ? '(' + r.postcode + ') ' : '') + (r.address1 || '') + (r.address2 ? ' ' + r.address2 : ''))]
     ];
     if (r.memo) rows.push(['배송 메모', U.esc(r.memo)]);
     if (o.payment) rows.push(['결제', U.esc(methodText(o.payment.method)) + (o.payment.receiptUrl ? ' / <a href="' + U.esc(o.payment.receiptUrl) + '" target="_blank" rel="noopener">영수증</a>' : '')]);
@@ -565,12 +565,14 @@
       var cc = res.querySelector('[data-cancel-card]');
       cc.hidden = !o.cancellable;
       var help = res.querySelector('[data-cancel-help]');
+      var helpCard = res.querySelector('[data-inquiry-card]');
       // 전화번호로만 조회한 비회원 결제 주문: 받는 분 정보는 가려지고 버튼 취소는 안 됨 → 조회 링크·카카오톡 안내
       var guestPaid = o.masked && o.status === 'paid' && !(o.amounts && o.amounts.refunded);
       help.textContent = guestPaid
-        ? '전화번호로 조회한 주문은 받는 분 정보를 일부 가리고, 결제한 주문의 취소는 주문 완료 화면의 조회 링크나 카카오톡 채널로 요청해 주세요.'
-        : '배송 준비가 시작된 주문은 카카오톡 채널로 취소/반품을 요청해 주세요.';
+        ? '전화번호로 조회한 주문은 받는 분 정보를 일부 가립니다. 배송지 변경·주문 취소는 주문 완료 화면의 조회 링크나 아래 카카오톡 채널로 요청해 주세요.'
+        : '배송지 변경이나 주문 취소/반품은 카카오톡 채널로 요청해 주세요.';
       help.hidden = !guestPaid && (o.cancellable || ['preparing', 'shipping', 'delivered'].indexOf(o.status) < 0);
+      if (helpCard) helpCard.hidden = ['cancelled', 'refunded', 'expired'].indexOf(o.status) >= 0;
       res.querySelector('[data-cancel-note]').textContent = o.status === 'pending_payment'
         ? '아직 결제 전인 주문입니다. 취소하면 주문이 닫힙니다.'
         : '배송 준비 전이라 바로 취소할 수 있습니다. 결제한 ' + U.won(o.amounts.total) + '은 결제 수단으로 환불됩니다 (카드는 영업일 3~5일).';

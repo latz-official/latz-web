@@ -146,7 +146,18 @@
     h += '<div><h3>받는 분</h3><p><b>' + esc(r.name) + '</b> ' + esc(phone(r.phone)) + '</p><p>' + esc(addr) + '</p>'
       + (r.memo ? '<p class="memo">메모: ' + esc(r.memo) + '</p>' : '')
       + (o.orderer && o.orderer.name !== r.name ? '<p><small>주문자 ' + esc(o.orderer.name) + ' ' + esc(phone(o.orderer.phone)) + '</small></p>' : '')
-      + '<button type="button" class="copy" data-copy>주소 복사</button></div>';
+      + '<button type="button" class="copy" data-copy>주소 복사</button>'
+      + (o.status === 'paid' || o.status === 'preparing'
+        ? '<details class="adm-addr-edit"><summary>배송지 수정</summary><form data-addr novalidate>'
+          + '<input name="recipientName" placeholder="받는 분 이름" maxlength="60" value="' + esc(r.name || '') + '" required aria-label="받는 분 이름">'
+          + '<input name="recipientPhone" inputmode="numeric" placeholder="연락처 (숫자만)" maxlength="13" value="' + esc(r.phone || '') + '" required aria-label="받는 분 연락처">'
+          + '<input name="postcode" inputmode="numeric" placeholder="우편번호 (5자리)" maxlength="5" value="' + esc(r.postcode || '') + '" required aria-label="우편번호">'
+          + '<input name="address1" placeholder="기본 주소" maxlength="200" value="' + esc(r.address1 || '') + '" required aria-label="기본 주소">'
+          + '<input name="address2" placeholder="상세 주소 (선택)" maxlength="200" value="' + esc(r.address2 || '') + '" aria-label="상세 주소">'
+          + '<input name="deliveryMemo" placeholder="배송 메모 (선택)" maxlength="200" value="' + esc(r.memo || '') + '" aria-label="배송 메모">'
+          + '<div class="row"><button type="submit">배송지 저장</button></div>'
+          + '</form></details>'
+        : '') + '</div>';
     h += '<div><h3>상품</h3><p>' + items + '</p></div>';
     h += '<div><h3>유입</h3>' + sourceHtml(o.source) + '</div>';
     h += '<div class="adm-act">' + actions(o) + '</div></li>';
@@ -185,6 +196,9 @@
       + '<div class="row"><button type="submit">' + (o.status === 'shipping' ? '운송장 고치기' : '출고 (배송 중으로)') + '</button></div></form>';
     var extra = '';
     if (o.status === 'paid') extra = '<div class="row"><button type="button" class="ghost" data-act="preparing">배송 준비 중으로</button></div>';
+    if (o.status === 'paid' || o.status === 'preparing') {
+      extra += '<div class="row"><button type="button" class="danger" data-refund>주문 취소/환불</button></div>';
+    }
     if (o.status === 'shipping') {
       extra = '<p class="track">' + esc(o.courier) + ' ' + esc(o.trackingNo) + (tu ? ' <a href="' + esc(tu) + '" target="_blank" rel="noopener">조회</a>' : '') + ' <small>(출고 ' + esc(fmtDate(o.shippedAt)) + ')</small></p>'
         + '<div class="row"><button type="button" class="ghost" data-act="delivered">배송 완료로</button></div>';
@@ -222,6 +236,37 @@
     $('[data-signout]').addEventListener('click', function () { A.signOut().then(toLogin); });
     var list = $('[data-list]');
     list.addEventListener('submit', function (ev) {
+      var af = ev.target.closest('[data-addr]');
+      if (af) {
+        ev.preventDefault();
+        var aid = af.closest('[data-id]').getAttribute('data-id');
+        var abtn = af.querySelector('button[type=submit]');
+        var ph = String(af.recipientPhone.value || '').replace(/\D/g, '');
+        var pc = String(af.postcode.value || '').replace(/\D/g, '');
+        if (!af.recipientName.value.trim()) { msg('받는 분 이름을 입력해 주세요.', 'err'); af.recipientName.focus(); return; }
+        if (!/^010\d{8}$/.test(ph)) { msg('휴대전화번호를 010으로 시작하는 11자리 숫자로 입력해 주세요.', 'err'); af.recipientPhone.focus(); return; }
+        if (!/^\d{5}$/.test(pc)) { msg('우편번호는 숫자 5자리로 입력해 주세요.', 'err'); af.postcode.focus(); return; }
+        if (!af.address1.value.trim()) { msg('기본 주소를 입력해 주세요.', 'err'); af.address1.focus(); return; }
+        abtn.disabled = true;
+        A.api('/admin/orders/address', {
+          method: 'POST', auth: 'required',
+          body: {
+            orderId: aid,
+            recipientName: af.recipientName.value.trim(),
+            recipientPhone: ph,
+            postcode: pc,
+            address1: af.address1.value.trim(),
+            address2: af.address2.value.trim() || undefined,
+            deliveryMemo: af.deliveryMemo.value.trim() || undefined,
+          },
+        }).then(function (r) {
+          var o = findOrder(aid);
+          if (o) o.recipient = r.recipient;
+          msg(r.orderNo + ' 배송지를 수정했습니다.', 'ok');
+          render();
+        }).catch(function (e) { abtn.disabled = false; handleApiError(e); });
+        return;
+      }
       var f = ev.target.closest('[data-ship]');
       if (!f) return;
       ev.preventDefault();
@@ -231,6 +276,27 @@
       send(id, { action: 'shipping', courier: f.courier.value, trackingNo: no }, f.querySelector('button[type=submit]'));
     });
     list.addEventListener('click', function (ev) {
+      var rf = ev.target.closest('[data-refund]');
+      if (rf) {
+        var rid = rf.closest('[data-id]').getAttribute('data-id');
+        var ro = findOrder(rid);
+        if (!ro) return;
+        var reason = window.prompt('주문 ' + ro.orderNo + ' (' + won(ro.total) + ') 전액 취소/환불 사유를 입력해 주세요:', '고객 요청 취소');
+        if (reason == null) return;
+        reason = String(reason).trim();
+        if (!reason) { msg('취소 사유를 입력해 주세요.', 'err'); return; }
+        if (!window.confirm('정말 ' + ro.orderNo + ' 주문을 전액 취소/환불할까요? (' + won(ro.total) + ')')) return;
+        rf.disabled = true;
+        A.api('/admin/orders/refund', {
+          method: 'POST', auth: 'required',
+          body: { orderId: rid, reason: reason, restock: 'all' },
+        }).then(function (r) {
+          if (r.status === 'failed') { rf.disabled = false; msg(ro.orderNo + ' 환불을 처리하지 못했습니다. 포트원 콘솔을 확인해 주세요.', 'err'); return; }
+          msg(ro.orderNo + (r.status === 'pending' ? ' 취소/환불을 접수했습니다.' : ' 전액 취소/환불 완료했습니다.'), 'ok');
+          load();
+        }).catch(function (e) { rf.disabled = false; handleApiError(e); });
+        return;
+      }
       var b = ev.target.closest('[data-act]');
       if (b) {
         var id = b.closest('[data-id]').getAttribute('data-id');
