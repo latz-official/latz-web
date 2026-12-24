@@ -581,12 +581,16 @@
       cc.hidden = !o.cancellable;
       var help = res.querySelector('[data-cancel-help]');
       var helpCard = res.querySelector('[data-inquiry-card]');
-      // 전화번호로만 조회한 비회원 결제 주문: 받는 분 정보는 가려지고 버튼 취소는 안 됨 → 조회 링크·카카오톡 안내
+      var inqBtns = res.querySelector('[data-inquiry-btns]');
+      var kakaoFb = res.querySelector('[data-kakao-fallback]');
+      // 전화번호로만 조회한 비회원 결제 주문: 받는 분 정보는 가려지고 직접 수정/취소는 보안상 제한 → 변경/취소 버튼으로 카카오톡 채널 연결
       var guestPaid = o.masked && o.status === 'paid' && !(o.amounts && o.amounts.refunded);
       help.textContent = guestPaid
-        ? '전화번호로 조회한 주문은 받는 분 정보를 일부 가립니다. 배송지 변경·주문 취소는 주문 완료 화면의 조회 링크나 아래 카카오톡 채널로 요청해 주세요.'
+        ? '전화번호로 조회한 주문은 본인 보호를 위해 받는 분 정보를 일부 가립니다. 아래 버튼을 누르면 카카오톡 채널로 바로 연결됩니다.'
         : '배송지 변경이나 주문 취소/반품은 카카오톡 채널로 요청해 주세요.';
       help.hidden = !guestPaid && (o.cancellable || ['preparing', 'shipping', 'delivered'].indexOf(o.status) < 0);
+      if (inqBtns) inqBtns.hidden = !guestPaid;
+      if (kakaoFb) kakaoFb.hidden = !!guestPaid;
       if (helpCard) helpCard.hidden = ['cancelled', 'refunded', 'expired'].indexOf(o.status) >= 0;
       res.querySelector('[data-cancel-note]').textContent = o.status === 'pending_payment'
         ? '아직 결제 전인 주문입니다. 취소하면 주문이 닫힙니다.'
