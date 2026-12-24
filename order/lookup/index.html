@@ -67,6 +67,19 @@
           <ul class="lines" data-lines></ul>
           <dl class="sum" data-sum-final></dl>
         </div>
+        <div class="card" data-addr-card hidden>
+          <h2>배송지 변경</h2>
+          <p class="note">배송 준비 전이라 받는 분 정보와 주소를 바로 바꿀 수 있습니다.</p>
+          <form class="form" data-form="address" novalidate>
+            <label class="fld"><span>받는 분</span><input type="text" name="recipient_name" required maxlength="60" autocomplete="name"></label>
+            <label class="fld"><span>받는 분 휴대전화번호 <small>변경 시에만 입력 (기존 번호 유지)</small></span><input type="tel" name="recipient_phone" inputmode="numeric" maxlength="13" autocomplete="tel" placeholder="예: 01012345678"></label>
+            <label class="fld"><span>우편번호 <small>숫자 5자리</small></span><input type="text" name="postcode" required inputmode="numeric" maxlength="5"></label>
+            <label class="fld"><span>기본 주소</span><input type="text" name="address1" required maxlength="200"></label>
+            <label class="fld"><span>상세 주소 <small>선택</small></span><input type="text" name="address2" maxlength="200"></label>
+            <label class="fld"><span>배송 메모 <small>선택</small></span><input type="text" name="delivery_memo" maxlength="200"></label>
+            <button type="submit" class="btn btn-block btn-ghost">배송지 변경하기</button>
+          </form>
+        </div>
         <div class="card" data-cancel-card hidden>
           <h2>주문 취소</h2>
           <p class="note" data-cancel-note></p>

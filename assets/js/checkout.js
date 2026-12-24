@@ -562,6 +562,21 @@
       if (dep) { dep.hidden = !o.deposit; if (o.deposit) depositKv(dep.querySelector('[data-deposit-kv]'), o.deposit, o.amounts.total); }
       res.querySelector('[data-lines]').innerHTML = itemsHtml(o);
       finalSum(res.querySelector('[data-sum-final]'), o.amounts);
+      var ac = res.querySelector('[data-addr-card]');
+      var canEditAddr = !o.masked && o.status === 'paid';
+      if (ac) {
+        ac.hidden = !canEditAddr;
+        if (canEditAddr) {
+          var af = ac.querySelector('[data-form="address"]');
+          var ar = o.recipient || {};
+          af.recipient_name.value = ar.name || '';
+          af.recipient_phone.value = '';
+          af.postcode.value = ar.postcode || '';
+          af.address1.value = ar.address1 || '';
+          af.address2.value = ar.address2 || '';
+          af.delivery_memo.value = ar.memo || '';
+        }
+      }
       var cc = res.querySelector('[data-cancel-card]');
       cc.hidden = !o.cancellable;
       var help = res.querySelector('[data-cancel-help]');
@@ -615,6 +630,32 @@
       f.order_no.value = no;
       if (last && last.orderNo === no) lookup({ orderNo: no, guestToken: last.guestToken });
       else A.ready.then(function (s) { if (s) lookup({ orderNo: no }); });
+    }
+    var addrForm = res.querySelector('[data-form="address"]');
+    if (addrForm) {
+      addrForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!cur || !auth) return;
+        var ph = digits(addrForm.recipient_phone.value);
+        var pc = digits(addrForm.postcode.value);
+        if (!addrForm.recipient_name.value.trim()) { U.msg('받는 분 이름을 입력해 주세요.', 'error'); addrForm.recipient_name.focus(); return; }
+        if (ph && !/^010\d{8}$/.test(ph)) { U.msg('받는 분 휴대전화번호를 확인해 주세요. (010으로 시작하는 11자리)', 'error'); addrForm.recipient_phone.focus(); return; }
+        if (!/^\d{5}$/.test(pc)) { U.msg('우편번호는 숫자 5자리로 입력해 주세요.', 'error'); addrForm.postcode.focus(); return; }
+        if (!addrForm.address1.value.trim()) { U.msg('기본 주소를 입력해 주세요.', 'error'); addrForm.address1.focus(); return; }
+        var btn = addrForm.querySelector('button[type="submit"]'); btn.disabled = true;
+        var body = {}; for (var k in auth) body[k] = auth[k];
+        body.recipientName = addrForm.recipient_name.value.trim();
+        if (ph) body.recipientPhone = ph;
+        body.postcode = pc;
+        body.address1 = addrForm.address1.value.trim();
+        if (addrForm.address2.value.trim()) body.address2 = addrForm.address2.value.trim();
+        if (addrForm.delivery_memo.value.trim()) body.deliveryMemo = addrForm.delivery_memo.value.trim();
+        A.api('/orders/address', { body: body }).then(function (r) {
+          render(r.order);
+          U.msg('배송지를 변경했습니다.', 'ok');
+        }).catch(function (err) { U.msg(err.message || '배송지를 변경하지 못했습니다.', 'error'); })
+          .then(function () { btn.disabled = false; });
+      });
     }
     res.querySelector('[data-cancel]').addEventListener('click', function () {
       if (!cur || !auth) return;
