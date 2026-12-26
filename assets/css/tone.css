@@ -806,8 +806,8 @@ body .acct-title, .card > h2, .ord main .acct-title, .ord main .card > h2 { font
 .pd-v2 .pd-ben-olive {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   padding: 10px 10px 10px 13px; border-radius: 10px;
-  background: #D9EE8A; color: #1F2E18; text-align: left;
-  box-shadow: 0 4px 12px rgba(34,53,26,.10);
+  background: #EBF0E4; border: 1px solid #D8E0CD; color: #1F2A1A; text-align: left;
+  box-shadow: none;
   margin: 14px 0 11px;
 }
 .pd-v2 .pd-ben-olive .pd-ben-txt { font-size: 13.5px; font-weight: 700; letter-spacing: -.025em; line-height: 1.2; white-space: nowrap; }
