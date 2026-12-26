@@ -569,9 +569,15 @@ body .acct-title, .card > h2, .ord main .acct-title, .ord main .card > h2 { font
 /* 261215 대표: 모바일 쿠폰팩 제목은 아누아처럼 "오직 공식몰에서만 드리는 / 신규 회원 혜택" */
 .ab-pack .mo { display: none; }
 @media (max-width: 899px) { .ab-pack .pc { display: none; } .ab-pack .mo { display: inline; } }
-/* 261215 대표: 맨 위 띠(홈·쇼핑 promo-band, 로그인·가입 promo-bar)를 눈에 띄는 라임으로. 쿠폰 그림 색과 맞춤 */
-.promo-band, .subpage .promo-band, .promo-bar { background: #C6E35A; color: #22300A; }
-.promo-band .pb-msg { font-weight: 400; } .promo-band .pb-msg b { font-weight: 800; }
+/* 261226 대표 확정: 전 페이지 상단 띠(홈·쇼핑 promo-band, 로그인·가입 promo-bar)를 상세와 동일한 딥 포레스트 올리브로 통일 */
+.promo-band, .subpage .promo-band, .promo-bar { background: #22351A; color: #FFFFFF; }
+.promo-band .pb-msg { font-weight: 600; font-size: 13px; letter-spacing: -.01em; }
+.promo-band .pb-msg b, .promo-bar b { font-weight: 800; color: #D9EE8A; }
+.promo-bar { padding: 9px 16px; font-size: 13px; }
+@media (max-width: 760px) {
+  .promo-band { height: 32px; }
+  .promo-band .pb-msg { font-size: 12.5px; }
+}
 /* 261216 대표: 상품 상세 박스 선택.
    - 고른 줄이 위쪽 선만 까맣게 되던 것(줄마다 윗선만 있어서) → 고른 줄 네 변을 모두 검정으로. 바깥 틀은 옅게 해서 고른 줄이 드러나게
    - 3+1박스 '추천'(키컬러 바탕), 6+2박스 '한정'(키컬러 테두리)을 이름 왼쪽에 붙여 묶음 상품으로 눈이 가게 */
@@ -794,6 +800,19 @@ body .acct-title, .card > h2, .ord main .acct-title, .ord main .card > h2 { font
 .home-c .fab a { width: 46px; height: 46px; box-shadow: 0 4px 12px rgba(0,0,0,.14); }
 .home-c .fab { right: 20px; bottom: 20px; transition: opacity .2s ease, transform .2s ease; }
 .home-c .fab.is-hidden { opacity: 0; pointer-events: none; transform: translateY(8px); }
+
+/* 261226 대표 확정: 전 페이지 공통 톤 통일 (상단 띠 · 구매 버튼 · 혜택 띠) */
+.home-c .promo-band { background: #22351A; color: #FFFFFF; height: 36px; }
+.home-c .promo-band .pb-msg { font-weight: 600; font-size: 13px; letter-spacing: -.01em; }
+.home-c .promo-band .pb-msg b { font-weight: 800; color: #D9EE8A; }
+@media (max-width: 760px) {
+  .home-c .promo-band { height: 32px; }
+  .home-c .promo-band .pb-msg { font-size: 12.5px; }
+}
+.btn-buy, .ord main .btn-buy, .ord .paybar .btn-buy { background: #22351A; border-color: #22351A; color: #FFFFFF; }
+.btn-buy:hover, .ord main .btn-buy:hover, .ord .paybar .btn-buy:hover { background: #1A2914; border-color: #1A2914; }
+.pd-benefit { background: #EBF0E4; border: 1px solid #D8E0CD; color: #1F2A1A; border-radius: 10px; }
+.pd-benefit b { color: #22351A; font-weight: 800; background: none; box-shadow: none; text-decoration: none; border-bottom: 0; }
 
 /* 261226 대표 확정: 상품 상세(.pd-v2 전용 — 다른 페이지 영향 없음) */
 .pd-v2 .promo-band { background: #22351A; color: #FFFFFF; height: 32px; }
