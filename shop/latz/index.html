@@ -719,7 +719,7 @@
     var cp = firstCoupon(cur.price);
     $('pd-cpu').textContent = '캔당 ' + won(Math.round((cur.price - cp) / cur.n));
     if (!needPick) {
-      $('pd-img').src = '/assets/img/gen/' + cur.img + '-1200.webp';
+      $('pd-img').src = '/assets/img/gen/' + cur.img + '-1200.webp?v=261226d';
       $('pd-img').alt = '라츠 ' + packLabel(cur);
     } else {
       $('pd-img').src = '/assets/img/gen/shop2-c-pour-1200.webp';
@@ -727,6 +727,8 @@
     }
     $('pd-badge').textContent = packLabel(cur) + (cur.ship ? '' : ' / 무료배송') + (cur.tag ? ' / ' + cur.tag : '');
     $('pd-track').scrollLeft = 0;
+    if ($('pd-count')) $('pd-count').textContent = '1 / ' + $('pd-dots').children.length;
+    for (var dk = 0; dk < $('pd-dots').children.length; dk++) $('pd-dots').children[dk].className = dk === 0 ? 'on' : '';
     $('pd-gift').hidden = !cur.gift;
     $('pd-gift').textContent = cur.gift ? '세트 구성: 라츠 48캔 + ' + cur.gift : '';
     // 배송비: 5만 원 이상 무료, 그보다 적으면 3,000원 (쿠폰 할인 전 상품 금액, 261217 대표). 아래 계산은 DB와 같은 캔 수 기준이고 지금 구성에서는 결과가 같다
