@@ -793,11 +793,13 @@ body .acct-title, .card > h2, .ord main .acct-title, .ord main .card > h2 { font
   .pd-v2 .pd-grid { gap: 0; }
   .pd-v2 .pd-hero-wrap { width: 100%; order: 1; }
   .pd-v2 .pd-slide { height: 372px; aspect-ratio: auto; }
-  .pd-v2 .pd-count {
-    display: inline-block; position: absolute; right: 12px; bottom: 14px; z-index: 8;
-    background: rgba(20,20,20,.62); color: #FFFFFF;
-    font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+  .pd-v2 .pd-ben-olive {
+    background: #22351A; color: #FFFFFF;
+    box-shadow: 0 6px 16px rgba(34,53,26,.15);
   }
+  .pd-v2 .pd-ben-olive b { color: #D9EE8A; }
+  .pd-v2 .pd-ben-olive .pd-ben-btn { background: #D9EE8A; color: #22351A; }
+  .pd-v2 .pd-count { display: none !important; }
   .pd-v2 .pd-dots { margin: 0; gap: 0; width: 100%; }
   .pd-v2 .pd-dots i { flex: 1; width: auto; height: 2.5px; background: #EBEBE6; }
   .pd-v2 .pd-dots i.on { background: #161614; }
