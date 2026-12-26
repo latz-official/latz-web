@@ -806,17 +806,19 @@ body .acct-title, .card > h2, .ord main .acct-title, .ord main .card > h2 { font
 .pd-v2 .pd-ben-olive {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   padding: 10px 10px 10px 13px; border-radius: 10px;
-  background: #22351A; color: #FFFFFF; text-align: left;
-  box-shadow: 0 6px 16px rgba(34,53,26,.15);
+  background: #D9EE8A; color: #1F2E18; text-align: left;
+  box-shadow: 0 4px 12px rgba(34,53,26,.10);
   margin: 14px 0 11px;
 }
 .pd-v2 .pd-ben-olive .pd-ben-txt { font-size: 13.5px; font-weight: 700; letter-spacing: -.025em; line-height: 1.2; white-space: nowrap; }
-.pd-v2 .pd-ben-olive b { color: #D9EE8A; font-weight: 900; background: none; box-shadow: none; text-decoration: none; border-bottom: 0; }
+.pd-v2 .pd-ben-olive b { color: #22351A; font-weight: 900; background: none; box-shadow: none; text-decoration: none; border-bottom: 0; }
 .pd-v2 .pd-ben-olive .pd-ben-btn {
   flex: none; display: inline-flex; align-items: center; gap: 3px;
   padding: 8px 11px; border-radius: 7px;
-  background: #D9EE8A; color: #22351A; font-size: 12px; font-weight: 900; white-space: nowrap;
+  background: #22351A; color: #FFFFFF; font-size: 12px; font-weight: 900; white-space: nowrap;
 }
+.pd-v2 .btn-buy { background: #22351A; border-color: #22351A; color: #FFFFFF; }
+.pd-v2 .btn-buy:hover { background: #1A2914; border-color: #1A2914; }
 .pd-v2 .pd-rv-combo {
   display: block; text-decoration: none;
   padding: 11px 13px; border-radius: 10px;
