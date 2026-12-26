@@ -395,13 +395,13 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
 <link rel="stylesheet" href="/assets/css/site.css">
-<link rel="stylesheet" href="/assets/css/tone.css?v=261222b">
+<link rel="stylesheet" href="/assets/css/tone.css?v=261226a">
 <link rel="stylesheet" href="/assets/css/detail.css?v=0fa0cdc6">
 <script src="/assets/js/ga.js" defer></script>
 <script src="/assets/js/band.js" defer></script>
 <script src="/assets/js/header-account.js" defer></script>
 </head>
-<body class="sp-page has-mbar">
+<body class="sp-page has-mbar pd-v2">
 
 <header class="site-header hd2">
   <div class="wrap hd-row">
@@ -416,7 +416,20 @@
       <a href="#">Login</a>
       <a href="/shop/">Cart</a>
     </div>
+    <div class="pd-mhdr-icons" aria-label="모바일 메뉴">
+      <a class="pd-ibtn" href="/shop/" aria-label="검색"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
+      <a class="pd-ibtn" href="/account/" aria-label="마이페이지"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 14.5-4 16 0"/></svg></a>
+      <a class="pd-ibtn pd-icart" href="/cart/" aria-label="장바구니"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></a>
+      <button type="button" class="pd-ibtn" id="pd-menu-btn" aria-label="메뉴" aria-expanded="false" aria-controls="pd-mo-nav"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
   </div>
+  <nav class="pd-mo-nav" id="pd-mo-nav" aria-label="모바일 전체 메뉴" hidden>
+    <a href="/shop/">샵</a>
+    <a href="/product">제품 정보</a>
+    <a href="/about">브랜드 소개</a>
+    <a href="/faq">FAQ</a>
+    <a href="/login/">로그인</a>
+  </nav>
 </header>
 <a class="promo-band" href="/signup/" aria-label="혜택 안내"> <span class="pb-msg on"><span>회원가입 즉시 <b>2만원 쿠폰팩</b> 증정</span></span></a>
 
@@ -426,13 +439,15 @@
 
     <div class="pd-grid">
       <div class="pd-gallery">
-        <div class="pd-track" id="pd-track" tabindex="0" role="region" aria-label="상품 사진, 옆으로 넘겨 보기">
-          <div class="pd-slide pd-main"><!-- 261216 대표: 상세 사진 위 뱃지 뺌 --><span class="sp-badge pd-tagline" id="pd-badge" hidden></span><img id="pd-img" src="/assets/img/gen/shop2-p24-1200.webp" alt="라츠 24캔" width="1200" height="1200" fetchpriority="high"></div>
-          <div class="pd-slide"><img src="/assets/img/gen/shop2-c-pour-1200.webp" alt="잔에 라츠를 따르는 손" width="1200" height="1200" loading="lazy"></div>
-          <div class="pd-slide"><img src="/assets/img/gen/shop2-c-still-1200.webp" alt="라츠 캔과 거품 가득한 맥주잔, 홉과 레몬밤" width="1200" height="1200" loading="lazy"></div>
-          <div class="pd-slide"><img src="/assets/img/gen/shop2-c-hand-1200.webp" alt="물방울 맺힌 라츠 캔을 든 손" width="1200" height="1200" loading="lazy"></div>
+        <div class="pd-hero-wrap">
+          <span class="pd-count" id="pd-count" aria-hidden="true">1 / 3</span>
+          <div class="pd-track" id="pd-track" tabindex="0" role="region" aria-label="상품 사진, 옆으로 넘겨 보기">
+            <div class="pd-slide pd-main"><!-- 261216 대표: 상세 사진 위 뱃지 뺌 --><span class="sp-badge pd-tagline" id="pd-badge" hidden></span><img id="pd-img" src="/assets/img/gen/shop2-c-pour-1200.webp" alt="잔에 라츠를 따르는 손" width="1200" height="1200" fetchpriority="high"></div>
+            <div class="pd-slide"><img src="/assets/img/gen/shop2-c-still-1200.webp" alt="라츠 캔과 거품 가득한 맥주잔, 홉과 레몬밤" width="1200" height="1200" loading="lazy"></div>
+            <div class="pd-slide"><img src="/assets/img/gen/shop2-c-lifestyle-1200.webp" alt="저녁 거실 테이블 위 라츠 캔과 거품 가득한 맥주잔" width="1200" height="1200" loading="lazy"></div>
+          </div>
+          <div class="pd-dots" id="pd-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
         </div>
-        <div class="pd-dots" id="pd-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
         <div class="pd-rv" id="review">
           <div class="pd-rv-head">
             <span class="pd-stars" role="img" aria-label="별점 5점 만점에 4.7점">★★★★★<i style="width:94%">★★★★★</i></span>
@@ -455,10 +470,18 @@
           <div class="pp-row pp-sale"><span>판매가</span><p class="pd-price"><b id="pd-price"></b> <em id="pd-off"></em></p></div>
           <!-- 261216 대표: 캔당 가격과 첫 구매 쿠폰 적용 시 캔당 가격을 두 칸으로. '3박스 값에 4박스' 같은 문구는 뺌 -->
           <div class="pp-row pp-unit"><span></span><p class="pd-per">첫 구매 쿠폰 적용 시 <span id="pd-cpu"></span><span id="pd-unit" hidden></span></p></div>
-          <div class="pp-row pp-ship"><span>배송비</span><p id="pd-ship-rule">3,000원 (50,000원 이상 구매 시 무료)</p></div>
+          <div class="pp-row pp-ship"><span>배송비</span><p id="pd-ship-rule"><b>무료배송</b> (5만원 이상 무료배송)</p></div>
         </div>
-        <!-- 261216 대표: 영문 줄과 설명 문단 뺌, 혜택 띠는 아누아처럼 '1초 가입하고 ○○ 받기' + 가입으로 가는 링크 -->
-        <a class="pd-benefit" href="/signup/">네이버 1초 가입하고 <b>2만원 할인 쿠폰팩</b> 받기</a>
+        <!-- 261226 대표 확정: 1줄 딥 올리브 쿠폰 바 + 별점/후기 통합 카드 -->
+        <a class="pd-benefit pd-ben-olive" href="/signup/"><span class="pd-ben-txt">1초 가입하고 <b>20,000원</b> 쿠폰팩 받아가기</span><span class="pd-ben-btn">받기 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg></span></a>
+        <a class="pd-rv-combo" href="#review" aria-label="구매평 보러가기">
+          <span class="pd-rv-combo-top">
+            <span class="pd-rv-combo-meta"><span class="pd-rv-combo-stars" aria-hidden="true">★★★★★</span><b>4.7</b><span>/ 누적 구매자 <b>500명+</b></span></span>
+            <span class="pd-rv-combo-more">후기 ›</span>
+          </span>
+          <span class="pd-rv-combo-q">“맥주랑 똑같아서 얘기하기 전까지 논알콜인줄 몰랐어요”</span>
+          <span class="pd-rv-combo-sub">퇴근 후 야식과 함께 마시기 좋다는 후기가 많아요.</span>
+        </a>
         <!-- 261216 대표: 상세 안에서 박스를 바로 바꿀 수 있게 옵션 칸 되살림 (82fcdbb 에서 뺀 것). 주소 ?n= 도 같이 바뀜.
              pd-buyarea 는 휴대폰에서 '구매하기'를 누르면 아래 구매 창(pd-sheet) 안으로 통째로 옮겨 감 (아누아 바로구매 창) -->
         <div class="pd-buyarea" id="pd-buyarea">
@@ -568,8 +591,12 @@
       </div>
     </section>
 
-    <!-- 261216 대표: 휴대폰은 아누아처럼 아래 '구매하기' 막대가 늘 보이고, 누르면 구매 창이 올라옴 -->
-    <div class="pd-mbar" id="pd-mbar"><button type="button" class="btn btn-buy" id="pd-mbar-btn" aria-haspopup="dialog">구매하기</button></div>
+    <!-- 261226 대표 확정: 하단 고정 바 (리뷰 수 / 선물 / 블랙 구매하기) -->
+    <div class="pd-mbar" id="pd-mbar">
+      <a class="pd-mbar-ic" href="#review" aria-label="구매평"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"/></svg><span>500+</span></a>
+      <a class="pd-mbar-ic" href="/bulk" aria-label="선물/대량 주문"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8h14v-8M12 8S9 3 7 5s5 3 5 3zm0 0s3-5 5-3-5 3-5 3z"/></svg><span>선물</span></a>
+      <button type="button" class="btn btn-buy" id="pd-mbar-btn" aria-haspopup="dialog">구매하기</button>
+    </div>
     <div class="pd-sheet" id="pd-sheet" hidden>
       <div class="pd-sheet-dim" data-close></div>
       <div class="pd-sheet-box" role="dialog" aria-modal="true" aria-label="구매하기" tabindex="-1">
@@ -708,8 +735,13 @@
     $('pd-unit').textContent = won(perCan(cur));
     var cp = firstCoupon(cur.price);
     $('pd-cpu').textContent = '캔당 ' + won(Math.round((cur.price - cp) / cur.n));
-    $('pd-img').src = '/assets/img/gen/' + cur.img + '-1200.webp';
-    $('pd-img').alt = '라츠 ' + packLabel(cur);
+    if (!needPick) {
+      $('pd-img').src = '/assets/img/gen/' + cur.img + '-1200.webp';
+      $('pd-img').alt = '라츠 ' + packLabel(cur);
+    } else {
+      $('pd-img').src = '/assets/img/gen/shop2-c-pour-1200.webp';
+      $('pd-img').alt = '잔에 라츠를 따르는 손';
+    }
     $('pd-badge').textContent = packLabel(cur) + (cur.ship ? '' : ' / 무료배송') + (cur.tag ? ' / ' + cur.tag : '');
     $('pd-track').scrollLeft = 0;
     $('pd-gift').hidden = !cur.gift;
@@ -718,7 +750,7 @@
     var ship = cur.ship && cur.n * qty < 12 ? cur.ship : 0;
     $('pd-ship').textContent = ship ? '배송비 ' + won(ship) : '무료배송';
     // 261217 고른 구성이 무료배송이면 위 배송비 칸도 '무료'로 (12캔을 골랐는데 '3,000원'이 먼저 읽히던 문제)
-    $('pd-ship-rule').textContent = !needPick && !ship ? '무료' : '3,000원 (50,000원 이상 구매 시 무료)';
+    $('pd-ship-rule').innerHTML = !ship ? '<b>무료배송</b> (5만원 이상 무료배송)' : '3,000원 (50,000원 이상 구매 시 무료)';
     /* 261216 대표: 구매 창 안 출고 안내 칸 뺌 */
     nudge();
     $('pd-qty').textContent = qty;
@@ -853,12 +885,22 @@
         render();
       }).catch(function () {});
   })(0);
-  // 사진 칸: 넘긴 위치에 맞춰 아래 막대 표시
-  var track = $('pd-track'), dots = $('pd-dots').children;
+  // 사진 칸: 넘긴 위치에 맞춰 아래 막대 & 1/3 카운터 표시
+  var track = $('pd-track'), dots = $('pd-dots').children, cnt = $('pd-count');
   track.addEventListener('scroll', function () {
     var i = Math.round(track.scrollLeft / track.clientWidth);
     for (var k = 0; k < dots.length; k++) dots[k].className = k === i ? 'on' : '';
+    if (cnt) cnt.textContent = (i + 1) + ' / ' + dots.length;
   }, { passive: true });
+  // 모바일 헤더 메뉴 토글
+  var mb = $('pd-menu-btn'), mn = $('pd-mo-nav');
+  if (mb && mn) {
+    mb.addEventListener('click', function () {
+      var open = mn.hidden;
+      mn.hidden = !open;
+      mb.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
 })();
 </script>
 

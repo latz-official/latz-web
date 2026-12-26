@@ -794,3 +794,137 @@ body .acct-title, .card > h2, .ord main .acct-title, .ord main .card > h2 { font
 .home-c .fab a { width: 46px; height: 46px; box-shadow: 0 4px 12px rgba(0,0,0,.14); }
 .home-c .fab { right: 20px; bottom: 20px; transition: opacity .2s ease, transform .2s ease; }
 .home-c .fab.is-hidden { opacity: 0; pointer-events: none; transform: translateY(8px); }
+
+/* 261226 대표 확정: 상품 상세(.pd-v2 전용 — 다른 페이지 영향 없음) */
+.pd-v2 .promo-band { background: #22351A; color: #FFFFFF; height: 32px; }
+.pd-v2 .promo-band .pb-msg { font-size: 12.5px; font-weight: 600; letter-spacing: -.01em; }
+.pd-v2 .promo-band .pb-msg b { color: #D9EE8A; font-weight: 800; }
+.pd-v2 .pd-mhdr-icons, .pd-v2 .pd-mo-nav { display: none; }
+.pd-v2 .pd-hero-wrap { position: relative; }
+.pd-v2 .pd-count { display: none; }
+.pd-v2 .pd-ben-olive {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 10px 10px 13px; border-radius: 10px;
+  background: #22351A; color: #FFFFFF; text-align: left;
+  box-shadow: 0 6px 16px rgba(34,53,26,.15);
+  margin: 14px 0 11px;
+}
+.pd-v2 .pd-ben-olive .pd-ben-txt { font-size: 13.5px; font-weight: 700; letter-spacing: -.025em; line-height: 1.2; white-space: nowrap; }
+.pd-v2 .pd-ben-olive b { color: #D9EE8A; font-weight: 900; }
+.pd-v2 .pd-ben-olive .pd-ben-btn {
+  flex: none; display: inline-flex; align-items: center; gap: 3px;
+  padding: 8px 11px; border-radius: 7px;
+  background: #D9EE8A; color: #22351A; font-size: 12px; font-weight: 900; white-space: nowrap;
+}
+.pd-v2 .pd-rv-combo {
+  display: block; text-decoration: none;
+  padding: 11px 13px; border-radius: 10px;
+  background: #F7F7F2; border: 1px solid #EAEAE2;
+  margin: 0 0 16px;
+}
+.pd-v2 .pd-rv-combo-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  margin-bottom: 5px; font-size: 12px; color: #555555;
+}
+.pd-v2 .pd-rv-combo-meta { display: flex; align-items: center; gap: 5px; }
+.pd-v2 .pd-rv-combo-stars { color: #E89B00; font-size: 12.5px; letter-spacing: .5px; }
+.pd-v2 .pd-rv-combo-top b { color: #111111; font-weight: 800; }
+.pd-v2 .pd-rv-combo-more { font-size: 11px; color: #777777; font-weight: 600; }
+.pd-v2 .pd-rv-combo-q { display: block; font-size: 12.5px; font-weight: 700; color: #1A1A17; line-height: 1.4; letter-spacing: -.015em; }
+.pd-v2 .pd-rv-combo-sub { display: block; margin-top: 2px; font-size: 11.5px; color: #666666; line-height: 1.38; }
+
+@media (max-width: 860px) {
+  .pd-v2 .site-header .hd-row {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 44px; padding: 0 14px;
+  }
+  .pd-v2 .hd-left, .pd-v2 .hd-right { display: none !important; }
+  .pd-v2 .hd-logo img { height: 22px; width: auto; }
+  .pd-v2 .pd-mhdr-icons { display: flex; align-items: center; gap: 6px; }
+  .pd-v2 .pd-ibtn {
+    border: 0; background: transparent; color: #161614; padding: 4px;
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+    text-decoration: none; position: relative;
+  }
+  .pd-v2 .pd-mo-nav {
+    position: absolute; left: 0; right: 0; top: 100%; z-index: 50;
+    background: rgba(255,255,255,.98); border-bottom: 1px solid #EAEAE4;
+    display: flex; flex-direction: column; padding: 8px 18px 16px;
+    box-shadow: 0 12px 26px rgba(0,0,0,.08);
+  }
+  .pd-v2 .pd-mo-nav[hidden] { display: none; }
+  .pd-v2 .pd-mo-nav a {
+    padding: 12px 4px; font-size: 15px; font-weight: 500; color: #111111;
+    text-decoration: none; border-bottom: 1px solid #F0F0EB;
+  }
+  .pd-v2 .pd-mo-nav a:last-child { border-bottom: 0; }
+
+  .pd-v2 .sp-main { padding-top: 0; }
+  .pd-v2 .sp-main > .wrap { padding-left: 0; padding-right: 0; }
+  .pd-v2 .sp-crumbs { display: none; }
+  .pd-v2 .pd-grid { gap: 0; }
+  .pd-v2 .pd-hero-wrap { width: 100%; order: 1; }
+  .pd-v2 .pd-slide { height: 372px; aspect-ratio: auto; }
+  .pd-v2 .pd-count {
+    display: inline-block; position: absolute; right: 12px; bottom: 14px; z-index: 8;
+    background: rgba(20,20,20,.62); color: #FFFFFF;
+    font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+  }
+  .pd-v2 .pd-dots { margin: 0; gap: 0; width: 100%; }
+  .pd-v2 .pd-dots i { flex: 1; width: auto; height: 2.5px; background: #EBEBE6; }
+  .pd-v2 .pd-dots i.on { background: #161614; }
+
+  .pd-v2 .pd-info { order: 3; padding: 14px 16px 0; }
+  .pd-v2 .pd-info .pd-name {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 18px; font-weight: 800; line-height: 1.25; letter-spacing: -.025em;
+    margin: 0 0 7px; padding-bottom: 0; border-bottom: 0;
+  }
+  .pd-v2 .pd-basis {
+    flex: none; padding: 4px 8px; border-radius: 4px;
+    background: #F4F7EE; color: #367925; font-size: 11px; font-weight: 700; white-space: nowrap;
+  }
+  .pd-v2 .pp {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 7px;
+    margin: 0; padding: 0;
+  }
+  .pd-v2 .pp-row { display: contents; }
+  .pd-v2 .pp-row > span { display: none; }
+  .pd-v2 .pp-sale { order: 1; }
+  .pd-v2 .pp-sale .pd-price {
+    order: 1; display: flex; align-items: baseline; gap: 7px; flex-direction: row-reverse;
+    margin: 0;
+  }
+  .pd-v2 .pp-sale .pd-price em { font-size: 23px; font-weight: 900; color: #B0124A; font-style: normal; letter-spacing: -.03em; }
+  .pd-v2 .pp-sale .pd-price b { font-size: 23px; font-weight: 900; color: #111111; letter-spacing: -.035em; }
+  .pd-v2 .pp-list s { order: 2; font-size: 14px; color: #999999; }
+  .pd-v2 .pp-unit { display: none; }
+  .pd-v2 .pp-ship p {
+    order: 3; flex: 0 0 100%; margin: 2px 0 0;
+    font-size: 12.5px; color: #666666;
+  }
+  .pd-v2 .pp-ship p b { color: #111111; font-weight: 800; }
+
+  .pd-v2 .pd-rv { order: 4; padding: 0 16px; margin-top: 12px; }
+  .pd-v2 .pd-tabs { margin-left: 16px; margin-right: 16px; }
+  .pd-v2 .pd-buyarea { margin-top: 6px; }
+
+  .pd-v2 .pd-mbar {
+    display: flex; align-items: stretch; gap: 0;
+    height: 70px; padding: 0 0 env(safe-area-inset-bottom, 0px);
+    background: #FFFFFF; border-top: 1px solid #E5E5E0;
+  }
+  .pd-v2 .pd-mbar-ic {
+    width: 60px; flex: none; text-decoration: none;
+    background: #FFFFFF; border-right: 1px solid #F0F0EB;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    font-size: 10px; font-weight: 700; color: #333333;
+  }
+  .pd-v2 .pd-mbar .btn-buy {
+    flex: 1; height: 100%; min-height: 0; border-radius: 0;
+    background: #111111; color: #FFFFFF; border: 0;
+    font-size: 15.5px; font-weight: 800;
+  }
+  .pd-v2 .pd-mbar .btn-buy:hover { background: #222222; }
+  body.pd-v2.has-mbar { padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
+}
