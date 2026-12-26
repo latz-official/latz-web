@@ -811,6 +811,8 @@ body .acct-title, .card > h2, .ord main .acct-title, .ord main .card > h2 { font
 }
 .btn-buy, .ord main .btn-buy, .ord .paybar .btn-buy { background: #22351A; border-color: #22351A; color: #FFFFFF; }
 .btn-buy:hover, .ord main .btn-buy:hover, .ord .paybar .btn-buy:hover { background: #1A2914; border-color: #1A2914; }
+.hc-cta .btn-buy { background: #B0124A; border-color: #B0124A; color: #FFFFFF; }
+.hc-cta .btn-buy:hover { background: #8E0E3B; border-color: #8E0E3B; }
 .pd-benefit { background: #EBF0E4; border: 1px solid #D8E0CD; color: #1F2A1A; border-radius: 10px; }
 .pd-benefit b { color: #22351A; font-weight: 800; background: none; box-shadow: none; text-decoration: none; border-bottom: 0; }
 
