@@ -156,8 +156,8 @@
 .steps .is-done { color: #888888; }
 
 /* 주 버튼: 키컬러 알약 (사이트 머리의 구매하기 버튼은 그대로) */
-.ord main .btn-buy, .ord .paybar .btn-buy { background: #B0124A; color: #fff; font-family: var(--sans); font-size: 16px; letter-spacing: 0; text-transform: none; padding: 0 32px; min-height: 52px; box-shadow: none; }
-.ord main .btn-buy:hover, .ord .paybar .btn-buy:hover { background: #8E0E3B; transform: none; }
+.ord main .btn-buy, .ord .paybar .btn-buy { background: #22351A; color: #fff; font-family: var(--sans); font-size: 16px; letter-spacing: 0; text-transform: none; padding: 0 32px; min-height: 52px; box-shadow: none; }
+.ord main .btn-buy:hover, .ord .paybar .btn-buy:hover { background: #1A2914; transform: none; }
 
 /* 오른쪽 요약: 색 칸 대신 위쪽 검정 선 하나 */
 .ord-side { background: none; border-radius: 0; padding: 20px 0 0; border-top: 2px solid #111111; }
