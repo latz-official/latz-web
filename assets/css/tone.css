@@ -726,6 +726,7 @@ body .acct-title, .card > h2, .ord main .acct-title, .ord main .card > h2 { font
 .pd-v2 .promo-band .pb-msg b { color: #D9EE8A; font-weight: 800; }
 .pd-v2 .pd-mhdr-icons, .pd-v2 .pd-mo-nav { display: none; }
 .pd-v2 .pd-hero-wrap { position: relative; }
+.pd-v2 .pd-slide[hidden], .pd-v2 .pd-dots i[hidden] { display: none !important; }
 .pd-v2 .pd-count { display: none; }
 .pd-v2 .pd-ben-olive {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -851,5 +852,7 @@ body .acct-title, .card > h2, .ord main .acct-title, .ord main .card > h2 { font
     font-size: 15.5px; font-weight: 800;
   }
   .pd-v2 .pd-mbar .btn-buy:hover { background: #222222; }
+  .pd-v2 .pd-sheet .btn-buy { background: #22351A; border-color: #22351A; color: #FFFFFF; }
+  .pd-v2 .pd-sheet .btn-buy:hover { background: #1A2914; border-color: #1A2914; }
   body.pd-v2.has-mbar { padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
 }
