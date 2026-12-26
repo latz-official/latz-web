@@ -906,7 +906,7 @@ body .acct-title, .card > h2, .ord main .acct-title, .ord main .card > h2 { font
   .pd-v2 .pp-ship p b { color: #111111; font-weight: 800; }
 
   .pd-v2 .pd-rv { display: none; }
-  .pd-v2 .pd-tabs { margin-left: 16px; margin-right: 16px; }
+  .pd-v2 .dt-img { margin-top: 24px; }
   .pd-v2 .pd-buyarea { margin-top: 6px; }
 
   .pd-v2 .pd-mbar {
