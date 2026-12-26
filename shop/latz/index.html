@@ -395,7 +395,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
 <link rel="stylesheet" href="/assets/css/site.css">
-<link rel="stylesheet" href="/assets/css/tone.css?v=261226c">
+<link rel="stylesheet" href="/assets/css/tone.css?v=261226e">
 <link rel="stylesheet" href="/assets/css/detail.css?v=0fa0cdc6">
 <script src="/assets/js/ga.js" defer></script>
 <script src="/assets/js/band.js" defer></script>
@@ -442,11 +442,12 @@
         <div class="pd-hero-wrap">
           <span class="pd-count" id="pd-count" aria-hidden="true">1 / 3</span>
           <div class="pd-track" id="pd-track" tabindex="0" role="region" aria-label="상품 사진, 옆으로 넘겨 보기">
+            <div class="pd-slide pd-pack-slide" id="pd-pack-slide" hidden><img id="pd-pack-img" src="/assets/img/gen/shop2-p24-1200.webp?v=261226d" alt="라츠 24캔" width="1200" height="1200" fetchpriority="high"></div>
             <div class="pd-slide pd-main"><!-- 261216 대표: 상세 사진 위 뱃지 뺌 --><span class="sp-badge pd-tagline" id="pd-badge" hidden></span><img id="pd-img" src="/assets/img/gen/shop2-c-pour-1200.webp" alt="잔에 라츠를 따르는 손" width="1200" height="1200" fetchpriority="high"></div>
             <div class="pd-slide"><img src="/assets/img/gen/shop2-c-still-1200.webp" alt="라츠 캔과 거품 가득한 맥주잔, 홉과 레몬밤" width="1200" height="1200" loading="lazy"></div>
             <div class="pd-slide"><img src="/assets/img/gen/shop2-c-lifestyle-1200.webp" alt="저녁 거실 테이블 위 라츠 캔과 거품 가득한 맥주잔" width="1200" height="1200" loading="lazy"></div>
           </div>
-          <div class="pd-dots" id="pd-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+          <div class="pd-dots" id="pd-dots" aria-hidden="true"><i id="pd-dot-pack" hidden></i><i class="on"></i><i></i><i></i></div>
         </div>
       </div>
       <div class="pd-info">
@@ -718,17 +719,21 @@
     $('pd-unit').textContent = won(perCan(cur));
     var cp = firstCoupon(cur.price);
     $('pd-cpu').textContent = '캔당 ' + won(Math.round((cur.price - cp) / cur.n));
+    var packSlide = $('pd-pack-slide'), packDot = $('pd-dot-pack');
     if (!needPick) {
-      $('pd-img').src = '/assets/img/gen/' + cur.img + '-1200.webp?v=261226d';
-      $('pd-img').alt = '라츠 ' + packLabel(cur);
+      $('pd-pack-img').src = '/assets/img/gen/' + cur.img + '-1200.webp?v=261226d';
+      $('pd-pack-img').alt = '라츠 ' + packLabel(cur);
+      if (packSlide) packSlide.hidden = false;
+      if (packDot) packDot.hidden = false;
     } else {
-      $('pd-img').src = '/assets/img/gen/shop2-c-pour-1200.webp';
-      $('pd-img').alt = '잔에 라츠를 따르는 손';
+      if (packSlide) packSlide.hidden = true;
+      if (packDot) packDot.hidden = true;
     }
     $('pd-badge').textContent = packLabel(cur) + (cur.ship ? '' : ' / 무료배송') + (cur.tag ? ' / ' + cur.tag : '');
     $('pd-track').scrollLeft = 0;
-    if ($('pd-count')) $('pd-count').textContent = '1 / ' + $('pd-dots').children.length;
-    for (var dk = 0; dk < $('pd-dots').children.length; dk++) $('pd-dots').children[dk].className = dk === 0 ? 'on' : '';
+    var visDots = Array.prototype.filter.call($('pd-dots').children, function (el) { return !el.hidden; });
+    if ($('pd-count')) $('pd-count').textContent = '1 / ' + visDots.length;
+    for (var dk = 0; dk < visDots.length; dk++) visDots[dk].className = dk === 0 ? 'on' : '';
     $('pd-gift').hidden = !cur.gift;
     $('pd-gift').textContent = cur.gift ? '세트 구성: 라츠 48캔 + ' + cur.gift : '';
     // 배송비: 5만 원 이상 무료, 그보다 적으면 3,000원 (쿠폰 할인 전 상품 금액, 261217 대표). 아래 계산은 DB와 같은 캔 수 기준이고 지금 구성에서는 결과가 같다
@@ -870,12 +875,14 @@
         render();
       }).catch(function () {});
   })(0);
-  // 사진 칸: 넘긴 위치에 맞춰 아래 막대 & 1/3 카운터 표시
+  // 사진 칸: 넘긴 위치에 맞춰 아래 막대 & 카운터(3장/4장 자동) 표시
   var track = $('pd-track'), dots = $('pd-dots').children, cnt = $('pd-count');
   track.addEventListener('scroll', function () {
-    var i = Math.round(track.scrollLeft / track.clientWidth);
-    for (var k = 0; k < dots.length; k++) dots[k].className = k === i ? 'on' : '';
-    if (cnt) cnt.textContent = (i + 1) + ' / ' + dots.length;
+    if (!track.clientWidth) return;
+    var visDots = Array.prototype.filter.call(dots, function (el) { return !el.hidden; });
+    var i = Math.max(0, Math.min(visDots.length - 1, Math.round(track.scrollLeft / track.clientWidth)));
+    for (var k = 0; k < visDots.length; k++) visDots[k].className = k === i ? 'on' : '';
+    if (cnt) cnt.textContent = (i + 1) + ' / ' + visDots.length;
   }, { passive: true });
   // 모바일 헤더 메뉴 토글
   var mb = $('pd-menu-btn'), mn = $('pd-mo-nav');
