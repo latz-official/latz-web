@@ -85,6 +85,14 @@
 
   // ======================================================================== 주문서
   function checkoutPage(form) {
+    // 261227 비회원 바로 구매: /checkout/?buy=latz-24:1 로 직행하면 장바구니를 그 구성으로 덮어쓰고 주소를 정리 (뒤로 갔다가 다시 눌러도 수량이 2배가 되지 않음)
+    var qParams = new URLSearchParams(location.search);
+    var buyParam = qParams.get('buy');
+    if (buyParam && window.LatzCart.parseItems) {
+      var directItems = window.LatzCart.parseItems(buyParam);
+      if (directItems.length && window.LatzCart.replace) window.LatzCart.replace(directItems);
+      history.replaceState(null, '', '/checkout/');
+    }
     var items = window.LatzCart.items();
     if (!items.length) { location.replace('/cart/'); return; }
     var f = form.elements;

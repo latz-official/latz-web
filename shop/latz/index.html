@@ -699,11 +699,12 @@
     var b = e.target.closest('.pd-up'); if (!b) return;
     var o = opts.querySelector('button[data-n="' + b.dataset.to + '"]'); if (o && !o.disabled) o.click();
   });
-  // 261217 자사 결제면 링크 주소 자체를 장바구니 주소로 (누르기 전에 주소를 읽는 AI 에이전트/새 탭 열기도 같은 곳으로)
+  // 261217 자사 결제면 링크 주소 자체를 장바구니/주문서 주소로 (261227: 비회원은 /cart/ 건너뛰고 /checkout/ 직행)
+  function isMember() { return !!(window.LatzAuth && window.LatzAuth.isSignedIn && window.LatzAuth.isSignedIn()); }
   function buyHref() {
     var CC = window.LATZ_CONFIG;
     return cur.ask ? 'https://pf.kakao.com/_VCIxnX/chat'
-      : CC && CC.CHECKOUT_MODE === 'own' ? CC.checkoutHref({ sku: 'latz-' + cur.n, qty: qty, from: 'shop-detail-' + cur.n })
+      : CC && CC.CHECKOUT_MODE === 'own' ? CC.checkoutHref({ sku: 'latz-' + cur.n, qty: qty, from: 'shop-detail-' + cur.n, direct: !isMember() })
       : '/go/buy/?from=shop-detail-' + cur.n;
   }
   function render() {
@@ -813,7 +814,7 @@
     var C = window.LATZ_CONFIG;
     if (closed[cur.n]) { e.preventDefault(); return; }
     if (cur.ask) return;
-    if (C && C.CHECKOUT_MODE === 'own') this.href = C.checkoutHref({ sku: 'latz-' + cur.n, qty: qty, from: 'shop-detail-' + cur.n });
+    if (C && C.CHECKOUT_MODE === 'own') this.href = C.checkoutHref({ sku: 'latz-' + cur.n, qty: qty, from: 'shop-detail-' + cur.n, direct: !isMember() });
   });
   render();
   // 휴대폰 구매 창: 구매 영역(pd-buyarea)을 창 안으로 옮겼다가 닫으면 제자리로. 상태와 이벤트는 그대로 하나

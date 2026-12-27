@@ -37,6 +37,11 @@
     },
     remove: function (sku) { write(read().filter(function (i) { return i.sku !== sku; })); },
     removeSkus: function (skus) { write(read().filter(function (i) { return skus.indexOf(i.sku) < 0; })); },
+    replace: function (list) {
+      var clean = Array.isArray(list) ? list.filter(function (i) { return i && SKU.test(i.sku) && i.qty >= 1; })
+        .map(function (i) { return { sku: i.sku, qty: Math.min(20, Math.max(1, i.qty | 0)) }; }) : [];
+      write(clean);
+    },
     clear: function () { write([]); }
   };
   window.LatzCart = api;

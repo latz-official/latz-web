@@ -129,11 +129,14 @@
     } catch (e) { /* 무시 */ }
   }
 
-  /** 구매하기 버튼이 갈 곳. from = GA·NT 꼬리표용 위치 이름, sku·qty 는 자사 결제일 때만 씀 */
+  /** 구매하기 버튼이 갈 곳. from = GA·NT 꼬리표용 위치 이름, sku·qty 는 자사 결제일 때만 씀, direct = /cart/ 건너뛰고 /checkout/ 직행 (비회원 바로구매) */
   C.checkoutHref = function (o) {
     o = o || {};
     var from = encodeURIComponent(o.from || 'etc');
     if (C.CHECKOUT_MODE === 'own') {
+      if (o.direct && o.sku) {
+        return '/checkout/?from=' + from + '&buy=' + encodeURIComponent(o.sku + ':' + Math.max(1, Math.min(20, +o.qty || 1)));
+      }
       var q = '?from=' + from;
       if (o.sku) q += '&add=' + encodeURIComponent(o.sku) + '&qty=' + (Math.max(1, Math.min(20, +o.qty || 1)));
       return '/cart/' + q;
