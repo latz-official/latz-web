@@ -70,6 +70,30 @@
   } catch (e) { /* 저장소를 못 쓰는 브라우저는 그냥 넘어간다 */ }
 })();
 
+/* 261228 7일 유입 보강: URL 에 utm_* 또는 fbclid 가 있으면 1st-party 쿠키 + localStorage(latz_utm_7d)에 7일간 보관한다.
+   PG 결제창·본인인증 리다이렉트 뒤에도 주문 생성 시 유입 값이 유실되지 않도록 latz-auth.js / checkout.js 가 보조로 읽는다. */
+(function () {
+  try {
+    var q = new URLSearchParams(location.search);
+    var KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'];
+    var fresh = {};
+    KEYS.forEach(function (k) {
+      var val = (q.get(k) || '').trim();
+      if (val) fresh[k] = val.slice(0, k === 'fbclid' ? 200 : 100);
+    });
+    if (!Object.keys(fresh).length) return;
+    fresh.at = Date.now();
+    var MAX_AGE = 7 * 86400; // 7일 (초)
+    var raw = JSON.stringify(fresh);
+    try { localStorage.setItem('latz_utm_7d', raw); } catch (e) { /* 무시 */ }
+    var sec = location.protocol === 'https:' ? '; Secure' : '';
+    document.cookie = 'latz_utm_7d=' + encodeURIComponent(raw) + '; Path=/; Max-Age=' + MAX_AGE + '; SameSite=Lax' + sec;
+    if (fresh.fbclid && !/(?:^|; )_fbc=/.test(document.cookie)) {
+      document.cookie = '_fbc=' + encodeURIComponent('fb.1.' + Date.now() + '.' + fresh.fbclid) + '; Path=/; Max-Age=' + MAX_AGE + '; SameSite=Lax' + sec;
+    }
+  } catch (e) { /* 무시 */ }
+})();
+
 /* 261215 가입 전 유입 경로 전체 기록 (latz_journey). 위 latz_attr 는 "첫 방문" 한 번만, 이것은 방문할 때마다 쌓는다.
    - 방문(세션) 하나 = 들어온 곳(다른 사이트 주소는 host 만, UTM 5종, ref, from) + 그 방문에서 본 페이지 순서(경로와 시각)
    - 새 방문으로 치는 때: 30분 넘게 아무 페이지도 안 봤거나, 다른 사이트·UTM·ref·from 꼬리표를 달고 들어왔을 때

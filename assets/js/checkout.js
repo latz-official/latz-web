@@ -378,7 +378,16 @@
         try {
           var ck = function (n) { var m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : undefined; };
           var mt = { fbp: ck('_fbp'), fbc: ck('_fbc') };
-          if (!mt.fbc) { var fc = new URLSearchParams(location.search).get('fbclid'); if (fc) mt.fbc = 'fb.1.' + Date.now() + '.' + fc; }
+          if (!mt.fbc) {
+            var fc = new URLSearchParams(location.search).get('fbclid');
+            if (!fc) {
+              try {
+                var u7 = JSON.parse(localStorage.getItem('latz_utm_7d') || 'null') || (ck('latz_utm_7d') ? JSON.parse(ck('latz_utm_7d')) : null);
+                if (u7 && u7.fbclid && (!u7.at || Date.now() - Number(u7.at) <= 7 * 864e5)) fc = u7.fbclid;
+              } catch (e) { /* 무시 */ }
+            }
+            if (fc) mt.fbc = 'fb.1.' + Date.now() + '.' + fc;
+          }
           if (mt.fbp || mt.fbc) body.meta = mt;
         } catch (e) { /* 무시 */ }
         ss(PENDING_KEY, { draft: true, idem: idem, guestToken: guestToken });
