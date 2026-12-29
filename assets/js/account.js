@@ -581,26 +581,41 @@
       });
 
       client.from('adult_verifications').select('verified_at,valid_until').maybeSingle().then(function (r) {
-        var a = r.data, el = $('[data-adult]');
-        if (a && new Date(a.valid_until) > new Date()) el.textContent = '인증 완료 / ' + a.valid_until.slice(0, 10) + '까지 유효합니다.';
-        else el.textContent = '아직 없습니다. 첫 주문 결제 뒤 휴대폰 본인인증으로 한 번 확인합니다(1년 유효).';
+        var a = r.data, el = $('[data-adult]'), note = $('[data-adult-note]');
+        if (a && new Date(a.valid_until) > new Date()) {
+          el.textContent = '인증 완료 / ' + a.valid_until.slice(0, 10) + '까지 유효합니다.';
+          if (note) note.hidden = true;
+        } else {
+          el.textContent = '아직 인증 전입니다.';
+          if (note) note.hidden = false;
+        }
       });
 
-      // 261208 저장한 배송지: 주문서에서 '이 배송지를 저장'한 주소를 보고 지운다 (주문서 안내 문구가 여기를 가리킴)
-      var al = $('[data-addresses]');
+      // 261208 저장한 배송지: 조회·추가·삭제 (최대 5개, 주문서에서도 저장 가능)
+      var al = $('[data-addresses]'), af = $('[data-form=address]'), addrAct = $('[data-addr-actions]');
+      var addrOpen = $('[data-addr-open]'), addrCancel = $('[data-addr-cancel]');
       var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-      function addrEmpty() { al.innerHTML = '<li class="addr-empty">저장한 배송지가 없습니다. 주문서에서 배송지를 저장하면 여기에 보입니다.</li>'; }
-      client.from('addresses').select('id,label,recipient,postcode,address1,address2,is_default').eq('user_id', uid)
-        .order('created_at', { ascending: false }).then(function (r) {
-          al.removeAttribute('aria-busy');
-          if (r.error) { al.innerHTML = '<li class="addr-empty">배송지를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</li>'; return; }
-          if (!r.data || !r.data.length) { addrEmpty(); return; }
-          al.innerHTML = r.data.map(function (a) {
-            return '<li class="addr" data-id="' + esc(a.id) + '"><div><b>' + esc(a.label || a.recipient) + (a.is_default ? ' <em>기본</em>' : '') + '</b>' +
-              '<span>' + esc(a.recipient) + ' / (' + esc(a.postcode) + ') ' + esc(a.address1) + (a.address2 ? ' ' + esc(a.address2) : '') + '</span></div>' +
-              '<button type="button" class="addr-del">지우기</button></li>';
-          }).join('');
-        });
+      function addrEmpty() { al.innerHTML = '<li class="addr-empty">저장한 배송지가 없습니다. 아래 "배송지 추가" 또는 주문서에서 저장할 수 있습니다.</li>'; }
+      function syncAddrLimit(count) {
+        if (!addrAct) return;
+        addrAct.hidden = count >= 5 || (af && !af.hidden);
+      }
+      function loadAddresses() {
+        return client.from('addresses').select('id,label,recipient,postcode,address1,address2,is_default').eq('user_id', uid)
+          .order('is_default', { ascending: false }).order('created_at', { ascending: false }).then(function (r) {
+            al.removeAttribute('aria-busy');
+            if (r.error) { al.innerHTML = '<li class="addr-empty">배송지를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</li>'; return; }
+            var list = r.data || [];
+            if (!list.length) { addrEmpty(); syncAddrLimit(0); return; }
+            al.innerHTML = list.map(function (a) {
+              return '<li class="addr" data-id="' + esc(a.id) + '"><div><b>' + esc(a.label || a.recipient) + (a.is_default ? ' <em>기본</em>' : '') + '</b>' +
+                '<span>' + esc(a.recipient) + ' / (' + esc(a.postcode) + ') ' + esc(a.address1) + (a.address2 ? ' ' + esc(a.address2) : '') + '</span></div>' +
+                '<button type="button" class="addr-del">지우기</button></li>';
+            }).join('');
+            syncAddrLimit(list.length);
+          });
+      }
+      loadAddresses();
       al.addEventListener('click', function (e) {
         var b = e.target.closest('.addr-del'); if (!b) return;
         var li = b.closest('.addr');
@@ -608,10 +623,84 @@
         b.disabled = true;
         client.from('addresses').delete().eq('id', li.dataset.id).then(function (r) {
           if (r.error) { b.disabled = false; msg('지우지 못했습니다. 잠시 후 다시 시도해 주세요.', 'error'); return; }
-          li.remove(); msg('배송지를 지웠습니다.', 'ok');
-          if (!al.querySelector('.addr')) addrEmpty();
+          msg('배송지를 지웠습니다.', 'ok');
+          loadAddresses();
         });
       });
+
+      if (addrOpen && af) {
+        addrOpen.addEventListener('click', function () {
+          af.hidden = false;
+          if (addrAct) addrAct.hidden = true;
+          if (!af.recipient.value && pf.display_name.value.trim()) af.recipient.value = pf.display_name.value.trim();
+          if (!af.phone.value && pf.phone.value.trim()) af.phone.value = pf.phone.value.trim();
+          if (!al.querySelector('.addr')) af.is_default.checked = true;
+          af.recipient.focus();
+        });
+        if (addrCancel) addrCancel.addEventListener('click', function () {
+          af.reset(); af.hidden = true;
+          syncAddrLimit(al.querySelectorAll('.addr').length);
+        });
+        var postBtn = af.querySelector('[data-postcode]');
+        if (postBtn) postBtn.addEventListener('click', function () {
+          new Promise(function (ok, no) {
+            if (window.daum && window.daum.Postcode) return ok();
+            var s = document.createElement('script');
+            s.src = 'https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js';
+            s.async = true;
+            s.onload = function () { ok(); };
+            s.onerror = function () { no(); };
+            document.head.appendChild(s);
+          }).then(function () {
+            new window.daum.Postcode({
+              oncomplete: function (d) {
+                af.postcode.value = d.zonecode;
+                af.address1.value = d.roadAddress || d.jibunAddress;
+                af.address2.focus();
+              }
+            }).open();
+          }).catch(function () { msg('주소 찾기를 열지 못했습니다. 우편번호와 주소를 직접 적어 주세요.', 'error'); });
+        });
+        af.addEventListener('submit', function (e) {
+          e.preventDefault(); msg('');
+          var recipient = af.recipient.value.trim();
+          var phone = af.phone.value.replace(/\D/g, '');
+          var postcode = af.postcode.value.trim();
+          var address1 = af.address1.value.trim();
+          if (!recipient) { msg('받는 분 이름을 입력해 주세요.', 'error'); af.recipient.focus(); return; }
+          if (!/^0[0-9]{8,10}$/.test(phone)) { msg('연락처를 숫자만 입력해 주세요. 예: 01012345678', 'error'); af.phone.focus(); return; }
+          if (!/^[0-9]{5}$/.test(postcode)) { msg('우편번호 5자리를 입력해 주세요.', 'error'); af.postcode.focus(); return; }
+          if (!address1) { msg('주소를 입력해 주세요.', 'error'); af.address1.focus(); return; }
+          busy(af, true);
+          var isDefault = !!af.is_default.checked || !al.querySelector('.addr');
+          var clearDefault = isDefault
+            ? client.from('addresses').update({ is_default: false }).eq('user_id', uid).eq('is_default', true)
+            : Promise.resolve({ error: null });
+          clearDefault.then(function (cr) {
+            if (cr && cr.error) throw cr.error;
+            return client.from('addresses').insert({
+              label: af.label.value.trim() || null,
+              recipient: recipient,
+              phone: phone,
+              postcode: postcode,
+              address1: address1,
+              address2: af.address2.value.trim() || null,
+              memo: af.memo.value.trim() || null,
+              is_default: isDefault
+            });
+          }).then(function (r) {
+            if (r.error) throw r.error;
+            af.reset(); af.hidden = true;
+            msg('배송지를 저장했습니다.', 'ok');
+            return loadAddresses();
+          }).catch(function (err) {
+            var m = err && /address_limit/.test(err.message || '')
+              ? '배송지는 최대 5개까지 저장할 수 있습니다.'
+              : '배송지를 저장하지 못했습니다. 입력값을 확인해 주세요.';
+            msg(m, 'error');
+          }).then(function () { busy(af, false); });
+        });
+      }
 
       pf.addEventListener('submit', function (e) {
         e.preventDefault(); msg('');
