@@ -64,8 +64,28 @@
       </form>
       <h2 class="acct-h2">성인 인증</h2>
       <p class="kv" data-adult>확인 중…</p>
-      <h2 class="acct-h2">저장한 배송지</h2>
+      <p class="note" data-adult-note hidden>별도 인증 버튼 없이, 첫 주문 결제 뒤 휴대폰 본인인증으로 1회 진행됩니다(1년 유효).</p>
+      <h2 class="acct-h2">저장한 배송지 <small class="acct-h2-sub">(최대 5개)</small></h2>
       <ul class="addr-list" data-addresses aria-busy="true"><li class="addr-empty">확인 중…</li></ul>
+      <div class="addr-actions" data-addr-actions hidden>
+        <button type="button" class="btn-main btn-sub" data-addr-open>배송지 추가</button>
+      </div>
+      <form class="form addr-form" data-form="address" novalidate hidden>
+        <label class="fld"><span>배송지 별칭 <small>선택 (예: 집, 회사)</small></span><input type="text" name="label" maxlength="20"></label>
+        <label class="fld"><span>받는 분</span><input type="text" name="recipient" autocomplete="shipping name" required maxlength="40"></label>
+        <label class="fld"><span>연락처 <small>숫자만</small></span><input type="tel" name="phone" autocomplete="shipping tel" inputmode="numeric" required maxlength="13"></label>
+        <label class="fld"><span>우편번호</span>
+          <span class="addr-post"><input type="text" name="postcode" autocomplete="shipping postal-code" inputmode="numeric" required maxlength="5"><button type="button" class="addr-post-btn" data-postcode>주소 찾기</button></span>
+        </label>
+        <label class="fld"><span>주소</span><input type="text" name="address1" autocomplete="shipping address-line1" required maxlength="200"></label>
+        <label class="fld"><span>상세 주소 <small>선택</small></span><input type="text" name="address2" autocomplete="shipping address-line2" maxlength="200"></label>
+        <label class="fld"><span>배송 메모 <small>선택</small></span><input type="text" name="memo" maxlength="100" placeholder="예: 문 앞에 놓아 주세요"></label>
+        <label class="ck"><input type="checkbox" name="is_default"> <span>기본 배송지로 설정</span></label>
+        <div class="addr-btns">
+          <button class="btn-main btn-sub" type="button" data-addr-cancel>취소</button>
+          <button class="btn-main" type="submit">배송지 저장</button>
+        </div>
+      </form>
       <p class="acct-links"><a href="/account/">마이페이지로</a></p>
     </div>
   </section>
