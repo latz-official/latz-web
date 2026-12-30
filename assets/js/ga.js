@@ -30,7 +30,7 @@
    - 이름·이메일·전화번호 같은 개인정보는 보내지 않는다 (고급 매칭 끔). 서버 전환 API(CAPI)는 따로 붙인다
    - ID 를 비우면 꺼진다 */
 (function () {
-  var ID = '3466746696861181';
+  var ID = ''; // 261230 기존 픽셀(3466746696861181) 비활성화. 새 계정 픽셀 ID 발급 후 여기에 입력
   window.latzTrack = function () {};
   if (!ID || /^\/admin\//.test(location.pathname)) return;
   /* eslint-disable */
@@ -88,9 +88,7 @@
     try { localStorage.setItem('latz_utm_7d', raw); } catch (e) { /* 무시 */ }
     var sec = location.protocol === 'https:' ? '; Secure' : '';
     document.cookie = 'latz_utm_7d=' + encodeURIComponent(raw) + '; Path=/; Max-Age=' + MAX_AGE + '; SameSite=Lax' + sec;
-    if (fresh.fbclid && !/(?:^|; )_fbc=/.test(document.cookie)) {
-      document.cookie = '_fbc=' + encodeURIComponent('fb.1.' + Date.now() + '.' + fresh.fbclid) + '; Path=/; Max-Age=' + MAX_AGE + '; SameSite=Lax' + sec;
-    }
+    // 261230 기존 Meta 계정 분리로 _fbc 쿠키 생성 비활성화 (자사 7일 유입 분석용 latz_utm_7d 만 유지)
   } catch (e) { /* 무시 */ }
 })();
 

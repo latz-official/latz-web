@@ -13,8 +13,8 @@ function log(level, code, extra) {
 /** @returns {Promise<'sent'|'skipped_no_token'|'already_sent'|'failed'>} */
 export async function sendPurchaseToMeta(orderId) {
   const token = process.env.META_CAPI_TOKEN;
-  if (!token) return 'skipped_no_token';
   const pixelId = process.env.META_PIXEL_ID || DEFAULT_PIXEL_ID;
+  if (!token || !pixelId) return 'skipped_no_token';
   const testEventCode = process.env.META_TEST_EVENT_CODE || null;
   try {
     const sb = getServiceClient();

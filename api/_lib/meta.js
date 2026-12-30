@@ -7,7 +7,7 @@
 // 개인정보: 이메일·휴대전화·회원 번호는 SHA-256 으로 바꿔서만 보낸다(Meta 규격). 값 자체는 로그에 남기지 않는다.
 import { createHash } from 'node:crypto';
 
-export const DEFAULT_PIXEL_ID = '3466746696861181';
+export const DEFAULT_PIXEL_ID = ''; // 261230 기존 픽셀(3466746696861181) 제거. 새 계정 픽셀은 Vercel META_PIXEL_ID 환경변수로 지정
 const GRAPH = 'https://graph.facebook.com/v21.0';
 
 const sha = (s) => createHash('sha256').update(s).digest('hex');
