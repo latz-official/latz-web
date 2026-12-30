@@ -116,6 +116,7 @@
     return A.api('/account/complete-signup', { auth: 'required', body: body }).then(function (r) {
       if (r && !r.already) {
         clearSource(); try { localStorage.removeItem('latz_journey'); } catch (e) {}
+        if (window.latzTrack) window.latzTrack('CompleteRegistration', { status: true });   // 261218 Meta 픽셀 가입 완료 (처음 한 번만)
       }
       return r;
     });
