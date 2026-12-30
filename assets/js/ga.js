@@ -43,7 +43,7 @@
   window.latzTrack = function (name, params, eventId) {
     try { fbq('track', name, params || {}, eventId ? { eventID: String(eventId) } : undefined); } catch (e) { /* 무시 */ }
   };
-  if (location.pathname === '/shop/latz/') latzTrack('ViewContent', { content_ids: ['latz'], content_type: 'product_group', content_name: '라츠 355ml', currency: 'KRW' });
+  if (/^\/shop\/latz(\/(alt|taste|cal))?\/?$/.test(location.pathname)) latzTrack('ViewContent', { content_ids: ['latz'], content_type: 'product_group', content_name: '라츠 355ml', currency: 'KRW' });
 })();
 
 /* 261211 가입 경로 기록용: 이 브라우저의 "첫 방문" 값을 localStorage(latz_attr)에 30일 동안 적어 둔다.
