@@ -3,10 +3,9 @@ import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { call, guestOrder, fakePaid, resetFake, closeAllPending, setStock } from './helpers.mjs';
 
-const { ga, meta } = await import('../../api/_orders/deps.js');
+const { ga } = await import('../../api/_orders/deps.js');
 const { sendRefundsToGa } = await import('../../api/_orders/ga.js');
 const { refundOrder } = await import('../../api/_orders/refund.js');
-meta.post = async () => ({ ok: true });
 let sent = [];
 const ok = async (b) => { sent.push(b); return { ok: true }; };
 const mine = (no) => sent.map((b) => b.events[0]).filter((e) => e.params.transaction_id === no);
