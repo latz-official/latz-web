@@ -10,7 +10,7 @@ meta.post = async (args) => { metaSent.push(args); return { ok: true, status: 20
 
 beforeEach(async () => {
   resetFake(); await closeAllPending(); await setStock(240); sent.length = 0; metaSent.length = 0;
-  process.env.OPENAI_ADS_CAPI_KEY = 'test-key'; process.env.META_CAPI_TOKEN = 'test-token'; delete process.env.OPENAI_ADS_VALIDATE_ONLY;
+  process.env.OPENAI_ADS_CAPI_KEY = 'test-key'; delete process.env.OPENAI_ADS_VALIDATE_ONLY;
 });
 
 test('결제 확정 때 order_created 1번: id = 주문번호, 쿠키·금액 포함, Meta 도 같이 1번, 다시 와도 또 안 보냄', async () => {

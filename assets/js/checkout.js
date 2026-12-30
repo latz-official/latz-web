@@ -366,12 +366,8 @@
         }
         // 261215 유입 경로 (방문자 번호, 첫 방문, 주문 전 방문 기록). 비회원 주문도 어디서 왔는지 남긴다
         try { var tr = A.tracking ? A.tracking() : {}; Object.keys(tr).forEach(function (k) { body[k] = tr[k]; }); } catch (e) { /* 무시 */ }
-        // 261218 Meta 픽셀 브라우저 번호(_fbp)·광고 클릭 번호(_fbc). 서버가 결제 확정 때 전환 API 로 '구매'를 보낼 때 같이 보낸다
         try {
           var ck = function (n) { var m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : undefined; };
-          var mt = { fbp: ck('_fbp'), fbc: ck('_fbc') };
-          if (!mt.fbc) { var fc = new URLSearchParams(location.search).get('fbclid'); if (fc) mt.fbc = 'fb.1.' + Date.now() + '.' + fc; }
-          if (mt.fbp || mt.fbc) body.meta = mt;
           // 261219 OpenAI 픽셀 광고 클릭 번호(__oppref)·브라우저 번호(__obref). 서버 전환 API 로 '구매'를 보낼 때 같이 보낸다
           var oa = { oppref: ck('__oppref'), obref: ck('__obref') };
           if (oa.oppref || oa.obref) body.oai = oa;

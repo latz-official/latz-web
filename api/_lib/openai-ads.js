@@ -6,12 +6,21 @@
 // 개인정보: 이메일·휴대전화·회원 번호는 SHA-256 으로 바꿔서만 보낸다(OpenAI 규격). 값 자체는 로그에 남기지 않는다.
 // 공식 문서: developers.openai.com/ads/conversions-api
 import { createHash } from 'node:crypto';
-import { hashEmail, hashPhone } from './meta.js';   // 정규화 규칙이 같다 (이메일 소문자·공백 제거, 전화 82 국가번호 + 숫자만)
 
 export const DEFAULT_OAI_PIXEL_ID = '8MicQEkbTvALDaYT4dra3V';
 const ENDPOINT = 'https://bzr.openai.com/v1/events';
 
 const sha = (s) => createHash('sha256').update(s).digest('hex');
+function hashEmail(email) {
+  const e = String(email || '').trim().toLowerCase();
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) ? sha(e) : undefined;
+}
+function hashPhone(phone) {
+  const d = String(phone || '').replace(/\D/g, '');
+  if (/^0[0-9]{8,10}$/.test(d)) return sha('82' + d.slice(1));
+  if (/^82[0-9]{8,10}$/.test(d)) return sha(d);
+  return undefined;
+}
 const REF = /^[\x21-\x7e]+$/;
 export const validOppref = (v) => (typeof v === 'string' && v.length <= 500 && REF.test(v) ? v : undefined);
 export const validObref = (v) => (typeof v === 'string' && v.length <= 200 && REF.test(v) ? v : undefined);
