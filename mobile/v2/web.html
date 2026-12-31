@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>라츠 상세 v2 — 웹 / 채널 폭별 미리보기</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#eef0eb;color:#1f241a;font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif}
+  .bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px;background:#22351a;color:#eef1e8;box-shadow:0 2px 12px rgba(0,0,0,.14)}
+  .bar .left{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:700}
+  .bar .left span{color:#c9d3be;font-weight:500;font-size:13px}
+  .bar .btns{display:flex;align-items:center;gap:8px}
+  .bar button,.bar a{appearance:none;border:1px solid rgba(238,241,232,.26);background:transparent;color:#eef1e8;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none}
+  .bar button.on{background:#d8f26a;border-color:#d8f26a;color:#1f241a}
+  .bar a.direct{background:rgba(255,255,255,.12)}
+  .stage{display:flex;justify-content:center;padding:28px 16px 64px}
+  .frame-wrap{background:#fff;box-shadow:0 16px 48px rgba(31,36,26,.12);border-radius:4px;overflow:hidden;transition:width .2s ease;width:860px}
+  iframe{display:block;width:100%;border:0;min-height:1200px}
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="left">
+    <strong>라츠 상세 v2 · 웹 미리보기</strong>
+    <span id="meta">자사몰·네이버 폭 860px</span>
+  </div>
+  <div class="btns">
+    <button class="on" data-w="860" data-label="자사몰·네이버 폭 860px">웹 / 네이버 (860)</button>
+    <button data-w="780" data-label="쿠팡 상세 폭 780px">쿠팡 (780)</button>
+    <button data-w="390" data-label="모바일 기기 폭 390px">모바일 (390)</button>
+    <a class="direct" href="/mobile/v2/" target="_blank" rel="noopener">원본 열기 ↗</a>
+  </div>
+</div>
+<div class="stage">
+  <div class="frame-wrap" id="fw">
+    <iframe id="pv" src="/mobile/v2/" title="라츠 상세 v2 미리보기"></iframe>
+  </div>
+</div>
+<script>
+  const fw = document.getElementById('fw');
+  const pv = document.getElementById('pv');
+  const meta = document.getElementById('meta');
+  function resizeFrame() {
+    try {
+      const doc = pv.contentDocument || pv.contentWindow.document;
+      if (doc && doc.body) {
+        const w = parseInt(fw.style.width || '860', 10);
+        const scale = Math.min(1, w / 860);
+        pv.style.height = Math.ceil(doc.documentElement.scrollHeight * (scale === 1 ? 1 : 1)) + 80 + 'px';
+      }
+    } catch (e) {}
+  }
+  pv.addEventListener('load', () => { resizeFrame(); setTimeout(resizeFrame, 800); setTimeout(resizeFrame, 2000); });
+  document.querySelectorAll('.bar button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.bar button').forEach(b => b.classList.remove('on'));
+      btn.classList.add('on');
+      fw.style.width = btn.dataset.w + 'px';
+      meta.textContent = btn.dataset.label;
+      setTimeout(resizeFrame, 260);
+    });
+  });
+</script>
+</body>
+</html>
