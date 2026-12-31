@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>라츠 상세 v2 — 첫 장 시안 6종 비교</title>
+<title>라츠 상세 v2 — 첫 장 시안 4종 (확정 문구)</title>
 <link rel="stylesheet" href="../base.css">
 <style>
   html,body{background:#1b1d19;margin:0;padding:0;overflow-x:hidden;color:#f5f6f2}
@@ -12,98 +12,75 @@
   .wrap{width:860px;margin:0 auto;padding:48px 0 120px}
   .top-nav{padding:0 24px 36px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:48px}
   .top-nav h1{margin:0;font-size:40px;font-weight:800;letter-spacing:-.04em;color:#fff}
-  .top-nav p{margin:12px 0 0;font-size:22px;line-height:1.55;color:#bfc5b7}
+  .top-nav p{margin:12px 0 0;font-size:21px;line-height:1.55;color:#bfc5b7}
   .top-nav .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
   .top-nav .chips a{padding:10px 18px;border-radius:999px;background:#2b3026;color:#eef1e8;font-size:19px;font-weight:600;text-decoration:none;border:1px solid rgba(255,255,255,.12)}
   .top-nav .chips a.back{background:#3E8E2C;border-color:#3E8E2C;color:#fff}
-  .case{margin:0 0 88px}
-  .case-meta{display:flex;align-items:baseline;justify-content:space-between;padding:0 20px 16px}
+  .case{margin:0 0 92px}
+  .case-meta{display:flex;align-items:baseline;justify-content:space-between;padding:0 20px 12px}
   .case-meta .tag{display:inline-block;padding:6px 14px;border-radius:8px;background:#D8F26A;color:#1F241A;font-size:18px;font-weight:800;letter-spacing:-.02em;margin-right:12px}
   .case-meta h2{margin:0;font-size:28px;font-weight:700;color:#fff;letter-spacing:-.03em;display:inline}
   .case-meta .file{font:500 17px/1 "Inter Tight",monospace;color:#9da494}
   .case-note{padding:0 20px 18px;font-size:19px;line-height:1.5;color:#c7cdbf;margin:0}
   .poster{position:relative;width:860px;overflow:hidden;border-radius:6px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
   .poster img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-  .rings{position:absolute;border-radius:50%;pointer-events:none}
-  .bub{position:absolute;border-radius:50%;background:rgba(255,255,255,.32);pointer-events:none}
 
-  /* A: 퍼플 포어링 (제주누보 정통 오마주) */
-  #pA{height:1040px;background:#7B3F8C}
-  #pA .bg{object-position:50% 50%}
-  #pA .r1{right:-170px;bottom:-170px;width:760px;height:760px;background:repeating-radial-gradient(circle,transparent 0 42px,rgba(255,255,255,.12) 42px 44px)}
-  #pA .r2{left:-190px;top:-160px;width:620px;height:620px;background:repeating-radial-gradient(circle,transparent 0 46px,rgba(255,255,255,.1) 46px 48px)}
-  #pA .copy{position:absolute;left:50px;top:64px;z-index:2}
-  #pA .copy span{display:block;width:fit-content;color:#fff;font-weight:800;letter-spacing:-.05em;padding:6px 10px 10px 0;border-bottom:3px solid rgba(255,255,255,.55);text-shadow:0 4px 20px rgba(55,14,68,.38)}
-  #pA .copy .l1{font-size:60px;font-weight:700;padding-top:0}
-  #pA .copy .l2{font-size:80px}
-  #pA .copy .l3{font-size:90px;border-bottom-color:#fff}
-  #pA .brand{position:absolute;right:52px;bottom:146px;z-index:2;text-align:right}
-  #pA .brand .ko{display:inline-block;font-size:158px;line-height:.95;font-weight:900;letter-spacing:-.06em;color:#fff;padding-bottom:16px;border-bottom:7px solid #fff;text-shadow:0 6px 26px rgba(55,14,68,.42)}
+  /* 공통 하단 브랜드 바 스타일 보조 */
+  .spec{font-size:26px;font-weight:600;letter-spacing:-.03em;line-height:1.3}
 
-  /* B: 세이지 포어링 (현재 v2 적용안) */
-  #pB{height:1060px;background:#D5DDCC}
-  #pB .bg{object-position:50% 48%;transform:scale(1.03);transform-origin:55% 50%}
-  #pB .r1{right:-160px;bottom:-160px;width:720px;height:720px;background:repeating-radial-gradient(circle,transparent 0 42px,rgba(255,255,255,.18) 42px 44px)}
-  #pB .copy{position:absolute;left:52px;top:64px;z-index:2}
-  #pB .copy span{display:block;width:fit-content;font-weight:800;letter-spacing:-.05em;color:#1F381B;padding:8px 8px 10px 0;border-bottom:3px solid rgba(31,56,27,.4);text-shadow:0 2px 16px rgba(255,255,255,.4)}
-  #pB .copy .l1{font-size:58px;font-weight:700;padding-top:0}
-  #pB .copy .l2{font-size:74px}
-  #pB .copy .l3{font-size:84px;color:#2E6E24;border-bottom-color:rgba(46,110,36,.55)}
-  #pB .brand{position:absolute;right:56px;bottom:188px;z-index:2}
-  #pB .brand .ko{display:inline-block;font-size:152px;line-height:.96;font-weight:900;letter-spacing:-.06em;color:#1F381B;padding-bottom:16px;border-bottom:6px solid #1F381B;text-shadow:0 4px 20px rgba(255,255,255,.5)}
+  /* 1안: login-1200.webp (햇살 그림자 에디토리얼) */
+  #p1{height:1180px;background:#DFE4D5}
+  #p1 .bg{object-position:50% 72%;transform:scale(1.02)}
+  #p1 .top-copy{position:absolute;left:58px;top:76px;z-index:2}
+  #p1 .top-copy span{display:block;width:fit-content;font-weight:800;letter-spacing:-.05em;color:#1F331B;padding:6px 10px 10px 0;border-bottom:3px solid rgba(31,51,27,.36)}
+  #p1 .top-copy span:first-child{padding-top:0}
+  #p1 .top-copy .l1{font-size:74px;font-weight:600;line-height:1.12}
+  #p1 .top-copy .l2{font-size:88px;line-height:1.12}
+  #p1 .top-copy .l3{font-size:102px;line-height:1.08;color:#2E6E24;border-bottom-color:rgba(46,110,36,.52)}
+  #p1 .bot-bar{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:42px 58px 46px;background:linear-gradient(to top,rgba(24,30,20,.82) 0%,rgba(24,30,20,.56) 62%,rgba(24,30,20,0) 100%);display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+  #p1 .bot-bar .ko{font-size:112px;line-height:.92;font-weight:900;letter-spacing:-.06em;color:#fff;padding-bottom:6px;border-bottom:5px solid #D8F26A}
+  #p1 .bot-bar .spec{color:#EEF1E8;text-align:right;font-size:27px;padding-bottom:10px}
+  #p1 .bot-bar .spec b{color:#D8F26A;font-weight:700}
 
-  /* C: 선셋 매거진 커버 (중앙 대칭 에디토리얼) */
-  #pC{height:1080px;background:#A56B8D}
-  #pC .bg{object-position:50% 62%}
-  #pC .shade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(56,22,64,.42) 0%,rgba(56,22,64,.12) 42%,rgba(0,0,0,0) 65%)}
-  #pC .head{position:absolute;left:0;right:0;top:72px;text-align:center;z-index:2;padding:0 56px}
-  #pC .head .sub{margin:0;font-size:44px;line-height:1.38;font-weight:600;letter-spacing:-.035em;color:#fff;text-shadow:0 3px 16px rgba(32,12,38,.36)}
-  #pC .head .sub b{font-weight:800;border-bottom:3px solid rgba(255,255,255,.75);padding-bottom:4px}
-  #pC .head .ko{margin:24px 0 0;font-size:184px;line-height:.9;font-weight:900;letter-spacing:-.05em;color:#fff;text-shadow:0 10px 34px rgba(32,12,38,.3)}
+  /* 2안: s01-c1.webp (세이지 스튜디오 클래식 매거진) */
+  #p2{height:1220px;background:#EEF1E8;display:flex;flex-direction:column}
+  #p2 .head-area{padding:78px 58px 52px;position:relative;z-index:2}
+  #p2 .head-area .l1{font-size:66px;line-height:1.16;font-weight:500;letter-spacing:-.045em;color:#3A4234;margin:0}
+  #p2 .head-area .l2{font-size:96px;line-height:1.12;font-weight:900;letter-spacing:-.055em;color:#1F241A;margin:6px 0 0}
+  #p2 .head-area .l2 em{font-style:normal;color:#2E6E24}
+  #p2 .photo-area{position:relative;width:860px;height:690px;overflow:hidden;flex:none}
+  #p2 .photo-area img{width:100%;height:100%;object-fit:cover;object-position:50% 56%;display:block}
+  #p2 .foot-bar{flex:1;background:#22351A;padding:0 58px;display:flex;align-items:center;justify-content:space-between}
+  #p2 .foot-bar .ko{font-size:84px;font-weight:900;letter-spacing:-.055em;color:#fff;line-height:1}
+  #p2 .foot-bar .spec{color:#EEF1E8;font-size:27px;text-align:right;line-height:1.4}
+  #p2 .foot-bar .spec b{color:#D8F26A}
 
-  /* D: 퍼플 스플래시 임팩트 (상하 대비) */
-  #pD{height:1020px;background:#6F3684}
-  #pD .bg{object-position:50% 60%;transform:scale(1.04)}
-  #pD .top-bar{position:absolute;left:0;right:0;top:0;height:360px;background:linear-gradient(to bottom,rgba(53,17,67,.58) 0%,rgba(53,17,67,0) 100%)}
-  #pD .bot-bar{position:absolute;left:0;right:0;bottom:0;height:210px;background:linear-gradient(to top,rgba(35,12,44,.6) 0%,rgba(35,12,44,0) 100%)}
-  #pD .copy{position:absolute;left:54px;top:60px;z-index:2}
-  #pD .copy .l1{font-size:50px;font-weight:600;color:rgba(255,255,255,.94);letter-spacing:-.035em;margin:0}
-  #pD .copy .l2{font-size:84px;line-height:1.12;font-weight:900;color:#fff;letter-spacing:-.05em;margin:10px 0 0;text-shadow:0 6px 24px rgba(32,10,40,.42)}
-  #pD .copy .l2 em{font-style:normal;color:#D8F26A}
-  #pD .brand{position:absolute;left:54px;right:54px;bottom:42px;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;border-top:2px solid rgba(255,255,255,.35);padding-top:18px}
-  #pD .brand .ko{font-size:122px;line-height:.9;font-weight:900;letter-spacing:-.06em;color:#fff;text-shadow:0 6px 24px rgba(0,0,0,.3)}
-  #pD .brand .note{font-size:28px;font-weight:600;color:rgba(255,255,255,.9);letter-spacing:-.02em;padding-bottom:10px}
+  /* 3안: shop2-c-still-1200.webp (자연광 리넨 웜 미니멀) */
+  #p3{height:1180px;background:#F3ECE0}
+  #p3 .head-area{position:absolute;left:0;right:0;top:0;z-index:2;padding:74px 58px 52px;background:linear-gradient(to bottom,#F4EFE4 0%,#F4EFE4 72%,rgba(244,239,228,0) 100%)}
+  #p3 .head-area .l1{font-size:62px;line-height:1.18;font-weight:600;letter-spacing:-.04em;color:#4E4738;margin:0}
+  #p3 .head-area .l2{font-size:94px;line-height:1.1;font-weight:900;letter-spacing:-.055em;color:#1F241A;margin:6px 0 0}
+  #p3 .head-area .rule{width:96px;height:5px;background:#3E8E2C;margin-top:26px}
+  #p3 .bg{top:180px;height:900px;inset:auto 0 100px 0;object-position:50% 52%}
+  #p3 .foot-bar{position:absolute;left:0;right:0;bottom:0;height:132px;background:#fff;z-index:2;padding:0 56px;display:flex;align-items:center;justify-content:space-between;border-top:2px solid rgba(31,36,26,.08)}
+  #p3 .foot-bar .ko{font-size:74px;font-weight:900;letter-spacing:-.055em;color:#1F241A}
+  #p3 .foot-bar .spec{font-size:26px;color:#4A5240;text-align:right;font-weight:600}
+  #p3 .foot-bar .spec b{color:#2E6E24}
 
-  /* E: 웜 크림 클로즈업 (핸드 그립 · 미니멀 타이포) */
-  #pE{height:1060px;background:#F5EBD7}
-  #pE .bg{object-position:50% 58%}
-  #pE .copy{position:absolute;left:56px;top:68px;z-index:2}
-  #pE .copy .l1{font-size:48px;font-weight:600;color:#4E4738;letter-spacing:-.035em;margin:0}
-  #pE .copy .l2{font-size:88px;line-height:1.1;font-weight:900;color:#1F241A;letter-spacing:-.05em;margin:10px 0 0}
-  #pE .brand{position:absolute;right:56px;bottom:52px;z-index:2;text-align:right}
-  #pE .brand .ko{display:inline-block;font-size:146px;line-height:.94;font-weight:900;letter-spacing:-.06em;color:#22351A;border-bottom:6px solid #3E8E2C;padding-bottom:10px}
-
-  /* F: 리빙룸 라이프스타일 (감성 · 저녁의 한 잔) */
-  #pF{height:1020px;background:#2A241E}
-  #pF .bg{object-position:50% 62%}
-  #pF .shade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(24,20,16,.76) 0%,rgba(24,20,16,.38) 34%,rgba(24,20,16,0) 62%,rgba(24,20,16,.52) 100%)}
-  #pF .copy{position:absolute;left:56px;right:56px;top:64px;z-index:2}
-  #pF .copy .l1{font-size:50px;font-weight:500;color:#F3EFE6;letter-spacing:-.035em;margin:0}
-  #pF .copy .l2{font-size:86px;line-height:1.12;font-weight:800;color:#fff;letter-spacing:-.05em;margin:12px 0 0}
-  #pF .copy .l2 span{background:linear-gradient(transparent 60%,rgba(216,242,106,.78) 60%,rgba(216,242,106,.78) 92%,transparent 92%);padding:0 4px}
-  #pF .brand{position:absolute;right:56px;bottom:50px;z-index:2}
-  #pF .brand .ko{font-size:132px;line-height:.92;font-weight:900;color:#fff;letter-spacing:-.06em;border-bottom:6px solid #D8F26A;padding-bottom:10px;text-shadow:0 6px 24px rgba(0,0,0,.4)}
-
-  /* 하단 참고 이미지 모음 */
-  .ref-sec{margin-top:96px;padding:48px 20px 0;border-top:1px solid rgba(255,255,255,.14)}
-  .ref-sec h2{margin:0 0 12px;font-size:32px;font-weight:800;color:#fff}
-  .ref-sec > p{margin:0 0 28px;font-size:20px;color:#b8bfb0}
-  .ref-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-  .ref-card{background:#262a22;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
-  .ref-card img{width:100%;height:360px;object-fit:cover;display:block}
-  .ref-card .cap{padding:18px 20px}
-  .ref-card .cap b{display:block;font-size:21px;color:#fff;margin-bottom:6px}
-  .ref-card .cap span{display:block;font-size:17px;color:#b8bfb0;line-height:1.45}
+  /* 4안: m07-pour.webp (역광 포어링 포스터) */
+  #p4{height:1080px;background:#E8E3D9}
+  #p4 .bg{object-position:50% 50%;transform:scale(1.03)}
+  #p4 .shade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(255,255,255,.32) 0%,rgba(255,255,255,0) 40%,rgba(24,28,20,0) 64%,rgba(24,28,20,.78) 100%)}
+  #p4 .top-copy{position:absolute;right:56px;top:64px;z-index:2;text-align:right}
+  #p4 .top-copy span{display:block;margin-left:auto;width:fit-content;font-weight:800;letter-spacing:-.05em;color:#1F241A;padding:6px 0 8px 10px;border-bottom:3px solid rgba(31,36,26,.45);text-shadow:0 2px 16px rgba(255,255,255,.65)}
+  #p4 .top-copy span:first-child{padding-top:0}
+  #p4 .top-copy .l1{font-size:56px;font-weight:700}
+  #p4 .top-copy .l2{font-size:70px}
+  #p4 .top-copy .l3{font-size:84px;color:#2E6E24;border-bottom-color:rgba(46,110,36,.6)}
+  #p4 .bot-bar{position:absolute;left:56px;right:56px;bottom:48px;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+  #p4 .bot-bar .ko{font-size:120px;line-height:.92;font-weight:900;letter-spacing:-.06em;color:#fff;padding-bottom:10px;border-bottom:6px solid #D8F26A;text-shadow:0 6px 24px rgba(0,0,0,.35)}
+  #p4 .bot-bar .spec{color:#F5F7F1;font-size:27px;text-align:right;padding-bottom:12px;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+  #p4 .bot-bar .spec b{color:#D8F26A}
 
   html,body{zoom:var(--z,1)}
 </style>
@@ -112,154 +89,99 @@
 <body>
 <div class="wrap">
   <div class="top-nav">
-    <h1>상세 v2 · 첫 장 포스터 시안 6종</h1>
-    <p>저장소 내 실사·생성 에셋을 활용해 레이아웃·배경 톤·무드를 다르게 제작했습니다. 마음에 드는 안(예: “A안으로 해줘”)을 골라 주시면 <code>/mobile/v2/</code> 첫 장에 바로 반영하겠습니다.</p>
+    <h1>상세 v2 · 첫 장 시안 4종 (확정 문구)</h1>
+    <p>문구: <strong>소믈리에가 / 제대로 만든 / 제로맥주</strong> · <strong>라츠</strong> · <strong>저칼로리 &amp; 제로슈거 / 대체알코올 함유</strong><br>요청하신 4장의 이미지로 레이아웃을 다르게 구성했습니다. 마음에 드는 안(예: “1안으로 해줘”)을 골라 주세요.</p>
     <div class="chips">
       <a class="back" href="/mobile/v2/">← v2 전체 보기</a>
-      <a href="#sA">A. 퍼플 포어링</a>
-      <a href="#sB">B. 세이지 포어링</a>
-      <a href="#sC">C. 선셋 커버</a>
-      <a href="#sD">D. 퍼플 스플래시</a>
-      <a href="#sE">E. 웜 크림 핸드</a>
-      <a href="#sF">F. 리빙룸 감성</a>
-      <a href="#refs">참고 에셋 모음</a>
+      <a href="#s1">1안 · login-1200</a>
+      <a href="#s2">2안 · s01-c1</a>
+      <a href="#s3">3안 · shop2-c-still</a>
+      <a href="#s4">4안 · m07-pour</a>
     </div>
   </div>
 
-  <!-- A안 -->
-  <div class="case" id="sA">
+  <!-- 1안: login-1200.webp -->
+  <div class="case" id="s1">
     <div class="case-meta">
-      <div><span class="tag">A안 · 추천</span><h2>퍼플 포어링 포스터 (제주누보 정통 오마주)</h2></div>
-      <span class="file">pour-1200.webp</span>
+      <div><span class="tag">1안 · 추천</span><h2>햇살 그림자 에디토리얼 (로그인 이미지)</h2></div>
+      <span class="file">login-1200.webp</span>
     </div>
-    <p class="case-note">고채도 라츠 퍼플 배경 + 흰색 볼드 3줄 &amp; 밑줄 + 얼음·홉·맥주 거품 연출. 스크롤 정지력과 제주누보 레퍼런스 매칭도가 가장 높습니다.</p>
-    <div class="poster" id="pA">
-      <img class="bg" src="../../assets/img/gen/pour-1200.webp" alt="퍼플 배경 라츠 캔 따르는 사진">
-      <div class="rings r1"></div><div class="rings r2"></div>
-      <i class="bub" style="width:20px;height:20px;left:130px;top:630px"></i>
-      <i class="bub" style="width:14px;height:14px;left:220px;top:560px"></i>
-      <i class="bub" style="width:16px;height:16px;left:740px;top:510px"></i>
-      <div class="copy">
-        <span class="l1">소믈리에가 만든</span>
-        <span class="l2">제대로 된</span>
+    <p class="case-note">상단 세이지 햇살 벽면에 문구가 깔끔하게 들어가고, 하단 다크 올리브 그라데이션 바에 ‘라츠’와 핵심 스펙을 고정해 가독성이 가장 좋습니다.</p>
+    <div class="poster" id="p1">
+      <img class="bg" src="../../assets/img/gen/login-1200.webp" alt="햇살 그림자와 리넨 위 라츠 캔과 맥주잔">
+      <div class="top-copy">
+        <span class="l1">소믈리에가</span>
+        <span class="l2">제대로 만든</span>
         <span class="l3">제로맥주</span>
       </div>
-      <div class="brand"><span class="ko">라츠</span></div>
-    </div>
-  </div>
-
-  <!-- B안 -->
-  <div class="case" id="sB">
-    <div class="case-meta">
-      <div><span class="tag">B안 · 현재 적용</span><h2>세이지 포어링 포스터 (클린 미니멀)</h2></div>
-      <span class="file">pour-open-1200.webp</span>
-    </div>
-    <p class="case-note">현재 <code>/mobile/v2/</code>에 올라가 있는 버전. 풀오픈 탭 캔과 세이지 톤이 깔끔하고 자사몰 전체 무드와 자연스럽게 이어집니다.</p>
-    <div class="poster" id="pB">
-      <img class="bg" src="../img/pour-open-1200.webp" alt="세이지 배경 풀오픈 캔 따르는 사진">
-      <div class="rings r1"></div>
-      <div class="copy">
-        <span class="l1">소믈리에가 만든</span>
-        <span class="l2">제대로 된</span>
-        <span class="l3">제로맥주</span>
-      </div>
-      <div class="brand"><span class="ko">라츠</span></div>
-    </div>
-  </div>
-
-  <!-- C안 -->
-  <div class="case" id="sC">
-    <div class="case-meta">
-      <div><span class="tag">C안</span><h2>선셋 매거진 커버형 (중앙 대칭 · 에디토리얼)</h2></div>
-      <span class="file">mood-can-glass-1400.webp</span>
-    </div>
-    <p class="case-note">노을빛 그라데이션 위에 잡지 표지처럼 대형 ‘라츠’ 로고를 중앙 배치. 감각적이고 프리미엄 수제맥주 인상을 줍니다.</p>
-    <div class="poster" id="pC">
-      <img class="bg" src="../../assets/img/mood-can-glass-1400.webp" alt="선셋 그라데이션 라츠 캔과 잔">
-      <div class="shade"></div>
-      <div class="head">
-        <p class="sub">소믈리에가 만든 <b>제대로 된 제로맥주</b></p>
-        <p class="ko">라츠</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- D안 -->
-  <div class="case" id="sD">
-    <div class="case-meta">
-      <div><span class="tag">D안</span><h2>퍼플 스플래시 임팩트 (역동적 볼드)</h2></div>
-      <span class="file">splash-1200.webp</span>
-    </div>
-    <p class="case-note">튀어 오르는 거품과 대리석 트레이 위에 형광 라임 포인트(‘제로맥주’)와 하단 와이드 바 ‘라츠’를 배치한 시원한 광고 포스터형입니다.</p>
-    <div class="poster" id="pD">
-      <img class="bg" src="../../assets/img/gen/splash-1200.webp" alt="거품 튀는 라츠 캔과 잔">
-      <div class="top-bar"></div><div class="bot-bar"></div>
-      <div class="copy">
-        <p class="l1">소믈리에가 만든</p>
-        <p class="l2">제대로 된 <em>제로맥주</em></p>
-      </div>
-      <div class="brand">
+      <div class="bot-bar">
         <span class="ko">라츠</span>
-        <span class="note">355ml · 32kcal · Zero Sugar</span>
+        <span class="spec">저칼로리 &amp; 제로슈거<br><b>대체알코올 함유</b></span>
       </div>
     </div>
   </div>
 
-  <!-- E안 -->
-  <div class="case" id="sE">
+  <!-- 2안: s01-c1.webp -->
+  <div class="case" id="s2">
     <div class="case-meta">
-      <div><span class="tag">E안</span><h2>웜 크림 클로즈업 (핸드 그립 · 미니멀)</h2></div>
-      <span class="file">brew-hand-1200.webp</span>
+      <div><span class="tag">2안</span><h2>세이지 스튜디오 클래식 (상·중·하 3단)</h2></div>
+      <span class="file">s01-c1.webp</span>
     </div>
-    <p class="case-note">물방울 맺힌 캔 디자인이 가장 크게 보이는 구도. 맥아 이삭과 웜 크림 톤이 원료·양조 신뢰감을 직관적으로 전달합니다.</p>
-    <div class="poster" id="pE">
-      <img class="bg" src="../../assets/img/gen/brew-hand-1200.webp" alt="손에 든 라츠 캔과 보리 이삭">
-      <div class="copy">
-        <p class="l1">소믈리에가 만든</p>
-        <p class="l2">제대로 된<br>제로맥주</p>
+    <p class="case-note">글씨와 사진이 전혀 겹치지 않는 정석 매거진 3단 구조. 딥 올리브(#22351A) 하단 띠에 ‘라츠’와 스펙이 또렷하게 잡힙니다.</p>
+    <div class="poster" id="p2">
+      <div class="head-area">
+        <p class="l1">소믈리에가</p>
+        <p class="l2">제대로 만든 <em>제로맥주</em></p>
       </div>
-      <div class="brand"><span class="ko">라츠</span></div>
+      <div class="photo-area">
+        <img src="../img/s01-c1.webp" alt="세이지 배경 라츠 캔과 맥주잔">
+      </div>
+      <div class="foot-bar">
+        <span class="ko">라츠</span>
+        <span class="spec">저칼로리 &amp; 제로슈거<br><b>대체알코올 함유</b></span>
+      </div>
     </div>
   </div>
 
-  <!-- F안 -->
-  <div class="case" id="sF">
+  <!-- 3안: shop2-c-still-1200.webp -->
+  <div class="case" id="s3">
     <div class="case-meta">
-      <div><span class="tag">F안</span><h2>리빙룸 라이프스타일 (퇴근 후 감성)</h2></div>
-      <span class="file">shop2-c-lifestyle-1200.webp</span>
+      <div><span class="tag">3안</span><h2>자연광 리넨 웜 미니멀</h2></div>
+      <span class="file">shop2-c-still-1200.webp</span>
     </div>
-    <p class="case-note">실제 음용 장면(집·소파·안주)에 라임 형광펜 하이라이트를 얹어 ‘지금 당장 마시고 싶은’ 공감 전환을 노리는 시안입니다.</p>
-    <div class="poster" id="pF">
-      <img class="bg" src="../../assets/img/gen/shop2-c-lifestyle-1200.webp" alt="거실 테이블 위 라츠 캔과 맥주잔">
+    <p class="case-note">따뜻한 크림 톤과 홉·맥아 소품이 어우러진 클린 포스터. 하단 화이트 바가 다음 섹션(말풍선 공감)으로 자연스럽게 이어집니다.</p>
+    <div class="poster" id="p3">
+      <img class="bg" src="../../assets/img/gen/shop2-c-still-1200.webp" alt="리넨 위 라츠 캔과 맥주잔, 홉, 맥아">
+      <div class="head-area">
+        <p class="l1">소믈리에가</p>
+        <p class="l2">제대로 만든 제로맥주</p>
+        <div class="rule"></div>
+      </div>
+      <div class="foot-bar">
+        <span class="ko">라츠</span>
+        <span class="spec">저칼로리 &amp; 제로슈거<br><b>대체알코올 함유</b></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4안: m07-pour.webp -->
+  <div class="case" id="s4">
+    <div class="case-meta">
+      <div><span class="tag">4안</span><h2>역광 포어링 포스터 (우상단 카피)</h2></div>
+      <span class="file">m07-pour.webp</span>
+    </div>
+    <p class="case-note">따르는 역동감이 살아있는 역광 컷. 우상단 커튼 여백에 3줄 밑줄 카피, 하단 그라데이션 위에 ‘라츠’와 스펙을 시원하게 올렸습니다.</p>
+    <div class="poster" id="p4">
+      <img class="bg" src="../img/m07-pour.webp" alt="역광 테이블에서 라츠 캔을 따르는 모습">
       <div class="shade"></div>
-      <div class="copy">
-        <p class="l1">소믈리에가 만든</p>
-        <p class="l2">제대로 된 <span>제로맥주</span></p>
+      <div class="top-copy">
+        <span class="l1">소믈리에가</span>
+        <span class="l2">제대로 만든</span>
+        <span class="l3">제로맥주</span>
       </div>
-      <div class="brand"><span class="ko">라츠</span></div>
-    </div>
-  </div>
-
-  <!-- 참고 에셋 모음 -->
-  <div class="ref-sec" id="refs">
-    <h2>함께 참고할 수 있는 보유 이미지</h2>
-    <p>현재 저장소(<code>assets/img/gen/</code>, <code>mobile/img/</code>)에 바로 쓸 수 있는 고해상도 컷들입니다.</p>
-    <div class="ref-grid">
-      <div class="ref-card">
-        <img src="../../assets/img/gen/g-ice-800.webp" alt="얼음 바스켓 라츠">
-        <div class="cap"><b>g-ice-800.webp</b><span>칠링/여름 시즌·시원함 강조 포스터나 할인 배너용</span></div>
-      </div>
-      <div class="ref-card">
-        <img src="../../assets/img/gen/g-two-800.webp" alt="두 캔과 맥주잔">
-        <div class="cap"><b>g-two-800.webp</b><span>퍼플 배경 2캔 구성. 1+1/번들 프로모션 컷으로 적합</span></div>
-      </div>
-      <div class="ref-card">
-        <img src="../../assets/img/gen/shop2-c-still-1200.webp" alt="리넨 위 캔과 잔">
-        <div class="cap"><b>shop2-c-still-1200.webp</b><span>밝은 자연광 정물 컷. 홉·맥아 원료 소개 전환용</span></div>
-      </div>
-      <div class="ref-card">
-        <img src="../img/m07-pour.webp" alt="테이블 위 따르는 컷">
-        <div class="cap"><b>m07-pour.webp</b><span>부드러운 역광 테이블 컷. 공감→브릿지 섹션용</span></div>
+      <div class="bot-bar">
+        <span class="ko">라츠</span>
+        <span class="spec">저칼로리 &amp; 제로슈거<br><b>대체알코올 함유</b></span>
       </div>
     </div>
   </div>
