@@ -26,9 +26,10 @@
   .hero{position:relative;width:860px;height:1120px;overflow:hidden;background:#DFE4D5}
   .hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 72%;display:block}
   /* 공통 상단 타이포: 밑줄 없음, 동일 톤·크기 */
-  .hero .top-copy{position:absolute;left:58px;top:76px;z-index:2;font-size:84px;line-height:1.18;font-weight:800;letter-spacing:-.048em;color:#1F331B;margin:0}
-  .hero .grad-bot{position:absolute;left:0;right:0;bottom:0;height:280px;background:linear-gradient(to top,rgba(24,30,20,.78) 0%,rgba(24,30,20,.38) 55%,rgba(24,30,20,0) 100%);z-index:1}
-  .hero .brand-left{position:absolute;right:58px;bottom:48px;z-index:2;font-size:112px;line-height:.92;font-weight:900;letter-spacing:-.06em;color:#F3EFE3;margin:0;text-align:right;text-shadow:0 4px 20px rgba(24,30,20,.32)}
+  .hero .grad-top{position:absolute;left:0;top:0;width:72%;height:56%;background:radial-gradient(ellipse at 18% 22%,rgba(244,246,238,.66) 0%,rgba(244,246,238,.28) 48%,rgba(244,246,238,0) 78%);z-index:1;pointer-events:none}
+  .hero .top-copy{position:absolute;left:58px;top:76px;z-index:2;font-size:84px;line-height:1.18;font-weight:800;letter-spacing:-.048em;color:#121F10;margin:0;text-shadow:0 2px 18px rgba(244,246,238,.7)}
+  .hero .grad-bot{position:absolute;left:0;right:0;bottom:0;height:360px;background:linear-gradient(to top,rgba(16,24,14,.9) 0%,rgba(16,24,14,.52) 52%,rgba(16,24,14,0) 100%);z-index:1}
+  .hero .brand-left{position:absolute;right:58px;bottom:48px;z-index:2;font-size:112px;line-height:.92;font-weight:900;letter-spacing:-.06em;color:#FAF8F0;margin:0;text-align:right;text-shadow:0 6px 26px rgba(10,16,8,.68),0 2px 6px rgba(10,16,8,.4)}
   .hero .brand-center{position:absolute;left:0;right:0;bottom:142px;z-index:2;text-align:center;font-size:116px;line-height:.92;font-weight:900;letter-spacing:-.06em;color:#fff;margin:0}
 
   /* 1-A: 화이트 원형 아이콘 바 (기존 3아이콘 톤 계승) */
@@ -87,6 +88,7 @@
     <div class="card-wrap">
       <div class="hero">
         <img class="bg" src="../../assets/img/gen/login-1200.webp" alt="햇살 그림자와 리넨 위 라츠">
+        <div class="grad-top" aria-hidden="true"></div>
         <p class="top-copy">소믈리에가<br>제대로 만든<br>제로맥주</p>
         <div class="grad-bot"></div>
         <p class="brand-left">라츠</p>
@@ -111,6 +113,7 @@
     <div class="card-wrap">
       <div class="hero">
         <img class="bg" src="../../assets/img/gen/login-1200.webp" alt="햇살 그림자와 리넨 위 라츠">
+        <div class="grad-top" aria-hidden="true"></div>
         <p class="top-copy">소믈리에가<br>제대로 만든<br>제로맥주</p>
         <div class="grad-bot"></div>
         <p class="brand-center">라츠</p>
@@ -130,6 +133,7 @@
     <div class="card-wrap">
       <div class="hero" style="height:1060px">
         <img class="bg" src="../../assets/img/gen/login-1200.webp" alt="햇살 그림자와 리넨 위 라츠">
+        <div class="grad-top" aria-hidden="true"></div>
         <p class="top-copy">소믈리에가<br>제대로 만든<br>제로맥주</p>
       </div>
       <div class="strip-c">
@@ -155,6 +159,7 @@
     <div class="card-wrap">
       <div class="hero">
         <img class="bg" src="../../assets/img/gen/login-1200.webp" alt="햇살 그림자와 리넨 위 라츠">
+        <div class="grad-top" aria-hidden="true"></div>
         <p class="top-copy">소믈리에가<br>제대로 만든<br>제로맥주</p>
         <div class="grad-bot"></div>
         <div class="line-d">

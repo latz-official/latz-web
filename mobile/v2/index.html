@@ -17,9 +17,10 @@ h3{font-size:60px;line-height:1.32;font-weight:700}
 #S_01P{padding:0;background:#22351A}
 #S_01P .hero-box{position:relative;width:860px;height:1100px;overflow:hidden;background:#DFE4D5}
 #S_01P .hero-box img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 72%;display:block}
-#S_01P .hero-box .top-copy{position:absolute;left:58px;top:76px;z-index:2;font-size:84px;line-height:1.18;font-weight:800;letter-spacing:-.048em;color:#1F331B;margin:0}
-#S_01P .hero-box .grad-bot{position:absolute;left:0;right:0;bottom:0;height:280px;background:linear-gradient(to top,rgba(24,30,20,.78) 0%,rgba(24,30,20,.38) 55%,rgba(24,30,20,0) 100%);z-index:1}
-#S_01P .hero-box .brand-right{position:absolute;right:58px;bottom:48px;z-index:2;font-size:112px;line-height:.92;font-weight:900;letter-spacing:-.06em;color:#F3EFE3;margin:0;text-align:right;text-shadow:0 4px 20px rgba(24,30,20,.32)}
+#S_01P .hero-box .grad-top{position:absolute;left:0;top:0;width:72%;height:56%;background:radial-gradient(ellipse at 18% 22%,rgba(244,246,238,.66) 0%,rgba(244,246,238,.28) 48%,rgba(244,246,238,0) 78%);z-index:1;pointer-events:none}
+#S_01P .hero-box .top-copy{position:absolute;left:58px;top:76px;z-index:2;font-size:84px;line-height:1.18;font-weight:800;letter-spacing:-.048em;color:#121F10;margin:0;text-shadow:0 2px 18px rgba(244,246,238,.7)}
+#S_01P .hero-box .grad-bot{position:absolute;left:0;right:0;bottom:0;height:360px;background:linear-gradient(to top,rgba(16,24,14,.9) 0%,rgba(16,24,14,.52) 52%,rgba(16,24,14,0) 100%);z-index:1}
+#S_01P .hero-box .brand-right{position:absolute;right:58px;bottom:48px;z-index:2;font-size:112px;line-height:.92;font-weight:900;letter-spacing:-.06em;color:#FAF8F0;margin:0;text-align:right;text-shadow:0 6px 26px rgba(10,16,8,.68),0 2px 6px rgba(10,16,8,.4)}
 #S_01P .strip-olive{background:#22351A;padding:38px 44px;display:flex;align-items:center;justify-content:center;gap:0}
 #S_01P .strip-olive .item{flex:1;display:flex;align-items:center;justify-content:center;gap:18px;padding:6px 12px}
 #S_01P .strip-olive .item + .item{border-left:1.5px solid rgba(216,242,106,.24)}
@@ -30,6 +31,7 @@ h3{font-size:60px;line-height:1.32;font-weight:700}
 </style>
 <div class="hero-box">
  <img class="bg" src="../../assets/img/gen/login-1200.webp" alt="햇살 그림자와 리넨 위 라츠 캔과 맥주잔">
+ <div class="grad-top" aria-hidden="true"></div>
  <p class="top-copy">소믈리에가<br>제대로 만든<br>제로맥주</p>
  <div class="grad-bot"></div>
  <p class="brand-right">라츠</p>
