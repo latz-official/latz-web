@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>라츠 상세 v2 — Same taste 섹션 디자인 제안 4종</title>
+<link rel="stylesheet" href="../base.css">
+<style>
+  html,body{background:#1b1d19;margin:0;padding:0;overflow-x:hidden;color:#f5f6f2}
+  body{font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif;word-break:keep-all}
+  .wrap{width:860px;margin:0 auto;padding:48px 0 120px}
+  .top-nav{padding:0 24px 36px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:48px}
+  .top-nav h1{margin:0;font-size:40px;font-weight:800;letter-spacing:-.04em;color:#fff}
+  .top-nav p{margin:12px 0 0;font-size:21px;line-height:1.55;color:#bfc5b7}
+  .top-nav .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .top-nav .chips a{padding:10px 18px;border-radius:999px;background:#2b3026;color:#eef1e8;font-size:19px;font-weight:600;text-decoration:none;border:1px solid rgba(255,255,255,.12)}
+  .top-nav .chips a.back{background:#3E8E2C;border-color:#3E8E2C;color:#fff}
+  .case{margin:0 0 92px}
+  .case-meta{display:flex;align-items:baseline;justify-content:space-between;padding:0 20px 12px}
+  .case-meta .tag{display:inline-block;padding:6px 14px;border-radius:8px;background:#D8F26A;color:#1F241A;font-size:18px;font-weight:800;letter-spacing:-.02em;margin-right:12px}
+  .case-meta h2{margin:0;font-size:28px;font-weight:700;color:#fff;letter-spacing:-.03em;display:inline}
+  .case-note{padding:0 20px 18px;font-size:19px;line-height:1.5;color:#c7cdbf;margin:0}
+  .frame{position:relative;width:860px;overflow:hidden;border-radius:6px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+
+  /* A안: 아치 프레임 에디토리얼 (라츠 캔 아치 모티프 오마주) */
+  #cA{background:#EEF1E8;padding:104px 64px 0;text-align:center}
+  #cA .kicker{font:500 22px/1 "Inter Tight",sans-serif;letter-spacing:.32em;color:#66705C;margin:0 0 32px;text-indent:.32em}
+  #cA .en{font:300 104px/1.04 "Inter Tight",sans-serif;letter-spacing:-.035em;color:#1F241A;margin:0}
+  #cA .en em{font-style:italic;font-weight:300;color:#3A5A32}
+  #cA .sub{font-size:34px;line-height:1.55;font-weight:500;color:#4A5240;letter-spacing:-.025em;margin:34px 0 68px}
+  #cA .arch{position:relative;width:680px;height:780px;margin:0 auto;border-radius:340px 340px 0 0;overflow:hidden;border:2px solid rgba(34,53,26,.16);background:#DDE4D3}
+  #cA .arch img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;display:block}
+  #cA .seal{position:absolute;right:56px;top:370px;width:136px;height:136px;border-radius:50%;background:#22351A;color:#E8EED4;display:flex;flex-direction:column;align-items:center;justify-content:center;font:500 18px/1.28 "Inter Tight",sans-serif;letter-spacing:.12em;transform:rotate(-8deg);box-shadow:0 12px 28px rgba(31,36,26,.18)}
+  #cA .seal b{font-size:28px;font-weight:500;letter-spacing:-.02em;color:#D8F26A}
+
+  /* B안: 딥 올리브 + 경계선 오버랩 매거진 */
+  #cB{background:#22351A;padding:0}
+  #cB .top{padding:110px 60px 140px;color:#F3EFE3}
+  #cB .top .sub{font-size:34px;line-height:1.55;font-weight:500;color:#C3CEB6;margin:0 0 26px;letter-spacing:-.025em}
+  #cB .top .en{font:200 122px/1.02 "Inter Tight",sans-serif;letter-spacing:-.04em;color:#F3EFE3;margin:0}
+  #cB .photo{position:relative;margin:-92px 48px 0;height:820px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.28)}
+  #cB .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 56%;display:block}
+  #cB .foot{padding:44px 48px 56px;display:flex;justify-content:space-between;align-items:center;color:#A9B899;font:400 22px/1 "Inter Tight",sans-serif;letter-spacing:.12em}
+
+  /* C안: 스위스 에디토리얼 그리드 */
+  #cC{background:#F8F9F5;padding:96px 56px 104px;color:#1F241A}
+  #cC .rule-top{display:flex;justify-content:space-between;align-items:center;border-top:2px solid #1F241A;border-bottom:1px solid rgba(31,36,26,.18);padding:18px 0;font:500 20px/1 "Inter Tight",sans-serif;letter-spacing:.18em;color:#4A5240;margin-bottom:58px}
+  #cC .t1{font:300 112px/.98 "Inter Tight",sans-serif;letter-spacing:-.04em;margin:0;color:#1F241A}
+  #cC .t2{font:300 112px/.98 "Inter Tight",sans-serif;letter-spacing:-.04em;margin:8px 0 0;text-align:right;color:#2E6E24}
+  #cC .body-grid{display:grid;grid-template-columns:1fr 62px;gap:28px;align-items:end;margin-top:52px}
+  #cC .img-box{height:680px;overflow:hidden;background:#E2E8D8}
+  #cC .img-box img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;display:block}
+  #cC .vert{writing-mode:vertical-rl;font:500 18px/1 "Inter Tight",sans-serif;letter-spacing:.26em;color:#66705C;padding:8px 0}
+  #cC .cap{margin-top:42px;padding-top:26px;border-top:1px solid rgba(31,36,26,.16);display:flex;justify-content:space-between;align-items:baseline}
+  #cC .cap p{margin:0;font-size:32px;line-height:1.5;font-weight:500;color:#2C3327;letter-spacing:-.03em}
+  #cC .cap span{font:500 22px/1 "Inter Tight",sans-serif;letter-spacing:.1em;color:#66705C}
+
+  /* D안: 다크 딥 올리브 프레임 포스터 */
+  #cD{background:#1D2718;padding:64px}
+  #cD .inner{border:1.5px solid rgba(232,238,212,.28);padding:78px 54px 60px;text-align:center}
+  #cD .en{font:200 106px/1.05 "Inter Tight",sans-serif;letter-spacing:-.035em;color:#F3EFE3;margin:0}
+  #cD .div-line{width:64px;height:2px;background:#D8F26A;margin:36px auto}
+  #cD .sub{font-size:34px;line-height:1.55;font-weight:400;color:#C8D3BC;letter-spacing:-.025em;margin:0 0 60px}
+  #cD .img-box{height:690px;overflow:hidden;border-radius:4px}
+  #cD .img-box img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;display:block}
+  #cD .meta{margin-top:34px;font:400 20px/1 "Inter Tight",sans-serif;letter-spacing:.22em;color:rgba(232,238,212,.6)}
+
+  html,body{zoom:var(--z,1)}
+</style>
+<script>(function(){function f(){var w=document.documentElement.clientWidth||innerWidth;document.documentElement.style.setProperty("--z",Math.min(1,w/860))}f();addEventListener("resize",f)})()</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-nav">
+    <h1>Same taste, Same feeling · 디자인 제안 4종</h1>
+    <p>문구와 사진(<code>s01-c1.webp</code>)은 그대로 두고, <strong>와디즈 후기 → Same taste → POINT 01</strong> 사이 호흡이 살아나도록 디자인 톤을 다르게 구성했습니다. 마음에 드는 안을 골라 주세요!</p>
+    <div class="chips">
+      <a class="back" href="/mobile/v2/">← v2 전체 보기</a>
+      <a href="#sA">A안 · 아치 프레임</a>
+      <a href="#sB">B안 · 오버랩 매거진</a>
+      <a href="#sC">C안 · 스위스 그리드</a>
+      <a href="#sD">D안 · 다크 포스터</a>
+    </div>
+  </div>
+
+  <!-- A안 -->
+  <div class="case" id="sA">
+    <div class="case-meta"><div><span class="tag">A안 · 추천</span><h2>아치 프레임 에디토리얼 (캔 모티프 오마주)</h2></div></div>
+    <p class="case-note">라츠 캔 라벨의 시그니처 ‘아치’ 모양을 사진 프레임으로 가져오고, 작은 딥 올리브 스탬프를 얹어 브랜드 통일감과 감도를 동시에 잡았습니다.</p>
+    <div class="frame" id="cA">
+      <p class="kicker">NON-ALCOHOLIC CRAFT</p>
+      <h2 class="en">Same taste,<br><em>Same feeling</em></h2>
+      <p class="sub">맥주를 사랑하는 사람이,<br>그 즐거움을 포기하지 않도록</p>
+      <div class="seal"><b>32</b>KCAL<br>355ML</div>
+      <div class="arch"><img src="../img/s01-c1.webp" alt="라츠 캔과 맥주잔"></div>
+    </div>
+  </div>
+
+  <!-- B안 -->
+  <div class="case" id="sB">
+    <div class="case-meta"><div><span class="tag">B안</span><h2>딥 올리브 오버랩 매거진</h2></div></div>
+    <p class="case-note">밝은 와디즈 후기 다음, 짙은 올리브 색면으로 한 번 시선을 환기하고 사진이 위로 걸치도록 배치한 감각적인 룩북 스타일입니다.</p>
+    <div class="frame" id="cB">
+      <div class="top">
+        <p class="sub">맥주를 사랑하는 사람이, 그 즐거움을 포기하지 않도록</p>
+        <h2 class="en">Same taste,<br>Same feeling</h2>
+      </div>
+      <div class="photo"><img src="../img/s01-c1.webp" alt="라츠 캔과 맥주잔"></div>
+      <div class="foot"><span>LATZ · ZERO SUGAR</span><span>355ML / 32KCAL</span></div>
+    </div>
+  </div>
+
+  <!-- C안 -->
+  <div class="case" id="sC">
+    <div class="case-meta"><div><span class="tag">C안</span><h2>비대칭 스위스 그리드</h2></div></div>
+    <p class="case-note">좌/우로 어긋난 타이포와 얇은 구분선, 세로 캡션을 활용한 모던 스튜디오 스타일. 가장 깔끔하고 디자이너 작업물 같은 인상입니다.</p>
+    <div class="frame" id="cC">
+      <div class="rule-top"><span>LATZ EDITORIAL</span><span>01 / BREWED LIKE BEER</span></div>
+      <p class="t1">Same taste,</p>
+      <p class="t2">Same feeling</p>
+      <div class="body-grid">
+        <div class="img-box"><img src="../img/s01-c1.webp" alt="라츠 캔과 맥주잔"></div>
+        <div class="vert">LOW CALORIE · ZERO SUGAR</div>
+      </div>
+      <div class="cap">
+        <p>맥주를 사랑하는 사람이,<br>그 즐거움을 포기하지 않도록</p>
+        <span>LATZ 355ML</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- D안 -->
+  <div class="case" id="sD">
+    <div class="case-meta"><div><span class="tag">D안</span><h2>다크 올리브 프레임 포스터</h2></div></div>
+    <p class="case-note">얇은 보더 프레임 안에 사진과 문구를 정돈해 넣은 클래식 포스터형. `POINT 01` 직전 묵직하고 고급스러운 쉼표 역할을 합니다.</p>
+    <div class="frame" id="cD">
+      <div class="inner">
+        <h2 class="en">Same taste,<br>Same feeling</h2>
+        <div class="div-line"></div>
+        <p class="sub">맥주를 사랑하는 사람이,<br>그 즐거움을 포기하지 않도록</p>
+        <div class="img-box"><img src="../img/s01-c1.webp" alt="라츠 캔과 맥주잔"></div>
+        <p class="meta">LATZ · 355ML · 32KCAL</p>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
