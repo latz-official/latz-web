@@ -5,7 +5,7 @@ import { getServiceClient } from '../_lib/supabase.js';
 import { storeId } from '../_lib/portone.js';
 import { portone } from './deps.js';
 import { callRpc, methodLabel } from './common.js';
-import { sendPurchaseToOpenAI } from './openai-capi.js';
+import { sendPurchaseToMeta } from './meta-capi.js';
 import { sendRefundsToGa } from './ga.js';
 
 function log(level, code, extra) {
@@ -37,6 +37,28 @@ async function autoCancel(p, reasonCode) {
   return ok;
 }
 
+/** 포트원 실패 응답(p.failure)을 payments 테이블에 기록 (261227) */
+async function recordPaymentFailure(sb, paymentId, p) {
+  if (!p || p.status !== 'FAILED') return;
+  const f = p.failure && typeof p.failure === 'object' ? p.failure : {};
+  const failureCode = f.pgCode ? String(f.pgCode).slice(0, 80)
+    : f.reason ? String(f.reason).slice(0, 80)
+    : null;
+  const failureReason = f.pgMessage ? String(f.pgMessage).slice(0, 500)
+    : f.reason ? String(f.reason).slice(0, 500)
+    : null;
+  const patch = {
+    failure_code: failureCode,
+    failure_reason: failureReason,
+    failed_at: p.failedAt || new Date().toISOString(),
+  };
+  if (p.channel && p.channel.pgProvider) {
+    patch.pg_provider = String(p.channel.pgProvider).slice(0, 40);
+  }
+  const { error: failErr } = await sb.from('payments').update(patch).eq('payment_id', paymentId);
+  if (failErr) log('error', 'record_payment_failure_failed', { paymentId, err: failErr.code || failErr.message });
+}
+
 /**
  * @param {string} paymentId 우리 결제 ID (payments.payment_id)
  * @param {{ abandoned?: boolean, source?: string }} [opt]
@@ -62,6 +84,9 @@ export async function syncPayment(paymentId, opt = {}) {
   const orderStatus = local.orders && local.orders.status;
 
   if (!p || p.status === 'READY' || p.status === 'FAILED') {
+    if (p && p.status === 'FAILED') {
+      await recordPaymentFailure(sb, paymentId, p);
+    }
     if (orderStatus === 'pending_payment' && (opt.abandoned || (p && p.status === 'FAILED'))) {
       await callRpc('close_unpaid_order', { p_order_id: local.order_id, p_reason: 'payment_failed', p_actor: 'system' });
       return { status: 'failed', reason: 'payment_failed' };
@@ -87,8 +112,9 @@ export async function syncPayment(paymentId, opt = {}) {
       p_paid_at: p.paidAt || new Date().toISOString(),
     });
     if (r === 'confirmed' || r === 'already_paid') {
-      // 261219 OpenAI 전환 API order_created (토큰 있을 때만, 주문당 한 번, 실패해도 확정은 그대로)
-      await sendPurchaseToOpenAI(local.order_id);
+      // 261218 Meta 전환 API '구매' (토큰 있을 때만, 주문당 한 번, 실패해도 확정은 그대로).
+      // already_paid 도 부른다: 앞선 전송이 실패했으면 다음 확인(완료 화면 재방문·웹훅 재전송)에서 다시 보냄. 보낸 뒤엔 차지에서 걸러짐
+      await sendPurchaseToMeta(local.order_id);
       return { status: 'paid' };
     }
     if (r === 'amount_mismatch' || r === 'out_of_stock') {

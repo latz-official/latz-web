@@ -147,14 +147,29 @@
     } catch (e) { /* 무시 */ }
     try {
       var at = JSON.parse(localStorage.getItem('latz_attr') || 'null');
+      var u7 = null;
+      try { u7 = JSON.parse(localStorage.getItem('latz_utm_7d') || 'null'); } catch (e) { /* 무시 */ }
+      if (!u7) {
+        try {
+          var cm = document.cookie.match(/(?:^|; )latz_utm_7d=([^;]*)/);
+          if (cm) u7 = JSON.parse(decodeURIComponent(cm[1]));
+        } catch (e) { /* 무시 */ }
+      }
+      if (u7 && u7.at && Date.now() - Number(u7.at) > 7 * 864e5) u7 = null;
+      var att = {};
       if (at && typeof at === 'object') {
-        var att = {};
         ['landing', 'ref_host', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'ref', 'from'].forEach(function (k) {
           if (typeof at[k] === 'string' && at[k]) att[k] = at[k].slice(0, 100);
         });
         if (typeof at.at === 'number') att.at = String(at.at);
-        if (Object.keys(att).length) out.attribution = att;
       }
+      if (u7 && typeof u7 === 'object') {
+        ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) {
+          if (!att[k] && typeof u7[k] === 'string' && u7[k]) att[k] = u7[k].slice(0, 100);
+        });
+        if (!att.at && typeof u7.at === 'number') att.at = String(u7.at);
+      }
+      if (Object.keys(att).length) out.attribution = att;
     } catch (e) { /* 무시 */ }
     try {
       var j = JSON.parse(localStorage.getItem('latz_journey') || 'null');

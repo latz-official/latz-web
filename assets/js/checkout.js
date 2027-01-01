@@ -57,7 +57,7 @@
       ['주문 상태', U.esc(o.statusLabel)],
       ['주문일', U.esc(fmtDate(o.createdAt))],
       ['받는 분', U.esc((r.name || '') + ' ' + (r.phone || ''))],
-      ['주소', U.esc('(' + (r.postcode || '') + ') ' + (r.address1 || '') + ' ' + (r.address2 || ''))]
+      ['주소', U.esc((r.postcode ? '(' + r.postcode + ') ' : '') + (r.address1 || '') + (r.address2 ? ' ' + r.address2 : ''))]
     ];
     if (r.memo) rows.push(['배송 메모', U.esc(r.memo)]);
     if (o.payment) rows.push(['결제', U.esc(methodText(o.payment.method)) + (o.payment.receiptUrl ? ' / <a href="' + U.esc(o.payment.receiptUrl) + '" target="_blank" rel="noopener">영수증</a>' : '')]);
@@ -85,6 +85,14 @@
 
   // ======================================================================== 주문서
   function checkoutPage(form) {
+    // 261227 비회원 바로 구매: /checkout/?buy=latz-24:1 로 직행하면 장바구니를 그 구성으로 덮어쓰고 주소를 정리 (뒤로 갔다가 다시 눌러도 수량이 2배가 되지 않음)
+    var qParams = new URLSearchParams(location.search);
+    var buyParam = qParams.get('buy');
+    if (buyParam && window.LatzCart.parseItems) {
+      var directItems = window.LatzCart.parseItems(buyParam);
+      if (directItems.length && window.LatzCart.replace) window.LatzCart.replace(directItems);
+      history.replaceState(null, '', '/checkout/');
+    }
     var items = window.LatzCart.items();
     if (!items.length) { location.replace('/cart/'); return; }
     var f = form.elements;
@@ -119,9 +127,11 @@
       var qb = { items: items, couponIssueId: coupon };
       if (!member && ivId) qb.guest = { guestKey: guestKey, identityVerificationId: ivId };   // 인증 뒤: 첫 주문 할인까지 계산
       return A.api('/orders/quote', { body: qb }).then(function (q) {
-        // 261218 Meta 픽셀: 주문서 금액을 처음 받았을 때 한 번만
+        // 261218 Meta 픽셀 + 270101 GA4 begin_checkout: 주문서 금액을 처음 받았을 때 한 번만
         if (!quote && window.latzTrack) window.latzTrack('InitiateCheckout', { value: q.total, currency: 'KRW', content_type: 'product',
-          content_ids: q.lines.map(function (l) { return l.sku; }), contents: q.lines.map(function (l) { return { id: l.sku, quantity: l.qty }; }),
+          content_ids: q.lines.map(function (l) { return l.sku; }),
+          contents: q.lines.map(function (l) { return { id: l.sku, quantity: l.qty, item_price: l.unitPrice }; }),
+          items: q.lines.map(function (l) { return { item_id: l.sku, item_name: l.name || l.sku, price: l.unitPrice, quantity: l.qty }; }),
           num_items: q.lines.reduce(function (n, l) { return n + l.qty; }, 0) });
         quote = q;
         linesEl.innerHTML = q.lines.map(function (l) { return U.lineHtml(l, false); }).join('');
@@ -366,11 +376,21 @@
         }
         // 261215 유입 경로 (방문자 번호, 첫 방문, 주문 전 방문 기록). 비회원 주문도 어디서 왔는지 남긴다
         try { var tr = A.tracking ? A.tracking() : {}; Object.keys(tr).forEach(function (k) { body[k] = tr[k]; }); } catch (e) { /* 무시 */ }
+        // 261218 Meta 픽셀 브라우저 번호(_fbp)·광고 클릭 번호(_fbc). 서버가 결제 확정 때 전환 API 로 '구매'를 보낼 때 같이 보낸다
         try {
           var ck = function (n) { var m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : undefined; };
-          // 261219 OpenAI 픽셀 광고 클릭 번호(__oppref)·브라우저 번호(__obref). 서버 전환 API 로 '구매'를 보낼 때 같이 보낸다
-          var oa = { oppref: ck('__oppref'), obref: ck('__obref') };
-          if (oa.oppref || oa.obref) body.oai = oa;
+          var mt = { fbp: ck('_fbp'), fbc: ck('_fbc') };
+          if (!mt.fbc) {
+            var fc = new URLSearchParams(location.search).get('fbclid');
+            if (!fc) {
+              try {
+                var u7 = JSON.parse(localStorage.getItem('latz_utm_7d') || 'null') || (ck('latz_utm_7d') ? JSON.parse(ck('latz_utm_7d')) : null);
+                if (u7 && u7.fbclid && (!u7.at || Date.now() - Number(u7.at) <= 7 * 864e5)) fc = u7.fbclid;
+              } catch (e) { /* 무시 */ }
+            }
+            if (fc) mt.fbc = 'fb.1.' + Date.now() + '.' + fc;
+          }
+          if (mt.fbp || mt.fbc) body.meta = mt;
         } catch (e) { /* 무시 */ }
         ss(PENDING_KEY, { draft: true, idem: idem, guestToken: guestToken });
         payBtn.textContent = '주문 만드는 중…';
@@ -502,10 +522,11 @@
           if (pending.guestToken) ss('latz_last_guest', { orderNo: o.orderNo, guestToken: pending.guestToken });
           root.querySelector('[data-lookup-link]').href = '/order/lookup/?no=' + encodeURIComponent(o.orderNo);
           ss(PENDING_KEY, null);
-          try { if (window.gtag) window.gtag('event', 'purchase', { transaction_id: o.orderNo, value: o.amounts.total, currency: 'KRW' }); } catch (e) { /* 무시 */ }
-          // 261218 Meta 픽셀 구매. eventID = 주문번호: 나중에 서버 전환 API 가 같은 주문을 보내도 한 번으로 센다
+          // 261218 Meta 픽셀 구매 + 270101 GA4 purchase (items, transaction_id, value 통합). eventID = 주문번호
           if (window.latzTrack) window.latzTrack('Purchase', { value: o.amounts.total, currency: 'KRW', content_type: 'product',
-            content_ids: o.items.map(function (i) { return i.sku; }), contents: o.items.map(function (i) { return { id: i.sku, quantity: i.qty }; }),
+            content_ids: o.items.map(function (i) { return i.sku; }),
+            contents: o.items.map(function (i) { return { id: i.sku, quantity: i.qty, item_price: i.unitPrice }; }),
+            items: o.items.map(function (i) { return { item_id: i.sku, item_name: i.name || i.sku, price: i.unitPrice, quantity: i.qty }; }),
             num_items: o.items.reduce(function (n, i) { return n + i.qty; }, 0) }, o.orderNo);
           return;
         }
@@ -561,15 +582,36 @@
       if (dep) { dep.hidden = !o.deposit; if (o.deposit) depositKv(dep.querySelector('[data-deposit-kv]'), o.deposit, o.amounts.total); }
       res.querySelector('[data-lines]').innerHTML = itemsHtml(o);
       finalSum(res.querySelector('[data-sum-final]'), o.amounts);
+      var ac = res.querySelector('[data-addr-card]');
+      var canEditAddr = !o.masked && o.status === 'paid';
+      if (ac) {
+        ac.hidden = !canEditAddr;
+        if (canEditAddr) {
+          var af = ac.querySelector('[data-form="address"]');
+          var ar = o.recipient || {};
+          af.recipient_name.value = ar.name || '';
+          af.recipient_phone.value = '';
+          af.postcode.value = ar.postcode || '';
+          af.address1.value = ar.address1 || '';
+          af.address2.value = ar.address2 || '';
+          af.delivery_memo.value = ar.memo || '';
+        }
+      }
       var cc = res.querySelector('[data-cancel-card]');
       cc.hidden = !o.cancellable;
       var help = res.querySelector('[data-cancel-help]');
-      // 전화번호로만 조회한 비회원 결제 주문: 받는 분 정보는 가려지고 버튼 취소는 안 됨 → 조회 링크·카카오톡 안내
+      var helpCard = res.querySelector('[data-inquiry-card]');
+      var inqBtns = res.querySelector('[data-inquiry-btns]');
+      var kakaoFb = res.querySelector('[data-kakao-fallback]');
+      // 전화번호로만 조회한 비회원 결제 주문: 받는 분 정보는 가려지고 직접 수정/취소는 보안상 제한 → 변경/취소 버튼으로 카카오톡 채널 연결
       var guestPaid = o.masked && o.status === 'paid' && !(o.amounts && o.amounts.refunded);
       help.textContent = guestPaid
-        ? '전화번호로 조회한 주문은 받는 분 정보를 일부 가리고, 결제한 주문의 취소는 주문 완료 화면의 조회 링크나 카카오톡 채널로 요청해 주세요.'
-        : '배송 준비가 시작된 주문은 카카오톡 채널로 취소/반품을 요청해 주세요.';
+        ? '전화번호로 조회한 주문은 본인 보호를 위해 받는 분 정보를 일부 가립니다. 배송지 변경은 아래 카카오톡 채널로 요청해 주세요.'
+        : '배송지 변경이나 주문 취소/반품은 카카오톡 채널로 요청해 주세요.';
       help.hidden = !guestPaid && (o.cancellable || ['preparing', 'shipping', 'delivered'].indexOf(o.status) < 0);
+      if (inqBtns) inqBtns.hidden = true;
+      if (kakaoFb) kakaoFb.hidden = false;
+      if (helpCard) helpCard.hidden = ['cancelled', 'refunded', 'expired'].indexOf(o.status) >= 0;
       res.querySelector('[data-cancel-note]').textContent = o.status === 'pending_payment'
         ? '아직 결제 전인 주문입니다. 취소하면 주문이 닫힙니다.'
         : '배송 준비 전이라 바로 취소할 수 있습니다. 결제한 ' + U.won(o.amounts.total) + '은 결제 수단으로 환불됩니다 (카드는 영업일 3~5일).';
@@ -612,6 +654,32 @@
       f.order_no.value = no;
       if (last && last.orderNo === no) lookup({ orderNo: no, guestToken: last.guestToken });
       else A.ready.then(function (s) { if (s) lookup({ orderNo: no }); });
+    }
+    var addrForm = res.querySelector('[data-form="address"]');
+    if (addrForm) {
+      addrForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!cur || !auth) return;
+        var ph = digits(addrForm.recipient_phone.value);
+        var pc = digits(addrForm.postcode.value);
+        if (!addrForm.recipient_name.value.trim()) { U.msg('받는 분 이름을 입력해 주세요.', 'error'); addrForm.recipient_name.focus(); return; }
+        if (ph && !/^010\d{8}$/.test(ph)) { U.msg('받는 분 휴대전화번호를 확인해 주세요. (010으로 시작하는 11자리)', 'error'); addrForm.recipient_phone.focus(); return; }
+        if (!/^\d{5}$/.test(pc)) { U.msg('우편번호는 숫자 5자리로 입력해 주세요.', 'error'); addrForm.postcode.focus(); return; }
+        if (!addrForm.address1.value.trim()) { U.msg('기본 주소를 입력해 주세요.', 'error'); addrForm.address1.focus(); return; }
+        var btn = addrForm.querySelector('button[type="submit"]'); btn.disabled = true;
+        var body = {}; for (var k in auth) body[k] = auth[k];
+        body.recipientName = addrForm.recipient_name.value.trim();
+        if (ph) body.recipientPhone = ph;
+        body.postcode = pc;
+        body.address1 = addrForm.address1.value.trim();
+        if (addrForm.address2.value.trim()) body.address2 = addrForm.address2.value.trim();
+        if (addrForm.delivery_memo.value.trim()) body.deliveryMemo = addrForm.delivery_memo.value.trim();
+        A.api('/orders/address', { body: body }).then(function (r) {
+          render(r.order);
+          U.msg('배송지를 변경했습니다.', 'ok');
+        }).catch(function (err) { U.msg(err.message || '배송지를 변경하지 못했습니다.', 'error'); })
+          .then(function () { btn.disabled = false; });
+      });
     }
     res.querySelector('[data-cancel]').addEventListener('click', function () {
       if (!cur || !auth) return;

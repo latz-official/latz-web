@@ -29,14 +29,23 @@
       var items = read(), hit = items.filter(function (i) { return i.sku === sku; })[0];
       if (hit) hit.qty = Math.min(20, hit.qty + (qty || 1)); else items.push({ sku: sku, qty: Math.min(20, Math.max(1, qty || 1)) });
       write(items);
-      // 261218 Meta 픽셀 장바구니 담기 (가격은 서버가 계산하므로 여기서는 상품·수량만)
-      if (window.latzTrack) window.latzTrack('AddToCart', { content_type: 'product', content_ids: [sku], contents: [{ id: sku, quantity: Math.min(20, Math.max(1, qty || 1)) }], currency: 'KRW' });
+      // 261218 Meta 픽셀 + 270101 GA4 add_to_cart (상품·수량·기준 단가)
+      var safeQty = Math.min(20, Math.max(1, qty || 1));
+      var skuInfo = window.latzSkuInfo ? window.latzSkuInfo(sku) : null;
+      var atcParams = { content_type: 'product', content_ids: [sku], contents: [{ id: sku, quantity: safeQty, item_price: skuInfo ? skuInfo.price : 0 }], currency: 'KRW' };
+      if (skuInfo) atcParams.value = skuInfo.price * safeQty;
+      if (window.latzTrack) window.latzTrack('AddToCart', atcParams);
     },
     set: function (sku, qty) {
       write(read().map(function (i) { return i.sku === sku ? { sku: sku, qty: Math.min(20, Math.max(1, qty | 0)) } : i; }));
     },
     remove: function (sku) { write(read().filter(function (i) { return i.sku !== sku; })); },
     removeSkus: function (skus) { write(read().filter(function (i) { return skus.indexOf(i.sku) < 0; })); },
+    replace: function (list) {
+      var clean = Array.isArray(list) ? list.filter(function (i) { return i && SKU.test(i.sku) && i.qty >= 1; })
+        .map(function (i) { return { sku: i.sku, qty: Math.min(20, Math.max(1, i.qty | 0)) }; }) : [];
+      write(clean);
+    },
     clear: function () { write([]); }
   };
   window.LatzCart = api;

@@ -12,7 +12,8 @@
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { dataLayer.push(arguments); };
   gtag('js', new Date());
-  gtag('config', ID);
+  var isDev = /^(dev\.latz\.co\.kr|localhost|127\.0\.0\.1)$/.test(location.hostname);
+  gtag('config', ID, isDev ? { debug_mode: true } : undefined);
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href*="/go/buy"], a[href*="/cart/"][href*="add="], a[href*="/shop/"][href*="from="]');
     if (!a) return;
@@ -23,47 +24,95 @@
   });
 })();
 
-/* 261219 OpenAI(ChatGPT 광고) 픽셀 'My first pixel' (Ads Manager → Conversions → Data sources).
-   - ChatGPT 광고 전환·ROAS 용. 공식 문서: developers.openai.com/ads/measurement-pixel, /ads/supported-events
-   - Meta 와 같은 window.latzTrack(이름, 값, eventID) 호출을 받아 OpenAI 이름으로 바꿔 보낸다
-       PageView → page_viewed(모든 페이지) / ViewContent → contents_viewed(/shop/latz/) / AddToCart → items_added
-       InitiateCheckout → checkout_started / Purchase → order_created(event_id = 주문번호) / CompleteRegistration → registration_completed
-   - 금액은 원 단위 정수 그대로 (원화는 소수 단위가 없음. 문서의 엔화 예시 8900 = 8,900엔과 같은 방식)
-   - 개인정보(이메일·전화 해시 등 user)는 보내지 않는다. debug 는 dev·로컬에서만 켠다
-   - ID 를 비우면 꺼진다 */
+/* 261218 Meta 픽셀 (데이터세트 '라츠 LATZ 웹사이트', ID 1090658640712461) + 270101 GA4 전자상거래 통합 래퍼.
+   - window.latzTrack(이름, 값, eventID) 한 번 호출로 Meta 픽셀과 GA4 표준 이벤트를 동시에 전송한다:
+       ViewContent <-> view_item / AddToCart <-> add_to_cart / InitiateCheckout <-> begin_checkout
+       Purchase <-> purchase (items, transaction_id 포함) / CompleteRegistration <-> sign_up
+   - 이름/이메일/전화번호 같은 개인정보는 보내지 않는다. ID 를 비우면 Meta 픽셀만 꺼진다 */
 (function () {
-  var PIXEL = '8MicQEkbTvALDaYT4dra3V';
-  if (!PIXEL || /^\/admin\//.test(location.pathname)) return;
-  var host = location.hostname, debug = host === 'dev.latz.co.kr' || host === 'localhost' || host === '127.0.0.1';
-  /* eslint-disable */
-  !function (w, d, s, u) { if (w.oaiq) return; var q = function () { q.q.push(arguments); }; q.q = []; w.oaiq = q; var j = d.createElement(s); j.async = 1; j.src = u;
-    var f = d.getElementsByTagName(s)[0]; f.parentNode.insertBefore(j, f); }(window, document, 'script', 'https://bzrcdn.openai.com/sdk/oaiq.min.js');
-  /* eslint-enable */
-  oaiq('init', { pixelId: PIXEL, debug: debug });
-  var NAMES = { PageView: 'page_viewed', ViewContent: 'contents_viewed', AddToCart: 'items_added', InitiateCheckout: 'checkout_started',
-    Purchase: 'order_created', CompleteRegistration: 'registration_completed' };
-  function send(name, p, eventId) {
-    var ev = NAMES[name]; if (!ev) return;
-    p = p || {};
-    var data;
-    if (ev === 'registration_completed') data = { type: 'customer_action' };
-    else {
-      data = { type: 'contents' };
-      if (typeof p.value === 'number' && isFinite(p.value)) { data.amount = Math.round(p.value); data.currency = p.currency || 'KRW'; }
-      var items = p.contents || (p.content_ids || []).map(function (id) { return { id: id }; });
-      if (items.length) data.contents = items.map(function (i) {
-        var c = { id: String(i.id), content_type: 'product' };
-        if (i.quantity) c.quantity = i.quantity | 0;
-        if (p.content_name) c.name = p.content_name;
-        return c;
+  var SKU_MAP = {
+    'latz-6': { name: '라츠 355ml 1박스 (6캔)', price: 35400 },
+    'latz-12': { name: '라츠 355ml 2박스 (12캔)', price: 69800 },
+    'latz-24': { name: '라츠 355ml 3+1박스 (24캔)', price: 106000 },
+    'latz-48': { name: '라츠 355ml 6+2박스 (48캔)', price: 192800 },
+    'latz': { name: '라츠 355ml', price: 35400 }
+  };
+  var GA_EVENT_MAP = {
+    ViewContent: 'view_item',
+    AddToCart: 'add_to_cart',
+    InitiateCheckout: 'begin_checkout',
+    Purchase: 'purchase',
+    CompleteRegistration: 'sign_up'
+  };
+  function toGaItems(params) {
+    if (!params) return [];
+    if (Array.isArray(params.items) && params.items.length) return params.items;
+    if (Array.isArray(params.contents) && params.contents.length) {
+      return params.contents.map(function (c) {
+        var id = c.id || c.sku || 'latz';
+        var info = SKU_MAP[id] || { name: id, price: 0 };
+        var price = typeof c.item_price === 'number' ? c.item_price : info.price;
+        return { item_id: id, item_name: c.item_name || info.name, price: price, quantity: Math.max(1, c.quantity || c.qty || 1) };
       });
     }
-    try { oaiq('measure', ev, data, eventId ? { event_id: String(eventId) } : undefined); } catch (e) { /* 무시 */ }
+    if (Array.isArray(params.content_ids) && params.content_ids.length) {
+      return params.content_ids.map(function (id) {
+        var info = SKU_MAP[id] || { name: params.content_name || id, price: 0 };
+        return { item_id: id, item_name: info.name, price: typeof params.value === 'number' ? params.value : info.price, quantity: 1 };
+      });
+    }
+    return [];
   }
-  var prev = window.latzTrack || function () {};
-  window.latzTrack = function (name, params, eventId) { prev(name, params, eventId); send(name, params, eventId); };
-  send('PageView');
-  if (location.pathname === '/shop/latz/') send('ViewContent', { content_ids: ['latz'], content_type: 'product_group', content_name: '라츠 355ml', currency: 'KRW' });
+  window.latzSkuInfo = function (sku) { return SKU_MAP[sku] || null; };
+
+  var ID = '1090658640712461';
+  var metaEnabled = !!(ID && !/^\/admin\//.test(location.pathname));
+  if (metaEnabled) {
+    /* eslint-disable */
+    !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v;
+      s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    /* eslint-enable */
+    fbq('init', ID);
+    fbq('track', 'PageView');
+  }
+
+  window.latzTrack = function (name, params, eventId) {
+    var p = params || {};
+    if (metaEnabled) {
+      try {
+        var metaParams = {};
+        Object.keys(p).forEach(function (k) { if (k !== 'items') metaParams[k] = p[k]; });
+        fbq('track', name, metaParams, eventId ? { eventID: String(eventId) } : undefined);
+      } catch (e) { /* 무시 */ }
+    }
+    var gaName = GA_EVENT_MAP[name];
+    if (gaName && window.gtag) {
+      try {
+        if (gaName === 'sign_up') {
+          window.gtag('event', 'sign_up', { method: p.method || 'social' });
+        } else {
+          var items = toGaItems(p);
+          var gaPayload = { currency: p.currency || 'KRW' };
+          if (typeof p.value === 'number') gaPayload.value = p.value;
+          else if (items.length) gaPayload.value = items.reduce(function (sum, it) { return sum + (Number(it.price) || 0) * (Number(it.quantity) || 1); }, 0);
+          if (gaName === 'purchase' && eventId) gaPayload.transaction_id = String(eventId);
+          if (items.length) gaPayload.items = items;
+          window.gtag('event', gaName, gaPayload);
+        }
+      } catch (e) { /* 무시 */ }
+    }
+  };
+
+  if (!/^\/admin\//.test(location.pathname) && /^\/shop\/latz(\/(alt|taste|cal))?\/?$/.test(location.pathname)) {
+    window.latzTrack('ViewContent', {
+      content_ids: ['latz'],
+      content_type: 'product_group',
+      content_name: '라츠 355ml',
+      currency: 'KRW',
+      value: 35400
+    });
+  }
 })();
 
 /* 261211 가입 경로 기록용: 이 브라우저의 "첫 방문" 값을 localStorage(latz_attr)에 30일 동안 적어 둔다.
@@ -88,6 +137,30 @@
     Object.keys(v).forEach(function (k) { if (v[k] === undefined) delete v[k]; });
     localStorage.setItem(KEY, JSON.stringify(v));
   } catch (e) { /* 저장소를 못 쓰는 브라우저는 그냥 넘어간다 */ }
+})();
+
+/* 261228 7일 유입 보강: URL 에 utm_* 또는 fbclid 가 있으면 1st-party 쿠키 + localStorage(latz_utm_7d)에 7일간 보관한다.
+   PG 결제창·본인인증 리다이렉트 뒤에도 주문 생성 시 유입 값이 유실되지 않도록 latz-auth.js / checkout.js 가 보조로 읽는다. */
+(function () {
+  try {
+    var q = new URLSearchParams(location.search);
+    var KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'];
+    var fresh = {};
+    KEYS.forEach(function (k) {
+      var val = (q.get(k) || '').trim();
+      if (val) fresh[k] = val.slice(0, k === 'fbclid' ? 200 : 100);
+    });
+    if (!Object.keys(fresh).length) return;
+    fresh.at = Date.now();
+    var MAX_AGE = 7 * 86400; // 7일 (초)
+    var raw = JSON.stringify(fresh);
+    try { localStorage.setItem('latz_utm_7d', raw); } catch (e) { /* 무시 */ }
+    var sec = location.protocol === 'https:' ? '; Secure' : '';
+    document.cookie = 'latz_utm_7d=' + encodeURIComponent(raw) + '; Path=/; Max-Age=' + MAX_AGE + '; SameSite=Lax' + sec;
+    if (fresh.fbclid && !/(?:^|; )_fbc=/.test(document.cookie)) {
+      document.cookie = '_fbc=' + encodeURIComponent('fb.1.' + Date.now() + '.' + fresh.fbclid) + '; Path=/; Max-Age=' + MAX_AGE + '; SameSite=Lax' + sec;
+    }
+  } catch (e) { /* 무시 */ }
 })();
 
 /* 261215 가입 전 유입 경로 전체 기록 (latz_journey). 위 latz_attr 는 "첫 방문" 한 번만, 이것은 방문할 때마다 쌓는다.
@@ -156,6 +229,26 @@
       fetch('/api/track', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(t), keepalive: true, credentials: 'same-origin' })
         .catch(function () { /* 기록 실패는 화면에 영향 없음 */ });
     }
+    // 270101 상세페이지 행동 이벤트(detail.js)에서 같은 vid/sid 로 /api/track 에 보낼 수 있도록 공개 헬퍼 제공
+    window.latzSession = { vid: vid, sid: cur.sid, path: page };
+    window.latzSendPageEvent = function (ev) {
+      try {
+        if (!ev || !ev.event_type) return;
+        var payload = { vid: vid, sid: cur.sid, path: page, event_type: ev.event_type };
+        if (ev.section_id) payload.section_id = String(ev.section_id).slice(0, 40);
+        if (ev.action_name) payload.action_name = String(ev.action_name).slice(0, 40);
+        if (typeof ev.max_scroll_pct === 'number') payload.max_scroll_pct = Math.max(0, Math.min(100, Math.round(ev.max_scroll_pct)));
+        if (typeof ev.dwell_ms === 'number') payload.dwell_ms = Math.max(0, Math.min(86400000, Math.round(ev.dwell_ms)));
+        if (ev.meta && typeof ev.meta === 'object') payload.meta = ev.meta;
+        var jsonStr = JSON.stringify(payload);
+        if (navigator.sendBeacon && ev.event_type === 'page_exit') {
+          navigator.sendBeacon('/api/track', new Blob([jsonStr], { type: 'application/json' }));
+        } else if (window.fetch) {
+          fetch('/api/track', { method: 'POST', headers: { 'content-type': 'application/json' }, body: jsonStr, keepalive: true, credentials: 'same-origin' })
+            .catch(function () { /* 무시 */ });
+        }
+      } catch (e) { /* 무시 */ }
+    };
   } catch (e) { /* 저장소를 못 쓰는 브라우저는 그냥 넘어간다 */ }
 
   function uuid() {
