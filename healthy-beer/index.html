@@ -39,10 +39,12 @@
    "@type": "Organization",
    "@id": "https://latz.co.kr/#organization",
    "name": "주식회사 프로그레스",
+   "legalName": "주식회사 프로그레스",
    "alternateName": [
     "LATZ",
     "라츠",
-    "Progress Inc."
+    "Progress Inc.",
+    "주식회사 논알콜앤칠"
    ],
    "url": "https://latz.co.kr/",
    "logo": {
@@ -52,9 +54,12 @@
    "email": "contact@latz.co.kr",
    "telephone": "+82-70-8098-1664",
    "foundingDate": "2026-06-17",
+   "founder": {
+    "@type": "Person",
+    "name": "안영준"
+   },
    "brand": {
-    "@type": "Brand",
-    "name": "LATZ"
+    "@id": "https://latz.co.kr/#brand"
    },
    "address": {
     "@type": "PostalAddress",
@@ -75,10 +80,15 @@
    ],
    "sameAs": [
     "https://www.instagram.com/latz_official/",
-    "https://pf.kakao.com/_VCIxnX",
-    "https://smartstore.naver.com/lagerchill",
-    "https://www.wadiz.io/funding/424470"
+    "https://pf.kakao.com/_VCIxnX"
    ]
+  },
+  {
+   "@type": "Brand",
+   "@id": "https://latz.co.kr/#brand",
+   "name": "LATZ",
+   "alternateName": "라츠",
+   "url": "https://latz.co.kr/"
   },
   {
    "@type": "BreadcrumbList",
@@ -92,6 +102,12 @@
     {
      "@type": "ListItem",
      "position": 2,
+     "name": "대체알코올이란",
+     "item": "https://latz.co.kr/alternative-alcohol"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
      "name": "건강한 맥주",
      "item": "https://latz.co.kr/healthy-beer"
     }
@@ -99,18 +115,30 @@
   },
   {
    "@type": "Article",
+   "@id": "https://latz.co.kr/healthy-beer/#article",
    "headline": "건강한 맥주가 있을까요?",
    "description": "건강한 맥주라는 제품 분류는 따로 없습니다. 대신 알코올 표시, 열량, 당류, 원재료처럼 캔에서 확인할 수 있는 정보로 고를 수 있습니다. 라츠는 알코올 1% 미만, 355ml 한 캔 32kcal, 당류 1g입니다.",
    "inLanguage": "ko",
    "url": "https://latz.co.kr/healthy-beer",
    "mainEntityOfPage": "https://latz.co.kr/healthy-beer",
+   "image": "https://latz.co.kr/assets/img/og/og-latz-1200x630.jpg",
    "datePublished": "2026-12-17T09:00:00+09:00",
-   "dateModified": "2026-12-17T09:00:00+09:00",
+   "dateModified": "2027-01-01T09:00:00+09:00",
    "author": {
     "@id": "https://latz.co.kr/#organization"
    },
    "publisher": {
     "@id": "https://latz.co.kr/#organization"
+   },
+   "isPartOf": {
+    "@id": "https://latz.co.kr/#website"
+   },
+   "about": {
+    "@type": "DefinedTerm",
+    "name": "건강한 맥주"
+   },
+   "mentions": {
+    "@id": "https://latz.co.kr/shop/latz/#product"
    }
   },
   {
@@ -166,11 +194,11 @@
 
   <section class="page-hero">
     <div class="wrap narrow">
-      <nav class="crumbs" aria-label="현재 위치"><a href="/">홈</a> <span aria-hidden="true">/</span> <span>건강한 맥주</span></nav>
+      <nav class="crumbs" aria-label="현재 위치"><a href="/">홈</a> <span aria-hidden="true">/</span> <a href="/alternative-alcohol">대체알코올이란</a> <span aria-hidden="true">/</span> <span>건강한 맥주</span></nav>
       <p class="kicker" lang="en">Honest answer</p>
       <h1 class="page-title">건강한 맥주가 있을까요?</h1>
       <p class="page-lead">건강한 맥주라는 제품 분류는 따로 없고, 라츠도 건강에 좋다고 말하지 않습니다. 대신 고를 때 캔에서 확인할 수 있는 정보가 네 가지 있습니다: 알코올 표시, 열량, 당류, 원재료입니다.</p>
-      <p class="page-meta">글 주식회사 프로그레스 / 처음 쓴 날 <time datetime="2026-12-17">2026. 12. 17</time></p>
+      <p class="page-meta">2027년 기준 / 글 주식회사 프로그레스 / 처음 쓴 날 <time datetime="2026-12-17">2026. 12. 17</time> / 고친 날 <time datetime="2027-01-01">2027. 01. 01</time></p>
     </div>
   </section>
   <section class="page-body">
@@ -179,6 +207,7 @@
 <p>이 말로 검색하는 분들은 대개 알코올 부담이 적은 맥주, 열량이나 당류가 낮은 맥주, 무엇이 들어갔는지 분명한 맥주를 찾습니다. 어떤 음료도 그 자체로 건강을 약속하지는 않기 때문에, 이 바람을 캔에 적힌 정보로 나눠서 확인하는 것이 정확합니다.</p>
 
 <h2>고를 때 확인할 네 가지는 무엇인가요?</h2>
+<p>건강한 맥주를 찾을 때는 광고 문구 대신 캔 뒷면에서 직접 검증할 수 있는 ① 알코올 표시, ② 100ml 및 1캔 열량, ③ 당류와 단맛 원료, ④ 원재료 및 알레르기 성분 네 가지를 확인하는 것이 정확합니다. 대체알코올 개념은 <a href="/alternative-alcohol">대체알코올이란</a>에서 볼 수 있습니다.</p>
 <div class="tbl"><table>
 <thead><tr><th>확인할 것</th><th>어디를 보나요</th><th>라츠의 표시</th></tr></thead>
 <tbody>
@@ -187,7 +216,7 @@
 <tr><th>당류</th><td>한 캔 또는 100ml 기준 당류</td><td>한 캔 1g</td></tr>
 <tr><th>원재료와 알레르기</th><td>더한 원료, 단맛을 내는 원료, 알레르기 성분</td><td>우유, 대두 함유. 전체 원재료명은 제품 정보에</td></tr>
 </tbody></table></div>
-<p>항목마다 더 자세한 설명은 <a href="/non-alcoholic-vs-alcohol-free">무알콜 논알콜 차이</a>, <a href="/low-calorie-beer">저칼로리 맥주, 다이어트 맥주 고르는 법</a>, <a href="/zero-sugar-beer">제로슈거 맥주, 당류 표시 읽는 법</a>에 있습니다.</p>
+<p>항목마다 더 자세한 설명은 <a href="/non-alcoholic-vs-alcohol-free">무알콜 논알콜 차이</a>, <a href="/low-calorie-beer">저칼로리 맥주, 다이어트 맥주 고르는 법</a>, <a href="/zero-sugar-beer">제로맥주, 제로슈거 맥주 당류 표시 읽는 법</a>에 있습니다.</p>
 
 <h2>알코올을 줄이고 싶다면 무엇을 고르나요?</h2>
 <p>알코올이 전혀 없어야 한다면 무알코올로 표시된 제품을 고르세요. 라츠처럼 알코올이 1% 미만 들어 있는 비알코올 음료는 술은 줄이고 싶지만 맥주 맛은 즐기고 싶을 때를 위한 음료입니다. 상황별로 고르는 법은 <a href="/instead-of-alcohol">술 대신 마실 음료</a>에 정리했습니다.</p>
@@ -196,6 +225,7 @@
 <p>라츠는 원료의 이름만 안내하고 효능은 말하지 않습니다. 라츠에는 맥주 원료에 유산균 발효 추출물, 유단백가수분해물, 녹차에서 온 원료, 과라나, 레몬밤을 더했고, 이는 맛과 바디감을 채우려고 고른 원료입니다. 원료가 몸에 하는 일이나 건강에 대한 효과를 약속하지 않습니다.</p>
 
 <h2>누가 마시면 안 되나요?</h2>
+<p>라츠(LATZ)를 포함한 비알코올 음료는 알코올이 1% 미만 함유된 만 19세 이상 성인용 음료이므로 아래에 해당하는 분은 음용을 피하거나 사전에 캔 표시사항을 반드시 확인해 주셔야 합니다.</p>
 <ul>
 <li>미성년자: 라츠는 성인용 음료입니다.</li>
 <li>알코올을 조금이라도 피해야 하는 분: 라츠에는 알코올이 1% 미만 들어 있습니다.</li>
@@ -249,13 +279,20 @@
         <a href="/non-alcoholic-beer-driving">논알콜 맥주와 운전</a>
         <a href="/work-dinner">회식 때 술 대신</a>
         <a href="/after-workout">운동 후 맥주 대신</a>
+        <a href="/low-calorie-beer">저칼로리 맥주</a>
+        <a href="/zero-sugar-beer">제로슈거 맥주</a>
+        <a href="/healthy-beer">건강한 맥주가 있을까</a>
+        <a href="/domestic-vs-import-non-alcoholic">국산 vs 수입 논알콜</a>
+        <a href="/brand-comparison">브랜드별 스펙 비교</a>
+        <a href="/sober-curious">소버 큐리어스</a>
+        <a href="/late-night-pairing">야식 32kcal 페어링</a>
+        <a href="/cutting-back-on-alcohol">평일 절주 기준</a>
         <a href="/about">회사 소개</a>
       </div>
       <div>
         <h4>소식</h4>
         <a href="/press">언론 보도</a>
         <a href="/lagerchill">라거앤칠</a>
-        <a href="https://www.wadiz.io/funding/424470" rel="noopener">와디즈 펀딩</a>
       </div>
       <div>
         <h4>도움말</h4>

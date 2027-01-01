@@ -10,6 +10,7 @@ import html
 
 BASE = "https://latz.co.kr"
 ORG_ID = BASE + "/#organization"
+BRAND_ID = BASE + "/#brand"
 SITE_ID = BASE + "/#website"
 PRODUCT_ID = BASE + "/shop/latz/#product"
 LOGO = BASE + "/assets/logo/latz-black.svg"
@@ -19,21 +20,29 @@ OG_IMAGE_SHOP = BASE + "/assets/img/og/og-shop-1200x630.jpg"  # shop2-p24-1200 �
 SAME_AS = [
     "https://www.instagram.com/latz_official/",   # 사이트 머리/바닥
     "https://pf.kakao.com/_VCIxnX",               # 카카오톡 채널 (사이트 바닥)
-    "https://smartstore.naver.com/lagerchill",    # 네이버 스마트스토어 (go/buy)
-    "https://www.wadiz.io/funding/424470",        # 와디즈 1차 펀딩 (사이트, Workspace 410. Wadiz)
 ]
+
+BRAND = {
+    "@type": "Brand",
+    "@id": BRAND_ID,
+    "name": "LATZ",
+    "alternateName": "라츠",
+    "url": BASE + "/",
+}
 
 ORG = {
     "@type": "Organization",
     "@id": ORG_ID,
     "name": "주식회사 프로그레스",
-    "alternateName": ["LATZ", "라츠", "Progress Inc."],
+    "legalName": "주식회사 프로그레스",
+    "alternateName": ["LATZ", "라츠", "Progress Inc.", "주식회사 논알콜앤칠"],
     "url": BASE + "/",
     "logo": {"@type": "ImageObject", "url": LOGO},
     "email": "contact@latz.co.kr",
     "telephone": "+82-70-8098-1664",
     "foundingDate": "2026-06-17",
-    "brand": {"@type": "Brand", "name": "LATZ"},
+    "founder": {"@type": "Person", "name": "안영준"},
+    "brand": {"@id": BRAND_ID},
     "address": {"@type": "PostalAddress", "addressCountry": "KR", "addressRegion": "경상북도", "addressLocality": "포항시 남구",
                 "streetAddress": "중앙로 154, 16층 월드비즈타운 1607-16호"},
     "contactPoint": [

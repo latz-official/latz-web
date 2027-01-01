@@ -23,7 +23,7 @@ from xml.sax.saxutils import escape
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from seo_pages import PACKS, SHIP_RULE, FREE_MIN, FREE_MIN_AMOUNT, BASE_FEE, UPDATED, pack_label, won  # noqa: E402
 import site_ld  # noqa: E402
-from site_ld import ORG, ORG_REF, WEBSITE, PRODUCT_ID, OG_IMAGE, OG_IMAGE_SHOP, breadcrumb, og_tags  # noqa: E402
+from site_ld import ORG, ORG_REF, BRAND, BRAND_ID, WEBSITE, PRODUCT_ID, OG_IMAGE, OG_IMAGE_SHOP, breadcrumb, og_tags  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://latz.co.kr"
@@ -103,7 +103,7 @@ def product_ld():
         "@id": PRODUCT_ID,
         "name": NAME,
         "description": DESC,
-        "brand": {"@type": "Brand", "name": "LATZ"},
+        "brand": {"@id": BRAND_ID},
         "manufacturer": {"@type": "Organization", "name": "세븐브로이"},
         "category": "Food, Beverages & Tobacco > Beverages",  # Google 상품 분류 경로. 맥주(주류) 분류는 쓰지 않음
         "image": [img(x) for x in PACKS],
@@ -130,7 +130,7 @@ def ld_json(graph):
 
 
 def head_block(desc):
-    ld = ld_json([ORG, breadcrumb([("샵", BASE + "/shop/"), ("라츠 355ml", BASE + "/shop/latz/")]), product_ld()])
+    ld = ld_json([ORG, BRAND, breadcrumb([("샵", BASE + "/shop/"), ("라츠 355ml", BASE + "/shop/latz/")]), product_ld()])
     og = og_tags("라츠 355ml | 라츠 LATZ 샵", desc, BASE + "/shop/latz/", image=OG_IMAGE_SHOP, kind="product",
                  alt="라츠 LATZ 355ml 캔 3+1박스 구성")
     return f"""<!-- product-data: tools/build_product_data.py 가 만든다. 직접 고치지 말 것 -->
@@ -167,11 +167,11 @@ def home_block():
     page = {"@type": "WebPage", "@id": BASE + "/#webpage", "url": BASE + "/", "name": HOME_TITLE, "inLanguage": "ko",
             "primaryImageOfPage": {"@type": "ImageObject", "url": HOME_IMAGE_SQUARE, "width": 1200, "height": 1200},
             "isPartOf": {"@id": site_ld.SITE_ID}, "about": {"@id": PRODUCT_ID}, "publisher": ORG_REF}
-    ref = {"@type": "Product", "@id": PRODUCT_ID, "name": NAME, "url": BASE + "/shop/latz/", "brand": {"@type": "Brand", "name": "LATZ"}}
+    ref = {"@type": "Product", "@id": PRODUCT_ID, "name": NAME, "url": BASE + "/shop/latz/", "brand": {"@id": BRAND_ID}}
     return (f'<meta name="description" content="{esc(HOME_DESC)}">\n'
             + og_tags(HOME_TITLE, HOME_DESC, BASE + "/", image=HOME_IMAGE, alt="라츠 캔에서 잔으로 따르는 장면") + "\n"
             + f'<link rel="alternate" type="application/json" href="{BASE}/products.json" title="라츠 상품 목록 (가격, 재고, 장바구니 주소)">\n'
-            + f'<script type="application/ld+json">\n{ld_json([ORG, WEBSITE, page, ref])}\n</script>')
+            + f'<script type="application/ld+json">\n{ld_json([ORG, BRAND, WEBSITE, page, ref])}\n</script>')
 
 
 def shop_block():
@@ -185,7 +185,7 @@ def shop_block():
     return (f'<meta name="description" content="{esc(SHOP_DESC)}">\n'
             + og_tags(SHOP_TITLE, SHOP_DESC, BASE + "/shop/", image=OG_IMAGE_SHOP, alt="라츠 LATZ 355ml 캔 3+1박스 구성") + "\n"
             + f'<link rel="alternate" type="application/json" href="{BASE}/products.json" title="라츠 상품 목록 (가격, 재고, 장바구니 주소)">\n'
-            + f'<script type="application/ld+json">\n{ld_json([ORG, breadcrumb([("샵", BASE + "/shop/")]), page, cat, ref])}\n</script>')
+            + f'<script type="application/ld+json">\n{ld_json([ORG, BRAND, breadcrumb([("샵", BASE + "/shop/")]), page, cat, ref])}\n</script>')
 
 
 def put_block(path, tag, block):
