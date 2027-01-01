@@ -1,7 +1,7 @@
 // tools/build_product_data.py 가 만든다. 직접 고치지 말 것 (가격은 assets/js/shop.js LATZ_PACKS)
 export const CATALOG = {
  "name": "라츠 LATZ 상품 목록",
- "updated": "2026-12-17",
+ "updated": "2027-01-01",
  "seller": {
   "name": "주식회사 프로그레스",
   "url": "https://latz.co.kr/",

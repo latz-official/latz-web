@@ -19,8 +19,6 @@ OG_IMAGE_SHOP = BASE + "/assets/img/og/og-shop-1200x630.jpg"  # shop2-p24-1200 �
 SAME_AS = [
     "https://www.instagram.com/latz_official/",   # 사이트 머리/바닥
     "https://pf.kakao.com/_VCIxnX",               # 카카오톡 채널 (사이트 바닥)
-    "https://smartstore.naver.com/lagerchill",    # 네이버 스마트스토어 (go/buy)
-    "https://www.wadiz.io/funding/424470",        # 와디즈 1차 펀딩 (사이트, Workspace 410. Wadiz)
 ]
 
 ORG = {

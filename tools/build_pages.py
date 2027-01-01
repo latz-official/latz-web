@@ -18,8 +18,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 # 261217 가격/배송 문구는 shop.js(LATZ_PACKS) 하나에서 가져온다. 아래 표와 문장에 숫자를 직접 쓰지 않는다
-from seo_pages import price_rows, PACK_NAMES, SHIP_RULE, PACKS, won  # noqa: E402
-from site_ld import ORG, ORG_REF, og_tags, breadcrumb  # noqa: E402  261217 회사/미리보기 정보는 한 곳에서
+from seo_pages import price_rows, PACK_NAMES, SHIP_RULE, PACKS, won, HUB, UPDATED  # noqa: E402
+from site_ld import ORG, ORG_REF, OG_IMAGE, og_tags, breadcrumb  # noqa: E402  261217 회사/미리보기 정보는 한 곳에서
 BASE = "https://latz.co.kr"  # 261206 공식 도메인 연결 (그 전 latz-web.vercel.app)
 
 index = (ROOT / "index.html").read_text()
@@ -139,13 +139,15 @@ FAQ_CHOOSE = [
 
 
 FAQ_ORDER = [
-    ("어디서 살 수 있나요?", "라츠 웹사이트의 <a href=\"/shop/\">샵</a>에서 " + PACK_NAMES + " 구성으로 구매할 수 있습니다. 판매처가 늘어나면 이곳에 알려 드립니다."),
-    ("배송비는 얼마인가요?", SHIP_RULE + "입니다. 자세한 내용은 <a href=\"/shipping\">배송/교환/환불</a>에 있습니다."),
+    ("라츠는 어디서 사나요? 편의점이나 마트에서도 구매할 수 있나요?", "라츠는 공식 자사몰인 <a href=\"/shop/\">라츠 샵</a>과 <a href=\"/shop/latz/\">라츠 상품 상세 페이지</a>에서 바로 구매할 수 있습니다. 현재 오프라인 편의점이나 대형마트 입점 여부는 확정적으로 안내드릴 수 있는 단계가 아니며(미확인), 공식 판매처가 추가될 경우 자사몰 공지를 통해 별도로 안내해 드립니다."),
+    ("처음 마셔 보려면 어떤 구성으로 시작하는 게 부담이 적나요?", "맛을 먼저 확인해 보고 싶다면 1박스(6캔) 체험팩 구성을 추천합니다. 6캔 기준 35,400원(캔당 5,900원, 배송비 3,000원)으로 소량 주문이 가능하며, 회원가입 시 즉시 지급되는 2만 원 쿠폰팩을 자사몰 적용 조건에 맞춰 활용하실 수 있습니다."),
+    ("캔당 단가를 가장 낮춰서 구매하려면 어떤 박스가 유리한가요?", "다수량 구성으로 갈수록 캔당 단가가 내려갑니다. 2박스(12캔)는 69,800원(캔당 약 5,817원), BEST 구성인 3+1박스(24캔)는 106,000원(캔당 약 4,417원, 3박스 값에 4박스), 월 10개 한정 6+2박스(48캔)는 192,800원(캔당 약 4,017원, 6박스 값보다 싸게 8박스)으로 구매하실 수 있습니다."),
+    ("배송비는 얼마이고 무료배송 기준은 어떻게 되나요?", "쿠폰 할인 전 상품 금액이 5만 원 이상이면 무료배송, 5만 원 미만이면 배송비 3,000원이 부과됩니다. 1박스(6캔, 35,400원)는 배송비 3,000원이 적용되고, 2박스(12캔, 69,800원)와 3+1박스(24캔), 6+2박스(48캔)는 모두 무료배송입니다. 제주 및 도서산간 지역도 추가 배송비가 없습니다. 자세한 내용은 <a href=\"/shipping\">배송/교환/환불</a>에 있습니다."),
+    ("주문할 때 성인 본인인증은 왜, 어떻게 진행하나요?", "라츠는 알코올이 1% 미만 함유된 만 19세 이상 성인용 비알코올 음료이므로, 결제 직전에 휴대폰 본인인증을 통해 만 19세 이상 성인 여부를 확인합니다. 회원은 최초 인증일로부터 1년에 1회만 인증하면 재인증 없이 주문할 수 있으며, 비회원은 주문할 때마다 휴대폰 본인인증이 필요합니다."),
+    ("결제 후 상품 출고와 배송은 얼마나 걸리나요?", "결제가 확인된 날부터 1~3영업일 이내(주말, 공휴일 제외)에 우체국택배로 출고되며, 출고 후 보통 1~2일 이내에 수령하실 수 있습니다. 제주 및 도서산간 지역은 택배사 사정에 따라 1~2일 더 소요될 수 있습니다. 주문 내역과 운송장 번호는 <a href=\"/order/lookup/\">주문 조회</a> 화면에서 확인 가능합니다."),
+    ("교환이나 반품 기준과 배송비는 어떻게 되나요?", "단순 변심에 의한 교환 또는 반품은 상품을 받은 날로부터 7일 이내에 가능하며(마시는 등 사용한 상품 제외), 이 경우 왕복 배송비 6,000원은 고객님 부담입니다. 캔 파손, 제품 하자, 오배송 등 상품 문제에 따른 반품 및 교환 배송비는 회사가 부담하므로, 수령 직후 사진과 함께 고객센터로 접수해 주세요. 자세한 기준은 <a href=\"/shipping\">배송/교환/환불</a>에 있습니다."),
     ("선물이나 대량 주문도 되나요?", "됩니다. <a href=\"/bulk\">선물/대량 주문</a>에서 문의 방법을 확인해 주세요."),
-    ("문의는 어디로 하나요?", "<a href=\"https://pf.kakao.com/_VCIxnX/chat\" rel=\"noopener\">카카오톡 채널 1:1 채팅</a>이나 이메일 <a href=\"mailto:contact@latz.co.kr\">contact@latz.co.kr</a>으로 보내 주세요."),
-    ("배송은 얼마나 걸리나요?", "결제가 확인된 날부터 1~3영업일(주말/공휴일 제외) 안에 우체국택배로 출고하며, 출고 후 보통 1~2일 안에 받으실 수 있습니다. 제주/도서산간 지역은 1~2일 더 걸릴 수 있습니다."),
-    ("교환이나 환불은 어떻게 하나요?", "단순 변심은 받은 날부터 7일 이내(마시는 등 사용한 상품 제외), 상품 문제나 오배송은 회사 부담으로 처리합니다. 자세한 기준과 접수 방법은 <a href=\"/shipping\">배송/교환/환불</a>에 있습니다."),
-    ("주문한 상품은 어디서 확인하나요?", "<a href=\"/order/lookup/\">주문 조회</a> 화면에서 주문 내역과 배송 상황(택배사/운송장 번호)을 확인할 수 있고, 배송 준비 전이라면 바로 취소할 수 있습니다."),
+    ("구매나 배송 관련 문의는 어디로 하면 되나요?", "주식회사 프로그레스 고객센터 전화(070-8098-1664), 이메일(<a href=\"mailto:contact@latz.co.kr\">contact@latz.co.kr</a>), 또는 <a href=\"https://pf.kakao.com/_VCIxnX/chat\" rel=\"noopener\">카카오톡 채널 1:1 채팅</a>으로 문의하시면 빠르게 안내해 드립니다."),
 ]
 
 
@@ -254,7 +256,7 @@ PAGES = [
         "title": "자주 묻는 질문 | 라츠 LATZ 논알콜 맥주",
         "desc": "라츠는 알코올이 1% 미만 들어 있는 논알콜(비알코올) 대체알코올 맥주입니다. 알코올, 칼로리와 당류, 원료, 운전, 구매와 배송에 대해 자주 묻는 질문을 모았습니다.",
         "lead": "라츠는 알코올이 1% 미만 들어 있는 논알콜(비알코올) 대체알코올 맥주이고, 355ml 한 캔에 32kcal입니다. 자주 묻는 질문을 제품, 마시기, 고르기, 구매와 배송으로 나눠 정리했습니다.",
-        "published": PUBLISHED_OLD, "modified": TODAY,
+        "published": PUBLISHED_OLD, "modified": UPDATED,
         "body": f"""
 <h2>라츠는 어떤 제품인가요?</h2>
 {faq_block(FAQ_PRODUCT)}
@@ -262,7 +264,9 @@ PAGES = [
 {faq_block(FAQ_DRINK)}
 <h2>다른 논알콜 맥주와 어떻게 다른가요?</h2>
 {faq_block(FAQ_CHOOSE)}
-<h2>어디서 사고, 어떻게 받나요?</h2>
+<h2>라츠 어디서 사나요? 가격, 배송, 체험팩, 성인인증 총정리</h2>
+<p>라츠(LATZ)는 공식 자사몰 <a href="/shop/?from=faq">라츠 샵</a>과 <a href="/shop/latz/">라츠 상품 상세 페이지</a>에서 구매할 수 있으며, 5만 원 이상 주문 시 무료배송이 적용됩니다. 회원가입 시 즉시 2만 원 쿠폰팩이 증정되며, 자세한 적용 조건은 자사몰 안내를 따릅니다.</p>
+{PRICES}
 {faq_block(FAQ_ORDER)}
 <h2>더 자세히 알고 싶다면</h2>
 <ul>
@@ -653,7 +657,7 @@ PAGES = [
 def article_ld(p, url):
     """Article: 날짜와 작성자는 페이지 상단 meta_line 에 보이는 값과 같다."""
     return {"@type": "Article", "headline": p["h1"], "description": p["desc"], "inLanguage": "ko",
-            "url": url, "mainEntityOfPage": url,
+            "url": url, "mainEntityOfPage": url, "image": OG_IMAGE,
             "datePublished": p["published"] + "T09:00:00+09:00", "dateModified": p["modified"] + "T09:00:00+09:00",
             "author": ORG_REF, "publisher": ORG_REF}
 
@@ -677,9 +681,20 @@ def faq_section(p):
     return "\n<h2>자주 묻는 질문</h2>\n" + faq_block(p["faq"])
 
 
+CLUSTER_SLUGS = {s for s, _, _ in CLUSTER}
+
+
 def build(p):
     url = f"{BASE}/{p['slug']}"
-    graph = [ORG, breadcrumb([(p["crumb"], url)])]
+    if p["slug"] in CLUSTER_SLUGS:
+        crumbs = [(HUB[1], f"{BASE}/{HUB[0]}"), (p["crumb"], url)]
+        crumbs_html = (f'<a href="/">홈</a> <span aria-hidden="true">/</span> '
+                       f'<a href="/{HUB[0]}">{HUB[1]}</a> <span aria-hidden="true">/</span> '
+                       f'<span>{p["crumb"]}</span>')
+    else:
+        crumbs = [(p["crumb"], url)]
+        crumbs_html = f'<a href="/">홈</a> <span aria-hidden="true">/</span> <span>{p["crumb"]}</span>'
+    graph = [ORG, breadcrumb(crumbs)]
     if p.get("ld"):
         graph.append(p["ld"](url))
     if p.get("published") and p["slug"] != "faq":
@@ -694,7 +709,7 @@ def build(p):
     page += f"""
   <section class="page-hero">
     <div class="wrap narrow">
-      <nav class="crumbs" aria-label="현재 위치"><a href="/">홈</a> <span aria-hidden="true">/</span> <span>{p['crumb']}</span></nav>
+      <nav class="crumbs" aria-label="현재 위치">{crumbs_html}</nav>
       <p class="kicker" lang="en">{p['kicker']}</p>
       <h1 class="page-title">{p['h1']}</h1>
       <p class="page-lead">{p['lead']}</p>{meta_line(p)}
