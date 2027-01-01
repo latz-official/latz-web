@@ -60,7 +60,7 @@ h3, .feat h3, .sc-nm, .card > h2 { font-weight: 600; }
 
 /* 푸터: 짙은 올리브. 사업자 정보·약관 내용은 그대로 */
 .site-footer { background: var(--deep); }
-.foot-cols h4 { font-family: var(--en); font-size: 15px; font-weight: 500; letter-spacing: .01em; text-transform: none; }
+.foot-cols h4, .foot-columns h4 { font-family: var(--en); font-size: 15px; font-weight: 500; letter-spacing: .01em; text-transform: none; }
 
 /* 리뷰: 연두 바탕, 따옴표는 올리브 */
 .reviews { background: var(--leaf-soft); padding: clamp(64px, 8vw, 112px) 0; }

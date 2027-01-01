@@ -229,10 +229,13 @@ details p { margin: 12px 0 0; opacity: .85; }
 }
 
 .site-footer { background: var(--deep); color: var(--cream-light); padding: 72px 0 120px; font-size: 14px; }
-.foot-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; padding-bottom: 48px; border-bottom: 1px solid rgba(247, 239, 230, .2); }
-.foot-cols h4 { font-size: 13px; letter-spacing: .2em; margin: 0 0 20px; font-weight: 700; }
+.foot-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; padding-bottom: 36px; border-bottom: 1px solid rgba(247, 239, 230, .14); }
+.foot-cols h4, .foot-columns h4 { font-size: 13px; letter-spacing: .2em; margin: 0 0 20px; font-weight: 700; }
 .foot-cols a { display: block; text-decoration: none; opacity: .8; margin-bottom: 12px; }
-.foot-cols a:hover { opacity: 1; }
+.foot-cols a:hover, .foot-columns-list a:hover { opacity: 1; }
+.foot-columns { padding: 36px 0 48px; border-bottom: 1px solid rgba(247, 239, 230, .2); }
+.foot-columns-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 32px; }
+.foot-columns-list a { display: block; text-decoration: none; opacity: .8; }
 .foot-bottom { padding-top: 32px; }
 .foot-bottom img { height: 28px; width: auto; }
 .foot-bottom p { opacity: .65; margin: 16px 0 0; font-size: 12px; }
@@ -249,6 +252,7 @@ details p { margin: 12px 0 0; opacity: .85; }
   .hero-photo { order: 2; }
   .hero-photo img { aspect-ratio: 3 / 2; height: auto; border-radius: 18px; }
   .foot-cols { grid-template-columns: 1fr 1fr; }
+  .foot-columns-list { grid-template-columns: 1fr 1fr; gap: 12px 32px; }
   .product-grid, .buy-box { grid-template-columns: 1fr; gap: 32px; }
   .cards { grid-template-columns: 1fr; }
   .card { border-right: 0; border-bottom: 1px solid var(--line); padding: 28px 4px; }
@@ -299,8 +303,8 @@ h1, h2, h3, .display, .h2, .serif { font-family: var(--head); }
 .shop-notes { color: #414042; opacity: 1; }
 
 /* 푸터 */
-.foot-cols h4 { font-family: var(--head); font-size: 18px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--cream-light); opacity: .6; }
-.foot-cols a { font-size: 15px; }
+.foot-cols h4, .foot-columns h4 { font-family: var(--head); font-size: 18px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--cream-light); opacity: .6; }
+.foot-cols a, .foot-columns-list a { font-size: 15px; }
 
 @media (max-width: 760px) {
   .taste-grid, .story-grid { grid-template-columns: minmax(0, 1fr); }
@@ -849,7 +853,7 @@ h1, h2, h3, .display, .h2, .serif { font-family: var(--head); }
 .foot-social { margin: 40px 0 0; padding-bottom: 44px; border-bottom: 1px solid rgba(247, 239, 230, .2); }
 
 /* 261206-41 대표: SNS 아이콘을 푸터 오른쪽 아래로, 메일 아이콘 추가 */
-.foot-cols { padding-bottom: 48px; border-bottom: 1px solid rgba(247, 239, 230, .2); }
+.foot-cols { padding-bottom: 36px; border-bottom: 1px solid rgba(247, 239, 230, .14); }
 .foot-bottom { position: relative; }
 .foot-bottom .foot-social { position: absolute; right: 0; bottom: 0; margin: 0; padding: 0; border: 0; gap: 24px; }
 @media (max-width: 720px) {
