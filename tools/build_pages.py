@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 # 261217 가격/배송 문구는 shop.js(LATZ_PACKS) 하나에서 가져온다. 아래 표와 문장에 숫자를 직접 쓰지 않는다
 from seo_pages import price_rows, PACK_NAMES, SHIP_RULE, PACKS, won, HUB, UPDATED  # noqa: E402
-from site_ld import ORG, ORG_REF, OG_IMAGE, og_tags, breadcrumb  # noqa: E402  261217 회사/미리보기 정보는 한 곳에서
+from site_ld import ORG, ORG_REF, BRAND, SITE_ID, PRODUCT_ID, OG_IMAGE, og_tags, breadcrumb  # noqa: E402  261217 회사/미리보기 정보는 한 곳에서
 BASE = "https://latz.co.kr"  # 261206 공식 도메인 연결 (그 전 latz-web.vercel.app)
 
 index = (ROOT / "index.html").read_text()
@@ -163,33 +163,43 @@ def faq_ld(items):
 PAGES = [
     {
         "slug": "product", "crumb": "제품 정보", "kicker": "Product",
-        "h1": "라츠 355ml",
-        "title": "라츠(LATZ) 제품 정보 | 355ml 32kcal, 알코올 1% 미만 논알콜 맥주",
-        "desc": "세븐브로이가 양조하고 포항공대 연구진과 함께 개발한 대체알코올 맥주 라츠. 355ml 한 캔 32kcal, 당류 1g, 알코올 1% 미만. 영양정보와 원료, 구성과 가격.",
-        "lead": "세븐브로이가 양조하고 포항공대 연구진과 함께 개발한 대체알코올 맥주입니다. 355ml 한 캔에 32kcal, 알코올은 1% 미만입니다.",
+        "h1": "라츠 355ml 제품 정보",
+        "title": "라츠(LATZ) 제품 정보 | 355ml 32kcal, 알코올 1% 미만(0.35%) 제로맥주",
+        "desc": "주식회사 프로그레스의 대체알코올 맥주 라츠(LATZ) 355ml 공식 제품 정보. 세븐브로이 양조, 포항공대 연구진 협업, 알코올 1% 미만(도수 0.35%), 32kcal, 당류 1g(제로슈거, 알룰로스 함유)과 구성별 가격.",
+        "lead": "라츠(LATZ)는 주식회사 프로그레스가 세븐브로이에서 양조하고 포항공대 연구진과 원료 배합을 연구한 355ml 대체알코올 맥주입니다. 한 캔 32kcal, 당류 1g(제로슈거, 알룰로스 함유), 알코올 1% 미만(도수 0.35%)입니다.",
+        "published": PUBLISHED_OLD, "modified": UPDATED,
         "body": f"""
-<h2>한눈에 보기</h2>
+<h2>라츠 355ml 한 캔의 핵심 스펙은 무엇인가요?</h2>
+<p>라츠(LATZ)는 만 19세 이상 성인용 비알코올 음료로 캔 표시는 알코올 1% 미만 함유이며, 양조사 세븐브로이 측정 도수는 0.35%입니다. 355ml 한 캔 열량은 32kcal(100ml당 약 9kcal), 당류는 1g(제로슈거, 알룰로스 함유)으로 설계되어 있습니다.</p>
 {table([
-    ["제품명", "라츠(LATZ)"],
-    ["종류", "비알코올 음료 (알코올 1% 미만 함유, 성인용)"],
-    ["용량/열량", "355ml / 32kcal"],
-    ["양조", "세븐브로이"],
-    ["개발", "포항공대 연구진과 공동 개발, 포항공과대학교 산학협력단 특허 출원"],
+    ["제품명 / 법인", "라츠(LATZ) 대체알코올 맥주 / 주식회사 프로그레스"],
+    ["분류 / 알코올", "비알코올 음료 (알코올 1% 미만 함유, 만 19세 이상 성인용 / 양조사 세븐브로이 측정 도수 0.35%)"],
+    ["용량 / 열량", "355ml / 한 캔 32kcal (100ml당 약 9kcal)"],
+    ["당류", "한 캔 1g (100ml당 약 0.28g, 제로슈거: 알룰로스 함유, 한 캔 32kcal)"],
+    ["양조 / 개발", "세븐브로이 양조 / 포항공대 연구진 원료 배합 연구 (포항공과대학교 산학협력단 특허 출원 10-2026-0196371)"],
     ["알레르기", "우유, 대두 함유 (밀, 복숭아, 아황산류, 토마토를 사용한 제품과 같은 시설에서 제조)"],
-])}
-<h2>영양정보</h2>
-<p>355ml 한 캔 기준입니다. 괄호 안은 1일 영양성분 기준치에 대한 비율입니다.</p>
+    ["소비기한", "제조일로부터 12개월"],
+], ["항목", "라츠 공식 표시 기준 (2027년 기준)"])}
+<h2>라츠 355ml 한 캔의 영양성분은 정확히 어떻게 되나요?</h2>
+<p>라츠(LATZ) 355ml 한 캔의 2차 캔 공식 영양성분은 열량 32kcal, 나트륨 66mg(3%), 탄수화물 9g(3%), 당류 1g(1%), 지방 0g, 단백질 2g(4%)입니다. 아래 표는 캔 뒷면 영양정보 표시값 그대로이며 괄호 안은 1일 영양성분 기준치 대비 비율입니다.</p>
 {table([
-    ["열량", "32kcal"], ["나트륨", "66mg (3%)"], ["탄수화물", "9g (3%)"], ["당류", "1g (1%)"],
+    ["열량", "32kcal (100ml당 약 9kcal)"], ["나트륨", "66mg (3%)"], ["탄수화물", "9g (3%)"], ["당류", "1g (1%, 알룰로스 함유)"],
     ["지방", "0g (0%)"], ["트랜스지방", "0g"], ["포화지방", "0g (0%)"], ["콜레스테롤", "0mg (0%)"], ["단백질", "2g (4%)"],
-])}
-<h2>들어간 원료</h2>
-<p>맥주 원료에 유산균 발효 추출물, 유단백가수분해물, 녹차에서 온 원료, 과라나, 레몬밤을 더했습니다. 일반 논알콜 맥주에서 아쉬웠던 맛과 바디감을 채우기 위해 고른 원료들입니다. 정확한 원재료명은 캔 표시사항을 따릅니다.</p>
-<h2>구성과 가격</h2>
+], ["영양성분 (355ml 1캔)", "함량 (1일 기준치 비율)"])}
+<h2>라츠에는 어떤 원료가 들어가고 어디에서 양조하나요?</h2>
+<p>라츠(LATZ)는 외국산 맥아(독일, 네덜란드, 호주 등)를 곰표 밀맥주 양조장인 세븐브로이에서 양조하고, 포항공대 연구진과 연구한 원료 5종(유산균발효추출분말, 테아닌, 유단백가수분해물, 과라나추출분말, 레몬밤추출분말)을 배합했습니다. 정확한 원재료명은 캔 표시사항을 따르며 효능을 단정하지 않습니다.</p>
+<h2>라츠는 어떤 구성과 가격으로 판매하나요?</h2>
+<p>라츠(LATZ) 공식 자사몰 구성은 1박스(6캔) 35,400원, 2박스(12캔) 69,800원, 3+1박스(24캔) 106,000원, 6+2박스(48캔, 월 10개 한정) 192,800원이며 5만 원 이상 무료배송(미만 3,000원)입니다. 회원가입 시 쿠폰을 활용할 수 있으며 다수량 구성일수록 캔당 가격이 낮아집니다.</p>
 {PRICES}
-<p>회원가입하면 첫 주문에 쓰는 쿠폰을 드립니다. 많이 담을수록 캔당 가격이 내려갑니다.</p>
-<h2>보관과 마시는 법</h2>
-<p>직사광선을 피해 서늘한 곳에 보관하고, 마시기 전에 차갑게 해 주세요. 잔에 따르면 맑은 황금빛과 거품을 함께 즐길 수 있습니다.</p>
+<h2>라츠는 어떻게 보관하고 마시면 가장 맛있나요?</h2>
+<p>라츠(LATZ)는 직사광선을 피해 서늘하게 보관하다가 마시기 전 냉장고에서 4도씨 내외로 충분히 차갑게 식힌 뒤 차가운 유리잔에 따라 마시는 것을 권장합니다. 맑은 황금빛 거품과 맥아 풍미가 더 선명하게 살아나며, 더 자세한 가이드는 아래에서 확인할 수 있습니다.</p>
+<ul>
+<li>{seo_link("alternative-alcohol", "대체알코올이란")}: 대체알코올의 정의와 논알콜 맥주와의 차이</li>
+<li>{seo_link("domestic-vs-import-non-alcoholic")}: 국산 vs 수입 논알콜 맥주 공정과 열량 차이</li>
+<li>{seo_link("non-alcoholic-beer-calories")}: 주요 논알콜 맥주 한 캔 열량 비교표</li>
+<li>{seo_link("zero-sugar-beer")}: 제로맥주와 제로슈거 당류 표시 읽는 법</li>
+</ul>
+<p>구매 옵션과 상품정보제공고시는 <a href="/shop/latz/?from=product">라츠 상품 상세 페이지</a>에서 바로 확인할 수 있습니다.</p>
 """,
         # 261217 상품 정보는 /shop/latz/ 와 같은 것 하나 (@id https://latz.co.kr/shop/latz/#product, build_product_data.product_ld)
         "ld": lambda url: __import__("build_product_data").product_ld(),
@@ -258,21 +268,32 @@ PAGES = [
         "lead": "라츠는 알코올이 1% 미만 들어 있는 논알콜(비알코올) 대체알코올 맥주이고, 355ml 한 캔에 32kcal입니다. 자주 묻는 질문을 제품, 마시기, 고르기, 구매와 배송으로 나눠 정리했습니다.",
         "published": PUBLISHED_OLD, "modified": UPDATED,
         "body": f"""
+{table([
+    ["분류 / 알코올", "무알코올(0.00%) 아님. 알코올 1% 미만 함유 만 19세 이상 성인용 비알코올 (양조사 세븐브로이 측정 도수 0.35%)"],
+    ["열량 / 당류", "355ml 한 캔 32kcal (100ml당 약 9kcal), 당류 1g (제로슈거: 알룰로스 함유, 한 캔 32kcal)"],
+    ["공식 구매 / 배송", "자사몰 latz.co.kr/shop (6캔 35,400원~48캔 192,800원), 5만 원 이상 무료배송 (미만 3,000원)"],
+    ["운전 기준", "괜찮다고 말씀드릴 수 없습니다. 알코올 1% 미만 함유 음료이므로 법과 본인 판단에 따라 주세요."],
+], ["핵심 질문 항목", "라츠(LATZ) 공식 답변 요약 (2027년 기준)"])}
 <h2>라츠는 어떤 제품인가요?</h2>
+<p>라츠(LATZ)는 주식회사 프로그레스가 세븐브로이에서 양조하고 포항공대 연구진과 원료 배합을 연구해 만든 355ml 대체알코올 맥주입니다. 알코올 1% 미만(측정 도수 0.35%), 한 캔 32kcal, 당류 1g(제로슈거, 알룰로스 함유)이며 우유와 대두가 함유됩니다.</p>
 {faq_block(FAQ_PRODUCT)}
 <h2>언제, 어떻게 마시나요?</h2>
+<p>라츠(LATZ)는 직사광선을 피해 서늘하게 보관하다가 마시기 전 4도씨 내외로 충분히 냉장한 뒤 차가운 유리잔에 따라 마시는 것이 가장 맛있습니다. 퇴근 후 저녁이나 운동 후 등 운전 일정이 없는 상황에서 만 19세 이상 성인이 즐길 수 있습니다.</p>
 {faq_block(FAQ_DRINK)}
 <h2>다른 논알콜 맥주와 어떻게 다른가요?</h2>
+<p>라츠(LATZ)는 비발효 무알코올(0.00%)과 달리 세븐브로이 양조와 원료 배합으로 맥주 풍미를 살리면서도 355ml 32kcal(100ml당 약 9kcal)로 열량을 낮춘 비알코올 대체알코올 맥주입니다. 와디즈 1차 제품 라거앤칠(96kcal)과는 양조사와 영양성분이 달라졌습니다.</p>
 {faq_block(FAQ_CHOOSE)}
 <h2>라츠 어디서 사나요? 가격, 배송, 체험팩, 성인인증 총정리</h2>
-<p>라츠(LATZ)는 공식 자사몰 <a href="/shop/?from=faq">라츠 샵</a>과 <a href="/shop/latz/">라츠 상품 상세 페이지</a>에서 구매할 수 있으며, 5만 원 이상 주문 시 무료배송이 적용됩니다. 회원가입 시 즉시 2만 원 쿠폰팩이 증정되며, 자세한 적용 조건은 자사몰 안내를 따릅니다.</p>
+<p>라츠(LATZ)는 공식 자사몰 <a href="/shop/?from=faq">라츠 샵</a>과 <a href="/shop/latz/">라츠 상품 상세 페이지</a>에서 6캔 35,400원부터 48캔 192,800원까지 구매할 수 있으며, 만 19세 이상 본인인증이 필요합니다. 5만 원 이상 무료배송(미만 3,000원), 1~3영업일 우체국택배 출고, 수령 후 7일 이내 반품 기준입니다.</p>
 {PRICES}
 {faq_block(FAQ_ORDER)}
-<h2>더 자세히 알고 싶다면</h2>
+<h2>더 자세히 알고 싶다면 어디를 보면 되나요?</h2>
+<p>대체알코올의 개념부터 무알콜과 논알콜의 법적 차이, 브랜드별 칼로리와 제로맥주 당류 표시, 운전 기준까지 궁금한 주제를 아래 전용 가이드에서 출처와 함께 확인할 수 있습니다.</p>
 <ul>
 <li>{seo_link("alternative-alcohol", "대체알코올이란")}: 대체알코올의 뜻과 논알콜 맥주와의 차이</li>
 <li>{seo_link("non-alcoholic-vs-alcohol-free")}: 표시와 알코올 함량으로 본 차이</li>
 <li>{seo_link("non-alcoholic-beer-calories")}: 제품별 한 캔 열량</li>
+<li>{seo_link("zero-sugar-beer")}: 제로맥주, 제로슈거 맥주 당류 표시 읽는 법</li>
 <li>{seo_link("non-alcoholic-beer-driving")}: 운전에 대해 라츠가 말할 수 있는 것</li>
 </ul>
 <p>제품이 궁금하다면 <a href="/shop/?from=faq">라츠 샵</a>에서 구성과 가격을 볼 수 있습니다.</p>
@@ -656,10 +677,19 @@ PAGES = [
 
 def article_ld(p, url):
     """Article: 날짜와 작성자는 페이지 상단 meta_line 에 보이는 값과 같다."""
-    return {"@type": "Article", "headline": p["h1"], "description": p["desc"], "inLanguage": "ko",
+    return {"@type": "Article", "@id": url + "/#article", "headline": p["h1"], "description": p["desc"], "inLanguage": "ko",
             "url": url, "mainEntityOfPage": url, "image": OG_IMAGE,
             "datePublished": p["published"] + "T09:00:00+09:00", "dateModified": p["modified"] + "T09:00:00+09:00",
-            "author": ORG_REF, "publisher": ORG_REF}
+            "author": ORG_REF, "publisher": ORG_REF,
+            "isPartOf": {"@id": SITE_ID},
+            "about": {"@type": "DefinedTerm", "name": p["crumb"]},
+            "mentions": {"@id": PRODUCT_ID}}
+
+
+def webpage_ld(p, url):
+    return {"@type": "WebPage", "@id": url + "/#webpage", "name": p["title"], "url": url, "inLanguage": "ko",
+            "datePublished": p["published"] + "T09:00:00+09:00", "dateModified": p["modified"] + "T09:00:00+09:00",
+            "isPartOf": {"@id": SITE_ID}, "publisher": ORG_REF}
 
 
 def kdate(d):
@@ -671,8 +701,8 @@ def meta_line(p):
     if not p.get("published"):
         return ""
     mod = f" / 고친 날 <time datetime=\"{p['modified']}\">{kdate(p['modified'])}</time>" if p["modified"] != p["published"] else ""
-    return (f'\n      <p class="page-meta">글 주식회사 프로그레스 / 처음 쓴 날 '
-            f'<time datetime="{p['published']}">{kdate(p['published'])}</time>{mod}</p>')
+    return (f'\n      <p class="page-meta">2027년 기준 / 글 주식회사 프로그레스 / 처음 쓴 날 '
+            f'<time datetime="{p["published"]}">{kdate(p["published"])}</time>{mod}</p>')
 
 
 def faq_section(p):
@@ -694,10 +724,12 @@ def build(p):
     else:
         crumbs = [(p["crumb"], url)]
         crumbs_html = f'<a href="/">홈</a> <span aria-hidden="true">/</span> <span>{p["crumb"]}</span>'
-    graph = [ORG, breadcrumb(crumbs)]
+    graph = [ORG, BRAND, breadcrumb(crumbs)]
     if p.get("ld"):
         graph.append(p["ld"](url))
-    if p.get("published") and p["slug"] != "faq":
+    if p.get("published") and p["slug"] in ("faq", "product"):
+        graph.append(webpage_ld(p, url))
+    elif p.get("published"):
         graph.append(article_ld(p, url))
     if p.get("faq"):
         graph.append(faq_ld(p["faq"]))
