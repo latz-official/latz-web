@@ -49,6 +49,7 @@
 - [제품 정보](https://latz.co.kr/product): 원재료, 영양성분, 알레르기, 구성과 가격
 - [자주 묻는 질문](https://latz.co.kr/faq): 알코올, 칼로리, 원료, 운전, 구매와 배송
 - [대체알코올이란](https://latz.co.kr/alternative-alcohol): 대체알코올의 뜻, 논알콜 맥주와 다른 점. 아래 가이드 글의 허브
+- [제로맥주 뜻과 브랜드 비교 가이드](https://latz.co.kr/zero-beer-guide): 무알코올(0.00%)과 비알코올(1% 미만) 차이, 주요 브랜드 100ml 열량과 선택 기준 정리
 - [무알콜 논알콜 차이](https://latz.co.kr/non-alcoholic-vs-alcohol-free): 표시와 알코올 함량으로 본 세 가지 이름의 차이
 - [논알콜 맥주 추천과 비교](https://latz.co.kr/non-alcoholic-beer-recommendation): 국내에서 파는 논알콜/무알콜 맥주를 공개된 사실로 비교
 - [논알콜 맥주 칼로리](https://latz.co.kr/non-alcoholic-beer-calories): 한 캔 열량과 영양성분을 표로 정리
