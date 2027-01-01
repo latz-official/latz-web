@@ -29,9 +29,9 @@ ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://latz.co.kr"
 
 NAME = "라츠(LATZ) 대체알코올 맥주 355ml"
-# 사실 표기는 docs/facts-261217.md: 알코올은 법적 표시 '1% 미만 함유' (측정값 0.35%는 세븐브로이 측정, 같이 쓸 수 있음. 다른 숫자 금지), 효과 표현 없음
-DESC = ("세븐브로이가 양조하고 포항공대 연구진과 원료 배합을 연구한 대체알코올 맥주. "
-        "알코올 1% 미만 함유, 355ml 캔, 한 캔 32kcal, 당류 1g. 만 19세 이상 성인용.")
+# 사실 표기는 docs/facts-261217.md 및 270101 확정 기준: 알코올은 법적 표시 '1% 미만 함유'만 표기 (성인용 비알콜 음료, 무알콜 0.00% 아님)
+DESC = ("세븐브로이가 양조하고 포항공대 연구진과 원료 배합을 연구한 32kcal 제로맥주. "
+        "알코올이 1% 미만 들어 있는 성인용 비알콜(대체알코올) 음료이며, 무알콜(0.00%)이 아닙니다. 355ml 한 캔 32kcal, 당류 1g.")
 SELLER = ORG_REF   # 회사 정보는 site_ld.ORG (@id https://latz.co.kr/#organization) 하나
 
 # /shipping 과 같은 기준 (바뀌면 /shipping, build_llms.py 와 같이 고칠 것)
@@ -114,7 +114,7 @@ def product_ld():
                       "proteinContent": "2 g", "carbohydrateContent": "9 g", "fatContent": "0 g", "sodiumContent": "66 mg"},
         "additionalProperty": [
             {"@type": "PropertyValue", "name": "용량", "value": "355ml 캔"},
-            {"@type": "PropertyValue", "name": "알코올", "value": "1% 미만 함유 (비알코올, 성인용). 세븐브로이 측정값 0.35%"},
+            {"@type": "PropertyValue", "name": "알코올", "value": "1% 미만 함유 (성인용 비알콜/대체알코올 음료, 무알콜 0.00% 아님)"},
             {"@type": "PropertyValue", "name": "열량", "value": "32kcal (1캔)"},
             {"@type": "PropertyValue", "name": "당류", "value": "1g (1캔)"},
             {"@type": "PropertyValue", "name": "배송비", "value": SHIP_RULE},
@@ -144,34 +144,53 @@ def head_block(desc):
 
 
 # 페이지 설명 (meta description = og:description). 가격 문장은 shop.js 값으로 만든다
-HOME_TITLE = "라츠 LATZ | 대체알코올 논알콜 맥주"
-HOME_DESC = ("대체알코올 맥주, 라츠. "
-             "맥주 맛, 맥주 느낌 그대로 살리기 위해 연구진이 2년간 개발했습니다. "
-             "우리의 즐거운 일상에 함께하는 맥주, 이제는 걱정 없이 편하게 즐기세요.")
-# 261222 대표: 홈의 검색·공유 사진은 캔을 튤립 잔에 따르는 컷 (261222 생성, 뚜껑·금테 지움)
+HOME_TITLE = "라츠 LATZ | 세븐브로이가 빚은 32kcal 제로맥주"
+HOME_DESC = ("국산 물맛은 아쉽고 수입 100kcal는 부담스러울 때, 세븐브로이가 빚은 32kcal 제로맥주 라츠. "
+             "355ml 한 캔 32kcal, 당류 1g, 알코올이 1% 미만 들어 있는 성인용 비알콜(대체알코올) 음료입니다.")
+# 261222 대표: 홈의 검색 및 공유 사진은 캔을 튤립 잔에 따르는 컷
 HOME_IMAGE = BASE + "/assets/img/og/og-home-glass-1200x630.jpg"
 HOME_IMAGE_SQUARE = BASE + "/assets/img/og/og-home-glass-1200x1200.jpg"
 SHOP_TITLE = "샵 | 라츠 LATZ"
-SHOP_DESC = ("라츠 대체알코올 맥주 355ml 구성별 가격. "
+SHOP_DESC = ("세븐브로이가 빚은 32kcal 제로맥주 라츠 355ml 구성별 가격. "
              + ", ".join(f"{pack_label(x)} {won(x['price'])}" for x in PACKS) + f". {SHIP_RULE}.")
-PRODUCT_DESC = (f"라츠 355ml 대체알코올 맥주. {pack_label(PACKS[0])} {won(PACKS[0]['price'])}부터, {SHIP_RULE}. "
-                "알코올 1% 미만 함유, 한 캔 32kcal, 당류 1g.")
+PRODUCT_DESC = (f"국산 물맛은 아쉽고 수입 100kcal는 부담스러울 때, 세븐브로이가 빚은 32kcal 제로맥주 라츠 355ml. "
+                f"{pack_label(PACKS[0])} {won(PACKS[0]['price'])}부터, {SHIP_RULE}. 알코올 1% 미만 함유 성인용 비알콜 음료, 한 캔 32kcal, 당류 1g.")
 
 
 def esc(t):
     return t.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;").replace(">", "&gt;")
 
 
+def home_faq_ld():
+    doc = (ROOT / "index.html").read_text()
+    sec = re.search(r'<section[^>]*id="faq".*?</section>', doc, re.S)
+    if not sec:
+        return None
+    strip = lambda t: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t)).strip()
+    items = re.findall(r"<details>\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>\s*</details>", sec.group(0), re.S)
+    if not items:
+        return None
+    return {
+        "@type": "FAQPage",
+        "@id": BASE + "/#faq",
+        "mainEntity": [{"@type": "Question", "name": strip(q), "acceptedAnswer": {"@type": "Answer", "text": strip(a)}} for q, a in items],
+    }
+
+
 def home_block():
-    """홈: 회사, 사이트, 상품은 @id 참조만 (가격과 구성은 /shop/latz/ 의 상품 정보 하나에)"""
+    """홈: 회사, 브랜드, 사이트, 상품 참조 + 홈 FAQPage 구조화 데이터"""
     page = {"@type": "WebPage", "@id": BASE + "/#webpage", "url": BASE + "/", "name": HOME_TITLE, "inLanguage": "ko",
             "primaryImageOfPage": {"@type": "ImageObject", "url": HOME_IMAGE_SQUARE, "width": 1200, "height": 1200},
             "isPartOf": {"@id": site_ld.SITE_ID}, "about": {"@id": PRODUCT_ID}, "publisher": ORG_REF}
     ref = {"@type": "Product", "@id": PRODUCT_ID, "name": NAME, "url": BASE + "/shop/latz/", "brand": {"@id": BRAND_ID}}
+    graph = [ORG, BRAND, WEBSITE, page, ref]
+    faq = home_faq_ld()
+    if faq:
+        graph.append(faq)
     return (f'<meta name="description" content="{esc(HOME_DESC)}">\n'
-            + og_tags(HOME_TITLE, HOME_DESC, BASE + "/", image=HOME_IMAGE, alt="라츠 캔에서 잔으로 따르는 장면") + "\n"
+            + og_tags(HOME_TITLE, HOME_DESC, BASE + "/", image=HOME_IMAGE, alt="결로가 맺힌 차가운 유리잔에 라츠 캔에서 따르는 호박색 맥주") + "\n"
             + f'<link rel="alternate" type="application/json" href="{BASE}/products.json" title="라츠 상품 목록 (가격, 재고, 장바구니 주소)">\n'
-            + f'<script type="application/ld+json">\n{ld_json([ORG, BRAND, WEBSITE, page, ref])}\n</script>')
+            + f'<script type="application/ld+json">\n{ld_json(graph)}\n</script>')
 
 
 def shop_block():
@@ -218,7 +237,7 @@ def catalog():
             "name": NAME,
             "url": BASE + "/shop/latz/",
             "description": DESC,
-            "volumeMl": 355, "alcohol": "1% 미만 함유 (비알코올, 성인용)", "alcoholMeasured": "0.35% (세븐브로이 측정값)", "kcalPerCan": 32, "sugarGPerCan": 1,
+            "volumeMl": 355, "alcohol": "1% 미만 함유 (성인용 비알콜/대체알코올 음료, 무알콜 0.00% 아님)", "kcalPerCan": 32, "sugarGPerCan": 1,
             "minAge": 19,
             "info": BASE + "/product",
         },

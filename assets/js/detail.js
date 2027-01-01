@@ -10,27 +10,29 @@
   var detail = $('detail');
   if (detail && isDev) {
     var sets = detail.querySelectorAll('.dt-set');
-    var show = function (v) {
-      sets.forEach(function (s) { s.hidden = s.dataset.set !== v; });
-      sw.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.set === v ? 'true' : 'false'); });
-    };
-    var sw = document.createElement('div');
-    sw.className = 'dt-switch';
-    sw.innerHTML = '<span>시안</span>';
-    sets.forEach(function (s) {
-      var b = document.createElement('button');
-      b.type = 'button'; b.dataset.set = s.dataset.set; b.title = s.dataset.name;
-      b.textContent = s.dataset.set.toUpperCase();
-      b.addEventListener('click', function () {
-        show(s.dataset.set);
-        var u = new URL(location.href); u.searchParams.set('d', s.dataset.set); history.replaceState(null, '', u);
-        detail.scrollIntoView();
+    if (sets.length > 1) {
+      var show = function (v) {
+        sets.forEach(function (s) { s.hidden = s.dataset.set !== v; });
+        sw.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.set === v ? 'true' : 'false'); });
+      };
+      var sw = document.createElement('div');
+      sw.className = 'dt-switch';
+      sw.innerHTML = '<span>시안</span>';
+      sets.forEach(function (s) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.dataset.set = s.dataset.set; b.title = s.dataset.name;
+        b.textContent = s.dataset.set.toUpperCase();
+        b.addEventListener('click', function () {
+          show(s.dataset.set);
+          var u = new URL(location.href); u.searchParams.set('d', s.dataset.set); history.replaceState(null, '', u);
+          detail.scrollIntoView();
+        });
+        sw.appendChild(b);
       });
-      sw.appendChild(b);
-    });
-    document.body.appendChild(sw);
-    var want = new URLSearchParams(location.search).get('d');
-    show(want && detail.querySelector('.dt-set[data-set="' + want + '"]') ? want : 'e');
+      document.body.appendChild(sw);
+      var want = new URLSearchParams(location.search).get('d');
+      show(want && detail.querySelector('.dt-set[data-set="' + want + '"]') ? want : 'e');
+    }
   }
 
   // 261214 모바일 v2 iframe 높이를 안의 내용에 맞춤 (같은 사이트라 안을 읽을 수 있음)

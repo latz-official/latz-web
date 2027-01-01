@@ -3,7 +3,7 @@
 AI 에이전트/검색엔진이 읽는 회사(Organization), 사이트(WebSite), 상품(Product) 정보와 미리보기 태그(og, twitter)를
 여기 한 곳에서 만든다. build_pages.py(안내 페이지), build_product_data.py(홈, 샵, 상품 상세)가 가져다 쓴다.
 - 회사는 @id https://latz.co.kr/#organization 하나, 상품은 @id https://latz.co.kr/shop/latz/#product 하나
-- 사실 표기는 docs/facts-261217.md (copy-facts 세션) 를 따른다: 알코올은 '1% 미만 함유'만, 숙취/건강/다이어트 효과 표현 없음
+- 사실 표기는 docs/facts-261217.md 기준을 따른다: 알코올은 '1% 미만 함유'만 표기하고 효능 단정 표현은 쓰지 않는다
 - sameAs 는 사이트와 Workspace 에서 확인된 공식 주소만 (유튜브/틱톡 주소는 확인되지 않아 뺐다)
 """
 import html
@@ -64,7 +64,7 @@ def breadcrumb(items):
         {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(allx)]}
 
 
-def og_tags(title, desc, url, image=OG_IMAGE, kind="website", alt="라츠 LATZ 대체알코올 맥주 355ml 캔과 맥주잔"):
+def og_tags(title, desc, url, image=OG_IMAGE, kind="website", alt="라츠 LATZ 32kcal 제로맥주 355ml 캔과 맥주잔"):
     e = lambda s: html.escape(s, quote=True)
     return (f'<meta property="og:type" content="{kind}">\n'
             f'<meta property="og:site_name" content="라츠">\n'

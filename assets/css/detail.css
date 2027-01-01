@@ -17,7 +17,7 @@
   .dt-bar p { margin: 0; display: grid; line-height: 1.3; }
   .dt-bar p span { font-size: 13px; color: #777777; }
   .dt-bar p b { font-size: 18px; font-weight: 700; color: #111111; white-space: nowrap; }
-  .dt-bar .btn { min-height: 48px; padding: 0 28px; border-radius: 4px; flex: 0 0 auto; }
+  .dt-bar .btn { min-height: 48px; padding: 0 28px; border-radius: 8px; flex: 0 0 auto; }
 }
 @media (prefers-reduced-motion: reduce) { .dt-bar { transition: none; } }
 
@@ -29,24 +29,21 @@
 .dt-q p { margin: 0; font-size: 16px; line-height: 1.75; color: #444444; }
 @media (max-width: 860px) { .dt-faq { padding: 48px 20px 56px; } }
 
-/* 261213 상품정보제공고시: 상세 이미지 바로 뒤라 연두 바탕(상세 v6 톤)으로 이어 붙임 */
-#info.pd-sec { background: #EEF1E8; padding: 64px 64px 72px; }
-#info .pd-table th, #info .pd-table td { border-bottom-color: rgba(31, 36, 26, .12); }
-/* 261213 대표: 배송 안내도 상품정보제공고시와 같은 좌우 여백(PC 64px, 휴대폰 20px). 바탕은 흰색 그대로 */
-#ship.pd-sec { padding: 64px 64px 72px; box-sizing: border-box; }
-/* 261213 대표: 배송 안내 바탕을 특허 섹션과 같은 진한 초록으로 */
-#ship.pd-sec { background: #1F241A; color: #fff; }
-#ship .kicker { color: #B9C2A6; }
+/* 261213 상품정보제공고시 및 배송 안내: 뷰티톤 소프트 아이보리 / 딥 와인 정돈 */
+#info.pd-sec { background: #FAF7F2; padding: 64px 64px 72px; }
+#info .pd-table th, #info .pd-table td { border-bottom-color: rgba(17, 17, 17, .1); }
+#ship.pd-sec { padding: 64px 64px 72px; box-sizing: border-box; background: #2E0C1D; color: #fff; }
+#ship .kicker { color: #F5EBD2; }
 #ship .pd-sub { color: #fff; }
-#ship .pd-table th { color: #B9C2A6; }
-#ship .pd-table td { color: rgba(255, 255, 255, .88); }
+#ship .pd-table th { color: #F5EBD2; }
+#ship .pd-table td { color: rgba(255, 255, 255, .9); }
 #ship .pd-table th, #ship .pd-table td { border-bottom-color: rgba(255, 255, 255, .14); }
-#ship .pd-table a { color: #fff; }
+#ship .pd-table a { color: #F5EBD2; }
 @media (max-width: 860px) {
   #info.pd-sec, #ship.pd-sec { width: 100vw; max-width: none; margin-left: calc(50% - 50vw); padding: 48px 20px 56px; box-sizing: border-box; }
 }
 
-/* 261214 시안 E: 휴대폰에서는 이미지 대신 모바일 iframe, PC에서는 이미지 그대로 (단, .dt-both는 PC·모바일 동일 v2 노출) */
+/* 270101 상세 v2(iframe): PC와 모바일 모두 동일하게 노출하며 No-JS에서는 시맨틱 요약 블록이 대신 보임 */
 .dt-m { display: none; width: 100%; border: 0; }
 @media (max-width: 860px) {
   .dt-set[data-set="e"] .dt-m { display: block; }
@@ -54,3 +51,6 @@
 }
 .dt-set.dt-both[data-set="e"] .dt-m { display: block; max-width: 860px; margin: 0 auto; }
 .dt-set.dt-both[data-set="e"] > img { display: none; }
+html.js .pd-nojs-detail { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+html:not(.js) .dt-set.dt-both[data-set="e"] .dt-m { display: none; }
+html:not(.js) .pd-nojs-detail { padding: 40px 24px; background: #FFFFFF; border-top: 1px solid rgba(17, 17, 17, .1); }

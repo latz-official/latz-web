@@ -13,10 +13,9 @@ export const CATALOG = {
  "product": {
   "name": "라츠(LATZ) 대체알코올 맥주 355ml",
   "url": "https://latz.co.kr/shop/latz/",
-  "description": "세븐브로이가 양조하고 포항공대 연구진과 원료 배합을 연구한 대체알코올 맥주. 알코올 1% 미만 함유, 355ml 캔, 한 캔 32kcal, 당류 1g. 만 19세 이상 성인용.",
+  "description": "세븐브로이가 양조하고 포항공대 연구진과 원료 배합을 연구한 32kcal 제로맥주. 알코올이 1% 미만 들어 있는 성인용 비알콜(대체알코올) 음료이며, 무알콜(0.00%)이 아닙니다. 355ml 한 캔 32kcal, 당류 1g.",
   "volumeMl": 355,
-  "alcohol": "1% 미만 함유 (비알코올, 성인용)",
-  "alcoholMeasured": "0.35% (세븐브로이 측정값)",
+  "alcohol": "1% 미만 함유 (성인용 비알콜/대체알코올 음료, 무알콜 0.00% 아님)",
   "kcalPerCan": 32,
   "sugarGPerCan": 1,
   "minAge": 19,
