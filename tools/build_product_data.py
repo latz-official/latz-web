@@ -30,7 +30,7 @@ BASE = "https://latz.co.kr"
 
 NAME = "라츠(LATZ) 대체알코올 맥주 355ml"
 # 사실 표기는 docs/facts-261217.md 및 270101 확정 기준: 알코올은 법적 표시 '1% 미만 함유'만 표기 (성인용 비알콜 음료, 무알콜 0.00% 아님)
-DESC = ("세븐브로이가 양조하고 포항공대 연구진과 원료 배합을 연구한 32kcal 제로맥주. "
+DESC = ("포항공대 연구진과 원료 배합을 연구하고 20년 전통 국내 수제맥주 양조장에서 양조한 32kcal 제로맥주. "
         "알코올이 1% 미만 들어 있는 성인용 비알콜(대체알코올) 음료이며, 무알콜(0.00%)이 아닙니다. 355ml 한 캔 32kcal, 당류 1g.")
 SELLER = ORG_REF   # 회사 정보는 site_ld.ORG (@id https://latz.co.kr/#organization) 하나
 
@@ -104,7 +104,6 @@ def product_ld():
         "name": NAME,
         "description": DESC,
         "brand": {"@id": BRAND_ID},
-        "manufacturer": {"@type": "Organization", "name": "세븐브로이"},
         "category": "Food, Beverages & Tobacco > Beverages",  # Google 상품 분류 경로. 맥주(주류) 분류는 쓰지 않음
         "image": [img(x) for x in PACKS],
         "url": BASE + "/shop/latz/",
@@ -144,16 +143,16 @@ def head_block(desc):
 
 
 # 페이지 설명 (meta description = og:description). 가격 문장은 shop.js 값으로 만든다
-HOME_TITLE = "라츠 LATZ | 세븐브로이가 빚은 32kcal 제로맥주"
-HOME_DESC = ("국산 물맛은 아쉽고 수입 100kcal는 부담스러울 때, 세븐브로이가 빚은 32kcal 제로맥주 라츠. "
+HOME_TITLE = "라츠 LATZ | 저칼로리 제로맥주"
+HOME_DESC = ("맥주 맛 맥주 느낌 그대로, 저칼로리 제로맥주 라츠. "
              "355ml 한 캔 32kcal, 당류 1g, 알코올이 1% 미만 들어 있는 성인용 비알콜(대체알코올) 음료입니다.")
 # 261222 대표: 홈의 검색 및 공유 사진은 캔을 튤립 잔에 따르는 컷
 HOME_IMAGE = BASE + "/assets/img/og/og-home-glass-1200x630.jpg"
 HOME_IMAGE_SQUARE = BASE + "/assets/img/og/og-home-glass-1200x1200.jpg"
 SHOP_TITLE = "샵 | 라츠 LATZ"
-SHOP_DESC = ("세븐브로이가 빚은 32kcal 제로맥주 라츠 355ml 구성별 가격. "
+SHOP_DESC = ("저칼로리 제로맥주 라츠 355ml 구성별 가격. "
              + ", ".join(f"{pack_label(x)} {won(x['price'])}" for x in PACKS) + f". {SHIP_RULE}.")
-PRODUCT_DESC = (f"국산 물맛은 아쉽고 수입 100kcal는 부담스러울 때, 세븐브로이가 빚은 32kcal 제로맥주 라츠 355ml. "
+PRODUCT_DESC = (f"맥주 맛 맥주 느낌 그대로, 32kcal 저칼로리 제로맥주 라츠 355ml. "
                 f"{pack_label(PACKS[0])} {won(PACKS[0]['price'])}부터, {SHIP_RULE}. 알코올 1% 미만 함유 성인용 비알콜 음료, 한 캔 32kcal, 당류 1g.")
 
 

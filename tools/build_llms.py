@@ -19,7 +19,7 @@ from seo_pages import PACKS, CLUSTER, HUB, SHIP_RULE, price_rows, won, pack_labe
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://latz.co.kr"
 
-FACTS = ("라츠(LATZ)는 주식회사 프로그레스가 선보이고 세븐브로이가 양조하는 32kcal 제로맥주입니다. "
+FACTS = ("라츠(LATZ)는 주식회사 프로그레스가 선보이고 국내 수제맥주 양조장에서 양조하는 32kcal 제로맥주입니다. "
          "법적 표시는 알코올이 1% 미만 들어 있는 성인용 비알콜(대체알코올) 음료이며, 무알콜(0.00%)이 아닙니다. "
          "355ml 한 캔 기준 32kcal, 당류 1g(제로슈거, 알룰로스 함유)이며, 포항공대 연구진과 원료 배합을 연구해 포항공과대학교 산학협력단이 특허를 출원했습니다. "
          "와디즈에서 라거앤칠이라는 이름으로 처음 선보였습니다. 만 19세 이상 성인용 음료입니다.")
