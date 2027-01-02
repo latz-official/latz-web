@@ -3,8 +3,8 @@
    색: 흰 바탕, 쉬는 칸 홉 연두, 작은 글자 올리브 회색, 글자 검정. 키컬러(#B0124A)는 구매·결제 버튼만 (44번 그대로)
    글꼴: 영문 Inter Tight, 한글 Pretendard. 굵은 대문자 Barlow 제목은 뺌 */
 :root {
-  --en: "Avenir Next", "Inter Tight", "Pretendard Variable", Pretendard, -apple-system, sans-serif;
-  --serif-en: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --en: "Tenor Sans", "Pretendard Variable", Pretendard, -apple-system, sans-serif;
+  --serif-en: "Tenor Sans", "Pretendard Variable", Pretendard, -apple-system, sans-serif;
   --sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
   --head: var(--sans);
   --head-ko: var(--sans);
@@ -87,7 +87,7 @@ h3, .feat h3, .sc-nm, .card > h2 { font-weight: 600; }
 
 .hc-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: linear-gradient(135deg, #FFFFFF 0%, #FAF7F2 56%, #F5EBD2 100%); min-height: min(86vh, 760px); }
 .hc-hero-text { align-self: center; padding: clamp(48px, 6vw, 96px) clamp(24px, 6vw, 96px); max-width: 640px; justify-self: end; }
-.hc-en { font-family: var(--serif-en); font-weight: 500; font-size: clamp(44px, 5vw, 72px); line-height: 1.04; letter-spacing: -0.01em; color: #111111; margin: 0 0 24px; }
+.hc-en { font-family: var(--en); font-weight: 400; font-size: clamp(38px, 4.4vw, 62px); line-height: 1.08; letter-spacing: -0.02em; color: #111111; margin: 0 0 24px; }
 .hc-h1 { font-size: clamp(22px, 2.2vw, 30px); font-weight: 500; line-height: 1.4; margin: 0 0 16px; }
 .hc-lead { font-size: 17px; line-height: 1.7; color: #4a4a4a; margin: 0 0 32px; max-width: 30em; }
 .hc-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
@@ -183,7 +183,7 @@ main .kicker, main .tagline, body .kicker { letter-spacing: .01em; text-transfor
 .hc-spec-row { display: grid; grid-template-columns: 220px 1fr; align-items: center; border-top: 1px solid rgba(17,17,17,.12); padding: clamp(22px, 3vw, 36px) 0; }
 .hc-spec-row dt { font-family: var(--sans); font-size: clamp(18px, 2vw, 24px); font-weight: 500; color: #111111; padding-right: 28px; border-right: 1px solid rgba(17,17,17,.18); line-height: 1.2; }
 .hc-spec-row dd { margin: 0; padding-left: clamp(24px, 4vw, 56px); display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; }
-.hc-spec-row dd b { font-family: var(--en); font-weight: 200; font-size: clamp(40px, 5.4vw, 72px); line-height: 1; letter-spacing: -0.04em; color: #111111; white-space: nowrap; }
+.hc-spec-row dd b { font-family: var(--en); font-weight: 400; font-size: clamp(38px, 4.8vw, 64px); line-height: 1; letter-spacing: -0.03em; color: #111111; white-space: nowrap; }
 .hc-spec-row dd b small { font-family: var(--sans); font-size: .32em; font-weight: 400; letter-spacing: 0; margin-left: 5px; }
 .hc-spec-row dd span { font-size: 15px; color: var(--olive); }
 @media (max-width: 520px) {
@@ -838,9 +838,9 @@ body .acct-title, .card > h2, .ord main .acct-title, .ord main .card > h2 { font
 .home-c .hc-shop .sc-badge { background: #111111; color: #FFFFFF; }
 .home-c .hc-shop .sc-badge.is-best { background: #2E0C1D; color: #F5EBD2; }
 .hc-mis { background: #FAF7F2; }
-.hc-kick, main .kicker, body .kicker { font-family: var(--serif-en); font-size: 17px; font-weight: 500; letter-spacing: .02em; color: #2E0C1D; }
+.hc-kick, main .kicker, body .kicker { font-family: var(--en); font-size: 15px; font-weight: 400; letter-spacing: .04em; color: #2E0C1D; }
 .hc-sig { background: #FAF7F2; border-top: 1px solid var(--line); padding: clamp(48px, 6vw, 80px) 0; text-align: center; }
-.hc-sig-en { font-family: "Avenir Next", var(--en); font-size: 13px; font-weight: 600; letter-spacing: .24em; color: #2E0C1D; margin: 0 0 10px; }
+.hc-sig-en { font-family: var(--en); font-size: 13px; font-weight: 400; letter-spacing: .24em; color: #2E0C1D; margin: 0 0 10px; }
 .hc-sig-ko { font-size: clamp(20px, 2.2vw, 26px); font-weight: 500; color: #111111; margin: 0 0 8px; letter-spacing: -.02em; }
 .hc-sig-sub { font-size: 14.5px; color: var(--olive); margin: 0; }
 
